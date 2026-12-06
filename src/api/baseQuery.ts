@@ -45,7 +45,11 @@ export async function buildHeaders(
     // Same 30-minute rotation as analytics `session_id` (MA07): an API call is activity too.
     const ids = ensureFreshSession() ?? state.session;
     headers['X-MM-Session-ID'] = ids.sessionId;
-    headers['X-MM-Visitor-ID'] = ids.visitorId;
+    // The visitor id is an ANALYTICS identifier (the API copies it onto its
+    // server_* events): after an opt-out it is not sent, exactly like the web's
+    // consent gate. The session id stays — it keys the allowance and job
+    // ownership, which are not analytics.
+    if (!state.settings.analyticsOptOut) headers['X-MM-Visitor-ID'] = ids.visitorId;
   }
   if (opts.auth !== false) {
     const token = await getIdToken(opts.forceRefresh ?? false);
