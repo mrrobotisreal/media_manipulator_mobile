@@ -1,6 +1,6 @@
 import type { ResultKind } from '@/results/describe';
 import { hasViewedResult, type ResultContext, type ResultSurface } from './resultEvents';
-import { EVENTS } from './events';
+import { EVENTS, type DownloadCompletedProps } from './events';
 import { track, type EventProps } from './track';
 
 /** Catalog `MediaKind` vocabulary for `media_saved.media_kind` / `share_link_copied.job_kind`. */
@@ -58,6 +58,7 @@ export function trackDownloadCompleted(
   outputFormat: string,
   sizeBytes: number,
   durationMs: number,
+  via: DownloadCompletedProps['via'],
 ) {
   track(
     EVENTS.DOWNLOAD_COMPLETED,
@@ -66,6 +67,7 @@ export function trackDownloadCompleted(
       output_format: outputFormat,
       size_bytes: sizeBytes,
       duration_ms: durationMs,
+      via,
     },
     ctx(c),
   );

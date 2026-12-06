@@ -25,6 +25,7 @@ export const accountApi = mmApi.injectEndpoints({
         url: '/account/sync',
         method: 'POST',
         body: body ?? {},
+        accountLink: true,
         schema: usageResponseSchema,
       }),
       invalidatesTags: ['Account'],

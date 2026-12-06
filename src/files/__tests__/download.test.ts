@@ -95,17 +95,33 @@ describe('downloadResult', () => {
       output_format: 'png',
       size_bytes: 100,
       duration_ms: 50,
+      via: 'link',
     });
   });
 
-  it('serves a cached copy without the network and without download_started', async () => {
+  it('serves a cached copy without the network but still counts it as a memory download', async () => {
     const d = deps();
     await downloadResult({ ...base, deps: d });
     (track as jest.Mock).mockClear();
     d.mintLink.mockClear();
     await downloadResult({ ...base, deps: d });
     expect(d.mintLink).not.toHaveBeenCalled();
-    expect(track).not.toHaveBeenCalled();
+    expect(names()).toEqual(['download_started', 'download_completed']);
+    expect((track as jest.Mock).mock.calls[1]![1]).toEqual({
+      job_id: 'job-1',
+      output_format: 'png',
+      size_bytes: 100,
+      duration_ms: 0,
+      via: 'memory',
+    });
+  });
+
+  it('a cache hit after a variant flow already sent download_started emits only completed', async () => {
+    const d = deps();
+    await downloadResult({ ...base, deps: d });
+    (track as jest.Mock).mockClear();
+    await downloadResult({ ...base, deps: d, skipStartedEvent: true });
+    expect(names()).toEqual(['download_completed']);
   });
 
   it('mints a fresh link for every network download', async () => {

@@ -50,6 +50,13 @@ describe('buildHeaders', () => {
     expect(h['X-MM-Session-ID']).toBe(store.getState().session.sessionId);
   });
 
+  it('keeps the visitor id on the account sync even after an opt-out (web parity, MM145)', async () => {
+    const { store } = await makeReadyStore();
+    store.dispatch(analyticsOptOutSet(true));
+    const h = await buildHeaders({ accountLink: true });
+    expect(h['X-MM-Visitor-ID']).toBe(store.getState().session.visitorId);
+  });
+
   it('swallows a throwing token provider', async () => {
     await makeReadyStore();
     setIdTokenProvider(() => Promise.reject(new Error('x')));
