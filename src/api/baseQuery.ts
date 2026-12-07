@@ -24,6 +24,13 @@ export interface BuildHeadersOptions {
   auth?: boolean;
   /** Force a Firebase token refresh (used for the 401 retry). */
   forceRefresh?: boolean;
+  /**
+   * Send the visitor id even after an analytics opt-out. Only for the account
+   * sync: it links the signed-in user to their visitor so the server's
+   * `server_signup_completed` stays exact — the web sends it on billing and
+   * account sync regardless of consent for the same reason (MM145 decision 13).
+   */
+  accountLink?: boolean;
 }
 
 /**
@@ -45,7 +52,13 @@ export async function buildHeaders(
     // Same 30-minute rotation as analytics `session_id` (MA07): an API call is activity too.
     const ids = ensureFreshSession() ?? state.session;
     headers['X-MM-Session-ID'] = ids.sessionId;
-    headers['X-MM-Visitor-ID'] = ids.visitorId;
+    // The visitor id is an ANALYTICS identifier (the API copies it onto its
+    // server_* events): after an opt-out it is not sent, exactly like the web's
+    // consent gate. The session id stays — it keys the allowance and job
+    // ownership, which are not analytics.
+    if (opts.accountLink || !state.settings.analyticsOptOut) {
+      headers['X-MM-Visitor-ID'] = ids.visitorId;
+    }
   }
   if (opts.auth !== false) {
     const token = await getIdToken(opts.forceRefresh ?? false);
@@ -65,6 +78,8 @@ export interface MmRequest {
   timeoutMs?: number;
   /** Send the Bearer token (default true). */
   auth?: boolean;
+  /** Send the visitor id regardless of the analytics opt-out (see `BuildHeadersOptions.accountLink`). */
+  accountLink?: boolean;
   /** Skip the `Account` invalidation on non-2xx (set by the endpoints that provide `Account`). */
   skipAccountInvalidation?: boolean;
   /** Zod schema for a 2xx body; a failure becomes `contract_mismatch` (never a crash). */
@@ -115,7 +130,7 @@ async function attempt(
   const onOuterAbort = () => controller.abort();
   outerSignal?.addEventListener('abort', onOuterAbort);
   try {
-    const headers = await buildHeaders({ auth: req.auth, forceRefresh });
+    const headers = await buildHeaders({ auth: req.auth, forceRefresh, accountLink: req.accountLink });
     const hasBody = req.body !== undefined && req.body !== null;
     if (hasBody) headers['Content-Type'] = 'application/json';
     const res = await fetch(buildUrl(req), {

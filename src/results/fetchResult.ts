@@ -42,6 +42,12 @@ export interface FetchResultArgs {
   jobId: string;
   fileName: string;
   sizeBytes?: number;
+  /**
+   * `view` (the result viewer) reads the owner's inline route `GET /result/:jobId`, which the API does
+   * not count; `save` (Save/Share, the default) mints the signed download link, whose first byte is the
+   * API's `server_download_served`. A preview is not a download — the web made the same split.
+   */
+  purpose?: 'view' | 'save';
   onProgress?: (fraction: number) => void;
   signal?: AbortSignal;
 }
@@ -100,6 +106,7 @@ export async function fetchResultFile(args: FetchResultArgs, deps: FetchResultDe
 const inflight = new Map<string, Promise<File>>();
 
 async function downloadFresh(args: FetchResultArgs, deps: FetchResultDeps): Promise<File> {
+  if (args.purpose === 'view') return transfer(args, deps, inlineFetchUrl(args.jobId));
   let link: DownloadLink;
   try {
     link = await deps.mintLink(args.jobId);
@@ -123,6 +130,11 @@ async function downloadFresh(args: FetchResultArgs, deps: FetchResultDeps): Prom
     });
   }
 
+  return transfer(args, deps, url);
+}
+
+/** Streams `url` into the job's cache file; a failed or cancelled transfer leaves no partial file. */
+async function transfer(args: FetchResultArgs, deps: FetchResultDeps, url: string): Promise<File> {
   const dir = resultDir(args.jobId);
   const dest = resultFile(args.jobId, args.fileName);
   try {
@@ -147,6 +159,11 @@ async function downloadFresh(args: FetchResultArgs, deps: FetchResultDeps): Prom
  */
 export function inlineResultUrl(jobId: string, sessionId: string): string {
   return `${API_BASE_URL}/result/${encodeURIComponent(jobId)}?sid=${encodeURIComponent(sessionId)}`;
+}
+
+/** The inline result route without `?sid=`: the transfer sends the owner headers (Bearer or session). */
+function inlineFetchUrl(jobId: string): string {
+  return `${API_BASE_URL}/result/${encodeURIComponent(jobId)}`;
 }
 
 /** API-hosted download URL without a signed `token=`: needs the owner headers. */

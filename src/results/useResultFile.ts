@@ -38,6 +38,8 @@ export function useResultFile(
         jobId,
         fileName,
         sizeBytes,
+        // Viewing is not downloading: the inline route, which the API does not count.
+        purpose: 'view',
         signal: abort.signal,
         onProgress: (f) => {
           // Throttle re-renders to 2 % steps.

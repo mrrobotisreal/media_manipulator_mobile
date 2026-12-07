@@ -459,6 +459,8 @@ export interface DownloadCompletedProps {
   output_format: string;
   size_bytes: number;
   duration_ms: number;
+  /** `memory`: served from the on-device cache (the viewer already fetched it); `link`: transferred via the signed link. */
+  via: 'memory' | 'link';
 }
 
 export interface DownloadFailedProps {

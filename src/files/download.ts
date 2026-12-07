@@ -37,12 +37,23 @@ export type DownloadFailReason = 'gone' | 'network' | 'link' | 'download';
 
 /**
  * Downloads a result into `cache/results/<jobId>/` for Save/Share (MA14), reusing MA13's
- * `fetchResultFile` (signed `absoluteUrl`, owner headers on the mint, a cancellable transfer). A cached
- * copy is returned with no network and no `download_started`. The signed link is minted per call.
+ * `fetchResultFile` (signed `absoluteUrl`, owner headers on the mint, a cancellable transfer). The
+ * signed link is minted per call.
+ *
+ * A cached copy (the viewer already fetched it, or an earlier Save) is returned with no network, but
+ * still emits `download_started` + `download_completed` with `via: 'memory'` — the web's save-from-page
+ * path — so a viewed-then-saved result is not lost from the funnel. A network transfer is
+ * `via: 'link'`; the API confirms it independently with `server_download_served`.
  */
 export async function downloadResult(args: DownloadResultArgs): Promise<File> {
   const cached = cachedResult(args.jobId, args.fileName, args.sizeBytes);
-  if (cached) return cached;
+  if (cached) {
+    if (!args.skipStartedEvent) {
+      trackDownloadStarted(args.context, args.outputFormat, cached.size);
+    }
+    trackDownloadCompleted(args.context, args.outputFormat, cached.size, 0, 'memory');
+    return cached;
+  }
 
   const now = args.now ?? Date.now;
   const base = args.deps ?? realFetchDeps();
@@ -62,7 +73,7 @@ export async function downloadResult(args: DownloadResultArgs): Promise<File> {
       },
       deps,
     );
-    trackDownloadCompleted(args.context, args.outputFormat, file.size, now() - started);
+    trackDownloadCompleted(args.context, args.outputFormat, file.size, now() - started, 'link');
     return file;
   } catch (e) {
     if (!args.signal?.aborted) {

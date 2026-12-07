@@ -88,6 +88,19 @@ describe('fetchResultFile', () => {
     expect(track).not.toHaveBeenCalled();
   });
 
+  it('viewing reads the uncounted inline route and mints no download link', async () => {
+    const d = deps();
+    const file = await fetchResultFile({ ...args, purpose: 'view' }, d);
+    expect(d.mintLink).not.toHaveBeenCalled();
+    expect(d.download.mock.calls[0]![0]).toBe(`${apiOrigin()}/api/result/job-1`);
+    expect(file.uri).toContain('/results/job-1/out.png');
+  });
+
+  it.each([404, 410])('a %s from the inline route is "gone"', async (status) => {
+    const d = deps({ download: jest.fn(async () => Promise.reject({ status })) });
+    await expect(fetchResultFile({ ...args, purpose: 'view' }, d)).rejects.toBeInstanceOf(ResultGoneError);
+  });
+
   it('falls back to origin + url and records client_error no_absolute_url', async () => {
     const d = deps({ mintLink: jest.fn(async () => link({ absoluteUrl: undefined })) });
     await fetchResultFile(args, d);

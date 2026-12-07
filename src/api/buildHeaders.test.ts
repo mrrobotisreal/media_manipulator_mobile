@@ -1,5 +1,5 @@
 import { makeReadyStore } from '@/state/testing';
-import { localeSet } from '@/state/slices/settings';
+import { analyticsOptOutSet, localeSet } from '@/state/slices/settings';
 import { setIdTokenProvider } from './authToken';
 import { buildHeaders } from './baseQuery';
 
@@ -40,6 +40,21 @@ describe('buildHeaders', () => {
     const { store } = await makeReadyStore();
     store.dispatch(localeSet('ru'));
     expect((await buildHeaders())['Accept-Language']).toBe('ru-RU');
+  });
+
+  it('drops the visitor id (an analytics identifier) after an analytics opt-out', async () => {
+    const { store } = await makeReadyStore();
+    store.dispatch(analyticsOptOutSet(true));
+    const h = await buildHeaders();
+    expect(h['X-MM-Visitor-ID']).toBeUndefined();
+    expect(h['X-MM-Session-ID']).toBe(store.getState().session.sessionId);
+  });
+
+  it('keeps the visitor id on the account sync even after an opt-out (web parity, MM145)', async () => {
+    const { store } = await makeReadyStore();
+    store.dispatch(analyticsOptOutSet(true));
+    const h = await buildHeaders({ accountLink: true });
+    expect(h['X-MM-Visitor-ID']).toBe(store.getState().session.visitorId);
   });
 
   it('swallows a throwing token provider', async () => {

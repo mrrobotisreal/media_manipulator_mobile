@@ -61,7 +61,7 @@
   },
   "download_completed": {
     "priority": 0,
-    "props": ["job_id", "output_format", "size_bytes", "duration_ms"]
+    "props": ["job_id", "output_format", "size_bytes", "duration_ms", "via"]
   },
   "download_failed": {
     "priority": 0,
