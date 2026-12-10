@@ -1349,7 +1349,8 @@
     "refused": {
       "projects": "Il tuo piano consente fino a {{limit}} progetti Aperture. Eliminane uno dal web per iniziarne un altro.",
       "pixels": "Questa foto supera i {{mp}} MP, il massimo che Aperture può aprire.",
-      "unsupported": "Aperture non può aprire questo tipo di file."
+      "unsupported": "Aperture non può aprire questo tipo di file.",
+      "contentLayers": "Questo progetto contiene strati di testo. Aprilo dal web per modificarlo."
     },
     "tools": {
       "none": "Nessuno strumento",

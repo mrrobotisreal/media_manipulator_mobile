@@ -98,11 +98,27 @@ export const {
   useExportPhotoProjectMutation,
 } = photoApi;
 
+/**
+ * MM221: a project whose doc has content layers (text, made in the web editor's Compose mode).
+ * Layers with `kind` are the web's content layers; adjustment layers have `type`. This build
+ * cannot draw or keep them, so it refuses the project instead of dropping them on save.
+ */
+export const PHOTO_DOC_HAS_CONTENT_LAYERS = 'photo_doc_has_content_layers';
+
+export function hasContentLayers(doc: unknown): boolean {
+  const layers = (doc as { layers?: unknown } | null | undefined)?.layers;
+  return (
+    Array.isArray(layers) &&
+    layers.some((l) => !!l && typeof l === 'object' && Object.prototype.hasOwnProperty.call(l, 'kind'))
+  );
+}
+
 /** The server's doc, parsed with the shared model; a doc this build cannot read is refused, not guessed. */
 export function docOf(
   r: PhotoProjectResponse,
 ): { ok: true; doc: PhotoDoc } | { ok: false; error: string } {
   if (r.doc === undefined) return { ok: false, error: 'photo_doc_missing' };
+  if (hasContentLayers(r.doc)) return { ok: false, error: PHOTO_DOC_HAS_CONTENT_LAYERS };
   const parsed = parsePhotoDoc(r.doc);
   return parsed.ok ? { ok: true, doc: parsed.doc } : { ok: false, error: parsed.error };
 }

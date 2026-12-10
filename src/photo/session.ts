@@ -21,7 +21,7 @@ import {
   type Draft,
   type DraftStorage,
 } from './drafts';
-import { conflictRevision, docOf } from './projectsApi';
+import { conflictRevision, docOf, PHOTO_DOC_HAS_CONTENT_LAYERS } from './projectsApi';
 import { mutate, photoActions, type PhotoStore } from './photoStore';
 import { newPhotoDoc, type PhotoDoc } from './photoTypes';
 
@@ -162,7 +162,11 @@ export function createSession(deps: SessionDeps) {
     const res = await api.getProject(id);
     if (!res.ok) return { ok: false, error: res.error };
     const doc = docOf(res.response);
-    if (!doc.ok) return { ok: false, error: 'photo_doc_unreadable' };
+    if (!doc.ok)
+      return {
+        ok: false,
+        error: doc.error === PHOTO_DOC_HAS_CONTENT_LAYERS ? doc.error : 'photo_doc_unreadable',
+      };
     created = res.response.project;
     store.dispatch(
       photoActions.loaded({

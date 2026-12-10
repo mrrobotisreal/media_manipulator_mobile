@@ -1335,7 +1335,8 @@
     "refused": {
       "projects": "현재 플랜에서는 Aperture 프로젝트를 최대 {{limit}}개까지 보관할 수 있어요. 새로 시작하려면 웹에서 하나를 삭제하세요.",
       "pixels": "이 사진은 {{mp}}MP보다 커요. Aperture에서 열 수 있는 최대 크기예요.",
-      "unsupported": "Aperture에서는 이 파일 형식을 열 수 없어요."
+      "unsupported": "Aperture에서는 이 파일 형식을 열 수 없어요.",
+      "contentLayers": "이 프로젝트에는 텍스트 레이어가 있어요. 편집하려면 웹에서 여세요."
     },
     "tools": {
       "none": "도구 없음",
