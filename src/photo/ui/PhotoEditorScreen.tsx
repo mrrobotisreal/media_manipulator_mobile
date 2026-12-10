@@ -56,7 +56,7 @@ import {
   type SavedProjectSource,
 } from '../openRequest';
 import { createPhotoProject, realCreateDeps } from '../projectCreate';
-import { photoApi, useGetPhotoCapabilitiesQuery } from '../projectsApi';
+import { PHOTO_DOC_HAS_CONTENT_LAYERS, photoApi, useGetPhotoCapabilitiesQuery } from '../projectsApi';
 import { refusalCopy } from '../refusals';
 import { makePhotoStore } from '../photoStore';
 import { PhotoCanvas, type DocFeed } from '../skia/PhotoCanvas';
@@ -189,6 +189,8 @@ export function PhotoEditorScreen({
 
   const [preview, setPreview] = useState<PreviewSource<SkImage> | null>(null);
   const [failed, setFailed] = useState(false);
+  // MM221: the project has text layers from the web's Compose mode (this build cannot keep them).
+  const [webOnly, setWebOnly] = useState(false);
   const [upload, setUpload] = useState<UploadStatus>({ kind: 'idle' });
   // MA52 entry rows open with their sheet in front.
   const [sheet, setSheet] = useState<StripTool | null>(() => request?.panel ?? null);
@@ -291,7 +293,10 @@ export function PhotoEditorScreen({
       }
       const r = await session.openProject(projectId);
       if (cancelled) return;
-      if (!r.ok) return setFailed(true);
+      if (!r.ok) {
+        if (r.error === PHOTO_DOC_HAS_CONTENT_LAYERS) setWebOnly(true);
+        return setFailed(true);
+      }
       const proxy = await loadProxyPreview(skiaSourceDeps, projectId, r.response.project);
       if (cancelled) return;
       if (proxy) setPreview(proxy);
@@ -530,7 +535,11 @@ export function PhotoEditorScreen({
           ) : (
             <View className="flex-1 items-center justify-center p-6">
               <Text className="text-muted-fg">
-                {failed ? t('photo.decodeFailed') : t('photo.waitingForPreview')}
+                {webOnly
+                  ? t('photo.refused.contentLayers')
+                  : failed
+                    ? t('photo.decodeFailed')
+                    : t('photo.waitingForPreview')}
               </Text>
             </View>
           )}

@@ -1335,7 +1335,8 @@
     "refused": {
       "projects": "Gói của bạn cho phép tối đa {{limit}} dự án Aperture. Hãy xóa một dự án trên web để bắt đầu dự án mới.",
       "pixels": "Ảnh này lớn hơn {{mp}} MP, mức tối đa Aperture có thể mở.",
-      "unsupported": "Aperture không thể mở loại tệp này."
+      "unsupported": "Aperture không thể mở loại tệp này.",
+      "contentLayers": "Dự án này có lớp văn bản. Hãy mở trên web để chỉnh sửa."
     },
     "tools": {
       "none": "Chưa chọn công cụ",

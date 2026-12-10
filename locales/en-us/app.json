@@ -1342,7 +1342,8 @@
     "refused": {
       "projects": "Your plan keeps up to {{limit}} Aperture projects. Delete one on the web to start another.",
       "pixels": "This photo is larger than {{mp}} MP, the largest Aperture opens.",
-      "unsupported": "Aperture cannot open this file type."
+      "unsupported": "Aperture cannot open this file type.",
+      "contentLayers": "This project has text layers. Open it on the web to edit it."
     },
     "tools": {
       "none": "No tool",
