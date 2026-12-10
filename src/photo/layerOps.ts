@@ -7,7 +7,7 @@
  * returns a NEW document (or the same one when nothing changed) so the store's
  * structural-sharing snapshots stay one pointer each.
  */
-import { LAYER_PARAMS, type AdjustmentLayer, type HslRange, type LayerType, type PhotoDoc } from './photoTypes';
+import { LAYER_PARAMS, adjustmentLayers, isContentLayer, type AdjustmentLayer, type HslRange, type LayerType, type PhotoDoc, type PhotoLayer } from './photoTypes';
 
 export function defaultParams<K extends LayerType>(type: K): Extract<AdjustmentLayer, { type: K }>['params'] {
   return (LAYER_PARAMS[type] as unknown as { parse(v: unknown): never }).parse({});
@@ -46,8 +46,8 @@ export function upsertAdjustment<K extends LayerType>(
   selectId?: string,
 ): { doc: PhotoDoc; id: string } {
   const existing = selectId
-    ? doc.layers.find((l) => l.id === selectId && l.type === type)
-    : [...doc.layers].reverse().find((l) => l.type === type);
+    ? adjustmentLayers(doc.layers).find((l) => l.id === selectId && l.type === type)
+    : [...adjustmentLayers(doc.layers)].reverse().find((l) => l.type === type);
   if (existing) {
     const params = edit(existing.params as never);
     if (params === existing.params) return { doc, id: existing.id };
@@ -61,11 +61,11 @@ export function upsertAdjustment<K extends LayerType>(
   return { id: base.id, doc: { ...doc, layers: [...doc.layers, { ...base, params } as AdjustmentLayer] } };
 }
 
-export function patchLayer(doc: PhotoDoc, id: string, patch: Partial<Omit<AdjustmentLayer, 'id' | 'type' | 'params'>>): PhotoDoc {
+export function patchLayer(doc: PhotoDoc, id: string, patch: Partial<Pick<PhotoLayer, 'name' | 'group' | 'enabled' | 'opacity' | 'mask'>> & { blend?: PhotoLayer['blend'] }): PhotoDoc {
   let changed = false;
   const layers = doc.layers.map((l) => {
     if (l.id !== id) return l;
-    const next = { ...l, ...patch } as AdjustmentLayer;
+    const next = { ...l, ...patch } as PhotoLayer;
     if (patch.name === '' || patch.name === undefined) delete (next as { name?: string }).name;
     if (Object.keys(patch).every((k) => (l as unknown as Record<string, unknown>)[k] === (patch as Record<string, unknown>)[k])) return l;
     changed = true;
@@ -83,7 +83,7 @@ export function duplicateLayer(doc: PhotoDoc, id: string): { doc: PhotoDoc; id: 
   const i = doc.layers.findIndex((l) => l.id === id);
   if (i < 0) return { doc, id: null };
   const src = doc.layers[i];
-  const copy = { ...structuredClone(src), id: uniqueLayerId(doc, src.id) } as AdjustmentLayer;
+  const copy = { ...structuredClone(src), id: uniqueLayerId(doc, src.id) } as PhotoLayer;
   const layers = [...doc.layers.slice(0, i + 1), copy, ...doc.layers.slice(i + 1)];
   return { doc: { ...doc, layers }, id: copy.id };
 }
@@ -123,4 +123,14 @@ export function addCustomRange(ranges: HslRange[], hue: number, width = 20, feat
   const id = `custom-${n}`;
   const center = ((Math.round(hue) % 360) + 360) % 360;
   return { id, ranges: [...ranges, { id, center, width, feather, hue: 0, saturation: 0, lightness: 0 }] };
+}
+
+/** A layer's label: its name, else its type (adjustments) or "Text" plus the first words (text layers). */
+export function layerDisplayName(layer: PhotoLayer, t: (k: string, v?: Record<string, unknown>) => string): string {
+  if (layer.name) return layer.name;
+  if (isContentLayer(layer)) {
+    const first = layer.params.text.split('\n')[0].trim().slice(0, 24);
+    return first ? t('photo.compose.layerNamed', { text: first }) : t('photo.compose.layerText');
+  }
+  return t(`photo.layers.type.${layer.type}`);
 }

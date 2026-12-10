@@ -14,7 +14,7 @@
  */
 import type { MmError } from '@/api/errors';
 import { deleteUserPreset, type KvStorage, type UserPreset } from './presetStore';
-import type { AdjustmentLayer } from '../photoTypes';
+import { adjustmentLayers, type AdjustmentLayer } from '../photoTypes';
 import type { UserPresetCategoryId } from './userStore';
 
 export const MIGRATION_DECLINED_KEY = 'photoPresetsMigrationDeclined';
@@ -61,7 +61,11 @@ export async function uploadLocalPreset(
   p: UserPreset,
   create: CreateAccountPreset,
 ): Promise<{ ok: true } | { ok: false; error: MmError }> {
-  const r = await create({ name: p.name, category: p.category, layers: p.layers });
+  const r = await create({
+    name: p.name,
+    category: p.category,
+    layers: adjustmentLayers(p.layers),
+  });
   if (r.ok) await deleteUserPreset(kv, p.id);
   return r;
 }

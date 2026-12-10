@@ -23,6 +23,7 @@ const INPUT_TO_DOC: Record<string, string> = {
   'minimal.json': 'blank.json',
   'defaults.json': 'defaults.json',
   'clamp.json': 'clamped.json',
+  'text-layers.json': 'text-layers.json',
 };
 
 const decode = (buf: Buffer) => PNG.sync.read(buf);
@@ -30,7 +31,8 @@ const decode = (buf: Buffer) => PNG.sync.read(buf);
 describe('PhotoDoc fixtures (shared contract with the web Zod model and the Go sanitizer)', () => {
   it('copies every shared fixture', () => {
     expect(docFixtures().length).toBeGreaterThanOrEqual(16);
-    expect(invalidFixtures()).toHaveLength(4);
+    // MM221 added invalid-content-kind and invalid-kind-and-type.
+    expect(invalidFixtures()).toHaveLength(6);
     expect(inputFixtures()).toEqual(Object.keys(INPUT_TO_DOC).sort());
   });
 

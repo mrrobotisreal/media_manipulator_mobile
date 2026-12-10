@@ -31,7 +31,7 @@ import { TextField } from '@/ui/components/TextField';
 import { showNotice } from '@/ui/notice';
 import { colors } from '@/ui/tokens';
 import { presetLabel } from '../../history';
-import type { AdjustmentLayer } from '../../photoTypes';
+import { adjustmentLayers, type AdjustmentLayer } from '../../photoTypes';
 import {
   applyPreset,
   BUILTIN_PRESETS,
@@ -379,7 +379,11 @@ export function PresetsSheet({ kv = kvDefault }: { kv?: KvStorage }) {
     setBusy(true);
     let failure: MmError | undefined;
     for (const p of parsed.presets) {
-      const r = await create({ name: p.name, category: p.category, layers: p.layers });
+      const r = await create({
+        name: p.name,
+        category: p.category,
+        layers: adjustmentLayers(p.layers),
+      });
       if (r.ok) continue;
       failure ??= r.error;
       if (r.error.code === 'photo_presets_limit' || isOfflineError(r.error)) break;
@@ -580,12 +584,12 @@ export function PresetsSheet({ kv = kvDefault }: { kv?: KvStorage }) {
                 accessibilityRole="button"
                 accessibilityLabel={p.name}
                 className="flex-1 flex-row items-center gap-3"
-                onPress={() => apply(p.id, p.layers, p.name, 'local')}
+                onPress={() => apply(p.id, adjustmentLayers(p.layers), p.name, 'local')}
               >
                 <RowThumb
                   preset={p}
                   headers={null}
-                  local={x.presetThumb?.(`device:${p.id}`, p.layers) ?? null}
+                  local={x.presetThumb?.(`device:${p.id}`, adjustmentLayers(p.layers)) ?? null}
                 />
                 <View className="flex-1">
                   <Text className="font-semibold" numberOfLines={1}>

@@ -13,7 +13,7 @@ import { Text } from '@/ui/components/Text';
 import { ToggleRow } from '@/ui/components/ToggleRow';
 import { reorderFromList } from '../../edits';
 import { duplicateLayer, moveLayer, patchLayer, removeLayer } from '../../layerOps';
-import type { AdjustmentLayer, BlendMode } from '../../photoTypes';
+import { adjustmentLayers, type AdjustmentLayer, type BlendMode } from '../../photoTypes';
 import { useEdit, usePhotoSelector } from '../EditorContext';
 import { ParamSlider } from '../ParamSlider';
 
@@ -137,7 +137,8 @@ function LayerRow({
 export function LayersSheet() {
   const { t } = useTranslation();
   const doc = usePhotoSelector((s) => s.doc);
-  const layers = doc ? [...doc.layers].reverse() : [];
+  // The phone opens adjustment-only docs (MM221 decision 2 refuses text layers before this sheet).
+  const layers = doc ? adjustmentLayers(doc.layers).reverse() : [];
   if (layers.length === 0)
     return <Text className="text-muted-fg">{t('interface:photo.layers.empty')}</Text>;
   return (

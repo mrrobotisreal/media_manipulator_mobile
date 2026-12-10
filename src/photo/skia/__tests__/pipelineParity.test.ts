@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { GEOMETRY_BORDER_PX, GOLDEN_IMAGES, goldenDocs, goldenPath } from '../../goldens';
 import { grainHash, isDetailType, GRAIN_SALT } from '../../colorMath';
-import type { Mask, PhotoDoc } from '../../photoTypes';
+import { adjustmentLayers, contentLayers, type Mask, type PhotoDoc } from '../../photoTypes';
 import { hasGeometry } from '../../webMaskPlan';
 import { PhotoPipeline } from '../pipeline';
 import { GRAIN_HASH_PROBE_SKSL, seedLimbs } from '../shaders/detail';
@@ -27,13 +27,17 @@ jest.setTimeout(300_000);
 
 type Kind = 'colour' | 'geometry' | 'detail' | 'nr' | 'grain';
 
+// Text-layer docs are out: the phone refuses them (MM221 decision 2), so Skia has no text filler.
 const isMa51Doc = (d: PhotoDoc) =>
-  hasGeometry(d.geometry) ||
-  !!d.masks ||
-  d.layers.some((l) => l.mask !== null || isDetailType(l.type) || l.type === 'redEye');
+  contentLayers(d.layers).length === 0 &&
+  (hasGeometry(d.geometry) ||
+    !!d.masks ||
+    adjustmentLayers(d.layers).some(
+      (l) => l.mask !== null || isDetailType(l.type) || l.type === 'redEye',
+    ));
 
 function kindOf(d: PhotoDoc): Kind {
-  const types = new Set(d.layers.map((l) => l.type));
+  const types = new Set(adjustmentLayers(d.layers).map((l) => l.type));
   if (types.has('noiseReduction')) return 'nr';
   if ([...types].some((t) => isDetailType(t) && t !== 'grain')) return 'detail';
   if (types.has('grain')) return 'grain';

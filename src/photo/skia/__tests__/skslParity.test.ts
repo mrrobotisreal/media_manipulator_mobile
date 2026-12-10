@@ -15,7 +15,14 @@ import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { GOLDEN_IMAGES, goldenDocs, goldenPath, readImage } from '../../goldens';
 import { isDetailType, renderDocCPU, toBytes } from '../../colorMath';
-import { newPhotoDoc, parsePhotoDoc, type AdjustmentLayer, type PhotoDoc } from '../../photoTypes';
+import {
+  adjustmentLayers,
+  contentLayers,
+  newPhotoDoc,
+  parsePhotoDoc,
+  type AdjustmentLayer,
+  type PhotoDoc,
+} from '../../photoTypes';
 import { buildDocShader, effectFor, type SkiaApi } from '../shaderChain';
 import { SKSL_LAYER_TYPES } from '../shaders/adjust';
 import { uniformFloatCount } from '../uniforms';
@@ -25,15 +32,19 @@ jest.setTimeout(120_000);
 
 const FIXTURES = `${__dirname}/../../fixtures`;
 
-/** Docs the MA50 renderer covers: no geometry, no masks, no rung-4 layers. */
+/**
+ * Docs the MA50 renderer covers: no geometry, no masks, no rung-4 layers, and no text layers
+ * (the phone refuses a doc with text layers, MM221 decision 2, so its Skia chain has no text filler).
+ */
 function rung1Only(doc: PhotoDoc): boolean {
+  if (contentLayers(doc.layers).length > 0) return false;
   const g = doc.geometry;
   const identityGeometry =
     g.rotate === 0 && !g.flipH && !g.flipV && g.perspective === null && g.crop === null;
   return (
     identityGeometry &&
     !doc.masks &&
-    doc.layers.every((l) => l.mask === null && !isDetailType(l.type))
+    adjustmentLayers(doc.layers).every((l) => l.mask === null && !isDetailType(l.type))
   );
 }
 
@@ -48,7 +59,7 @@ async function render(api: SkiaApi, doc: PhotoDoc, image: string) {
   const surface = api.Surface.MakeRaster(png.width, png.height);
   if (!surface) throw new Error('surface');
   const paint = api.Paint();
-  paint.setShader(buildDocShader(api, src, doc.layers, 'exact'));
+  paint.setShader(buildDocShader(api, src, adjustmentLayers(doc.layers), 'exact'));
   surface.getCanvas().drawRect(api.XYWHRect(0, 0, png.width, png.height), paint);
   surface.flush();
   // react-native-skia 3: readback is a promise (MA60).
@@ -137,10 +148,10 @@ describe('SkSL port vs the web goldens (real Skia via CanvasKit)', () => {
         const s = compare(out, new Uint8Array(golden.data));
         const label = `${name}.${image} mean=${s.mean.toFixed(3)} p99=${s.p99} max=${s.max} beyond4=${(s.beyondFraction * 100).toFixed(2)}%`;
         expect([label, s.alphaMismatch]).toEqual([label, 0]);
-        expect([label, withinColourTolerance(s, lateStepIndex(doc.layers) >= 0)]).toEqual([
+        expect([
           label,
-          true,
-        ]);
+          withinColourTolerance(s, lateStepIndex(adjustmentLayers(doc.layers)) >= 0),
+        ]).toEqual([label, true]);
       }
     },
   );
@@ -148,7 +159,7 @@ describe('SkSL port vs the web goldens (real Skia via CanvasKit)', () => {
   it('rung1-all-layers up to its first step op (posterize) meets the full colour-op bound', async () => {
     const r = parsePhotoDoc(readFileSync(`${FIXTURES}/docs/rung1-all-layers.json`, 'utf8'));
     if (!r.ok) throw new Error(r.error);
-    const cut = lateStepIndex(r.doc.layers);
+    const cut = lateStepIndex(adjustmentLayers(r.doc.layers));
     expect(cut).toBeGreaterThan(10);
     const layers = r.doc.layers.slice(0, cut);
     for (const image of GOLDEN_IMAGES) {

@@ -19,6 +19,7 @@ import {
   maskSchema,
   type AdjustmentLayer,
   type LayerType,
+  type PhotoLayer,
   type Mask,
   type MaskComponent,
   type PhotoDoc,
@@ -36,7 +37,7 @@ export function defaultComponent(kind: Exclude<ComponentKind, 'brush' | 'subject
   return maskComponentSchema.parse({ kind });
 }
 
-export const layerById = (doc: PhotoDoc, id: string): AdjustmentLayer | undefined => doc.layers.find((l) => l.id === id);
+export const layerById = (doc: PhotoDoc, id: string): PhotoLayer | undefined => doc.layers.find((l) => l.id === id);
 
 /** The mask a layer edits (resolved through a ref), or null. */
 export function maskOfLayer(doc: PhotoDoc, id: string): Mask | null {
@@ -64,7 +65,7 @@ export function editLayerMask(doc: PhotoDoc, layerId: string, fn: (m: Mask) => M
   const cur = (layer.mask as Mask | null) ?? emptyMask();
   const next = fn(cur);
   if (next === layer.mask) return doc;
-  return { ...doc, layers: doc.layers.map((l) => (l.id === layerId ? ({ ...l, mask: next } as AdjustmentLayer) : l)) };
+  return { ...doc, layers: doc.layers.map((l) => (l.id === layerId ? ({ ...l, mask: next } as PhotoLayer) : l)) };
 }
 
 export function addComponent(doc: PhotoDoc, layerId: string, comp: MaskComponent): PhotoDoc {
@@ -95,7 +96,7 @@ export function setMaskProps(doc: PhotoDoc, layerId: string, patch: Partial<Pick
 }
 /** Remove a layer's mask entirely (a ref is dropped; an unreferenced named mask is garbage-collected). */
 export function clearLayerMask(doc: PhotoDoc, layerId: string): PhotoDoc {
-  const next = { ...doc, layers: doc.layers.map((l) => (l.id === layerId ? ({ ...l, mask: null } as AdjustmentLayer) : l)) };
+  const next = { ...doc, layers: doc.layers.map((l) => (l.id === layerId ? ({ ...l, mask: null } as PhotoLayer) : l)) };
   return pruneMasks(next);
 }
 
@@ -123,10 +124,10 @@ export function shareLayerMask(doc: PhotoDoc, layerId: string): { doc: PhotoDoc;
   const layer = layerById(doc, layerId);
   if (!layer?.mask) return { doc, ref: null };
   if (isMaskRef(layer.mask)) return { doc, ref: layer.mask.ref };
-  const ref = uniqueMaskId(doc, layer.name || layer.type);
+  const ref = uniqueMaskId(doc, layer.name || layer.type || layer.kind);
   return {
     ref,
-    doc: { ...doc, masks: { ...doc.masks, [ref]: layer.mask }, layers: doc.layers.map((l) => (l.id === layerId ? ({ ...l, mask: { ref } } as AdjustmentLayer) : l)) },
+    doc: { ...doc, masks: { ...doc.masks, [ref]: layer.mask }, layers: doc.layers.map((l) => (l.id === layerId ? ({ ...l, mask: { ref } } as PhotoLayer) : l)) },
   };
 }
 
@@ -279,7 +280,7 @@ export function remapParametricMasks(doc: PhotoDoc, from: CropRect | null, to: C
   });
   return {
     ...doc,
-    layers: doc.layers.map((l) => (l.mask && !isMaskRef(l.mask) ? ({ ...l, mask: fix(l.mask) } as AdjustmentLayer) : l)),
+    layers: doc.layers.map((l) => (l.mask && !isMaskRef(l.mask) ? ({ ...l, mask: fix(l.mask) } as PhotoLayer) : l)),
     ...(doc.masks ? { masks: Object.fromEntries(Object.entries(doc.masks).map(([k, m]) => [k, fix(m)])) } : {}),
   };
 }
@@ -297,5 +298,5 @@ export function listBrushes(doc: PhotoDoc): { where: { layerId: string } | { mas
 export function replaceBrushPng(doc: PhotoDoc, where: { layerId: string } | { maskId: string }, index: number, png: string, width: number, height: number): PhotoDoc {
   const swap = (m: Mask): Mask => ({ ...m, components: m.components.map((c, i) => (i === index && c.kind === 'brush' ? { ...c, png, width, height } : c)) });
   if ('maskId' in where) return doc.masks?.[where.maskId] ? { ...doc, masks: { ...doc.masks, [where.maskId]: swap(doc.masks[where.maskId]) } } : doc;
-  return { ...doc, layers: doc.layers.map((l) => (l.id === where.layerId && l.mask && !isMaskRef(l.mask) ? ({ ...l, mask: swap(l.mask) } as AdjustmentLayer) : l)) };
+  return { ...doc, layers: doc.layers.map((l) => (l.id === where.layerId && l.mask && !isMaskRef(l.mask) ? ({ ...l, mask: swap(l.mask) } as PhotoLayer) : l)) };
 }

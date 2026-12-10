@@ -350,6 +350,8 @@ type LayerCommon = {
   opacity: number;
   blend: BlendMode;
   mask: LayerMask | null;
+  /** Never present on an adjustment layer (MM221: `kind` marks a content layer). */
+  kind?: never;
 };
 export type AdjustmentLayer = {
   [K in LayerType]: LayerCommon & { type: K; params: ParamsOf<K> };
@@ -360,6 +362,224 @@ export const layerSchema = z.discriminatedUnion(
   'type',
   LAYER_TYPES.map(layerOf) as unknown as [ReturnType<typeof layerOf>, ReturnType<typeof layerOf>, ...ReturnType<typeof layerOf>[]],
 ) as unknown as z.ZodType<AdjustmentLayer, z.ZodTypeDef, unknown>;
+
+// ---------------------------------------------------------------------------
+// Content layers (MM221, design APERTURE_CONTENT_LAYERS.md §5-§6, ADR-0025).
+// A content layer is an entry of the same `layers` array discriminated by
+// `kind` (adjustment layers keep `type` and never have `kind`). Its box is
+// normalised to the output (centre x/y and w/h as fractions of the output
+// width/height, rotate in degrees about the centre); every other length is
+// in units of OUTPUT HEIGHT ("H units"), so batch and presets carry it.
+// Text is shaped once in the browser (`lib/photo/text/`) and stored as glyph
+// outlines in `shaped`; every renderer only fills those paths.
+// ---------------------------------------------------------------------------
+
+export const CONTENT_BLEND_MODES = ['normal', 'multiply', 'screen', 'overlay'] as const;
+export type ContentBlendMode = (typeof CONTENT_BLEND_MODES)[number];
+export const CONTENT_KINDS = ['text'] as const;
+export type ContentKind = (typeof CONTENT_KINDS)[number];
+/** Hard ceiling of content layers per doc; the plan cap is `photoContentLayers` on /api/tiers (never a literal in UI copy). */
+export const PHOTO_MAX_CONTENT_LAYERS = 32;
+export const TEXT_MAX_CHARS = 2000;
+export const TEXT_MAX_LINES = 20;
+export const SHAPED_MAX_BYTES = 1024 * 1024;
+export const SHAPED_MAX_GLYPHS = 2000;
+export const SHAPED_MAX_ITEMS = 4000;
+export const SHAPED_MAX_RUNS = 256;
+export const SHAPED_MAX_FONTS = 8;
+export const SHAPED_MAX_BG = 20;
+export const SHAPED_GLYPH_KEY = /^\d{1,2}:\d{1,6}$/;
+
+/**
+ * The text families: Darkroom's caption catalogue (internal/models/studio_captions_catalog.go),
+ * in picker order, with whether a 700 file ships. Pinned against the API by
+ * lib/photo/text/fontManifest.test.ts. No synthetic bold, no italic.
+ */
+export const PHOTO_TEXT_FAMILIES: readonly { family: string; bold: boolean }[] = [
+  { family: 'Inter', bold: true },
+  { family: 'Noto Sans', bold: true },
+  { family: 'Open Sans', bold: true },
+  { family: 'Montserrat', bold: true },
+  { family: 'Poppins', bold: true },
+  { family: 'Raleway', bold: true },
+  { family: 'DejaVu Sans', bold: true },
+  { family: 'Oswald', bold: true },
+  { family: 'Bebas Neue', bold: false },
+  { family: 'Anton', bold: false },
+  { family: 'Bangers', bold: false },
+  { family: 'Titan One', bold: false },
+  { family: 'Lilita One', bold: false },
+  { family: 'Bowlby One', bold: false },
+  { family: 'Rubik Mono One', bold: false },
+  { family: 'Russo One', bold: false },
+  { family: 'Playfair Display', bold: true },
+  { family: 'Merriweather', bold: true },
+  { family: 'Lora', bold: true },
+  { family: 'JetBrains Mono', bold: true },
+  { family: 'Space Mono', bold: true },
+  { family: 'Dancing Script', bold: true },
+  { family: 'Pacifico', bold: false },
+  { family: 'Noto Sans Hebrew', bold: true },
+  { family: 'Noto Sans Arabic', bold: true },
+  { family: 'Noto Sans SC', bold: false },
+  { family: 'Noto Sans KR', bold: false },
+];
+export const PHOTO_TEXT_DEFAULT_FAMILY = 'Inter';
+const familyBold = (f: string) => PHOTO_TEXT_FAMILIES.find((x) => x.family === f)?.bold ?? false;
+
+/** One SVG-style path command list: [MLQCZ] with exactly 2/2/4/6/0 numbers, numbers -?d{1,6}(.d{1,2})?, `,` or ` ` between. */
+const PATH_NUMBER = /^-?\d{1,6}(\.\d{1,2})?$/;
+const PATH_ARITY: Record<string, number> = { M: 2, L: 2, Q: 4, C: 6, Z: 0 };
+export function validGlyphPath(d: string): boolean {
+  if (d.length > SHAPED_MAX_BYTES) return false;
+  let i = 0;
+  while (i < d.length) {
+    const cmd = d[i];
+    const n = PATH_ARITY[cmd];
+    if (n === undefined) return false;
+    i += 1;
+    let j = i;
+    while (j < d.length && PATH_ARITY[d[j]] === undefined) j += 1;
+    const body = d.slice(i, j);
+    const nums = body === '' ? [] : body.split(/[ ,]/);
+    if (nums.length !== n || !nums.every((x) => PATH_NUMBER.test(x))) return false;
+    i = j;
+  }
+  return true;
+}
+
+const box = obj({ x: rng(-1, 2, 0.5), y: rng(-1, 2, 0.5), w: rng(0.001, 4, 0.6), h: rng(0.001, 4, 0.12), rotate: rng(-180, 180, 0) });
+export type ContentBox = { x: number; y: number; w: number; h: number; rotate: number };
+
+const textParamsShape = {
+  text: z.string().max(TEXT_MAX_CHARS).refine((t) => t.split('\n').length <= TEXT_MAX_LINES, { message: `more than ${TEXT_MAX_LINES} lines` }).default(''),
+  /** Unknown families clamp to the default (as the Go sanitizer does). */
+  family: z.string().max(80).transform((f) => (PHOTO_TEXT_FAMILIES.some((x) => x.family === f) ? f : PHOTO_TEXT_DEFAULT_FAMILY)).default(PHOTO_TEXT_DEFAULT_FAMILY),
+  weight: z.preprocess((v) => (typeof v === 'number' && Number.isFinite(v) ? (v >= 550 ? 700 : 400) : v), z.union([z.literal(400), z.literal(700)])).default(400),
+  size: rng(0.005, 0.5, 0.06),
+  lineHeight: rng(0.8, 3, 1.2),
+  letterSpacing: rng(-0.1, 0.5, 0),
+  align: z.enum(['left', 'center', 'right']).default('center'),
+  vAlign: z.enum(['top', 'middle', 'bottom']).default('middle'),
+  wrap: z.enum(['box', 'none']).default('box'),
+  fill: obj({ color: hex('#ffffff'), alpha: unit.default(1) }).default({}),
+  outline: obj({ color: hex('#000000'), alpha: unit.default(1), width: rng(0, 0.02, 0.004) }).nullable().default(null),
+  shadow: obj({ color: hex('#000000'), alpha: unit.default(0.6), dx: rng(-0.1, 0.1, 0.004), dy: rng(-0.1, 0.1, 0.004), blur: rng(0, 0.02, 0.004) })
+    .nullable()
+    .default(null),
+  background: obj({ color: hex('#000000'), alpha: unit.default(0.6), padding: rng(0, 0.2, 0.02), radius: rng(0, 0.5, 0.2), mode: z.enum(['block', 'line']).default('block') })
+    .nullable()
+    .default(null),
+  uppercase: z.boolean().default(false),
+};
+export const textParamsSchema = obj(textParamsShape).transform((p) => (p.weight === 700 && !familyBold(p.family) ? { ...p, weight: 400 as const } : p));
+export type TextParams = z.infer<typeof textParamsSchema>;
+
+const shapedNum = z.number().finite();
+export const shapedTextSchema = obj({
+  /** Shaping format version (not the doc version). */
+  v: z.literal(1),
+  /** sha256-16 of params + font hashes + shaper version: stale when it no longer matches. */
+  key: z.string().regex(/^[0-9a-f]{16}$/),
+  fonts: z
+    .array(obj({ family: z.string().max(80), weight: z.union([z.literal(400), z.literal(700)]), sha256: z.string().regex(/^[0-9a-f]{64}$/), upem: z.number().int().min(16).max(16384) }))
+    .min(1)
+    .max(SHAPED_MAX_FONTS),
+  /** Where the stored positions hang in the box: -1 left/top edge, 0 centre, 1 right/bottom edge. */
+  anchor: obj({ x: z.number().int().min(-1).max(1), y: z.number().int().min(-1).max(1) }),
+  /** Outlines in font units (y up), key `<fontIdx>:<glyphId>`. */
+  glyphs: z.record(z.string().regex(SHAPED_GLYPH_KEY), z.string().refine(validGlyphPath, { message: 'bad glyph path' })),
+  /** Placed glyph runs (one per line segment of one font and direction), in visual order. */
+  runs: z
+    .array(
+      obj({
+        font: z.number().int().min(0).max(SHAPED_MAX_FONTS - 1),
+        size: shapedNum.min(0).max(1),
+        /** Run origin in H units from the anchor (y down, the baseline). */
+        x0: shapedNum,
+        y0: shapedNum,
+        /** [glyphKey, dx, dy]: pen origin of each glyph in H units from the run origin. */
+        items: z.array(z.tuple([z.string().regex(SHAPED_GLYPH_KEY), shapedNum, shapedNum])),
+      }),
+    )
+    .max(SHAPED_MAX_RUNS),
+  /** Background boxes [x, y, w, h, r] in H units from the anchor (rounded rects, r = corner radius). */
+  bg: z.array(z.tuple([shapedNum, shapedNum, shapedNum, shapedNum, shapedNum])).max(SHAPED_MAX_BG).default([]),
+  /** Layout block size in H units (box handles, wrap: none). */
+  bounds: obj({ w: shapedNum.min(0), h: shapedNum.min(0) }),
+}).superRefine((s, ctx) => {
+  const keys = Object.keys(s.glyphs);
+  if (keys.length > SHAPED_MAX_GLYPHS) ctx.addIssue({ code: 'custom', message: `more than ${SHAPED_MAX_GLYPHS} glyphs` });
+  let items = 0;
+  for (const r of s.runs) {
+    if (r.font >= s.fonts.length) ctx.addIssue({ code: 'custom', message: 'run font out of range' });
+    items += r.items.length;
+    for (const it of r.items) if (!(it[0] in s.glyphs)) ctx.addIssue({ code: 'custom', message: `glyph ${it[0]} has no outline` });
+  }
+  if (items > SHAPED_MAX_ITEMS) ctx.addIssue({ code: 'custom', message: `more than ${SHAPED_MAX_ITEMS} placed glyphs` });
+  for (const k of keys) if (Number(k.split(':')[0]) >= s.fonts.length) ctx.addIssue({ code: 'custom', message: `glyph ${k} font out of range` });
+  if (JSON.stringify(s).length > SHAPED_MAX_BYTES) ctx.addIssue({ code: 'custom', message: 'shaped text too large' });
+});
+export type ShapedText = z.infer<typeof shapedTextSchema>;
+
+export const contentLayerSchema = obj({
+  id: photoIdSchema,
+  name: z.string().max(80).optional(),
+  group: z.string().max(80).optional(),
+  enabled: z.boolean().default(true),
+  opacity: unit.default(1),
+  blend: z.enum(CONTENT_BLEND_MODES).default('normal'),
+  mask: layerMaskSchema.nullable().default(null),
+  kind: z.literal('text'),
+  box: box.default({}),
+  /** Editor only: not selectable on the canvas; absent when unset. */
+  lock: z.boolean().optional(),
+  params: textParamsSchema.default({}),
+  /** Glyph outlines; null until the browser shapes the text (Medi never writes it). */
+  shaped: shapedTextSchema.nullable().default(null),
+});
+export type TextLayer = {
+  id: string;
+  name?: string;
+  group?: string;
+  enabled: boolean;
+  opacity: number;
+  blend: ContentBlendMode;
+  mask: LayerMask | null;
+  kind: 'text';
+  box: ContentBox;
+  lock?: boolean;
+  params: TextParams;
+  shaped: ShapedText | null;
+  /** Never present: lets code that only knows adjustments read `layer.type` on any layer (undefined here). */
+  type?: never;
+};
+export type ContentLayer = TextLayer;
+export type PhotoLayer = AdjustmentLayer | ContentLayer;
+export const isContentLayer = (l: PhotoLayer | null | undefined): l is ContentLayer => !!l && 'kind' in l && typeof (l as { kind?: unknown }).kind === 'string';
+export const isAdjustmentLayer = (l: PhotoLayer | null | undefined): l is AdjustmentLayer => !!l && !isContentLayer(l);
+/** The adjustment layers of a stack (renderers and panels that only know adjustments). */
+export const adjustmentLayers = (layers: readonly PhotoLayer[]): AdjustmentLayer[] => layers.filter(isAdjustmentLayer);
+export const contentLayers = (layers: readonly PhotoLayer[]): ContentLayer[] => layers.filter(isContentLayer);
+
+/**
+ * Any layer: an object with a `kind` key is a content layer (an unknown kind is
+ * refused, as Go's sanitizer does; a content layer may not also carry `type`),
+ * anything else an adjustment layer.
+ */
+export const photoLayerSchema = z.any().transform((v, ctx) => {
+  const isContent = !!v && typeof v === 'object' && !Array.isArray(v) && Object.prototype.hasOwnProperty.call(v, 'kind');
+  if (isContent && Object.prototype.hasOwnProperty.call(v, 'type')) {
+    ctx.addIssue({ code: 'custom', message: 'a content layer has kind, never type' });
+    return z.NEVER;
+  }
+  const r = (isContent ? contentLayerSchema : layerSchema).safeParse(v);
+  if (!r.success) {
+    for (const issue of r.error.issues) ctx.addIssue({ ...issue, code: 'custom', message: issue.message, path: issue.path } as z.IssueData);
+    return z.NEVER;
+  }
+  return r.data as PhotoLayer;
+}) as unknown as z.ZodType<PhotoLayer, z.ZodTypeDef, unknown>;
 
 // ---------------------------------------------------------------------------
 // Geometry (modelled here; applied by MM98)
@@ -419,9 +639,12 @@ export const photoDocSchema = obj({
     .refine((r) => Object.keys(r).length <= PHOTO_MAX_NAMED_MASKS, { message: 'too many named masks' })
     .transform((r) => (Object.keys(r).length === 0 ? undefined : r))
     .optional(),
-  layers: z.array(layerSchema).max(PHOTO_MAX_LAYERS).default([]),
+  layers: z.array(photoLayerSchema).max(PHOTO_MAX_LAYERS).default([]),
   output: outputSchema.default({}),
 }).superRefine((doc, ctx) => {
+  if ((doc.layers as PhotoLayer[]).filter(isContentLayer).length > PHOTO_MAX_CONTENT_LAYERS) {
+    ctx.addIssue({ code: 'custom', message: `more than ${PHOTO_MAX_CONTENT_LAYERS} content layers`, path: ['layers'] });
+  }
   const named = (doc as { masks?: Record<string, unknown> }).masks ?? {};
   (doc.layers as { mask: LayerMask | null }[]).forEach((l, i) => {
     if (isMaskRef(l.mask) && !(l.mask.ref in named)) ctx.addIssue({ code: 'custom', message: `unknown mask ref ${l.mask.ref}`, path: ['layers', i, 'mask'] });
@@ -444,7 +667,8 @@ export type PhotoDoc = {
   geometry: Geometry;
   /** Named masks layers may reference with `mask: { ref }` (MM98 D3); absent when empty. */
   masks?: Record<string, Mask>;
-  layers: AdjustmentLayer[];
+  /** Adjustment and content layers, applied in order (MM221: content layers composite in place). */
+  layers: PhotoLayer[];
   output: z.infer<typeof outputSchema>;
 };
 

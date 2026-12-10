@@ -14,7 +14,7 @@
  * import validates each preset through the layer schema and refuses the file as
  * a whole when anything is invalid.
  */
-import { PHOTO_MAX_LAYERS, layerSchema, type AdjustmentLayer } from '../photoTypes';
+import { PHOTO_MAX_LAYERS, photoLayerSchema, type PhotoLayer } from '../photoTypes';
 
 export const USER_PRESET_DB = 'photo-presets';
 export const USER_PRESET_STORE = 'presets';
@@ -28,7 +28,7 @@ export interface UserPreset {
   id: string;
   name: string;
   category: UserPresetCategoryId | null;
-  layers: AdjustmentLayer[];
+  layers: PhotoLayer[];
   /** ISO-8601, client clock. */
   createdAt: string;
 }
@@ -91,9 +91,9 @@ export function sanitizeUserPreset(raw: unknown): UserPreset | null {
   const category = r.category === null || r.category === undefined ? null : (USER_PRESET_CATEGORIES as readonly unknown[]).includes(r.category) ? (r.category as UserPresetCategoryId) : undefined;
   if (category === undefined) return null;
   if (!Array.isArray(r.layers) || r.layers.length === 0 || r.layers.length > PHOTO_MAX_LAYERS) return null;
-  const layers: AdjustmentLayer[] = [];
+  const layers: PhotoLayer[] = [];
   for (const l of r.layers) {
-    const p = layerSchema.safeParse(l);
+    const p = photoLayerSchema.safeParse(l);
     if (!p.success) return null;
     layers.push(p.data);
   }
@@ -111,7 +111,7 @@ export async function listUserPresets(): Promise<UserPreset[]> {
   return all.map(sanitizeUserPreset).filter((p): p is UserPreset => p !== null).sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
 }
 
-export async function saveUserPreset(input: { name: string; category?: UserPresetCategoryId | null; layers: AdjustmentLayer[]; id?: string; createdAt?: string }): Promise<UserPreset | null> {
+export async function saveUserPreset(input: { name: string; category?: UserPresetCategoryId | null; layers: PhotoLayer[]; id?: string; createdAt?: string }): Promise<UserPreset | null> {
   const p = sanitizeUserPreset({ id: input.id ?? newPresetId(), name: input.name, category: input.category ?? 'custom', layers: input.layers, createdAt: input.createdAt ?? new Date().toISOString() });
   if (!p) return null;
   const ok = await withStore('readwrite', async (s) => {

@@ -8,7 +8,13 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { PNG } from 'pngjs';
 import type { AiDeps } from '../aiApi';
 import { makePhotoStore, photoActions } from '../photoStore';
-import { newPhotoDoc, parsePhotoDoc, type AdjustmentLayer, type PhotoDoc } from '../photoTypes';
+import {
+  adjustmentLayers,
+  newPhotoDoc,
+  parsePhotoDoc,
+  type AdjustmentLayer,
+  type PhotoDoc,
+} from '../photoTypes';
 import type { SkiaApi } from '../skia/shaderChain';
 import { rgbaImage } from '../skia/testing/fixtureSource';
 import { loadSkiaApi } from '../skia/testing/skiaTestApi';
@@ -66,7 +72,7 @@ function setup() {
 const invert: AdjustmentLayer[] = (() => {
   const r = parsePhotoDoc({ ...newPhotoDoc(W, H), layers: [{ id: 'i', type: 'invert' }] });
   if (!r.ok) throw new Error(r.error);
-  return r.doc.layers;
+  return adjustmentLayers(r.doc.layers);
 })();
 
 describe('workspace readback on Skia 3 (async)', () => {
