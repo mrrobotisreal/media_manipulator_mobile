@@ -16,6 +16,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PNG } from 'pngjs';
 
+import { PHOTO_BRAND } from './brand';
 import { fromBytes, renderDocCPU, toBytes, type AlphaImage, type FloatImage, type MaskAssets } from './colorMath';
 import { canonicalPhotoDoc, parsePhotoDoc, type PhotoDoc } from './photoTypes';
 
@@ -245,6 +246,80 @@ export const EXTRA_FULL_DOCS: Record<string, () => Record<string, unknown>> = {
     layers: [{ id: 'l1', type: 'exposure', params: { ev: 0.3 }, mask: { components: [{ kind: 'radial', feather: 0.5 }] } }],
   }),
   'geometry-flip-fill-colour': () => ({ geometry: { rotate: 30, flipV: true, fill: '#336699' }, layers: [] }),
+};
+
+/**
+ * MM221 text raster goldens (`text_*`). Bodies minus version/source; every
+ * text layer is SHAPED by the golden script (`shapeTextLayers` in
+ * `lib/photo/text/goldenText.ts`) before the doc is written, so the committed
+ * golden doc carries the outlines every renderer fills. Tolerance class
+ * `text` (design §6.5: mean ≤ 0.5, p99 ≤ 8, max ≤ 64).
+ */
+const T = (box: Record<string, number>, params: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({ kind: 'text', id: 'txt', box, params, ...extra });
+export const TEXT_GOLDEN_DOCS: Record<string, () => Record<string, unknown>> = {
+  text_latin_outline_shadow: () => ({
+    layers: [
+      T(
+        { x: 0.5, y: 0.5, w: 0.9, h: 0.4, rotate: 0 },
+        {
+          text: `${PHOTO_BRAND} fi`,
+          family: 'Inter',
+          weight: 700,
+          size: 0.2,
+          fill: { color: '#ffcc00' },
+          outline: { color: '#202020', width: 0.01 },
+          shadow: { color: '#000000', alpha: 0.7, dx: 0.012, dy: 0.016, blur: 0.01 },
+        },
+      ),
+    ],
+  }),
+  text_background_box: () => ({
+    layers: [
+      T(
+        { x: 0.5, y: 0.75, w: 0.9, h: 0.3, rotate: 0 },
+        { text: 'Boxed caption\nsecond line', family: 'Open Sans', size: 0.1, fill: { color: '#ffffff' }, background: { color: '#1a2b3c', alpha: 0.75, padding: 0.02, radius: 0.25, mode: 'block' } },
+      ),
+    ],
+  }),
+  text_rotated_wrap: () => ({
+    layers: [T({ x: 0.45, y: 0.5, w: 0.5, h: 0.5, rotate: -20 }, { text: 'Rotated text that wraps inside its box', family: 'Merriweather', size: 0.08, align: 'left', fill: { color: '#e0f0ff' } })],
+  }),
+  text_masked_blend: () => ({
+    layers: [
+      T(
+        { x: 0.5, y: 0.5, w: 1, h: 0.6, rotate: 0 },
+        { text: 'MULTIPLY', family: 'Anton', size: 0.3, fill: { color: '#c03050' } },
+        { blend: 'multiply', opacity: 0.85, mask: { components: [{ kind: 'gradient', from: { x: 0.2, y: 0.5 }, to: { x: 0.8, y: 0.5 }, feather: 0.2 }] } },
+      ),
+    ],
+  }),
+  text_adjust_over_text: () => ({
+    layers: [
+      T({ x: 0.5, y: 0.4, w: 0.9, h: 0.4, rotate: 0 }, { text: 'Graded', family: 'Playfair Display', weight: 700, size: 0.22, fill: { color: '#30a0ff' } }, { blend: 'screen' }),
+      { id: 'grade', type: 'hsl', params: { master: { hue: 60, saturation: 20 } } },
+    ],
+  }),
+  text_arabic_hebrew: () => ({
+    layers: [
+      T({ x: 0.5, y: 0.35, w: 0.95, h: 0.3, rotate: 0 }, { text: 'مرحبا 2026', family: 'Noto Sans Arabic', size: 0.14, fill: { color: '#ffffff' }, outline: { color: '#000000', width: 0.006 } }),
+      T({ x: 0.5, y: 0.72, w: 0.95, h: 0.3, rotate: 0 }, { text: 'שלום עולם', family: 'Open Sans', size: 0.13, fill: { color: '#ffe0a0' } }, { id: 'txt2', blend: 'overlay' }),
+    ],
+  }),
+  text_devanagari_cjk: () => ({
+    layers: [
+      T({ x: 0.5, y: 0.3, w: 0.95, h: 0.3, rotate: 0 }, { text: 'नमस्ते', family: 'Noto Sans', size: 0.16, fill: { color: '#ffffff' } }),
+      T({ x: 0.5, y: 0.72, w: 0.95, h: 0.3, rotate: 0 }, { text: '你好 안녕', family: 'Inter', size: 0.14, fill: { color: '#a0ffb0' } }, { id: 'txt2' }),
+    ],
+  }),
+  text_small_watermark: () => ({
+    layers: [
+      T(
+        { x: 0.82, y: 0.92, w: 0.3, h: 0.08, rotate: 0 },
+        { text: `© 2026 ${PHOTO_BRAND}`, family: 'DejaVu Sans', size: 0.045, align: 'right', vAlign: 'bottom', fill: { color: '#ffffff', alpha: 0.8 }, shadow: { color: '#000000', alpha: 0.5, dx: 0.003, dy: 0.003, blur: 0.004 } },
+        { opacity: 0.9 },
+      ),
+    ],
+  }),
 };
 
 export function buildFullDoc(body: Record<string, unknown>, source = { width: 256, height: 192 }): PhotoDoc {

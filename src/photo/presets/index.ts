@@ -9,7 +9,7 @@
  * layers (never replaces the stack) grouped under a `Preset: <name>` header
  * (the additive `layer.group` field). The same JSON ships in the app (MA51).
  */
-import { PHOTO_ID_PATTERN, PHOTO_MAX_LAYERS, layerSchema, type AdjustmentLayer, type PhotoDoc } from '../photoTypes';
+import { PHOTO_ID_PATTERN, PHOTO_MAX_LAYERS, photoLayerSchema, type PhotoDoc, type PhotoLayer } from '../photoTypes';
 import { uniqueLayerId } from '../layerOps';
 
 import bwFilm from './builtin/bw-film.json';
@@ -58,11 +58,11 @@ export const BUILTIN_PRESETS: readonly PresetDef[] = [...RAW, AUTO_PRESET];
 export const presetById = (id: string): PresetDef | undefined => BUILTIN_PRESETS.find((p) => p.id === id);
 
 /** Parse raw layer objects into schema-valid layers (ids kept); returns null when any layer is invalid. */
-export function parsePresetLayers(raw: unknown): AdjustmentLayer[] | null {
+export function parsePresetLayers(raw: unknown): PhotoLayer[] | null {
   if (!Array.isArray(raw) || raw.length > PHOTO_MAX_LAYERS) return null;
-  const out: AdjustmentLayer[] = [];
+  const out: PhotoLayer[] = [];
   for (const l of raw) {
-    const r = layerSchema.safeParse(l);
+    const r = photoLayerSchema.safeParse(l);
     if (!r.success) return null;
     out.push(r.data);
   }
@@ -77,14 +77,14 @@ export const presetGroupName = (displayName: string): string => `Preset: ${displ
  * `group`. Layer cap is respected (returns the doc unchanged when it would
  * exceed it).
  */
-export function appendPreset(doc: PhotoDoc, presetId: string, layers: AdjustmentLayer[], groupName: string): PhotoDoc {
+export function appendPreset(doc: PhotoDoc, presetId: string, layers: PhotoLayer[], groupName: string): PhotoDoc {
   if (layers.length === 0 || doc.layers.length + layers.length > PHOTO_MAX_LAYERS) return doc;
   const stem = presetId.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 20) || 'x';
   let working: Pick<PhotoDoc, 'layers'> = doc;
-  const added: AdjustmentLayer[] = [];
+  const added: PhotoLayer[] = [];
   layers.forEach((l, i) => {
     const id = uniqueLayerId(working, `preset-${stem}-${i + 1}`);
-    const next = { ...structuredClone(l), id, group: groupName } as AdjustmentLayer;
+    const next = { ...structuredClone(l), id, group: groupName } as PhotoLayer;
     added.push(next);
     working = { layers: [...working.layers, next] };
   });

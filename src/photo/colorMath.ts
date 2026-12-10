@@ -20,8 +20,9 @@
  */
 import { colorBalanceMidtoneWeight, colorBalanceMidtones, eqAdjust, vibranceAdjust, type RGB } from './studioColorMath';
 import { parseCubeLut, type ParsedLut } from './studioLutParser';
-import type { AdjustmentLayer, CurvePoint, Geometry, HslRange, LayerOf, LevelsChannel, Mask, MaskComponent, PhotoDoc } from './photoTypes';
-import { HSL_RANGE_IDS, defaultHslRanges, isMaskRef } from './photoTypes';
+import type { AdjustmentLayer, ContentLayer, CurvePoint, Geometry, HslRange, LayerOf, LevelsChannel, Mask, MaskComponent, PhotoDoc, PhotoLayer } from './photoTypes';
+import { HSL_RANGE_IDS, defaultHslRanges, isContentLayer, isMaskRef } from './photoTypes';
+import { compositeContentPixel, rasterizeTextLayer } from './text/raster';
 
 export type { RGB };
 
@@ -454,7 +455,7 @@ export interface LayerPlan {
 }
 export function planLayers(doc: Pick<PhotoDoc, 'layers'>): LayerPlan[] {
   return doc.layers
-    .filter((l) => l.enabled && l.opacity > 0)
+    .filter((l): l is AdjustmentLayer => !isContentLayer(l) && l.enabled && l.opacity > 0)
     .map((layer) => ({ layer, curves: layer.type === 'curves' ? buildCurveLuts(layer.params) : undefined }));
 }
 
@@ -744,7 +745,7 @@ export function renderMaskCPU(mask: Mask, image: FloatImage, assets: MaskAssets 
 }
 
 /** A layer's effective mask: inline, resolved from `doc.masks`, or null (unmasked; unknown refs too). */
-export function resolveLayerMask(doc: Pick<PhotoDoc, 'masks'>, layer: Pick<AdjustmentLayer, 'mask'>): Mask | null {
+export function resolveLayerMask(doc: Pick<PhotoDoc, 'masks'>, layer: Pick<PhotoLayer, 'mask'>): Mask | null {
   const m = layer.mask;
   if (!m) return null;
   if (isMaskRef(m)) return doc.masks?.[m.ref] ?? null;
@@ -1331,10 +1332,18 @@ export function renderDocCPU(
   assets: MaskAssets = {},
 ): FloatImage {
   const image = doc.geometry ? applyGeometryCPU(source, doc.geometry) : source;
-  const plans = planLayers(doc);
+  // Content layers (MM221) split the stack into segments of adjustment layers;
+  // each content layer composites the image so far (design §5.3).
+  type Step = { kind: 'adjust'; plan: LayerPlan } | { kind: 'content'; layer: ContentLayer };
+  const steps: Step[] = [];
+  for (const l of doc.layers) {
+    if (!l.enabled || l.opacity <= 0) continue;
+    if (isContentLayer(l)) steps.push({ kind: 'content', layer: l });
+    else steps.push({ kind: 'adjust', plan: { layer: l, curves: l.type === 'curves' ? buildCurveLuts(l.params) : undefined } });
+  }
   const cache = new Map<Mask, Float32Array>();
-  const masks = plans.map((plan) => {
-    const m = resolveLayerMask(doc, plan.layer);
+  const maskOf = (layer: PhotoLayer): Float32Array | null => {
+    const m = resolveLayerMask(doc, layer);
     if (!m) return null;
     let r = cache.get(m);
     if (!r) {
@@ -1342,7 +1351,8 @@ export function renderDocCPU(
       cache.set(m, r);
     }
     return r;
-  });
+  };
+  const masks = steps.map((st) => maskOf(st.kind === 'adjust' ? st.plan.layer : st.layer));
   const out = new Float32Array(image.data.length);
   const w = image.width;
   const h = image.height;
@@ -1351,17 +1361,47 @@ export function renderDocCPU(
   // pixel (identical arithmetic to MM97/MM98); a detail layer (neighbourhood op,
   // design 5.4) sees the whole current image, then is blended per pixel.
   let cur: Float64Array = new Float64Array(px * 3);
+  let alpha: Float64Array | null = null;
   for (let i = 0; i < px; i += 1) {
     cur[i * 3] = image.data[i * 4];
     cur[i * 3 + 1] = image.data[i * 4 + 1];
     cur[i * 3 + 2] = image.data[i * 4 + 2];
   }
+  const isDetail = (st: Step) => st.kind === 'adjust' && isDetailType(st.plan.layer.type);
   let k = 0;
-  while (k < plans.length) {
-    if (isDetailType(plans[k].layer.type)) {
-      const layer = plans[k].layer;
+  while (k < steps.length) {
+    const st = steps[k];
+    if (st.kind === 'content') {
+      const ras = rasterizeTextLayer(st.layer, w, h);
+      if (ras) {
+        if (!alpha) {
+          alpha = new Float64Array(px);
+          for (let i = 0; i < px; i += 1) alpha[i] = image.data[i * 4 + 3];
+        }
+        const mk = masks[k];
+        for (let y = 0; y < ras.h; y += 1) {
+          for (let x = 0; x < ras.w; x += 1) {
+            const li = (y * ras.w + x) * 4;
+            const pa = ras.rgba[li + 3];
+            if (pa <= 0) continue;
+            const i = (ras.y0 + y) * w + ras.x0 + x;
+            const o = i * 3;
+            const kk = clamp01(st.layer.opacity * (mk ? mk[i] : 1));
+            const r = compositeContentPixel(st.layer.blend, cur[o], cur[o + 1], cur[o + 2], alpha[i], ras.rgba[li], ras.rgba[li + 1], ras.rgba[li + 2], pa, kk);
+            cur[o] = r[0];
+            cur[o + 1] = r[1];
+            cur[o + 2] = r[2];
+            alpha[i] = r[3];
+          }
+        }
+      }
+      k += 1;
+      continue;
+    }
+    if (isDetail(st)) {
+      const layer = st.plan.layer;
       const adjusted = applyDetailCPU(cur, w, h, layer);
-      const mk = masks[k] as Float32Array | null;
+      const mk = masks[k];
       const next = new Float64Array(px * 3);
       for (let i = 0; i < px; i += 1) {
         const o = i * 3;
@@ -1375,11 +1415,14 @@ export function renderDocCPU(
       continue;
     }
     let end = k;
-    while (end < plans.length && !isDetailType(plans[end].layer.type)) end += 1;
+    while (end < steps.length && steps[end].kind === 'adjust' && !isDetail(steps[end])) end += 1;
     for (let i = 0; i < px; i += 1) {
       const o = i * 3;
       let c: RGB = [cur[o], cur[o + 1], cur[o + 2]];
-      for (let m = k; m < end; m += 1) c = applyLayer(c, plans[m], masks[m] ? (masks[m] as Float32Array)[i] : 1);
+      for (let m = k; m < end; m += 1) {
+        const plan = (steps[m] as { plan: LayerPlan }).plan;
+        c = applyLayer(c, plan, masks[m] ? (masks[m] as Float32Array)[i] : 1);
+      }
       cur[o] = c[0];
       cur[o + 1] = c[1];
       cur[o + 2] = c[2];
@@ -1390,7 +1433,7 @@ export function renderDocCPU(
     out[i * 4] = cur[i * 3];
     out[i * 4 + 1] = cur[i * 3 + 1];
     out[i * 4 + 2] = cur[i * 3 + 2];
-    out[i * 4 + 3] = image.data[i * 4 + 3];
+    out[i * 4 + 3] = alpha ? alpha[i] : image.data[i * 4 + 3];
   }
   return { width: w, height: h, data: out };
 }

@@ -38,7 +38,14 @@
  */
 import type { SkImage, SkShader, SkSurface } from 'react-native-skia';
 import { dehazeLight, featherSigma, resolveLayerMask } from '../colorMath';
-import type { AdjustmentLayer, Geometry, Mask, MaskComponent, PhotoDoc } from '../photoTypes';
+import {
+  adjustmentLayers,
+  type AdjustmentLayer,
+  type Geometry,
+  type Mask,
+  type MaskComponent,
+  type PhotoDoc,
+} from '../photoTypes';
 import {
   hasGeometry,
   KeyedCache,
@@ -647,7 +654,10 @@ export class PhotoPipeline {
     const g = this.geometry(source, geometry);
     const w = g.color.width();
     const h = g.color.height();
-    const layers = opts.before ? [] : doc.layers.filter((l) => l.enabled && l.opacity > 0);
+    // Adjustment layers only: the phone refuses docs with text layers (MM221 decision 2).
+    const layers = opts.before
+      ? []
+      : adjustmentLayers(doc.layers).filter((l) => l.enabled && l.opacity > 0);
     const maskOf = new Map<AdjustmentLayer, SkImage | null>();
     for (const l of layers)
       maskOf.set(l, this.maskImage(resolveLayerMask(doc, l), geometry, source.id, g.color));

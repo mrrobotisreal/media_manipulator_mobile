@@ -57,6 +57,13 @@ export const TS_FILES = {
   'lib/photo/presets/index.ts': 'presets/index.ts',
   'lib/photo/presets/autoPreset.ts': 'presets/autoPreset.ts',
   'lib/photo/presets/userStore.ts': 'presets/userStore.ts',
+  // MM221: the text-layer reference filler colorMath composites (the phone refuses content-layer
+  // docs for now, MM221 decision 2; the copy keeps the shared maths importable).
+  'lib/photo/text/raster.ts': 'text/raster.ts',
+  'lib/photo/text/fill.ts': 'text/fill.ts',
+  'lib/photo/text/glyphPath.ts': 'text/glyphPath.ts',
+  // The brand constant goldens.ts names the PNGs' generator with (dependency-free).
+  'lib/photo/brand.ts': 'brand.ts',
 };
 
 /** Directory trees copied byte for byte: web dir -> app dir. */

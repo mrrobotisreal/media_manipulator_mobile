@@ -10,7 +10,7 @@
 import { PNG } from 'pngjs';
 import { dehazeLight } from '../../colorMath';
 import { computeHistogram64 } from '../../histogram';
-import { newPhotoDoc, parsePhotoDoc } from '../../photoTypes';
+import { adjustmentLayers, newPhotoDoc, parsePhotoDoc } from '../../photoTypes';
 import { skiaPngEncoder } from '../../tools/brush';
 import { renderHealMaskPng } from '../healMask';
 import { hasTransparency, MaskAssetStore } from '../maskAssets';
@@ -70,7 +70,7 @@ describe('every readback / encode site resolves real pixels, never its fallback'
     const parsed = parsePhotoDoc({ ...newPhotoDoc(4, 2), layers: [{ id: 'i', type: 'invert' }] });
     if (!parsed.ok) throw new Error(parsed.error);
     const img = rgbaImage(api, 4, 2, new Uint8Array(4 * 2 * 4).fill(255));
-    const px = await renderDocPixels(api, img, parsed.doc.layers, 4, 2);
+    const px = await renderDocPixels(api, img, adjustmentLayers(parsed.doc.layers), 4, 2);
     expect(px).toBeInstanceOf(Uint8Array);
     expect(Array.from(px!.slice(0, 4))).toEqual([0, 0, 0, 255]);
     expect(computeHistogram64(px!).count).toBe(8);

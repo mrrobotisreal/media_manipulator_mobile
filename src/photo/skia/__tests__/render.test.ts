@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { computeHistogram64 } from '../../histogram';
-import { parsePhotoDoc } from '../../photoTypes';
+import { adjustmentLayers, parsePhotoDoc } from '../../photoTypes';
 import { recordDocPicture, renderDocPixels } from '../render';
 import { loadSkiaApi } from '../testing/skiaTestApi';
 
@@ -25,11 +25,11 @@ describe('render helpers on real Skia', () => {
       layers: [{ id: 'i', type: 'invert' }],
     });
     if (!doc.ok) throw new Error(doc.error);
-    const px = (await renderDocPixels(api, img, doc.doc.layers, 64, 64))!;
+    const px = (await renderDocPixels(api, img, adjustmentLayers(doc.doc.layers), 64, 64))!;
     expect(px).toHaveLength(64 * 64 * 4);
     const h = computeHistogram64(px);
     expect(h.count).toBeGreaterThan(0);
-    const pic = recordDocPicture(api, img, doc.doc.layers);
+    const pic = recordDocPicture(api, img, adjustmentLayers(doc.doc.layers));
     expect(pic).toBeTruthy();
   });
 });

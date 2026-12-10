@@ -29,7 +29,12 @@ import {
   type UserPreset,
   type UserPresetCategoryId,
 } from './userStore';
-import type { AdjustmentLayer, PhotoDoc } from '../photoTypes';
+import {
+  adjustmentLayers,
+  type AdjustmentLayer,
+  type PhotoDoc,
+  type PhotoLayer,
+} from '../photoTypes';
 
 export const USER_PRESETS_KEY = 'photoPresets';
 
@@ -69,7 +74,9 @@ export function builtinLayers(
   const def = presetById(id);
   if (!def) return null;
   if (def.computed) return histogram ? computeAutoPreset(histogram).layers : null;
-  return parsePresetLayers(def.layers);
+  const layers = parsePresetLayers(def.layers);
+  // The phone edits adjustment layers only (MM221 decision 2): a preset's text layers stay on the web.
+  return layers ? adjustmentLayers(layers) : null;
 }
 
 /** Apply a preset as one group (web `appendPreset`); returns the same doc when nothing fits. */
@@ -100,8 +107,8 @@ export async function listUserPresets(kv: KvStorage): Promise<UserPreset[]> {
 }
 
 /** A saved stack: masks and group headers belong to the photo, not the look (MA51; MA53 reuses it). */
-export function presetLayersOf(layers: AdjustmentLayer[]): AdjustmentLayer[] {
-  return layers.map((l) => {
+export function presetLayersOf(layers: readonly PhotoLayer[]): AdjustmentLayer[] {
+  return adjustmentLayers(layers).map((l) => {
     const { group: _g, ...rest } = l as AdjustmentLayer & { group?: string };
     void _g;
     return { ...rest, mask: null } as AdjustmentLayer;
@@ -114,7 +121,7 @@ async function write(kv: KvStorage, list: UserPreset[]): Promise<void> {
 
 export async function saveUserPreset(
   kv: KvStorage,
-  input: { name: string; layers: AdjustmentLayer[]; category?: UserPresetCategoryId | null },
+  input: { name: string; layers: readonly PhotoLayer[]; category?: UserPresetCategoryId | null },
   now = () => new Date().toISOString(),
 ): Promise<UserPreset | null> {
   const p = sanitizeUserPreset({
