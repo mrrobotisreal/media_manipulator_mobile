@@ -70,6 +70,7 @@ import { decodeBaseProxy, skiaSourceDeps, subjectMaskBytes } from '../skia/sourc
 import { realAiDeps } from '../aiApi';
 import { useToolOverlay } from '../tools/ToolOverlay';
 import { useEditorWorkspace, type WorkspaceIo } from './useEditorWorkspace';
+import { ArmedToolBar } from './ArmedToolBar';
 import { createSession, type UploadStatus } from '../session';
 import { loadLocalPreview, loadProxyPreview, type PreviewSource } from '../source';
 import { ConflictSheet, DraftSheet, UnsavedSheet } from './ConflictSheet';
@@ -493,7 +494,8 @@ export function PhotoEditorScreen({
   const armed = ws.tools.get().tool;
   const zoomActual = ws.tools.get().zoomActual;
   // The sheet is a modal over the canvas: while a canvas tool is armed it steps aside for a slim
-  // bar (tool name + Done), and comes back when the tool is put down. toolRevision re-renders.
+  // bar (tool name + Done; the brush's Paint / Erase and size, MA79), and comes back when the tool
+  // is put down. toolRevision re-renders.
   void toolRevision;
   const sheetHidden = armed !== 'none';
   // i18n-keys: photo.tools.none, photo.tools.gradient, photo.tools.radial, photo.tools.brush, photo.tools.eyedropper, photo.tools.crop, photo.tools.straighten, photo.tools.perspective, photo.tools.heal, photo.tools.redEye, photo.masks.needsProject, photo.heal.tooLarge, photo.heal.needsProject
@@ -585,18 +587,7 @@ export function PhotoEditorScreen({
             />
           </View>
         ) : null}
-        {sheetHidden ? (
-          <View className="flex-row items-center gap-2 border-t border-edge bg-surface-1 px-3 py-2">
-            <Text testID="photo-tool-armed" className="flex-1 text-sm">
-              {t(`photo.tools.${armed}`)}
-            </Text>
-            <Button
-              testID="photo-tool-done"
-              label={t('photo.tools.done')}
-              onPress={() => ws.tools.set({ tool: 'none' })}
-            />
-          </View>
-        ) : null}
+        {sheetHidden ? <ArmedToolBar tools={ws.tools} /> : null}
         <ToolStrip
           active={sheet}
           onPick={(k) => {
