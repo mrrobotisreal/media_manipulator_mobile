@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "تغيير درجة الصوت",
         "description": "ارفع درجة صوت التسجيل أو اخفضها، أو اختر إعدادًا جاهزًا."
+      },
+      "document-scan": {
+        "title": "مسح المستندات",
+        "description": "امسح الصفحات بالكاميرا واحصل على ملف PDF قابل للبحث أو ملف Word."
       }
     },
     "metadata": {
@@ -669,7 +673,44 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "يستخدم Media Manipulator الكاميرا لمسح المستندات التي تختار تحويلها."
-      }
+      },
+      "scanPages": "مسح الصفحات",
+      "choosePhotos": "اختيار الصور",
+      "intakeHint": "امسح بالكاميرا أو اختر صور صفحاتك، حتى {{max}} صفحة.",
+      "preparing": "جارٍ تجهيز الصفحات… {{done}} من {{total}}",
+      "scannerUnavailable": "ماسح المستندات غير متاح على هذا الهاتف.",
+      "pickInstead": "اختيار الصور بدلًا من ذلك",
+      "unreadable_zero": "لا صفحات تعذّرت قراءتها ({{count}}).",
+      "unreadable_one": "تعذّرت قراءة صفحة واحدة ({{count}}). أعد المحاولة بتلك الصورة.",
+      "unreadable_two": "تعذّرت قراءة صفحتين ({{count}}). أعد المحاولة بتلك الصور.",
+      "unreadable_few": "تعذّرت قراءة {{count}} صفحات. أعد المحاولة بتلك الصور.",
+      "unreadable_many": "تعذّرت قراءة {{count}} صفحة. أعد المحاولة بتلك الصور.",
+      "unreadable_other": "تعذّرت قراءة {{count}} صفحة. أعد المحاولة بتلك الصور.",
+      "overBudget": "عدد كبير جدًا من الصفحات الكبيرة؛ احذف بعضها أو قسّم المستند (حتى {{max}} إجمالًا).",
+      "total_zero": "{{count}} صفحة · {{size}}",
+      "total_one": "صفحة واحدة ({{count}}) · {{size}}",
+      "total_two": "صفحتان ({{count}}) · {{size}}",
+      "total_few": "{{count}} صفحات · {{size}}",
+      "total_many": "{{count}} صفحة · {{size}}",
+      "total_other": "{{count}} صفحة · {{size}}",
+      "addPagesFirst": "أضف صفحات للمسح",
+      "summaryTitle": "ملخص بالذكاء الاصطناعي",
+      "aboutResult": "حول هذه النتيجة",
+      "kind": {
+        "printed": "مطبوع",
+        "handwriting": "خط اليد"
+      },
+      "confidence": {
+        "high": "ثقة عالية",
+        "medium": "ثقة متوسطة",
+        "low": "ثقة منخفضة"
+      },
+      "unclear_zero": "لا كلمات غير واضحة ({{count}})",
+      "unclear_one": "كلمة واحدة غير واضحة ({{count}})",
+      "unclear_two": "كلمتان غير واضحتين ({{count}})",
+      "unclear_few": "{{count}} كلمات غير واضحة",
+      "unclear_many": "{{count}} كلمة غير واضحة",
+      "unclear_other": "{{count}} كلمة غير واضحة"
     }
   },
   "tool": {

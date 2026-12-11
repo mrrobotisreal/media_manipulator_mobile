@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "Varia la voce",
         "description": "Alza o abbassa la tonalità di una registrazione, oppure scegli una preimpostazione."
+      },
+      "document-scan": {
+        "title": "Scansiona documenti",
+        "description": "Scansiona le pagine con la fotocamera e ottieni un PDF ricercabile o un file Word."
       }
     },
     "metadata": {
@@ -654,7 +658,35 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator usa la fotocamera per scansionare i documenti che scegli di convertire."
-      }
+      },
+      "scanPages": "Scansiona pagine",
+      "choosePhotos": "Scegli foto",
+      "intakeHint": "Scansiona con la fotocamera o scegli le foto delle tue pagine, fino a {{max}} pagine.",
+      "preparing": "Preparazione delle pagine… {{done}} di {{total}}",
+      "scannerUnavailable": "Lo scanner di documenti non è disponibile su questo telefono.",
+      "pickInstead": "Scegli invece delle foto",
+      "unreadable_one": "Non è stato possibile leggere {{count}} pagina. Riprova con quella foto.",
+      "unreadable_many": "Non è stato possibile leggere {{count}} pagine. Riprova con quelle foto.",
+      "unreadable_other": "Non è stato possibile leggere {{count}} pagine. Riprova con quelle foto.",
+      "overBudget": "Troppe pagine pesanti: rimuovine alcune o dividi il documento (fino a {{max}} in totale).",
+      "total_one": "{{count}} pagina · {{size}}",
+      "total_many": "{{count}} pagine · {{size}}",
+      "total_other": "{{count}} pagine · {{size}}",
+      "addPagesFirst": "Aggiungi pagine da scansionare",
+      "summaryTitle": "Riassunto IA",
+      "aboutResult": "Informazioni su questo risultato",
+      "kind": {
+        "printed": "Stampato",
+        "handwriting": "Scrittura a mano"
+      },
+      "confidence": {
+        "high": "affidabilità alta",
+        "medium": "affidabilità media",
+        "low": "affidabilità bassa"
+      },
+      "unclear_one": "{{count}} parola poco chiara",
+      "unclear_many": "{{count}} parole poco chiare",
+      "unclear_other": "{{count}} parole poco chiare"
     }
   },
   "tool": {

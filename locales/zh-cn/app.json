@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "变声",
         "description": "升高或降低录音的音高，或选择一个预设。"
+      },
+      "document-scan": {
+        "title": "扫描文档",
+        "description": "用相机扫描页面，生成可搜索的 PDF 或 Word 文件。"
       }
     },
     "metadata": {
@@ -644,7 +648,29 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator 使用相机扫描你选择转换的文档。"
-      }
+      },
+      "scanPages": "扫描页面",
+      "choosePhotos": "选择照片",
+      "intakeHint": "用相机扫描或选择页面照片，最多 {{max}} 页。",
+      "preparing": "正在准备页面… {{done}}/{{total}}",
+      "scannerUnavailable": "此手机无法使用文档扫描仪。",
+      "pickInstead": "改为选择照片",
+      "unreadable_other": "有 {{count}} 页无法读取，请重新选择这些照片。",
+      "overBudget": "大尺寸页面过多：请删除部分页面或拆分文档（总计不超过 {{max}}）。",
+      "total_other": "{{count}} 页 · {{size}}",
+      "addPagesFirst": "添加要扫描的页面",
+      "summaryTitle": "AI 摘要",
+      "aboutResult": "关于此结果",
+      "kind": {
+        "printed": "印刷",
+        "handwriting": "手写"
+      },
+      "confidence": {
+        "high": "置信度高",
+        "medium": "置信度中",
+        "low": "置信度低"
+      },
+      "unclear_other": "{{count}} 个词不清晰"
     }
   },
   "tool": {

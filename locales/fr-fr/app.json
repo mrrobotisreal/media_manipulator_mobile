@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "Décaler la voix",
         "description": "Montez ou baissez la hauteur d’un enregistrement, ou choisissez un préréglage."
+      },
+      "document-scan": {
+        "title": "Numériser des documents",
+        "description": "Numérisez des pages avec l’appareil photo et obtenez un PDF consultable ou un fichier Word."
       }
     },
     "metadata": {
@@ -654,7 +658,35 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator utilise l’appareil photo pour numériser les documents que vous choisissez de convertir."
-      }
+      },
+      "scanPages": "Numériser des pages",
+      "choosePhotos": "Choisir des photos",
+      "intakeHint": "Numérisez avec l’appareil photo ou choisissez des photos de vos pages, jusqu’à {{max}} pages.",
+      "preparing": "Préparation des pages… {{done}} sur {{total}}",
+      "scannerUnavailable": "Le scanner de documents n’est pas disponible sur ce téléphone.",
+      "pickInstead": "Choisir des photos à la place",
+      "unreadable_one": "{{count}} page n’a pas pu être lue. Réessayez avec cette photo.",
+      "unreadable_many": "{{count}} pages n’ont pas pu être lues. Réessayez avec ces photos.",
+      "unreadable_other": "{{count}} pages n’ont pas pu être lues. Réessayez avec ces photos.",
+      "overBudget": "Trop de pages volumineuses : supprimez-en quelques-unes ou divisez le document (jusqu’à {{max}} au total).",
+      "total_one": "{{count}} page · {{size}}",
+      "total_many": "{{count}} pages · {{size}}",
+      "total_other": "{{count}} pages · {{size}}",
+      "addPagesFirst": "Ajoutez des pages à numériser",
+      "summaryTitle": "Résumé IA",
+      "aboutResult": "À propos de ce résultat",
+      "kind": {
+        "printed": "Imprimé",
+        "handwriting": "Manuscrit"
+      },
+      "confidence": {
+        "high": "confiance élevée",
+        "medium": "confiance moyenne",
+        "low": "confiance faible"
+      },
+      "unclear_one": "{{count}} mot peu lisible",
+      "unclear_many": "{{count}} mots peu lisibles",
+      "unclear_other": "{{count}} mots peu lisibles"
     }
   },
   "tool": {

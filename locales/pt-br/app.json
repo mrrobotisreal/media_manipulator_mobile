@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "Deslocar voz",
         "description": "Aumente ou diminua o tom de uma gravação, ou escolha uma predefinição."
+      },
+      "document-scan": {
+        "title": "Escanear documentos",
+        "description": "Escaneie páginas com a câmera e receba um PDF pesquisável ou um arquivo do Word."
       }
     },
     "metadata": {
@@ -654,7 +658,35 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "O Media Manipulator usa a câmera para digitalizar os documentos que você escolhe converter."
-      }
+      },
+      "scanPages": "Escanear páginas",
+      "choosePhotos": "Escolher fotos",
+      "intakeHint": "Escaneie com a câmera ou escolha fotos das suas páginas, até {{max}} páginas.",
+      "preparing": "Preparando as páginas… {{done}} de {{total}}",
+      "scannerUnavailable": "O scanner de documentos não está disponível neste celular.",
+      "pickInstead": "Escolher fotos em vez disso",
+      "unreadable_one": "Não foi possível ler {{count}} página. Tente de novo com essa foto.",
+      "unreadable_many": "Não foi possível ler {{count}} páginas. Tente de novo com essas fotos.",
+      "unreadable_other": "Não foi possível ler {{count}} páginas. Tente de novo com essas fotos.",
+      "overBudget": "Páginas grandes demais — remova algumas ou divida o documento (até {{max}} no total).",
+      "total_one": "{{count}} página · {{size}}",
+      "total_many": "{{count}} páginas · {{size}}",
+      "total_other": "{{count}} páginas · {{size}}",
+      "addPagesFirst": "Adicione páginas para escanear",
+      "summaryTitle": "Resumo por IA",
+      "aboutResult": "Sobre este resultado",
+      "kind": {
+        "printed": "Impresso",
+        "handwriting": "Manuscrito"
+      },
+      "confidence": {
+        "high": "confiança alta",
+        "medium": "confiança média",
+        "low": "confiança baixa"
+      },
+      "unclear_one": "{{count}} palavra pouco clara",
+      "unclear_many": "{{count}} palavras pouco claras",
+      "unclear_other": "{{count}} palavras pouco claras"
     }
   },
   "tool": {

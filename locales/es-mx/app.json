@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "Modificar voz",
         "description": "Sube o baja el tono de una grabación, o elige un preajuste."
+      },
+      "document-scan": {
+        "title": "Escanear documentos",
+        "description": "Escanea páginas con la cámara y obtén un PDF con búsqueda de texto o un archivo de Word."
       }
     },
     "metadata": {
@@ -654,7 +658,35 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator usa la cámara para escanear los documentos que eliges convertir."
-      }
+      },
+      "scanPages": "Escanear páginas",
+      "choosePhotos": "Elegir fotos",
+      "intakeHint": "Escanea con la cámara o elige fotos de tus páginas, hasta {{max}} páginas.",
+      "preparing": "Preparando páginas… {{done}} de {{total}}",
+      "scannerUnavailable": "El escáner de documentos no está disponible en este celular.",
+      "pickInstead": "Mejor elegir fotos",
+      "unreadable_one": "No se pudo leer {{count}} página. Vuelve a intentarlo con esa foto.",
+      "unreadable_many": "No se pudieron leer {{count}} páginas. Vuelve a intentarlo con esas fotos.",
+      "unreadable_other": "No se pudieron leer {{count}} páginas. Vuelve a intentarlo con esas fotos.",
+      "overBudget": "Demasiadas páginas pesadas: quita algunas o divide el documento (hasta {{max}} en total).",
+      "total_one": "{{count}} página · {{size}}",
+      "total_many": "{{count}} páginas · {{size}}",
+      "total_other": "{{count}} páginas · {{size}}",
+      "addPagesFirst": "Agrega páginas para escanear",
+      "summaryTitle": "Resumen con IA",
+      "aboutResult": "Acerca de este resultado",
+      "kind": {
+        "printed": "Impreso",
+        "handwriting": "Manuscrito"
+      },
+      "confidence": {
+        "high": "confianza alta",
+        "medium": "confianza media",
+        "low": "confianza baja"
+      },
+      "unclear_one": "{{count}} palabra poco clara",
+      "unclear_many": "{{count}} palabras poco claras",
+      "unclear_other": "{{count}} palabras poco claras"
     }
   },
   "tool": {

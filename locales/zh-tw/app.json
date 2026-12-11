@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "變調",
         "description": "調高或調低錄音的音高，或選擇一個預設。"
+      },
+      "document-scan": {
+        "title": "掃描文件",
+        "description": "用相機掃描頁面，取得可搜尋的 PDF 或 Word 檔案。"
       }
     },
     "metadata": {
@@ -644,7 +648,29 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator 會使用相機掃描你選擇轉換的文件。"
-      }
+      },
+      "scanPages": "掃描頁面",
+      "choosePhotos": "選擇相片",
+      "intakeHint": "用相機掃描或選擇頁面相片，最多 {{max}} 頁。",
+      "preparing": "正在準備頁面… {{done}}/{{total}}",
+      "scannerUnavailable": "這支手機無法使用文件掃描器。",
+      "pickInstead": "改為選擇相片",
+      "unreadable_other": "有 {{count}} 頁無法讀取，請重新選擇這些相片。",
+      "overBudget": "大尺寸頁面過多：請移除部分頁面或分割文件（總計不超過 {{max}}）。",
+      "total_other": "{{count}} 頁 · {{size}}",
+      "addPagesFirst": "新增要掃描的頁面",
+      "summaryTitle": "AI 摘要",
+      "aboutResult": "關於此結果",
+      "kind": {
+        "printed": "印刷",
+        "handwriting": "手寫"
+      },
+      "confidence": {
+        "high": "可信度高",
+        "medium": "可信度中",
+        "low": "可信度低"
+      },
+      "unclear_other": "{{count}} 個字詞不清楚"
     }
   },
   "tool": {

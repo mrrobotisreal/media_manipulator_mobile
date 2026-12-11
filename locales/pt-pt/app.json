@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "Alterar tom da voz",
         "description": "Suba ou baixe o tom de uma gravação, ou escolha uma predefinição."
+      },
+      "document-scan": {
+        "title": "Digitalizar documentos",
+        "description": "Digitalize páginas com a câmara e obtenha um PDF pesquisável ou um ficheiro Word."
       }
     },
     "metadata": {
@@ -654,7 +658,35 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "O Media Manipulator usa a câmara para digitalizar os documentos que escolhe converter."
-      }
+      },
+      "scanPages": "Digitalizar páginas",
+      "choosePhotos": "Escolher fotografias",
+      "intakeHint": "Digitalize com a câmara ou escolha fotografias das suas páginas, até {{max}} páginas.",
+      "preparing": "A preparar as páginas… {{done}} de {{total}}",
+      "scannerUnavailable": "O digitalizador de documentos não está disponível neste telemóvel.",
+      "pickInstead": "Escolher fotografias em vez disso",
+      "unreadable_one": "Não foi possível ler {{count}} página. Tente novamente com essa fotografia.",
+      "unreadable_many": "Não foi possível ler {{count}} páginas. Tente novamente com essas fotografias.",
+      "unreadable_other": "Não foi possível ler {{count}} páginas. Tente novamente com essas fotografias.",
+      "overBudget": "Demasiadas páginas grandes — remova algumas ou divida o documento (até {{max}} no total).",
+      "total_one": "{{count}} página · {{size}}",
+      "total_many": "{{count}} páginas · {{size}}",
+      "total_other": "{{count}} páginas · {{size}}",
+      "addPagesFirst": "Adicione páginas para digitalizar",
+      "summaryTitle": "Resumo por IA",
+      "aboutResult": "Sobre este resultado",
+      "kind": {
+        "printed": "Impresso",
+        "handwriting": "Manuscrito"
+      },
+      "confidence": {
+        "high": "confiança alta",
+        "medium": "confiança média",
+        "low": "confiança baixa"
+      },
+      "unclear_one": "{{count}} palavra pouco clara",
+      "unclear_many": "{{count}} palavras pouco claras",
+      "unclear_other": "{{count}} palavras pouco claras"
     }
   },
   "tool": {

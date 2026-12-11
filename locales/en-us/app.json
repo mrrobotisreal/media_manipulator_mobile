@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "Shift voice",
         "description": "Raise or lower the pitch of a recording, or pick a preset."
+      },
+      "document-scan": {
+        "title": "Scan documents",
+        "description": "Scan pages with the camera and get a searchable PDF or a Word file."
       }
     },
     "metadata": {
@@ -649,7 +653,32 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator uses the camera to scan documents you choose to convert."
-      }
+      },
+      "scanPages": "Scan pages",
+      "choosePhotos": "Choose photos",
+      "intakeHint": "Scan with the camera or choose photos of your pages, up to {{max}} pages.",
+      "preparing": "Preparing pages… {{done}} of {{total}}",
+      "scannerUnavailable": "The document scanner isn't available on this phone.",
+      "pickInstead": "Pick photos instead",
+      "unreadable_one": "{{count}} page could not be read. Try that photo again.",
+      "unreadable_other": "{{count}} pages could not be read. Try those photos again.",
+      "overBudget": "Too many large pages — remove some or split the document (up to {{max}} in total).",
+      "total_one": "{{count}} page · {{size}}",
+      "total_other": "{{count}} pages · {{size}}",
+      "addPagesFirst": "Add pages to scan",
+      "summaryTitle": "AI summary",
+      "aboutResult": "About this result",
+      "kind": {
+        "printed": "Printed",
+        "handwriting": "Handwriting"
+      },
+      "confidence": {
+        "high": "high confidence",
+        "medium": "medium confidence",
+        "low": "low confidence"
+      },
+      "unclear_one": "{{count}} unclear word",
+      "unclear_other": "{{count}} unclear words"
     }
   },
   "tool": {

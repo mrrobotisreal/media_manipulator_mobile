@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "음높이 변경",
         "description": "녹음의 음높이를 올리거나 내리거나, 프리셋을 선택하세요."
+      },
+      "document-scan": {
+        "title": "문서 스캔",
+        "description": "카메라로 페이지를 스캔해 검색 가능한 PDF나 Word 파일로 받으세요."
       }
     },
     "metadata": {
@@ -644,7 +648,29 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator는 변환할 문서를 스캔할 때 카메라를 사용해요."
-      }
+      },
+      "scanPages": "페이지 스캔",
+      "choosePhotos": "사진 선택",
+      "intakeHint": "카메라로 스캔하거나 페이지 사진을 선택하세요(최대 {{max}}페이지).",
+      "preparing": "페이지 준비 중… {{done}}/{{total}}",
+      "scannerUnavailable": "이 휴대폰에서는 문서 스캐너를 사용할 수 없습니다.",
+      "pickInstead": "대신 사진 선택",
+      "unreadable_other": "{{count}}페이지를 읽을 수 없습니다. 해당 사진으로 다시 시도하세요.",
+      "overBudget": "큰 페이지가 너무 많습니다. 일부를 삭제하거나 문서를 나누세요(총 {{max}}까지).",
+      "total_other": "{{count}}페이지 · {{size}}",
+      "addPagesFirst": "스캔할 페이지 추가",
+      "summaryTitle": "AI 요약",
+      "aboutResult": "이 결과에 대해",
+      "kind": {
+        "printed": "인쇄",
+        "handwriting": "손글씨"
+      },
+      "confidence": {
+        "high": "신뢰도 높음",
+        "medium": "신뢰도 보통",
+        "low": "신뢰도 낮음"
+      },
+      "unclear_other": "불분명한 단어 {{count}}개"
     }
   },
   "tool": {

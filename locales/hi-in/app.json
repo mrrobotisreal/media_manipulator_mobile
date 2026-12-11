@@ -207,6 +207,10 @@
       "voice-shift": {
         "title": "आवाज़ शिफ़्ट करें",
         "description": "किसी रिकॉर्डिंग की पिच ऊँची या नीची करें, या कोई प्रीसेट चुनें।"
+      },
+      "document-scan": {
+        "title": "दस्तावेज़ स्कैन करें",
+        "description": "कैमरे से पेज स्कैन करें और खोजने योग्य PDF या Word फ़ाइल पाएँ।"
       }
     },
     "metadata": {
@@ -649,7 +653,32 @@
     "documentScan": {
       "cameraPermission": {
         "iosUsage": "Media Manipulator कैमरे का इस्तेमाल उन दस्तावेज़ों को स्कैन करने के लिए करता है जिन्हें आप बदलना चुनते हैं।"
-      }
+      },
+      "scanPages": "पेज स्कैन करें",
+      "choosePhotos": "फ़ोटो चुनें",
+      "intakeHint": "कैमरे से स्कैन करें या अपने पेजों की फ़ोटो चुनें, ज़्यादा से ज़्यादा {{max}} पेज।",
+      "preparing": "पेज तैयार हो रहे हैं… {{total}} में से {{done}}",
+      "scannerUnavailable": "इस फ़ोन पर दस्तावेज़ स्कैनर उपलब्ध नहीं है।",
+      "pickInstead": "इसके बजाय फ़ोटो चुनें",
+      "unreadable_one": "{{count}} पेज पढ़ा नहीं जा सका। वह फ़ोटो फिर से आज़माएँ।",
+      "unreadable_other": "{{count}} पेज पढ़े नहीं जा सके। वे फ़ोटो फिर से आज़माएँ।",
+      "overBudget": "बहुत ज़्यादा बड़े पेज हैं — कुछ हटाएँ या दस्तावेज़ को बाँट दें (कुल मिलाकर {{max}} तक)।",
+      "total_one": "{{count}} पेज · {{size}}",
+      "total_other": "{{count}} पेज · {{size}}",
+      "addPagesFirst": "स्कैन करने के लिए पेज जोड़ें",
+      "summaryTitle": "AI सारांश",
+      "aboutResult": "इस नतीजे के बारे में",
+      "kind": {
+        "printed": "छपा हुआ",
+        "handwriting": "हस्तलेख"
+      },
+      "confidence": {
+        "high": "उच्च विश्वसनीयता",
+        "medium": "मध्यम विश्वसनीयता",
+        "low": "कम विश्वसनीयता"
+      },
+      "unclear_one": "{{count}} अस्पष्ट शब्द",
+      "unclear_other": "{{count}} अस्पष्ट शब्द"
     }
   },
   "tool": {
