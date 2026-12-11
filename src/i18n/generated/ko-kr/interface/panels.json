@@ -1537,7 +1537,8 @@
       "detail": "디테일",
       "presets": "프리셋",
       "history": "작업 내역",
-      "text": "텍스트"
+      "text": "텍스트",
+      "shape": "도형"
     },
     "slider": {
       "reset": "재설정",
@@ -2097,7 +2098,20 @@
         "shadow": "그림자",
         "uppercase": "모두 대문자",
         "wrap": "줄 바꿈",
-        "textGesture": "텍스트 설정"
+        "textGesture": "텍스트 설정",
+        "addShape": "도형 추가",
+        "moveShape": "도형 이동",
+        "resizeShape": "도형 크기 조정",
+        "rotateShape": "도형 회전",
+        "lockShape": "도형 잠금",
+        "unlockShape": "도형 잠금 해제",
+        "shapeFill": "도형 채우기",
+        "shapeOutline": "도형 외곽선",
+        "gradient": "그라데이션",
+        "cornerRounding": "모서리 둥글기",
+        "arrowHeads": "화살촉",
+        "lineStyle": "선 스타일",
+        "shapeGesture": "도형 설정"
       }
     },
     "shortcuts": {
@@ -2172,15 +2186,16 @@
       "toolsLabel": "구성 도구",
       "tool": {
         "move": "이동 및 변형",
-        "text": "텍스트: 사진을 클릭해 텍스트를 배치하세요"
+        "text": "텍스트: 사진을 클릭해 텍스트를 배치하세요",
+        "shape": "도형: 사각형, 타원, 선, 다각형을 그리세요"
       },
       "addText": "텍스트 추가",
       "defaultText": "여기에 텍스트",
       "placeholder": "텍스트를 입력하세요",
       "noSelection": "사진이나 레이어 패널에서 텍스트 레이어를 선택하거나 새로 추가하세요.",
       "loadingFonts": "글꼴을 불러오는 중…",
-      "limit": "텍스트 레이어: {{used}}/{{limit}}",
-      "limitReached_other": "현재 요금제에서는 사진 한 장에 텍스트 레이어를 {{count}}개까지 추가할 수 있습니다.",
+      "limit": "텍스트 및 도형 레이어: {{used}}/{{limit}}",
+      "limitReached_other": "현재 요금제에서는 사진 한 장에 텍스트 및 도형 레이어를 합쳐 {{count}}개까지 추가할 수 있습니다.",
       "text": "텍스트",
       "font": "글꼴",
       "bold": "굵게",
@@ -2228,15 +2243,50 @@
       "box": "위치",
       "rotate": "회전",
       "boxWidth": "상자 너비",
+      "boxHeight": "상자 높이",
       "lock": "사진에 고정",
       "unlock": "고정 해제",
       "scaleHandle": "크기 조정",
       "rotateHandle": "회전",
       "kindText": "텍스트 레이어",
+      "kindShape": "도형 레이어",
       "kindAdjustment": "보정 레이어",
       "layerText": "텍스트",
       "layerNamed": "텍스트: {{text}}",
       "batchNote": "텍스트 레이어는 그대로 적용됩니다. 모든 사진에 같은 글꼴과 같은 줄 바꿈이 쓰입니다.",
+      "drawShape": "도형 그리기",
+      "shapeKind": {
+        "rect": "사각형",
+        "ellipse": "타원",
+        "line": "선",
+        "polygon": "다각형"
+      },
+      "noShapeSelection": "위에서 도형을 고른 뒤 사진 위로 드래그하거나 도형 레이어를 선택하세요.",
+      "polygonHint": "사진을 클릭해 꼭짓점을 추가하세요. 첫 번째 점을 클릭하거나, 더블클릭하거나, Enter 키를 누르면 도형이 닫힙니다. Esc 키를 누르면 취소됩니다.",
+      "polygonPoints_other": "꼭짓점 {{count}}개",
+      "shapeFill": "채우기",
+      "fillType": "채우기 유형",
+      "fillTypeOption": {
+        "solid": "단색",
+        "gradient": "그라데이션"
+      },
+      "gradientStart": "그라데이션 시작 색",
+      "gradientEnd": "그라데이션 끝 색",
+      "gradientHint": "사진 위의 둥근 핸들 두 개를 드래그해 그라데이션 방향을 정하세요.",
+      "arrow": "화살촉",
+      "arrowOption": {
+        "none": "없음",
+        "end": "끝점",
+        "both": "양쪽 끝"
+      },
+      "lineColor": "선 색상",
+      "lineWidth": "선 두께",
+      "dash": "선 스타일",
+      "dashOption": {
+        "solid": "실선",
+        "dash": "파선",
+        "dot": "점선"
+      },
       "param": {
         "text": "텍스트",
         "family": "글꼴",
@@ -2255,7 +2305,12 @@
         "box": "위치",
         "opacity": "불투명도",
         "blend": "혼합 모드",
-        "enabled": "표시"
+        "enabled": "표시",
+        "shape": "도형",
+        "stroke": "외곽선",
+        "radius": "모서리 둥글기",
+        "points": "꼭짓점",
+        "arrow": "화살촉"
       }
     }
   },

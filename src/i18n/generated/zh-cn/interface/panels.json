@@ -1537,7 +1537,8 @@
       "detail": "细节",
       "presets": "预设",
       "history": "历史记录",
-      "text": "文字"
+      "text": "文字",
+      "shape": "形状"
     },
     "slider": {
       "reset": "重置",
@@ -2097,7 +2098,20 @@
         "shadow": "阴影",
         "uppercase": "全部大写",
         "wrap": "自动换行",
-        "textGesture": "文字设置"
+        "textGesture": "文字设置",
+        "addShape": "添加形状",
+        "moveShape": "移动形状",
+        "resizeShape": "调整形状大小",
+        "rotateShape": "旋转形状",
+        "lockShape": "锁定形状",
+        "unlockShape": "解锁形状",
+        "shapeFill": "形状填充",
+        "shapeOutline": "形状描边",
+        "gradient": "渐变",
+        "cornerRounding": "圆角",
+        "arrowHeads": "箭头",
+        "lineStyle": "线条样式",
+        "shapeGesture": "形状设置"
       }
     },
     "shortcuts": {
@@ -2172,15 +2186,16 @@
       "toolsLabel": "排版工具",
       "tool": {
         "move": "移动和变换",
-        "text": "文字：点按照片放置文字"
+        "text": "文字：点按照片放置文字",
+        "shape": "形状：绘制矩形、椭圆、直线或多边形"
       },
       "addText": "添加文字",
       "defaultText": "在此输入文字",
       "placeholder": "输入文字",
       "noSelection": "在照片上或图层中选择一个文字图层，或添加一个。",
       "loadingFonts": "正在加载字体…",
-      "limit": "文字图层：{{used}}/{{limit}}",
-      "limitReached_other": "你的套餐每张照片最多可添加 {{count}} 个文字图层。",
+      "limit": "文字和形状图层：{{used}}/{{limit}}",
+      "limitReached_other": "你的套餐每张照片最多可添加 {{count}} 个文字和形状图层（合计）。",
       "text": "文字",
       "font": "字体",
       "bold": "粗体",
@@ -2228,15 +2243,50 @@
       "box": "位置",
       "rotate": "旋转",
       "boxWidth": "文本框宽度",
+      "boxHeight": "文本框高度",
       "lock": "锁定在照片上",
       "unlock": "解锁",
       "scaleHandle": "调整大小",
       "rotateHandle": "旋转",
       "kindText": "文字图层",
+      "kindShape": "形状图层",
       "kindAdjustment": "调整图层",
       "layerText": "文字",
       "layerNamed": "文字：{{text}}",
       "batchNote": "文字图层按原样应用：每张照片使用相同的字体和相同的换行。",
+      "drawShape": "绘制形状",
+      "shapeKind": {
+        "rect": "矩形",
+        "ellipse": "椭圆",
+        "line": "直线",
+        "polygon": "多边形"
+      },
+      "noShapeSelection": "在上方选择一种形状并在照片上拖动绘制，或选择一个形状图层。",
+      "polygonHint": "点按照片添加顶点。点按第一个点、双击或按 Enter 键闭合形状；按 Esc 键取消。",
+      "polygonPoints_other": "{{count}} 个顶点",
+      "shapeFill": "填充",
+      "fillType": "填充类型",
+      "fillTypeOption": {
+        "solid": "纯色",
+        "gradient": "渐变"
+      },
+      "gradientStart": "渐变起点颜色",
+      "gradientEnd": "渐变终点颜色",
+      "gradientHint": "拖动照片上的两个圆形手柄来调整渐变方向。",
+      "arrow": "箭头",
+      "arrowOption": {
+        "none": "无",
+        "end": "终点",
+        "both": "两端"
+      },
+      "lineColor": "线条颜色",
+      "lineWidth": "线条粗细",
+      "dash": "线条样式",
+      "dashOption": {
+        "solid": "实线",
+        "dash": "虚线",
+        "dot": "点线"
+      },
       "param": {
         "text": "文字",
         "family": "字体",
@@ -2255,7 +2305,12 @@
         "box": "位置",
         "opacity": "不透明度",
         "blend": "混合模式",
-        "enabled": "显示"
+        "enabled": "显示",
+        "shape": "形状",
+        "stroke": "描边",
+        "radius": "圆角",
+        "points": "顶点",
+        "arrow": "箭头"
       }
     }
   },

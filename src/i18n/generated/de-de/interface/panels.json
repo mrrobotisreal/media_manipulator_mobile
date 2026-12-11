@@ -1549,7 +1549,8 @@
       "detail": "Detail",
       "presets": "Voreinstellungen",
       "history": "Verlauf",
-      "text": "Text"
+      "text": "Text",
+      "shape": "Formen"
     },
     "slider": {
       "reset": "Zurücksetzen",
@@ -2111,7 +2112,20 @@
         "shadow": "Schatten",
         "uppercase": "Großbuchstaben",
         "wrap": "Zeilenumbruch",
-        "textGesture": "Texteinstellung"
+        "textGesture": "Texteinstellung",
+        "addShape": "Form hinzufügen",
+        "moveShape": "Form verschieben",
+        "resizeShape": "Formgröße ändern",
+        "rotateShape": "Form drehen",
+        "lockShape": "Form fixieren",
+        "unlockShape": "Form lösen",
+        "shapeFill": "Formfüllung",
+        "shapeOutline": "Formkontur",
+        "gradient": "Verlauf",
+        "cornerRounding": "Eckenrundung",
+        "arrowHeads": "Pfeilspitzen",
+        "lineStyle": "Linienart",
+        "shapeGesture": "Formeinstellung"
       }
     },
     "shortcuts": {
@@ -2192,16 +2206,17 @@
       "toolsLabel": "Gestaltungswerkzeuge",
       "tool": {
         "move": "Verschieben und transformieren",
-        "text": "Text: Klicken Sie ins Foto, um Text zu platzieren"
+        "text": "Text: Klicken Sie ins Foto, um Text zu platzieren",
+        "shape": "Formen: ein Rechteck, eine Ellipse, eine Linie oder ein Vieleck zeichnen"
       },
       "addText": "Text hinzufügen",
       "defaultText": "Ihr Text",
       "placeholder": "Text eingeben",
       "noSelection": "Wählen Sie eine Textebene im Foto oder unter „Ebenen“ aus oder fügen Sie eine hinzu.",
       "loadingFonts": "Schriften werden geladen…",
-      "limit": "Textebenen: {{used}} von {{limit}}",
-      "limitReached_one": "Ihr Tarif erlaubt {{count}} Textebene pro Foto.",
-      "limitReached_other": "Ihr Tarif erlaubt {{count}} Textebenen pro Foto.",
+      "limit": "Text- und Formebenen: {{used}} von {{limit}}",
+      "limitReached_one": "Ihr Tarif erlaubt {{count}} Text- oder Formebene pro Foto.",
+      "limitReached_other": "Ihr Tarif erlaubt {{count}} Text- und Formebenen pro Foto.",
       "text": "Text",
       "font": "Schriftart",
       "bold": "Fett",
@@ -2249,15 +2264,51 @@
       "box": "Position",
       "rotate": "Drehung",
       "boxWidth": "Rahmenbreite",
+      "boxHeight": "Rahmenhöhe",
       "lock": "Im Foto fixieren",
       "unlock": "Lösen",
       "scaleHandle": "Größe ändern",
       "rotateHandle": "Drehen",
       "kindText": "Textebene",
+      "kindShape": "Formebene",
       "kindAdjustment": "Einstellungsebene",
       "layerText": "Text",
       "layerNamed": "Text: {{text}}",
       "batchNote": "Textebenen werden unverändert übernommen: Jedes Foto erhält dieselben Schriften und Zeilenumbrüche.",
+      "drawShape": "Form zeichnen",
+      "shapeKind": {
+        "rect": "Rechteck",
+        "ellipse": "Ellipse",
+        "line": "Linie",
+        "polygon": "Vieleck"
+      },
+      "noShapeSelection": "Wählen Sie oben eine Form und ziehen Sie im Foto, oder wählen Sie eine Formebene aus.",
+      "polygonHint": "Klicken Sie ins Foto, um Punkte zu setzen. Ein Klick auf den ersten Punkt, ein Doppelklick oder die Eingabetaste schließt die Form; Esc bricht ab.",
+      "polygonPoints_one": "{{count}} Punkt",
+      "polygonPoints_other": "{{count}} Punkte",
+      "shapeFill": "Füllung",
+      "fillType": "Füllart",
+      "fillTypeOption": {
+        "solid": "Einfarbig",
+        "gradient": "Verlauf"
+      },
+      "gradientStart": "Verlaufsanfang",
+      "gradientEnd": "Verlaufsende",
+      "gradientHint": "Ziehen Sie die beiden runden Griffe im Foto, um die Richtung des Verlaufs festzulegen.",
+      "arrow": "Pfeilspitzen",
+      "arrowOption": {
+        "none": "Keine",
+        "end": "Am Ende",
+        "both": "Beide Enden"
+      },
+      "lineColor": "Linienfarbe",
+      "lineWidth": "Linienstärke",
+      "dash": "Linienart",
+      "dashOption": {
+        "solid": "Durchgezogen",
+        "dash": "Gestrichelt",
+        "dot": "Gepunktet"
+      },
       "param": {
         "text": "Text",
         "family": "Schriftart",
@@ -2276,7 +2327,12 @@
         "box": "Position",
         "opacity": "Deckkraft",
         "blend": "Füllmethode",
-        "enabled": "Sichtbar"
+        "enabled": "Sichtbar",
+        "shape": "Form",
+        "stroke": "Kontur",
+        "radius": "Eckenrundung",
+        "points": "Punkte",
+        "arrow": "Pfeilspitzen"
       }
     }
   },

@@ -141,7 +141,7 @@
       "tooltipIntro": "प्रति जॉब एक AI ऑपरेशन चलता है, हमारे लोकल GPU सर्वर पर। उस जॉब के लिए मानक ImageMagick पाइपलाइन छोड़ दी जाती है।",
       "tooltipFacePrivacy": "<strong>फ़ेस प्राइवेसी</strong> — चेहरों का पता लगाएँ और उन्हें छिपाएँ (ब्लर, पिक्सेलेट या ब्लैक बॉक्स)।",
       "tooltipRemoveBackground": "<strong>बैकग्राउंड हटाएँ</strong> — rembg + BiRefNet/ISNet/U2Net से सब्जेक्ट काटता है और पारदर्शी PNG या WebP, या सफ़ेद या काले बैकग्राउंड पर JPG देता है।",
-      "tooltipAiUpscale": "<strong>AI अपस्केल</strong> — Real-ESRGAN ncnn Vulkan 2x या 4x।",
+      "tooltipAiUpscale": "<strong>AI अपस्केल</strong> — Real-ESRGAN ncnn Vulkan 2x या 4x, और जहाँ फ़ॉर्म दिखाए वहाँ छोटी इमेज के लिए 8x।",
       "tooltipRedactText": "<strong>टेक्स्ट / PII रिडैक्ट करें</strong> — OCR-आधारित रिडैक्शन।",
       "tooltipRemoveObject": "<strong>ऑब्जेक्ट हटाएँ</strong> — अनचाहे ऑब्जेक्ट पर आयत बनाएँ; LaMa इनपेंटिंग उनके पीछे का क्षेत्र फिर से बना देती है।",
       "intro": "AI टूल प्रति कन्वर्ज़न एक ऑपरेशन चलाते हैं। सबसे अच्छे नतीजों के लिए, संवेदनशील मीडिया पोस्ट करने से पहले आउटपुट का प्रीव्यू देखें।",
@@ -205,6 +205,7 @@
         "scaleLabel": "स्केल",
         "scale4x": "4x",
         "scale2x": "2x",
+        "scale8x": "8x",
         "modelLabel": "मॉडल",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus (फ़ोटो)",
@@ -212,6 +213,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4x डिफ़ॉल्ट है और सबसे एकसमान नतीजे देता है। 2x वही मॉडल आधे स्केल पर चलाता है और कुछ इमेज पर थोड़ा कटा हुआ दिख सकता है।",
+        "eightNote": "8x छोटी इमेज के लिए है, लगभग {{side}} x {{side}} पिक्सेल तक। इसमें AI के दो पास चलते हैं, इसलिए यह 4x से ज़्यादा समय लेता है।",
+        "method": {
+          "x4x2": "यह मॉडल 8x दो पास में बनाता है: 4x, फिर अपना 2x।",
+          "x4x4half": "इस मॉडल के पास अपना 2x पास नहीं है, इसलिए 8x में 4x दो बार चलता है (16x) और फिर नतीजे को Lanczos फ़िल्टर से आधा किया जाता है।"
+        },
+        "limitNote": "यह इमेज {{width}} x {{height}} पिक्सेल की है। नतीजे {{limit}} मेगापिक्सेल तक सीमित हैं, इसलिए यह सबसे बड़ा साइज़ {{largest}}x ले सकती है।",
+        "limitNoneNote": "यह इमेज {{width}} x {{height}} पिक्सेल की है। 2x भी {{limit}} मेगापिक्सेल की सीमा पार कर जाएगा: पहले इमेज रीसाइज़र से इसे छोटा करें।",
         "pngNote": "आउटपुट डिफ़ॉल्ट रूप से PNG है।"
       },
       "removeObject": {

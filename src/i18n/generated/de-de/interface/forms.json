@@ -141,7 +141,7 @@
       "tooltipIntro": "Pro Auftrag läuft eine KI-Operation auf unserem lokalen GPU-Server. Die standardmäßige ImageMagick-Pipeline wird für diesen Auftrag übersprungen.",
       "tooltipFacePrivacy": "<strong>Gesichter unkenntlich machen</strong> — erkennt und verdeckt Gesichter (weichzeichnen, pixeln oder schwarz überdecken).",
       "tooltipRemoveBackground": "<strong>Hintergrund entfernen</strong> — stellt das Motiv mit rembg + BiRefNet/ISNet/U2Net frei, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.",
-      "tooltipAiUpscale": "<strong>KI-Hochskalierung</strong> — Real-ESRGAN ncnn Vulkan 2x oder 4x.",
+      "tooltipAiUpscale": "<strong>KI-Hochskalierung</strong> — Real-ESRGAN ncnn Vulkan 2x oder 4x und für kleine Bilder 8x, wo das Formular es anbietet.",
       "tooltipRedactText": "<strong>Text / personenbezogene Daten schwärzen</strong> — OCR-basierte Schwärzung.",
       "tooltipRemoveObject": "<strong>Objekt entfernen</strong> — zeichnen Sie Rechtecke über unerwünschte Objekte; LaMa-Inpainting rekonstruiert den dahinterliegenden Bereich.",
       "intro": "KI-Tools führen pro Konvertierung eine Operation aus. Prüfen Sie das Ergebnis am besten in der Vorschau, bevor Sie sensible Medien veröffentlichen.",
@@ -205,6 +205,7 @@
         "scaleLabel": "Skalierung",
         "scale4x": "4x",
         "scale2x": "2x",
+        "scale8x": "8x",
         "modelLabel": "Modell",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus (Fotos)",
@@ -212,6 +213,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4x ist die Standardeinstellung und liefert die konsistentesten Ergebnisse. 2x führt dasselbe Modell mit halbem Maßstab aus und kann bei manchen Bildern leicht beschnitten wirken.",
+        "eightNote": "8x ist für kleine Bilder bis etwa {{side}} x {{side}} Pixel. Es braucht zwei KI-Durchläufe und dauert daher länger als 4x.",
+        "method": {
+          "x4x2": "Dieses Modell erzeugt 8x in zwei Durchläufen: 4x, dann sein eigenes 2x.",
+          "x4x4half": "Dieses Modell hat keinen eigenen 2x-Durchlauf, daher führt 8x zweimal 4x aus (16x) und halbiert das Ergebnis dann mit einem Lanczos-Filter."
+        },
+        "limitNote": "Dieses Bild hat {{width}} x {{height}} Pixel. Ergebnisse sind auf {{limit}} Megapixel begrenzt, die größte passende Größe ist daher {{largest}}x.",
+        "limitNoneNote": "Dieses Bild hat {{width}} x {{height}} Pixel. Schon 2x läge über der Grenze von {{limit}} Megapixeln: Verkleinern Sie es zuerst mit „Bildgröße ändern“.",
         "pngNote": "Die Ausgabe ist standardmäßig PNG."
       },
       "removeObject": {

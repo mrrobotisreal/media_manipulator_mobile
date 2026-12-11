@@ -1537,7 +1537,8 @@
       "detail": "細節",
       "presets": "預設集",
       "history": "歷程記錄",
-      "text": "文字"
+      "text": "文字",
+      "shape": "形狀"
     },
     "slider": {
       "reset": "重設",
@@ -2097,7 +2098,20 @@
         "shadow": "陰影",
         "uppercase": "全部大寫",
         "wrap": "自動換行",
-        "textGesture": "文字設定"
+        "textGesture": "文字設定",
+        "addShape": "新增形狀",
+        "moveShape": "移動形狀",
+        "resizeShape": "調整形狀大小",
+        "rotateShape": "旋轉形狀",
+        "lockShape": "鎖定形狀",
+        "unlockShape": "解除鎖定形狀",
+        "shapeFill": "形狀填色",
+        "shapeOutline": "形狀外框",
+        "gradient": "漸層",
+        "cornerRounding": "圓角",
+        "arrowHeads": "箭頭",
+        "lineStyle": "線條樣式",
+        "shapeGesture": "形狀設定"
       }
     },
     "shortcuts": {
@@ -2172,15 +2186,16 @@
       "toolsLabel": "排版工具",
       "tool": {
         "move": "移動與變形",
-        "text": "文字：點按相片即可放置文字"
+        "text": "文字：點按相片即可放置文字",
+        "shape": "形狀：繪製矩形、橢圓、直線或多邊形"
       },
       "addText": "新增文字",
       "defaultText": "在此輸入文字",
       "placeholder": "輸入文字",
       "noSelection": "請在相片上或圖層中選取文字圖層，或新增一個。",
       "loadingFonts": "正在載入字型…",
-      "limit": "文字圖層：{{used}}/{{limit}}",
-      "limitReached_other": "你的方案每張相片最多可新增 {{count}} 個文字圖層。",
+      "limit": "文字與形狀圖層：{{used}}/{{limit}}",
+      "limitReached_other": "你的方案每張相片最多可新增 {{count}} 個文字與形狀圖層（合計）。",
       "text": "文字",
       "font": "字型",
       "bold": "粗體",
@@ -2228,15 +2243,50 @@
       "box": "位置",
       "rotate": "旋轉",
       "boxWidth": "文字框寬度",
+      "boxHeight": "文字框高度",
       "lock": "鎖定在相片上",
       "unlock": "解除鎖定",
       "scaleHandle": "調整大小",
       "rotateHandle": "旋轉",
       "kindText": "文字圖層",
+      "kindShape": "形狀圖層",
       "kindAdjustment": "調整圖層",
       "layerText": "文字",
       "layerNamed": "文字：{{text}}",
       "batchNote": "文字圖層會原樣套用：每張相片都使用相同的字型和相同的換行。",
+      "drawShape": "繪製形狀",
+      "shapeKind": {
+        "rect": "矩形",
+        "ellipse": "橢圓",
+        "line": "直線",
+        "polygon": "多邊形"
+      },
+      "noShapeSelection": "請在上方選擇形狀並在相片上拖曳繪製，或選取一個形狀圖層。",
+      "polygonHint": "點按相片即可新增頂點。點按第一個點、按兩下或按 Enter 鍵即可封閉形狀；按 Esc 鍵取消。",
+      "polygonPoints_other": "{{count}} 個頂點",
+      "shapeFill": "填色",
+      "fillType": "填色類型",
+      "fillTypeOption": {
+        "solid": "純色",
+        "gradient": "漸層"
+      },
+      "gradientStart": "漸層起點顏色",
+      "gradientEnd": "漸層終點顏色",
+      "gradientHint": "拖曳相片上的兩個圓形控點，即可調整漸層方向。",
+      "arrow": "箭頭",
+      "arrowOption": {
+        "none": "無",
+        "end": "終點",
+        "both": "兩端"
+      },
+      "lineColor": "線條顏色",
+      "lineWidth": "線條粗細",
+      "dash": "線條樣式",
+      "dashOption": {
+        "solid": "實線",
+        "dash": "虛線",
+        "dot": "點線"
+      },
       "param": {
         "text": "文字",
         "family": "字型",
@@ -2255,7 +2305,12 @@
         "box": "位置",
         "opacity": "不透明度",
         "blend": "混合模式",
-        "enabled": "顯示"
+        "enabled": "顯示",
+        "shape": "形狀",
+        "stroke": "外框",
+        "radius": "圓角",
+        "points": "頂點",
+        "arrow": "箭頭"
       }
     }
   },

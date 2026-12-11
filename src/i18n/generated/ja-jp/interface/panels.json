@@ -1537,7 +1537,8 @@
       "detail": "ディテール",
       "presets": "プリセット",
       "history": "履歴",
-      "text": "テキスト"
+      "text": "テキスト",
+      "shape": "図形"
     },
     "slider": {
       "reset": "リセット",
@@ -2097,7 +2098,20 @@
         "shadow": "影",
         "uppercase": "すべて大文字",
         "wrap": "折り返し",
-        "textGesture": "テキストの設定"
+        "textGesture": "テキストの設定",
+        "addShape": "図形を追加",
+        "moveShape": "図形を移動",
+        "resizeShape": "図形のサイズを変更",
+        "rotateShape": "図形を回転",
+        "lockShape": "図形をロック",
+        "unlockShape": "図形のロックを解除",
+        "shapeFill": "図形の塗り",
+        "shapeOutline": "図形の縁取り",
+        "gradient": "グラデーション",
+        "cornerRounding": "角の丸み",
+        "arrowHeads": "矢印の先端",
+        "lineStyle": "線の種類",
+        "shapeGesture": "図形の設定"
       }
     },
     "shortcuts": {
@@ -2172,15 +2186,16 @@
       "toolsLabel": "コンポーズツール",
       "tool": {
         "move": "移動と変形",
-        "text": "テキスト：写真をクリックしてテキストを配置"
+        "text": "テキスト：写真をクリックしてテキストを配置",
+        "shape": "図形：長方形、楕円、線、多角形を描画"
       },
       "addText": "テキストを追加",
       "defaultText": "ここにテキスト",
       "placeholder": "テキストを入力してください",
       "noSelection": "写真上かレイヤーでテキストレイヤーを選択するか、新しく追加してください。",
       "loadingFonts": "フォントを読み込んでいます…",
-      "limit": "テキストレイヤー：{{used}}/{{limit}}",
-      "limitReached_other": "ご利用のプランでは、写真1枚につきテキストレイヤーを{{count}}個まで追加できます。",
+      "limit": "テキスト・図形レイヤー：{{used}}/{{limit}}",
+      "limitReached_other": "ご利用のプランでは、写真1枚につきテキストレイヤーと図形レイヤーを合わせて{{count}}個まで追加できます。",
       "text": "テキスト",
       "font": "フォント",
       "bold": "太字",
@@ -2228,15 +2243,50 @@
       "box": "位置",
       "rotate": "回転",
       "boxWidth": "ボックスの幅",
+      "boxHeight": "ボックスの高さ",
       "lock": "写真上でロック",
       "unlock": "ロックを解除",
       "scaleHandle": "サイズを変更",
       "rotateHandle": "回転",
       "kindText": "テキストレイヤー",
+      "kindShape": "図形レイヤー",
       "kindAdjustment": "調整レイヤー",
       "layerText": "テキスト",
       "layerNamed": "テキスト：{{text}}",
       "batchNote": "テキストレイヤーはそのまま適用されます。どの写真にも同じフォントと同じ改行位置が使われます。",
+      "drawShape": "図形を描画",
+      "shapeKind": {
+        "rect": "長方形",
+        "ellipse": "楕円",
+        "line": "線",
+        "polygon": "多角形"
+      },
+      "noShapeSelection": "上で図形を選んで写真の上をドラッグするか、図形レイヤーを選択してください。",
+      "polygonHint": "写真をクリックして頂点を追加します。最初の点をクリックするか、ダブルクリックするか、Enterキーを押すと図形が閉じます。Escキーで取り消します。",
+      "polygonPoints_other": "頂点{{count}}個",
+      "shapeFill": "塗り",
+      "fillType": "塗りの種類",
+      "fillTypeOption": {
+        "solid": "単色",
+        "gradient": "グラデーション"
+      },
+      "gradientStart": "グラデーションの開始色",
+      "gradientEnd": "グラデーションの終了色",
+      "gradientHint": "写真上の2つの丸いハンドルをドラッグして、グラデーションの向きを決めます。",
+      "arrow": "矢印の先端",
+      "arrowOption": {
+        "none": "なし",
+        "end": "終点",
+        "both": "両端"
+      },
+      "lineColor": "線の色",
+      "lineWidth": "線の太さ",
+      "dash": "線の種類",
+      "dashOption": {
+        "solid": "実線",
+        "dash": "破線",
+        "dot": "点線"
+      },
       "param": {
         "text": "テキスト",
         "family": "フォント",
@@ -2255,7 +2305,12 @@
         "box": "位置",
         "opacity": "不透明度",
         "blend": "描画モード",
-        "enabled": "表示"
+        "enabled": "表示",
+        "shape": "図形",
+        "stroke": "縁取り",
+        "radius": "角の丸み",
+        "points": "頂点",
+        "arrow": "矢印の先端"
       }
     }
   },

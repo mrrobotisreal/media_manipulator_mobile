@@ -141,7 +141,7 @@
       "tooltipIntro": "פעולת בינה מלאכותית אחת רצה לכל עבודה, בשרת ה־GPU המקומי שלנו. צינור העיבוד הרגיל של ImageMagick מדולג עבור עבודה זו.",
       "tooltipFacePrivacy": "<strong>פרטיות פנים</strong> — זיהוי והסתרת פנים (טשטוש, פיקסול או ריבוע שחור).",
       "tooltipRemoveBackground": "<strong>הסרת רקע</strong> — גוזר את הנושא באמצעות rembg + BiRefNet/ISNet/U2Net ומפיק PNG או WebP שקוף, או JPG על רקע לבן או שחור.",
-      "tooltipAiUpscale": "<strong>הגדלת AI</strong> — Real-ESRGAN ncnn Vulkan פי 2 או פי 4.",
+      "tooltipAiUpscale": "<strong>הגדלת AI</strong> — Real-ESRGAN ncnn Vulkan פי 2 או פי 4, ופי 8 לתמונות קטנות היכן שהטופס מציע זאת.",
       "tooltipRedactText": "<strong>השחרת טקסט / מידע מזהה</strong> — השחרה מבוססת OCR.",
       "tooltipRemoveObject": "<strong>הסרת אובייקט</strong> — ציירו מלבנים מעל אובייקטים לא רצויים; LaMa inpainting משחזר את השטח שמאחוריהם.",
       "intro": "כלי AI מריצים פעולה אחת לכל המרה. לתוצאות הטובות ביותר, צפו בתצוגה מקדימה של הפלט לפני פרסום מדיה רגישה.",
@@ -207,6 +207,7 @@
         "scaleLabel": "קנה מידה",
         "scale4x": "4x",
         "scale2x": "2x",
+        "scale8x": "8x",
         "modelLabel": "מודל",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus (תצלומים)",
@@ -214,6 +215,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4x הוא ברירת המחדל ומספק את התוצאות העקביות ביותר. 2x מריץ את אותו מודל בחצי קנה מידה ועלול להיראות חתוך מעט בחלק מהתמונות.",
+        "eightNote": "8x מיועד לתמונות קטנות, עד כ-{{side}} x {{side}} פיקסלים. הוא עושה שני מעברי AI, ולכן לוקח יותר זמן מ-4x.",
+        "method": {
+          "x4x2": "המודל הזה מייצר 8x בשני מעברים: 4x, ואחריו 2x משלו.",
+          "x4x4half": "למודל הזה אין מעבר 2x משלו, ולכן 8x מריץ 4x פעמיים (16x) ואז מקטין את התוצאה בחצי במסנן Lanczos."
+        },
+        "limitNote": "גודל התמונה הזו {{width}} x {{height}} פיקסלים. התוצאות מוגבלות ל-{{limit}} מגה־פיקסל, ולכן הגודל הגדול ביותר שהיא יכולה לקבל הוא {{largest}}x.",
+        "limitNoneNote": "גודל התמונה הזו {{width}} x {{height}} פיקסלים. אפילו 2x יעבור את המגבלה של {{limit}} מגה־פיקסל: הקטינו אותה קודם בעזרת שינוי גודל תמונה.",
         "pngNote": "הפלט הוא PNG כברירת מחדל."
       },
       "removeObject": {

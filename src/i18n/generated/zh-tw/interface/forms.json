@@ -141,7 +141,7 @@
       "tooltipIntro": "每個工作只執行一項 AI 操作，在我們的本機 GPU 伺服器上進行。該工作會略過標準的 ImageMagick 流程。",
       "tooltipFacePrivacy": "<strong>臉部隱私</strong>：偵測並遮蔽臉部（模糊、像素化或黑色方塊）。",
       "tooltipRemoveBackground": "<strong>移除背景</strong>：透過 rembg + BiRefNet/ISNet/U2Net 去背，輸出透明 PNG 或 WebP，或白色、黑色背景的 JPG。",
-      "tooltipAiUpscale": "<strong>AI 放大</strong>：Real-ESRGAN ncnn Vulkan 2 倍或 4 倍。",
+      "tooltipAiUpscale": "<strong>AI 放大</strong>：Real-ESRGAN ncnn Vulkan 2 倍或 4 倍，表單有提供時也可為小圖片放大 8 倍。",
       "tooltipRedactText": "<strong>遮蔽文字／個資</strong>：以 OCR 為基礎的遮蔽。",
       "tooltipRemoveObject": "<strong>移除物件</strong>：在不想要的物件上畫出矩形；LaMa 修復會重建其背後的區域。",
       "intro": "AI 工具每次轉換只執行一項操作。為了獲得最佳結果，請在發布敏感媒體前先預覽輸出。",
@@ -204,6 +204,7 @@
         "scaleLabel": "倍率",
         "scale4x": "4 倍",
         "scale2x": "2 倍",
+        "scale8x": "8 倍",
         "modelLabel": "模型",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus（照片）",
@@ -211,6 +212,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4 倍是預設值，結果最穩定。2 倍以一半的比例執行同一個模型，在某些圖片上可能看起來略有裁切。",
+        "eightNote": "8 倍適用於小圖片，最大約 {{side}} x {{side}} 像素。它要進行兩次 AI 處理，因此比 4 倍花更久。",
+        "method": {
+          "x4x2": "此模型分兩次處理得到 8 倍：先 4 倍，再用它自己的 2 倍。",
+          "x4x4half": "此模型沒有自己的 2 倍處理，因此 8 倍會執行兩次 4 倍（16 倍），再用 Lanczos 濾鏡將結果縮小一半。"
+        },
+        "limitNote": "這張圖片為 {{width}} x {{height}} 像素。結果上限為 {{limit}} 百萬像素，因此它可用的最大倍率是 {{largest}} 倍。",
+        "limitNoneNote": "這張圖片為 {{width}} x {{height}} 像素。即使 2 倍也會超過 {{limit}} 百萬像素的上限：請先用圖片尺寸調整將它縮小。",
         "pngNote": "輸出預設為 PNG。"
       },
       "removeObject": {

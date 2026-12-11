@@ -141,7 +141,7 @@
       "tooltipIntro": "1つのジョブにつき1つのAI処理が、当社のローカルGPUサーバーで実行されます。そのジョブでは標準のImageMagickパイプラインはスキップされます。",
       "tooltipFacePrivacy": "<strong>顔のプライバシー</strong> — 顔を検出して隠します（ぼかし、モザイク、黒塗り）。",
       "tooltipRemoveBackground": "<strong>背景を除去</strong> — rembg + BiRefNet/ISNet/U2Netで被写体を切り抜き、透過のPNGかWebP、または白か黒の背景のJPGで出力します。",
-      "tooltipAiUpscale": "<strong>AIアップスケール</strong> — Real-ESRGAN ncnn Vulkanによる2倍または4倍。",
+      "tooltipAiUpscale": "<strong>AIアップスケール</strong> — Real-ESRGAN ncnn Vulkanによる2倍または4倍。フォームに表示される場合は小さな画像向けに8倍も。",
       "tooltipRedactText": "<strong>テキスト／個人情報をマスキング</strong> — OCRベースのマスキング。",
       "tooltipRemoveObject": "<strong>オブジェクトを除去</strong> — 不要なオブジェクトの上に長方形を描くと、LaMaインペインティングがその背後の領域を再構成します。",
       "intro": "AIツールは1回の変換につき1つの処理を実行します。センシティブなメディアを公開する前に、出力をプレビューして確認することをおすすめします。",
@@ -204,6 +204,7 @@
         "scaleLabel": "倍率",
         "scale4x": "4倍",
         "scale2x": "2倍",
+        "scale8x": "8倍",
         "modelLabel": "モデル",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus（写真向け）",
@@ -211,6 +212,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4倍がデフォルトで、最も安定した結果が得られます。2倍は同じモデルを半分のスケールで実行するため、一部の画像では少し切り取られたように見えることがあります。",
+        "eightNote": "8倍は、約{{side}} x {{side}}ピクセルまでの小さな画像向けです。AI処理を2回行うため、4倍より時間がかかります。",
+        "method": {
+          "x4x2": "このモデルは2回の処理で8倍にします：4倍のあと、モデル自身の2倍です。",
+          "x4x4half": "このモデルには独自の2倍処理がないため、8倍では4倍を2回実行して（16倍）、Lanczosフィルターで半分に縮小します。"
+        },
+        "limitNote": "この画像は{{width}} x {{height}}ピクセルです。結果は{{limit}}メガピクセルまでに制限されているため、この画像で選べる最大の倍率は{{largest}}倍です。",
+        "limitNoneNote": "この画像は{{width}} x {{height}}ピクセルです。2倍でも上限の{{limit}}メガピクセルを超えるため、先に画像リサイズで小さくしてください。",
         "pngNote": "出力はデフォルトでPNGです。"
       },
       "removeObject": {

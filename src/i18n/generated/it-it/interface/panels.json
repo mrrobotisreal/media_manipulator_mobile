@@ -1549,7 +1549,8 @@
       "detail": "Dettaglio",
       "presets": "Preset",
       "history": "Cronologia",
-      "text": "Testo"
+      "text": "Testo",
+      "shape": "Forme"
     },
     "slider": {
       "reset": "Reimposta",
@@ -2113,7 +2114,20 @@
         "shadow": "Ombra",
         "uppercase": "Tutto maiuscolo",
         "wrap": "A capo",
-        "textGesture": "Impostazione del testo"
+        "textGesture": "Impostazione del testo",
+        "addShape": "Aggiungi forma",
+        "moveShape": "Sposta forma",
+        "resizeShape": "Ridimensiona forma",
+        "rotateShape": "Ruota forma",
+        "lockShape": "Blocca forma",
+        "unlockShape": "Sblocca forma",
+        "shapeFill": "Riempimento della forma",
+        "shapeOutline": "Contorno della forma",
+        "gradient": "Sfumatura",
+        "cornerRounding": "Arrotondamento angoli",
+        "arrowHeads": "Punte di freccia",
+        "lineStyle": "Stile della linea",
+        "shapeGesture": "Impostazione della forma"
       }
     },
     "shortcuts": {
@@ -2200,17 +2214,18 @@
       "toolsLabel": "Strumenti di composizione",
       "tool": {
         "move": "Sposta e trasforma",
-        "text": "Testo: fai clic sulla foto per inserire il testo"
+        "text": "Testo: fai clic sulla foto per inserire il testo",
+        "shape": "Forme: disegna un rettangolo, un'ellisse, una linea o un poligono"
       },
       "addText": "Aggiungi testo",
       "defaultText": "Il tuo testo",
       "placeholder": "Scrivi il testo",
       "noSelection": "Seleziona uno strato di testo sulla foto o in Strati, oppure aggiungine uno.",
       "loadingFonts": "Caricamento dei caratteri…",
-      "limit": "Strati di testo: {{used}} su {{limit}}",
-      "limitReached_one": "Il tuo piano consente {{count}} strato di testo per foto.",
-      "limitReached_many": "Il tuo piano consente {{count}} strati di testo per foto.",
-      "limitReached_other": "Il tuo piano consente {{count}} strati di testo per foto.",
+      "limit": "Strati di testo e forme: {{used}} su {{limit}}",
+      "limitReached_one": "Il tuo piano consente {{count}} strato di testo o forma per foto.",
+      "limitReached_many": "Il tuo piano consente {{count}} strati di testo e forme per foto.",
+      "limitReached_other": "Il tuo piano consente {{count}} strati di testo e forme per foto.",
       "text": "Testo",
       "font": "Carattere",
       "bold": "Grassetto",
@@ -2258,15 +2273,52 @@
       "box": "Posizione",
       "rotate": "Rotazione",
       "boxWidth": "Larghezza del riquadro",
+      "boxHeight": "Altezza del riquadro",
       "lock": "Blocca sulla foto",
       "unlock": "Sblocca",
       "scaleHandle": "Ridimensiona",
       "rotateHandle": "Ruota",
       "kindText": "Strato di testo",
+      "kindShape": "Strato forma",
       "kindAdjustment": "Strato di regolazione",
       "layerText": "Testo",
       "layerNamed": "Testo: {{text}}",
       "batchNote": "Gli strati di testo vengono applicati così come sono: ogni foto riceve gli stessi caratteri e gli stessi a capo.",
+      "drawShape": "Disegna una forma",
+      "shapeKind": {
+        "rect": "Rettangolo",
+        "ellipse": "Ellisse",
+        "line": "Linea",
+        "polygon": "Poligono"
+      },
+      "noShapeSelection": "Scegli una forma qui sopra e trascinala sulla foto, oppure seleziona uno strato forma.",
+      "polygonHint": "Fai clic sulla foto per aggiungere i punti. Fai clic sul primo punto, fai doppio clic o premi Invio per chiudere la forma; Esc annulla.",
+      "polygonPoints_one": "{{count}} vertice",
+      "polygonPoints_many": "{{count}} vertici",
+      "polygonPoints_other": "{{count}} vertici",
+      "shapeFill": "Riempimento",
+      "fillType": "Tipo di riempimento",
+      "fillTypeOption": {
+        "solid": "Pieno",
+        "gradient": "Sfumatura"
+      },
+      "gradientStart": "Inizio della sfumatura",
+      "gradientEnd": "Fine della sfumatura",
+      "gradientHint": "Trascina le due maniglie rotonde sulla foto per orientare la sfumatura.",
+      "arrow": "Punte di freccia",
+      "arrowOption": {
+        "none": "Nessuna",
+        "end": "Alla fine",
+        "both": "Su entrambe le estremità"
+      },
+      "lineColor": "Colore della linea",
+      "lineWidth": "Spessore della linea",
+      "dash": "Stile della linea",
+      "dashOption": {
+        "solid": "Continua",
+        "dash": "Tratteggiata",
+        "dot": "Punteggiata"
+      },
       "param": {
         "text": "Testo",
         "family": "Carattere",
@@ -2285,7 +2337,12 @@
         "box": "Posizione",
         "opacity": "Opacità",
         "blend": "Metodo di fusione",
-        "enabled": "Visibile"
+        "enabled": "Visibile",
+        "shape": "Forma",
+        "stroke": "Contorno",
+        "radius": "Arrotondamento angoli",
+        "points": "Vertici",
+        "arrow": "Punte di freccia"
       }
     }
   },

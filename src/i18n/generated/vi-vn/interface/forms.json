@@ -141,7 +141,7 @@
       "tooltipIntro": "Mỗi tác vụ chạy một thao tác AI, trên máy chủ GPU cục bộ của chúng tôi. Quy trình ImageMagick tiêu chuẩn được bỏ qua trong tác vụ đó.",
       "tooltipFacePrivacy": "<strong>Bảo vệ khuôn mặt</strong> — phát hiện và che khuôn mặt (làm mờ, pixel hóa hoặc hộp đen).",
       "tooltipRemoveBackground": "<strong>Xóa nền</strong> — cắt chủ thể qua rembg + BiRefNet/ISNet/U2Net, xuất PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.",
-      "tooltipAiUpscale": "<strong>Nâng cấp bằng AI</strong> — Real-ESRGAN ncnn Vulkan 2x hoặc 4x.",
+      "tooltipAiUpscale": "<strong>Nâng cấp bằng AI</strong> — Real-ESRGAN ncnn Vulkan 2x hoặc 4x, và 8x cho ảnh nhỏ ở nơi biểu mẫu hiển thị.",
       "tooltipRedactText": "<strong>Che văn bản / thông tin cá nhân</strong> — che dựa trên OCR.",
       "tooltipRemoveObject": "<strong>Xóa đối tượng</strong> — vẽ hình chữ nhật lên các đối tượng không mong muốn; inpainting LaMa tái tạo vùng phía sau chúng.",
       "intro": "Công cụ AI chạy một thao tác cho mỗi lần chuyển đổi. Để có kết quả tốt nhất, hãy xem trước đầu ra trước khi đăng nội dung nhạy cảm.",
@@ -204,6 +204,7 @@
         "scaleLabel": "Tỷ lệ",
         "scale4x": "4x",
         "scale2x": "2x",
+        "scale8x": "8x",
         "modelLabel": "Mô hình",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus (ảnh chụp)",
@@ -211,6 +212,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4x là mặc định và cho kết quả nhất quán nhất. 2x chạy cùng mô hình ở một nửa tỷ lệ và có thể trông hơi bị cắt ở một số ảnh.",
+        "eightNote": "8x dành cho ảnh nhỏ, đến khoảng {{side}} x {{side}} điểm ảnh. Nó chạy hai lượt AI, nên mất nhiều thời gian hơn 4x.",
+        "method": {
+          "x4x2": "Mô hình này làm 8x qua hai lượt: 4x, rồi đến 2x của chính nó.",
+          "x4x4half": "Mô hình này không có lượt 2x riêng, nên 8x chạy 4x hai lần (16x) rồi thu nhỏ kết quả một nửa bằng bộ lọc Lanczos."
+        },
+        "limitNote": "Ảnh này có kích thước {{width}} x {{height}} điểm ảnh. Kết quả được giới hạn ở {{limit}} megapixel, nên kích thước lớn nhất ảnh này dùng được là {{largest}}x.",
+        "limitNoneNote": "Ảnh này có kích thước {{width}} x {{height}} điểm ảnh. Ngay cả 2x cũng vượt giới hạn {{limit}} megapixel: hãy thu nhỏ ảnh trước bằng công cụ đổi kích thước ảnh.",
         "pngNote": "Đầu ra mặc định là PNG."
       },
       "removeObject": {

@@ -141,7 +141,7 @@
       "tooltipIntro": "One AI operation runs per job, on our local GPU server. The standard ImageMagick pipeline is skipped for that job.",
       "tooltipFacePrivacy": "<strong>Face Privacy</strong> — detect and obscure faces (blur, pixelate, or black box).",
       "tooltipRemoveBackground": "<strong>Remove Background</strong> — cuts out the subject with rembg + BiRefNet/ISNet/U2Net, as a transparent PNG or WebP, or a JPG on white or black.",
-      "tooltipAiUpscale": "<strong>AI Upscale</strong> — Real-ESRGAN ncnn Vulkan 2x or 4x.",
+      "tooltipAiUpscale": "<strong>AI Upscale</strong> — Real-ESRGAN ncnn Vulkan 2x or 4x, and 8x for small images where the form offers it.",
       "tooltipRedactText": "<strong>Redact Text / PII</strong> — OCR-based redaction.",
       "tooltipRemoveObject": "<strong>Remove Object</strong> — draw rectangles over unwanted objects; LaMa inpainting reconstructs the area behind them.",
       "intro": "AI tools run one operation per conversion. For best results, preview the output before posting sensitive media.",
@@ -205,6 +205,7 @@
         "scaleLabel": "Scale",
         "scale4x": "4x",
         "scale2x": "2x",
+        "scale8x": "8x",
         "modelLabel": "Model",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus (photos)",
@@ -212,6 +213,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4x is the default and gives the most consistent results. 2x runs the same model at half the scale and can look slightly cropped on some images.",
+        "eightNote": "8x is for small images, up to about {{side}} x {{side}} pixels. It runs two AI passes, so it takes longer than 4x.",
+        "method": {
+          "x4x2": "This model makes 8x in two passes: 4x, then its own 2x.",
+          "x4x4half": "This model has no 2x pass of its own, so 8x runs 4x twice (16x) and then halves the result with a Lanczos filter."
+        },
+        "limitNote": "This image is {{width}} x {{height}} pixels. Results are limited to {{limit}} megapixels, so the largest size it can take is {{largest}}x.",
+        "limitNoneNote": "This image is {{width}} x {{height}} pixels. Even 2x would pass the limit of {{limit}} megapixels: make it smaller first with the image resizer.",
         "pngNote": "Output is PNG by default."
       },
       "removeObject": {
