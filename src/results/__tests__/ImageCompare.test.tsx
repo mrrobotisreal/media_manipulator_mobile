@@ -7,13 +7,42 @@ import { ImageCompare } from '../compare/ImageCompare';
 import type { ResultDescriptor } from '../describe';
 
 jest.mock('@/analytics/track', () => ({ track: jest.fn() }));
+/** MA96: uri -> header bytes for the size lines (a uri not here cannot be opened). */
+const mockHeaders = new Map<string, Uint8Array>();
 jest.mock('expo-file-system', () => ({
   File: class {
+    mockUri: string;
+    constructor(u: string) {
+      this.mockUri = u;
+    }
     get size() {
       return 1000;
     }
+    open() {
+      const bytes = mockHeaders.get(this.mockUri);
+      if (!bytes) throw new Error('cannot open');
+      return { readBytes: (n: number) => bytes.slice(0, n), close: () => undefined };
+    }
   },
 }));
+// expo-image as a View that keeps onLoad, so a test can report a decoded size.
+jest.mock('expo-image', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { View } = require('react-native');
+  return {
+    Image: (p: { source: { uri: string }; onLoad?: unknown }) => (
+      <View testID={`img:${p.source.uri}`} onLoad={p.onLoad} />
+    ),
+  };
+});
+
+function pngHeader(w: number, h: number): Uint8Array {
+  const b = new Uint8Array(33);
+  b.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52]);
+  new DataView(b.buffer).setUint32(16, w);
+  new DataView(b.buffer).setUint32(20, h);
+  return b;
+}
 jest.mock('../ZoomContainer', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { Pressable } = require('react-native');
@@ -58,6 +87,7 @@ const compareCalls = () =>
 beforeEach(() => {
   (track as jest.Mock).mockClear();
   resetResultAnalyticsForTests();
+  mockHeaders.clear();
 });
 
 describe('ImageCompare', () => {
@@ -87,5 +117,37 @@ describe('ImageCompare', () => {
     expect(screen.getByText('Result')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('zoom-tap'));
     expect(screen.getByText('Original')).toBeTruthy();
+  });
+
+  it('MA96: shows Original and Result sizes from the files, not the decoded display size', async () => {
+    mockHeaders.set('file:///cache/originals/job-1/in.jpg', pngHeader(640, 480));
+    mockHeaders.set('file:///cache/results/job-1/out.png', pngHeader(2560, 1920));
+    await renderCompare();
+    expect(screen.getByTestId('compare-dimensions-original')).toHaveTextContent(
+      'Original · Dimensions: 640 × 480',
+    );
+    expect(screen.getByTestId('compare-dimensions-result')).toHaveTextContent(
+      'Result · Dimensions: 2560 × 1920',
+    );
+    // A downsampled decode never replaces the header's answer.
+    await fireEvent(screen.getByTestId('img:file:///cache/results/job-1/out.png'), 'onLoad', {
+      source: { width: 996, height: 747 },
+    });
+    expect(screen.getByTestId('compare-dimensions-result')).toHaveTextContent(/2560 × 1920/);
+  });
+
+  it('MA96: a format the header reader does not know shows the decoded size, else a dash', async () => {
+    mockHeaders.set('file:///cache/results/job-1/out.png', pngHeader(1200, 900));
+    await renderCompare();
+    expect(screen.getByTestId('compare-dimensions-original')).toHaveTextContent(/Dimensions: —/);
+    await fireEvent(screen.getByTestId('img:file:///cache/originals/job-1/in.jpg'), 'onLoad', {
+      source: { width: 300, height: 225 },
+    });
+    expect(screen.getByTestId('compare-dimensions-original')).toHaveTextContent(/300 × 225/);
+  });
+
+  it('MA96: no size line when neither size is known yet', async () => {
+    await renderCompare();
+    expect(screen.queryByTestId('compare-dimensions')).toBeNull();
   });
 });
