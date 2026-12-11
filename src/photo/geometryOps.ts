@@ -3,14 +3,19 @@
 // it is type-checked and linted there, under its own settings (eslint.config.js ignores these).
 // @ts-nocheck
 /**
- * Geometry edits (MM98): doc mutations for rotate/flip/fill/perspective/crop,
- * including the crop-change re-map of every mask coordinate and brush PNG
- * (masks are stored in the geometry-corrected space, ticket risk 2).
+ * Geometry edits (MM98): doc mutations for rotate/flip/fill/perspective/crop.
+ *
+ * MM143: a version 2 document stores every mask in source-image space, so no
+ * geometry edit touches a mask: the renderers sample each mask through the
+ * geometry, and it stays on the picture through rotate, straighten, flip,
+ * perspective and crop, in any order and through undo. `upgradePhotoDoc`
+ * converts a version 1 document (masks in the geometry-corrected frame) once,
+ * when the editor opens it.
  */
 import { geometryOutputSize, type AlphaImage } from './colorMath';
 import { canvasPngEncoder, type PngEncoder } from './brushEngine';
 import { getCachedAlpha, loadBrushAlpha, setCachedAlpha } from './maskAssets';
-import { listBrushes, remapAlpha, remapParametricMasks, replaceBrushPng, type CropRect } from './maskOps';
+import { brushToSource, docFrame, listBrushes, masksToSourceSpace, replaceBrushPng, type CropRect } from './maskOps';
 import { normalizeCrop } from './toolMath';
 import type { Geometry, PhotoDoc } from './photoTypes';
 
@@ -30,23 +35,28 @@ export function rotateBy(doc: PhotoDoc, deg: number): PhotoDoc {
 /** Crop of the displayed canvas, or null. */
 export const cropOf = (doc: PhotoDoc): CropRect | null => doc.geometry.crop;
 
+/** Set the crop (normalized to the post-rotate canvas; a full-canvas rect is "no crop"). Masks need nothing (MM143). */
+export const applyCrop = (doc: PhotoDoc, next: CropRect | null): PhotoDoc => patchGeometry(doc, { crop: next ? normalizeCrop(next) : null });
+
 /**
- * Change the crop and keep masks on the same picture content: parametric masks
- * are re-mapped immediately, brush PNGs are re-sampled into the new crop space
- * (async decode + encode) in the SAME document edit. The result is one
- * `PhotoDoc` ready for a single `mutate`.
+ * Version 1 → 2 (MM143, ticket decision 2): parametric masks are mapped through the inverse
+ * geometry (`masksToSourceSpace`), each brush raster is re-sampled ONCE into source space
+ * (`brushToSource`) and re-encoded. A version 2 document comes back unchanged; an identity
+ * geometry only changes the version. A brush whose PNG cannot be decoded is kept as it is (it
+ * then reads as source space; nothing better is possible without its pixels). The result is
+ * meant to replace the loaded document without a history entry; it is saved as version 2 on the
+ * next save.
  */
-export async function applyCropRemap(doc: PhotoDoc, next: CropRect | null, encode: PngEncoder = canvasPngEncoder, load: (png: string) => Promise<AlphaImage | null> = loadBrushAlpha): Promise<PhotoDoc> {
-  const from = doc.geometry.crop;
-  const to = next ? normalizeCrop(next) : null;
-  let out = patchGeometry(doc, { crop: to });
-  out = remapParametricMasks(out, from, to);
-  const same = (a: CropRect | null, b: CropRect | null) => (!a && !b) || (!!a && !!b && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height);
-  if (same(from, to)) return out;
+export async function upgradePhotoDoc(doc: PhotoDoc, encode: PngEncoder = canvasPngEncoder, load: (png: string) => Promise<AlphaImage | null> = loadBrushAlpha): Promise<PhotoDoc> {
+  if (doc.version === 2) return doc;
+  let out = masksToSourceSpace(doc);
+  const g = doc.geometry;
+  if (g.rotate === 0 && !g.flipH && !g.flipV && !g.perspective && !g.crop) return out;
+  const plan = docFrame(doc);
   for (const b of listBrushes(out)) {
     const img = getCachedAlpha(b.png) ?? (await load(b.png));
     if (!img) continue;
-    const re = remapAlpha(img, from, to, b.width, b.height);
+    const re = brushToSource(img, plan);
     const rgba = new Uint8ClampedArray(re.width * re.height * 4);
     for (let i = 0; i < re.alpha.length; i += 1) {
       rgba[i * 4] = 255;

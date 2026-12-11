@@ -15,6 +15,12 @@
  *   alpha image (see `pipeline.ts`), so the geometry pass runs twice (colour, then alpha);
  * - the feather blur is Skia's `ImageFilter.MakeBlur` on the mask surface (ticket MA51 decision 2),
  *   not the GLSL's `T_MBLUR` loop; invert and opacity are a lazy finish shader (`MASK_FINISH`).
+ *
+ * MM143 / MA82 (UI main a2576c07): with `uSpace` 1 (a version 2 document) the gradient, radial and
+ * alpha (brush, subject) components are evaluated at the pixel's SOURCE point (`geoSource`, the
+ * geometry pass's own inverse map), in source pixels normalised to `uG0.xy`; luminosity and colour
+ * range still read the geometry-corrected image. Mask space = `maskSpaceSize()` / `maskPoint()`,
+ * as the web's `maskGeoSource.ts`.
  */
 
 /** Exact texel read and the shared helpers. `uSize` = output (mask / image) size in pixels. */
@@ -23,6 +29,35 @@ float sstep(float e0, float e1, float x) {
   if (e1 == e0) return x < e0 ? 0.0 : 1.0;
   float t = clamp((x - e0) / (e1 - e0), 0.0, 1.0);
   return t * t * (3.0 - 2.0 * t);
+}
+`;
+
+/** The packed geometry plan (`webMaskPlan.packGeometry`), shared by the geometry and mask passes. */
+const GEO_UNIFORMS = `
+uniform float4 uG0;
+uniform float4 uG1;
+uniform float4 uG2;
+uniform float4 uG3;
+uniform float4 uG4;
+uniform float4 uG5;
+`;
+
+/**
+ * `colorMath.geometrySourcePoint` (the web's `geoSource()`): the source pixel (texel edges at
+ * integers) under output pixel centre `p` (crop -> perspective -> flip -> rotate).
+ */
+const GEO_SOURCE = `
+float2 geoSource(float2 p) {
+  float2 q = float2(uG1.x + p.x, uG1.y + p.y);
+  if (uG5.x > 0.5) {
+    float2 uv = q / uG0.zw;
+    float den = uG4.z * uv.x + uG4.w * uv.y + 1.0;
+    q = float2((uG3.x * uv.x + uG3.y * uv.y + uG3.z) / den, (uG3.w * uv.x + uG4.x * uv.y + uG4.y) / den) * uG0.zw;
+  }
+  if (uG2.z > 0.5) q.x = uG0.z - q.x;
+  if (uG2.w > 0.5) q.y = uG0.w - q.y;
+  float2 d = q - uG0.zw * 0.5;
+  return uG0.xy * 0.5 + float2(d.x * uG2.x + d.y * uG2.y, -d.x * uG2.y + d.y * uG2.x);
 }
 `;
 
@@ -35,12 +70,7 @@ float sstep(float e0, float e1, float x) {
 export const GEOMETRY_SKSL = `
 uniform shader uColor;
 uniform shader uAlpha;
-uniform float4 uG0;
-uniform float4 uG1;
-uniform float4 uG2;
-uniform float4 uG3;
-uniform float4 uG4;
-uniform float4 uG5;
+${GEO_UNIFORMS}
 uniform float4 uFill;
 ${HEADER}
 float4 tapC(float2 q) { return uColor.eval(q + 0.5); }
@@ -61,17 +91,9 @@ float4 sampleAt(float2 s) {
   float3 bot = mix(tapC(float2(a.x, b.y)).rgb, tapC(float2(b.x, b.y)).rgb, t.x);
   return float4(mix(top, bot, t.y), 1.0);
 }
+${GEO_SOURCE}
 float4 main(float2 p) {
-  float2 q = float2(uG1.x + p.x, uG1.y + p.y);
-  if (uG5.x > 0.5) {
-    float2 uv = q / uG0.zw;
-    float den = uG4.z * uv.x + uG4.w * uv.y + 1.0;
-    q = float2((uG3.x * uv.x + uG3.y * uv.y + uG3.z) / den, (uG3.w * uv.x + uG4.x * uv.y + uG4.y) / den) * uG0.zw;
-  }
-  if (uG2.z > 0.5) q.x = uG0.z - q.x;
-  if (uG2.w > 0.5) q.y = uG0.w - q.y;
-  float2 d = q - uG0.zw * 0.5;
-  float2 s = uG0.xy * 0.5 + float2(d.x * uG2.x + d.y * uG2.y, -d.x * uG2.y + d.y * uG2.x);
+  float2 s = geoSource(p);
   bool inside = s.x >= 0.0 && s.x <= uG0.x && s.y >= 0.0 && s.y <= uG0.y;
   if (!inside && uG5.y < 0.5) return float4(0.0, 0.0, 0.0, 1.0);
   if (!inside && uG5.y > 1.5) return uG5.z > 0.5 ? float4(1.0) : float4(float3(uFill.rgb), 1.0);
@@ -91,7 +113,14 @@ uniform float4 uM0;
 uniform float4 uM1;
 uniform float4 uLab[16];
 uniform float2 uAlphaSize;
+uniform float uSpace;
+${GEO_UNIFORMS}
 ${HEADER}
+${GEO_SOURCE}
+// Mask space (renderMaskCPU's px/py and w/h): the output frame, or (MM143, a version 2 document,
+// uSpace 1) the source, sampled at the pixel's geometry source point in source pixels.
+float2 maskSpaceSize() { return uSpace > 0.5 ? uG0.xy : uSize; }
+float2 maskPoint(float2 p) { return uSpace > 0.5 ? geoSource(p) : p; }
 float4 tapA(float2 q) { return uAlpha.eval(q + 0.5); }
 float fold(float prev, float v) {
   if (uMode < 0.5) return max(prev, v);
@@ -128,16 +157,19 @@ float alphaAt(float2 n) {
 const COMPONENT_BODY = {
   // smoothstep(-f, 1+f, t), t = projection on from->to in pixel space (0 at from, 1 at to).
   gradient: `
-  float2 f = uM0.xy * uSize;
-  float2 dd = uM0.zw * uSize - f;
+  float2 msz = maskSpaceSize();
+  float2 px = maskPoint(p);
+  float2 f = uM0.xy * msz;
+  float2 dd = uM0.zw * msz - f;
   float len2 = dot(dd, dd);
-  float v = len2 < 1e-12 ? 0.0 : sstep(-uM1.x, 1.0 + uM1.x, dot(p - f, dd) / len2);`,
+  float v = len2 < 1e-12 ? 0.0 : sstep(-uM1.x, 1.0 + uM1.x, dot(px - f, dd) / len2);`,
   // Ellipse rotated clockwise (y down): 1 inside (1-f) of the radius, 0 at the rim.
   radial: `
-  float2 dd = p - uM0.xy * uSize;
+  float2 msz = maskSpaceSize();
+  float2 dd = maskPoint(p) - uM0.xy * msz;
   float u = dd.x * uM1.x + dd.y * uM1.y;
   float w = -dd.x * uM1.y + dd.y * uM1.x;
-  float2 r = max(uM0.zw * uSize, float2(1e-6));
+  float2 r = max(uM0.zw * msz, float2(1e-6));
   float dist = sqrt((u / r.x) * (u / r.x) + (w / r.y) * (w / r.y));
   float v = 1.0 - sstep(1.0 - uM1.z, 1.0, dist);`,
   luminosity: `
@@ -154,7 +186,7 @@ const COMPONENT_BODY = {
   }`,
   // Brush and subject rasters; uM0.x = subject invert.
   alpha: `
-  float v = alphaAt(p / uSize);
+  float v = alphaAt(maskPoint(p) / maskSpaceSize());
   if (uM0.x > 0.5) v = 1.0 - v;`,
 } as const;
 
