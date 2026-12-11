@@ -45,6 +45,11 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
+      // The label is set explicitly (MA78). React Native 0.86's Android view manager writes "busy" into
+      // the view's content description and only rewrites it when the new description is non-empty;
+      // without a label it is empty once loading ends, so the stale "busy" stayed (TalkBack and
+      // uiautomator read "busy" on a finished, disabled Save). While loading it reads "<label>, busy".
+      accessibilityLabel={label}
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
       onPress={(e) => {
