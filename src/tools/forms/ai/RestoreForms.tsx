@@ -413,9 +413,12 @@ export function ImageRestoreForm({ value, onChange, ctx }: ToolFormProps<ImageRe
       {uri ? (
         <Field label={t('interface:imageRestore.selector.title')}>
           {!size ? (
+            // The probe is 1 px: without `allowDownscaling={false}` Android decodes it downsampled and
+            // `onLoad` reports that size (a 480 × 360 photo read as 4 × 3 on the S25).
             <Image
               source={{ uri }}
               style={{ width: 1, height: 1, opacity: 0 }}
+              allowDownscaling={false}
               onLoad={(e) =>
                 onChange({
                   ...value,
