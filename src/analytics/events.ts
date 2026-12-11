@@ -332,7 +332,8 @@ export interface FileSelectedProps {
   size_bytes: number;
   file_size_mb?: number;
   media_kind?: MediaKind;
-  source?: 'picker' | 'share' | 'recorder';
+  /** `camera` (MA30): pages from the document scanner (catalog description, analytics MA30). */
+  source?: 'picker' | 'share' | 'recorder' | 'camera';
 }
 
 /**

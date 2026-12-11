@@ -17,6 +17,11 @@ import { makeBeforeUpload } from '@/quota/quotaGuard';
 import { trackPhotoExportSettled } from '@/analytics/photoEvents';
 import { trackVoiceGeneratedFor } from '@/voices/jobAnalytics';
 import {
+  DOCUMENT_SCAN_STARTER,
+  makeDocumentScanStarter,
+  realDocumentScanDeps,
+} from './starters/documentScan';
+import {
   makeVoiceConvertStarter,
   makeVoiceShiftStarter,
   makeVoiceSpeakStarter,
@@ -169,6 +174,8 @@ export function getJobEngine(): JobEngine {
       },
       // MA58: Darkroom renders from History (export and export again).
       [STUDIO_EXPORT_STARTER]: makeStudioExportStarter(rtkStudioExportCall(dispatch)),
+      // MA30: AI document scan (multipart pages + options).
+      [DOCUMENT_SCAN_STARTER]: makeDocumentScanStarter(realDocumentScanDeps),
     },
   };
   engine = createJobEngine(deps);

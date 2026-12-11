@@ -72,7 +72,15 @@ export interface StartInput {
 
 /** A registered starter: sends the request that creates the server job. */
 export interface JobStarter {
-  start(record: JobRecord, signal: AbortSignal): Promise<{ ok: true; jobId: string } | Failure>;
+  /**
+   * `onProgress` (additive, MA30): a starter that uploads (document scan's multi-page body) reports the
+   * sent fraction; the engine applies it to `uploadProgress` with the same throttle as an upload.
+   */
+  start(
+    record: JobRecord,
+    signal: AbortSignal,
+    onProgress?: (fraction: number) => void,
+  ): Promise<{ ok: true; jobId: string } | Failure>;
   /**
    * Once per job, after the engine's own events, when it ends `completed` / `failed` (server) or
    * `rejected` / `upload_failed` (the start request): the starter's feature events go here.
@@ -263,7 +271,13 @@ export function createJobEngine(deps: JobEngineDeps) {
     }
     let outcome: Awaited<ReturnType<JobStarter['start']>>;
     try {
-      outcome = await starter.start(rec, abort.signal);
+      outcome = await starter.start(rec, abort.signal, (fraction) => {
+        const t = deps.now();
+        if (fraction < 1 && t - (lastProgressAt.get(localId) ?? 0) < PROGRESS_THROTTLE_MS) return;
+        lastProgressAt.set(localId, t);
+        if (store.get(localId)?.state === 'uploading')
+          apply(localId, { type: 'progress', fraction });
+      });
     } catch (e) {
       outcome = {
         ok: false,
