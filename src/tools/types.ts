@@ -1,3 +1,4 @@
+import type { ImageRestoreCapabilities, VideoRestoreCapabilities } from '@/api/schemas/restore';
 import type { IntakeFile } from '@/files/types';
 import type { ComponentType } from 'react';
 
@@ -55,6 +56,15 @@ export interface ToolContext {
    * which only share/intake fill. A photo picked on the tool screen is never in that session.
    */
   files?: readonly IntakeFile[];
+  /**
+   * Additive (MA29): the restoration capabilities for a `videoRestore` / `imageRestore` row (the tool
+   * screen reads them; `undefined` while loading or after an error). Limits, models and estimates come
+   * from here; the run gate stays shut until they answer.
+   */
+  caps?: {
+    videoRestore?: VideoRestoreCapabilities;
+    imageRestore?: ImageRestoreCapabilities;
+  };
 }
 
 export interface ToolFormProps<F = ToolOptions> {
@@ -128,9 +138,10 @@ export interface ToolDefinition<F = ToolOptions> {
   /**
    * Additive (MA50): a server capability the row needs; the Tools tab hides the row when the
    * capability is off (`useToolAvailability`). `photo` = `GET /photo/capabilities` enabled + render;
-   * `photoHeal` (MA52, the Remove blemishes row) = `photo` and `heal`.
+   * `photoHeal` (MA52, the Remove blemishes row) = `photo` and `heal`. `videoRestore` / `imageRestore`
+   * (MA29) = the restoration capabilities answered, `enabled`, and at least one model available.
    */
-  capability?: 'photo' | 'photoHeal' | VoiceCapability;
+  capability?: 'photo' | 'photoHeal' | VoiceCapability | RestoreCapability;
   /**
    * Additive (MA34): the Form owns its input (the Voices tools record or pick a sample themselves), so the
    * tool screen shows no file area and no "Accepts" line.
@@ -138,6 +149,14 @@ export interface ToolDefinition<F = ToolOptions> {
   noFileArea?: boolean;
   /** Additive (MA34): never offered for shared/picked files (voice-design takes no file). */
   noIntake?: boolean;
+  /**
+   * Additive (MA29): per-job analytics overrides the engine records (`StartInput.optionsHash` /
+   * `sourceFormat`): the restoration rows send the web's `options_hash` recipe and clip length.
+   */
+  jobExtras?: (
+    options: ToolOptions,
+    file: Pick<IntakeFile, 'sizeBytes' | 'extension'>,
+  ) => { optionsHash?: string; sourceFormat?: string };
 }
 
 /**
@@ -145,6 +164,9 @@ export interface ToolDefinition<F = ToolOptions> {
  * (`src/voices/gating.ts`). Hidden until the call has succeeded.
  */
 export type VoiceCapability = 'voiceClone' | 'voiceDesign' | 'voiceChange' | 'voiceShift';
+
+/** Additive (MA29): the restoration rows' server gates (`GET /video-restore|image-restore/capabilities`). */
+export type RestoreCapability = 'videoRestore' | 'imageRestore';
 
 /** Erased form type for heterogeneous registries. */
 export type AnyToolDefinition = ToolDefinition<any>;
