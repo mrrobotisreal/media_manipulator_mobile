@@ -1366,7 +1366,7 @@
       "projects": "你的方案最多可保留 {{limit}} 個 Aperture 專案。請在網頁端刪除一個後再新增。",
       "pixels": "這張相片超過 {{mp}} 百萬畫素，這是 Aperture 可開啟的上限。",
       "unsupported": "Aperture 無法開啟這種類型的檔案。",
-      "contentLayers": "此專案包含文字圖層。請在網頁端開啟以進行編輯。"
+      "contentLayers": "此專案包含文字或形狀圖層。請在網頁端開啟以進行編輯。"
     },
     "tools": {
       "none": "未選取工具",

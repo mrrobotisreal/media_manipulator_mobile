@@ -99,7 +99,7 @@ export const {
 } = photoApi;
 
 /**
- * MM221: a project whose doc has content layers (text, made in the web editor's Compose mode).
+ * MM221: a project whose doc has content layers (text, and MM222 shapes, made in the web editor's Compose mode).
  * Layers with `kind` are the web's content layers; adjustment layers have `type`. This build
  * cannot draw or keep them, so it refuses the project instead of dropping them on save.
  */

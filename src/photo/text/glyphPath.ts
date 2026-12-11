@@ -91,15 +91,17 @@ function steps(dev: number, tol: number): number {
  * Map a path through `m` and flatten it into closed polylines (x0,y0,x1,y1,…),
  * one per contour. Curves are evaluated after mapping (affine maps keep
  * Béziers), so the tolerance is in output pixels. A contour is closed by an
- * implicit segment back to its first point.
+ * implicit segment back to its first point. With `open` (MM222: stroke
+ * centrelines of lines and dashes) contours stay open and a single point is
+ * kept (a round-capped dot).
  */
-export function flattenPath(cmds: readonly PathCmd[], m: Affine, tol = FLATTEN_TOLERANCE): number[][] {
+export function flattenPath(cmds: readonly PathCmd[], m: Affine, tol = FLATTEN_TOLERANCE, open = false): number[][] {
   const contours: number[][] = [];
   let cur: number[] | null = null;
   let px = 0;
   let py = 0;
   const close = () => {
-    if (cur && cur.length >= 6) contours.push(cur);
+    if (cur && cur.length >= (open ? 2 : 6)) contours.push(cur);
     cur = null;
   };
   for (const c of cmds) {
@@ -145,6 +147,8 @@ export function flattenPath(cmds: readonly PathCmd[], m: Affine, tol = FLATTEN_T
       if (cur) {
         px = cur[0];
         py = cur[1];
+        // An open centreline walks back to its start (round caps meeting = a round join).
+        if (open && cur.length >= 4) (cur as number[]).push(px, py);
       }
       close();
     }
@@ -169,34 +173,4 @@ export function pathBounds(cmds: readonly PathCmd[], m: Affine): [number, number
     }
   }
   return x0 === Infinity ? null : [x0, y0, x1, y1];
-}
-
-/** Cubic constant for a quarter circle (design §7.2): one implementation everywhere. */
-export const KAPPA = 0.5523;
-
-/** A rounded rectangle as path commands (x, y top-left, y down), corners as cubics. */
-export function roundRectPath(x: number, y: number, w: number, h: number, r: number): PathCmd[] {
-  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
-  if (rr <= 0) {
-    return [
-      { op: 'M', v: [x, y] },
-      { op: 'L', v: [x + w, y] },
-      { op: 'L', v: [x + w, y + h] },
-      { op: 'L', v: [x, y + h] },
-      { op: 'Z', v: [] },
-    ];
-  }
-  const k = rr * KAPPA;
-  return [
-    { op: 'M', v: [x + rr, y] },
-    { op: 'L', v: [x + w - rr, y] },
-    { op: 'C', v: [x + w - rr + k, y, x + w, y + rr - k, x + w, y + rr] },
-    { op: 'L', v: [x + w, y + h - rr] },
-    { op: 'C', v: [x + w, y + h - rr + k, x + w - rr + k, y + h, x + w - rr, y + h] },
-    { op: 'L', v: [x + rr, y + h] },
-    { op: 'C', v: [x + rr - k, y + h, x, y + h - rr + k, x, y + h - rr] },
-    { op: 'L', v: [x, y + rr] },
-    { op: 'C', v: [x, y + rr - k, x + rr - k, y, x + rr, y] },
-    { op: 'Z', v: [] },
-  ];
 }

@@ -1373,7 +1373,7 @@
       "projects": "Dein Tarif umfasst bis zu {{limit}} Aperture-Projekte. Lösche eines im Web, um ein neues zu beginnen.",
       "pixels": "Dieses Foto ist größer als {{mp}} MP, das Maximum, das Aperture öffnet.",
       "unsupported": "Aperture kann diesen Dateityp nicht öffnen.",
-      "contentLayers": "Dieses Projekt enthält Textebenen. Öffne es im Web, um es zu bearbeiten."
+      "contentLayers": "Dieses Projekt enthält Text- oder Formebenen. Öffne es im Web, um es zu bearbeiten."
     },
     "tools": {
       "none": "Kein Werkzeug",

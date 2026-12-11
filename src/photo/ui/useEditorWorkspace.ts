@@ -55,7 +55,8 @@ import { maskComponentSchema, type AdjustmentLayer, type PhotoDoc } from '../pho
 import { histogram256, type Histogram256 } from '../presets/presetStore';
 import { MaskAssetStore } from '../skia/maskAssets';
 import { PhotoPipeline } from '../skia/pipeline';
-import { disposeLater, disposeNow } from '../skia/lifetime';
+import { scheduleGpuTrim, trimJsRecorder } from '../skia/gpuTrim';
+import { disposeLater, disposeNow, RETIRE_MS } from '../skia/lifetime';
 import { pixelBytes } from '../skia/readback';
 import type { SkiaApi } from '../skia/shaderChain';
 import { skiaPngEncoder } from '../tools/brush';
@@ -155,6 +156,28 @@ export function useEditorWorkspace(p: WorkspaceProps) {
     },
     [assets],
   );
+  // MA80: textures the editor disposed are not freed by Skia until the JS thread's GPU recorder
+  // works again (see `gpuTrim.ts`): after the editor unmounts, nudge it once its objects are gone
+  // and again after RN Skia's image cache let go of the editor's uploads.
+  useEffect(() => {
+    if (!p.gpu) return;
+    return () => {
+      scheduleGpuTrim(api);
+    };
+  }, [api, p.gpu]);
+  const thumbPipelineRef = useRef<PhotoPipeline | null>(null);
+  // MA80: in the background, release the caches the picture on screen does not need (masks of
+  // other geometries, spare detail inputs) and give the textures back; the next edit rebuilds them.
+  useEffect(() => {
+    if (!p.gpu) return;
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st !== 'background') return;
+      pipeline.trimCaches();
+      thumbPipelineRef.current?.trimCaches();
+      setTimeout(() => trimJsRecorder(api), RETIRE_MS);
+    });
+    return () => sub.remove();
+  }, [api, p.gpu, pipeline]);
   const encodePng = useMemo(() => skiaPngEncoder(api as never), [api]);
   const [assetsRevision, setAssetsRevision] = useState(0);
   // Bumped when an async readback (Auto's histogram, a preset thumbnail) lands: the sheet re-reads.
@@ -169,6 +192,14 @@ export function useEditorWorkspace(p: WorkspaceProps) {
   const baseSizes = useRef<Record<string, MaskSize>>({});
   const bases = useRef(new Map<string, SkImage>());
   const [source, setSource] = useState<{ image: SkImage; id: string } | null>(null);
+  // MA80: the decoded heal bases are this hook's; they go with the editor.
+  useEffect(() => {
+    const map = bases.current;
+    return () => {
+      disposeLater([...map.values()]);
+      map.clear();
+    };
+  }, []);
 
   // Mask rasters: decode what the doc needs; redraw when they land.
   useEffect(() => {
@@ -526,6 +557,7 @@ export function useEditorWorkspace(p: WorkspaceProps) {
     () => new PhotoPipeline(api, undefined, { gpu: p.gpu }),
     [api, p.gpu],
   );
+  thumbPipelineRef.current = thumbPipeline;
   useEffect(
     () => () => {
       setTimeout(() => thumbPipeline.dispose(), 1000);

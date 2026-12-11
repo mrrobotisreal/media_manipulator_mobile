@@ -1209,6 +1209,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
         className="flex-row flex-wrap gap-2"
       >
         <View
+          accessibilityLabel="الاقتصاص على اللوحة"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -1254,6 +1255,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
           </Text>
         </View>
         <View
+          accessibilityLabel="إعادة ضبط الاقتصاص"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -1399,6 +1401,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
         </View>
       </View>
       <View
+        accessibilityLabel="رسم خط"
         accessibilityRole="button"
         accessibilityState={
           {
@@ -1456,6 +1459,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
         className="flex-row flex-wrap gap-2"
       >
         <View
+          accessibilityLabel="تدوير 90 درجة لليسار"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -1501,6 +1505,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
           </Text>
         </View>
         <View
+          accessibilityLabel="تدوير 90 درجة لليمين"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -1546,6 +1551,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
           </Text>
         </View>
         <View
+          accessibilityLabel="تدوير 180 درجة"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -1672,6 +1678,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
         className="flex-row flex-wrap gap-2"
       >
         <View
+          accessibilityLabel="اسحب الزوايا"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -1717,6 +1724,7 @@ exports[`RTL (Arabic) Masks and Geometry sheets render the Arabic copy (snapshot
           </Text>
         </View>
         <View
+          accessibilityLabel="إعادة ضبط المنظور"
           accessibilityRole="button"
           accessibilityState={
             {

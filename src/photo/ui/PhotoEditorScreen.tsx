@@ -56,11 +56,16 @@ import {
   type SavedProjectSource,
 } from '../openRequest';
 import { createPhotoProject, realCreateDeps } from '../projectCreate';
-import { PHOTO_DOC_HAS_CONTENT_LAYERS, photoApi, useGetPhotoCapabilitiesQuery } from '../projectsApi';
+import {
+  PHOTO_DOC_HAS_CONTENT_LAYERS,
+  photoApi,
+  useGetPhotoCapabilitiesQuery,
+} from '../projectsApi';
 import { refusalCopy } from '../refusals';
 import { makePhotoStore } from '../photoStore';
 import { PhotoCanvas, type DocFeed } from '../skia/PhotoCanvas';
 import { renderHealMaskPng } from '../skia/healMask';
+import { disposeLater } from '../skia/lifetime';
 import { decodeBaseProxy, skiaSourceDeps, subjectMaskBytes } from '../skia/sourceDeps';
 import { realAiDeps } from '../aiApi';
 import { useToolOverlay } from '../tools/ToolOverlay';
@@ -188,6 +193,13 @@ export function PhotoEditorScreen({
   );
 
   const [preview, setPreview] = useState<PreviewSource<SkImage> | null>(null);
+  // MA80: the decoded preview (a full-preview GPU texture, about 32 MB at 8 MP) is this screen's:
+  // released when replaced (the proxy after a local decode) and when the editor unmounts, after the
+  // delay the canvas may still draw it in.
+  useEffect(() => {
+    const image = preview?.image;
+    return () => disposeLater([image]);
+  }, [preview?.image]);
   const [failed, setFailed] = useState(false);
   // MM221: the project has text layers from the web's Compose mode (this build cannot keep them).
   const [webOnly, setWebOnly] = useState(false);
@@ -596,7 +608,9 @@ export function PhotoEditorScreen({
       </View>
 
       <Sheet visible={sheet !== null && !sheetHidden} onClose={() => setSheet(null)}>
-        <View style={{ maxHeight: 460 }}>
+        {/* flexShrink: the keyboard can squeeze the sheet (MA93); the ScrollView then shrinks and
+            scrolls the focused field (a preset or snapshot name) into view. */}
+        <View style={{ maxHeight: 460, flexShrink: 1 }}>
           {sheet === 'basic' || sheet === 'curves' ? (
             <HistogramView histogram={histogram} height={48} />
           ) : null}
