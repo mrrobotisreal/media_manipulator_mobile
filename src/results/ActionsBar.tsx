@@ -18,6 +18,11 @@ export interface ActionsBarProps {
   canRunAnother: boolean;
   /** Haptics preference. */
   haptics?: boolean;
+  /**
+   * Additive (MA30): the result screen saves its files itself (document scan's per-output cards), so the
+   * bar is only "More" (Run another, Delete).
+   */
+  moreOnly?: boolean;
 }
 
 function MoreSheet({ actions, canShareLink, canMp3, canRunAnother }: ActionsBarProps) {
@@ -83,36 +88,45 @@ export function ActionsBar(props: ActionsBarProps) {
           </Num>
         </View>
       ) : null}
-      <View className="flex-row gap-3">
-        <View className="flex-1">
-          <Button
-            label={t('actions.save')}
-            haptics={haptics}
-            loading={actions.working}
-            onPress={() => void actions.save()}
-            testID="action-save"
-          />
+      {props.moreOnly ? (
+        <Button
+          variant="secondary"
+          label={t('actions.more')}
+          onPress={() => actions.setSheet('more')}
+          testID="action-more"
+        />
+      ) : (
+        <View className="flex-row gap-3">
+          <View className="flex-1">
+            <Button
+              label={t('actions.save')}
+              haptics={haptics}
+              loading={actions.working}
+              onPress={() => void actions.save()}
+              testID="action-save"
+            />
+          </View>
+          <View className="flex-1">
+            <Button
+              variant="secondary"
+              label={t('actions.share')}
+              haptics={haptics}
+              disabled={actions.working}
+              onPress={() => void actions.share()}
+              testID="action-share"
+            />
+          </View>
+          <View className="flex-1">
+            <Button
+              variant="secondary"
+              label={t('actions.more')}
+              disabled={actions.working}
+              onPress={() => actions.setSheet('more')}
+              testID="action-more"
+            />
+          </View>
         </View>
-        <View className="flex-1">
-          <Button
-            variant="secondary"
-            label={t('actions.share')}
-            haptics={haptics}
-            disabled={actions.working}
-            onPress={() => void actions.share()}
-            testID="action-share"
-          />
-        </View>
-        <View className="flex-1">
-          <Button
-            variant="secondary"
-            label={t('actions.more')}
-            disabled={actions.working}
-            onPress={() => actions.setSheet('more')}
-            testID="action-more"
-          />
-        </View>
-      </View>
+      )}
 
       <Sheet visible={actions.sheet === 'more'} onClose={() => actions.setSheet(null)}>
         <MoreSheet {...props} />
