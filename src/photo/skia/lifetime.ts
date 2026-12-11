@@ -50,6 +50,15 @@ export class Scope {
 /** How long a replaced picture / thumbnail stays alive: the UI thread may still draw it this frame. */
 export const RETIRE_MS = 1000;
 
+/**
+ * MA80: how long the canvas keeps a replaced render (its two pictures and its GPU intermediates).
+ * The UI thread applies the new picture within a frame or two of the shared-value write; 250 ms is
+ * about 15 frames at 60 Hz. With `RETIRE_MS` a slider burst kept every render of the last second
+ * alive (renders take 100–250 ms on the S25, each holding up to ~7 full-preview textures with
+ * detail layers): measured 2.04 GB Graphics on a 12 MP photo with three detail layers.
+ */
+export const PICTURE_RETIRE_MS = 250;
+
 /** Dispose after `ms`: for objects a canvas may still be drawing (a replaced picture, a thumbnail). */
 export function disposeLater(
   objs: readonly (Disposable | null | undefined)[],

@@ -18,7 +18,10 @@ jest.mock('react-native-reanimated', () => ({
   useAnimatedReaction: () => undefined,
   withTiming: (v: unknown) => v,
 }));
-jest.mock('react-native-worklets', () => ({ scheduleOnRN: (fn: (...a: unknown[]) => void) => fn }));
+jest.mock('react-native-worklets', () => ({
+  scheduleOnRN: (fn: (...a: unknown[]) => void, ...a: unknown[]) => fn(...a),
+  scheduleOnUI: (fn: () => void) => fn(),
+}));
 jest.mock('react-native-gesture-handler', () => {
   const chain = (): Record<string, unknown> =>
     new Proxy({}, { get: (_t, _k) => () => chain() }) as Record<string, unknown>;
