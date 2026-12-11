@@ -1,0 +1,57 @@
+diff --git a/node_modules/expo-share-intent/android/src/main/java/expo/modules/shareintent/ExpoShareIntentModule.kt b/node_modules/expo-share-intent/android/src/main/java/expo/modules/shareintent/ExpoShareIntentModule.kt
+index ff5b100..3094823 100644
+--- a/node_modules/expo-share-intent/android/src/main/java/expo/modules/shareintent/ExpoShareIntentModule.kt
++++ b/node_modules/expo-share-intent/android/src/main/java/expo/modules/shareintent/ExpoShareIntentModule.kt
+@@ -66,13 +66,30 @@ class ExpoShareIntentModule : Module() {
+                     "filePath" to instance?.getAbsolutePath(uri),
+                 )
+             }
+-            val queryResult: Cursor = resolver.query(uri, null, null, null, null)!!
+-            queryResult.moveToFirst()
+-            val fileName = queryResult.getString(queryResult.getColumnIndex(OpenableColumns.DISPLAY_NAME))
+-            val fileSize = queryResult.getString(queryResult.getColumnIndex(OpenableColumns.SIZE))
+-            queryResult.close()
+-
+-            val mimeType = resolver.getType(uri)!!
++            // The query returns null or no row when the app cannot read the URI (e.g. the sender did
++            // not grant read access). Throwing here, while the activity handles the intent, takes the
++            // React instance down: report it and return the URI only.
++            var hasInfo = false
++            var fileName: String? = null
++            var fileSize: String? = null
++            try {
++                resolver.query(uri, null, null, null, null)?.use { cursor ->
++                    val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
++                    val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
++                    if (cursor.moveToFirst() && nameIndex >= 0 && sizeIndex >= 0) {
++                        fileName = cursor.getString(nameIndex)
++                        fileSize = cursor.getString(sizeIndex)
++                        hasInfo = true
++                    }
++                }
++            } catch (e: Exception) {
++                Log.w("ExpoShareIntent", "getFileInfo: query failed for $uri", e)
++            }
++            val mimeType = resolver.getType(uri)
++            if (!hasInfo || mimeType == null) {
++                notifyError("Cannot read file info (getFileInfo): $uri")
++                return mapOf("contentUri" to uri.toString())
++            }
+ 
+             var mediaWidth: String? = null;
+             var mediaHeight: String? = null;
+diff --git a/node_modules/expo-share-intent/build/utils.js b/node_modules/expo-share-intent/build/utils.js
+index 3d343c6..327dcba 100644
+--- a/node_modules/expo-share-intent/build/utils.js
++++ b/node_modules/expo-share-intent/build/utils.js
+@@ -86,8 +86,8 @@ export const parseShareIntent = (value, options) => {
+         // Ensure we got a valid file. some array value are emply
+         const files = shareIntent?.files?.filter((file) => file.path || file.contentUri) ||
+             [];
+-        const isMedia = files.every((file) => file.mimeType.startsWith("image/") ||
+-            file.mimeType.startsWith("video/"));
++        const isMedia = files.every((file) => file.mimeType?.startsWith("image/") ||
++            file.mimeType?.startsWith("video/"));
+         result = {
+             ...SHAREINTENT_DEFAULTVALUE,
+             files: shareIntent?.files
