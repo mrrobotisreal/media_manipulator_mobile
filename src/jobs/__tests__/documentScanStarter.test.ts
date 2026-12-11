@@ -5,7 +5,7 @@
  * job id to the engine, which tracks it like any other job (job_started with the web options_hash).
  */
 import { track } from '@/analytics/track';
-import { documentScanDefaults } from '@/tools/options/documentScan';
+import { documentScanDefaults, documentScanOptionsHash } from '@/tools/options/documentScan';
 import { createJobEngine, type JobEngineDeps, type JobStore } from '../jobEngine';
 import {
   DOCUMENT_SCAN_STARTER,
@@ -19,7 +19,6 @@ import type { EventHandlers, JobTransport } from '../transport';
 import type { JobRecord } from '../types';
 import { snapshot } from '../testFixtures';
 import { documentScanJobOptions, pageSetFile } from '@/documentScan/startScan';
-import { documentScanOptionsHash } from '@/tools/options/documentScan';
 import type { ScanPage } from '@/documentScan/pages';
 
 jest.mock('@/analytics/track', () => ({ track: jest.fn() }));
