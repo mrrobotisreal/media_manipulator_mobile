@@ -207,6 +207,14 @@
       "voice-shift": {
         "title": "变声",
         "description": "升高或降低录音的音高，或选择一个预设。"
+      },
+      "video-restore": {
+        "title": "修复视频",
+        "description": "用 AI 模型让一段短片更清晰并放大，再比较各个结果。"
+      },
+      "image-restore": {
+        "title": "修复照片",
+        "description": "用 AI 模型清理、放大老旧或模糊的照片，并修复人脸。"
       }
     },
     "metadata": {
@@ -640,6 +648,25 @@
         "loadFailed": "无法加载你的声音。",
         "openClone": "创建声音"
       }
+    },
+    "unavailable": "此工具暂时不可用。",
+    "restore": {
+      "gpuNote": "修复在我们的 GPU 上运行，可能需要几分钟。完成后我们会通知你。",
+      "clipLabel": "选择最多 {{seconds}} 秒进行修复",
+      "clipReadout": "已选 {{seconds}} 秒 · 约 {{frames}} 帧",
+      "pickVideo": "选择一个视频，再挑选要修复的片段。",
+      "tooWide": "此视频大于 {{width}} × {{height}}。请选择更小的视频。",
+      "videoScaleHint": "自动模式对 540p 及以下的视频选择 4×，其他选择 2×。超过 1080p 的视频不提供 4×。",
+      "includeFramesHint": "在下载中添加包含每一帧增强画面的 ZIP。文件较大。",
+      "estSeconds": "≈ {{value}} 秒",
+      "estMinutes": "≈ {{value}} 分钟",
+      "estHours": "≈ {{value}} 小时",
+      "cropToggle": "只修复照片的一部分",
+      "maxOutputs": "每次运行最多 {{max}} 个结果"
+    },
+    "multiOutput": {
+      "downloadAll": "全部下载",
+      "loadFailed": "无法加载结果。请重试。"
     }
   },
   "tool": {

@@ -12,11 +12,14 @@ import {
   VoiceForm,
 } from '../forms/ai/MediaAiForms';
 import { ensureFreshDetection } from '../forms/ai/faceSession';
+import { ImageRestoreForm, VideoRestoreForm } from '../forms/ai/RestoreForms';
+import { IMAGE_RESTORE_STARTER, VIDEO_RESTORE_STARTER } from '@/jobs/starters/restore';
+import * as r from '../options/restore';
 import { detectFaces, realDetectDeps } from '@/api/endpoints/ai';
 import { EVENTS } from '@/analytics/events';
 import { track } from '@/analytics/track';
 import * as o from '../options/ai';
-import type { AnyToolDefinition } from '../types';
+import type { AnyToolDefinition, ToolAccepts } from '../types';
 import {
   AUDIO_ACCEPTS,
   IMAGE_ACCEPTS,
@@ -219,8 +222,106 @@ const transcribePreset = (
   defaults: { format, slugHint: id } as Partial<o.TranscribeForm>,
 });
 
+/** MA29 decision 1: video in the formats the ticket lists (all presign-able). */
+const RESTORE_VIDEO_ACCEPTS: ToolAccepts = {
+  kinds: ['video'],
+  mime: [
+    'video/mp4',
+    'video/quicktime',
+    'video/x-m4v',
+    'video/webm',
+    'video/x-matroska',
+    'video/x-msvideo',
+  ],
+  extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv', 'avi'],
+};
+/** MA29 decision 1: jpg png webp heic bmp tiff (the server sniffs the bytes and auto-orients). */
+const RESTORE_IMAGE_ACCEPTS: ToolAccepts = {
+  kinds: ['image'],
+  mime: [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/heic',
+    'image/heif',
+    'image/bmp',
+    'image/tiff',
+  ],
+  extensions: ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'bmp', 'tif', 'tiff'],
+};
+
 /**
- * The eleven AI tools (MA20). All run on the GPU server; metric per `quota_metric.go`
+ * AI video + image restoration (MA29). Their own start routes (`starter`), hidden until the server's
+ * restoration capabilities allow them (`capability`), several results per job (the multi-output result).
+ */
+function restoreRows(): AnyToolDefinition[] {
+  const video = row({
+    id: 'video-restore',
+    family: 'ai',
+    icon: 'MonitorPlay',
+    accepts: RESTORE_VIDEO_ACCEPTS,
+    endpoint: 'upload',
+    defaults: r.videoRestoreDefaults as never,
+    metric: 'ai_ops',
+    analyticsSlug: 'ai-video-restoration',
+    webTask: 'ai_video_restoration',
+    resultHint: 'archive',
+    keywords: ['ai-video-restoration', 'restore', 'enhance', 'upscale', 'old', 'vhs', 'sharpen'],
+  });
+  const image = row({
+    id: 'image-restore',
+    family: 'ai',
+    icon: 'WandSparkles',
+    accepts: RESTORE_IMAGE_ACCEPTS,
+    endpoint: 'upload',
+    defaults: r.imageRestoreDefaults as never,
+    metric: 'ai_ops',
+    analyticsSlug: 'ai-image-restoration',
+    // The web page's `embed.defaultTask` (content/toolPages.ts); the multi-output screen keys on the job mode.
+    webTask: 'image_converter',
+    resultHint: 'archive',
+    keywords: [
+      'ai-image-restoration',
+      'restore',
+      'photo',
+      'old',
+      'face',
+      'enhance',
+      'denoise',
+      'deblur',
+    ],
+  });
+  return [
+    withForm(video, {
+      Form: VideoRestoreForm,
+      defaults: r.videoRestoreDefaults,
+      optionsBuilder: r.buildVideoRestoreOptions,
+      blockReason: (f: r.VideoRestoreFormState, ctx) =>
+        r.videoRestoreBlockReason(f, ctx, ctx?.caps?.videoRestore),
+      capability: 'videoRestore',
+      starter: VIDEO_RESTORE_STARTER,
+      jobExtras: (options, file) => ({
+        optionsHash: r.videoRestoreOptionsHash(options, file.sizeBytes),
+        sourceFormat: r.videoRestoreSourceFormat(options),
+      }),
+    }),
+    withForm(image, {
+      Form: ImageRestoreForm,
+      defaults: r.imageRestoreDefaults,
+      optionsBuilder: r.buildImageRestoreOptions,
+      blockReason: (f: r.ImageRestoreFormState, ctx) =>
+        r.imageRestoreBlockReason(f, ctx, ctx?.caps?.imageRestore),
+      capability: 'imageRestore',
+      starter: IMAGE_RESTORE_STARTER,
+      jobExtras: (options, file) => ({
+        optionsHash: r.imageRestoreOptionsHash(options, file.sizeBytes),
+      }),
+    }),
+  ];
+}
+
+/**
+ * The eleven AI tools (MA20) + the two restoration rows (MA29). All run on the GPU server; metric per `quota_metric.go`
  * (remove-background, clean-voice, remove-noise spend `ops`; the rest `ai_ops`).
  */
 export const aiTools: AnyToolDefinition[] = [
@@ -304,4 +405,5 @@ export const aiTools: AnyToolDefinition[] = [
       transcribePreset('generate-vtt-captions', 'vtt'),
     ],
   }),
+  ...restoreRows(),
 ];

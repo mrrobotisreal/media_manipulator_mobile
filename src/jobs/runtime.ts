@@ -31,6 +31,13 @@ import {
   rtkExportCall,
 } from './starters/photoExport';
 import {
+  IMAGE_RESTORE_STARTER,
+  makeImageRestoreStarter,
+  makeVideoRestoreStarter,
+  rtkVideoStartCall,
+  VIDEO_RESTORE_STARTER,
+} from './starters/restore';
+import {
   makeStudioExportStarter,
   rtkStudioExportCall,
   STUDIO_EXPORT_STARTER,
@@ -169,6 +176,12 @@ export function getJobEngine(): JobEngine {
       },
       // MA58: Darkroom renders from History (export and export again).
       [STUDIO_EXPORT_STARTER]: makeStudioExportStarter(rtkStudioExportCall(dispatch)),
+      // MA29: restoration. The starters upload the picked file themselves (presigned PUT / multipart).
+      [VIDEO_RESTORE_STARTER]: makeVideoRestoreStarter(
+        () => transport,
+        rtkVideoStartCall(dispatch),
+      ),
+      [IMAGE_RESTORE_STARTER]: makeImageRestoreStarter(),
     },
   };
   engine = createJobEngine(deps);

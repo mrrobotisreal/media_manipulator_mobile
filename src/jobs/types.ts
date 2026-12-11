@@ -63,6 +63,8 @@ export interface JobRecord {
   /** The built API options (`tool.optionsBuilder(form)`), kept so a retry re-sends the same job. */
   options: ToolOptions;
   optionsHash: string;
+  /** Additive (MA29): `job_started.source_format` when it is not the extension (the restoration clip length). */
+  sourceFormat?: string;
   state: JobState;
   /** 0..1 */
   uploadProgress: number;

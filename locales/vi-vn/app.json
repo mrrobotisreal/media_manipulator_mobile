@@ -207,6 +207,14 @@
       "voice-shift": {
         "title": "Đổi giọng",
         "description": "Nâng hoặc hạ cao độ của bản ghi âm, hoặc chọn một mẫu có sẵn."
+      },
+      "video-restore": {
+        "title": "Phục hồi video",
+        "description": "Làm nét và phóng to một đoạn clip ngắn bằng các mô hình AI, rồi so sánh kết quả."
+      },
+      "image-restore": {
+        "title": "Phục hồi ảnh",
+        "description": "Làm sạch, phóng to và chỉnh khuôn mặt trong ảnh cũ hoặc bị mờ bằng các mô hình AI."
       }
     },
     "metadata": {
@@ -640,6 +648,25 @@
         "loadFailed": "Không thể tải giọng nói của bạn.",
         "openClone": "Tạo giọng nói"
       }
+    },
+    "unavailable": "Công cụ này hiện không khả dụng.",
+    "restore": {
+      "gpuNote": "Quá trình phục hồi chạy trên GPU của chúng tôi và có thể mất vài phút. Chúng tôi sẽ thông báo khi xong.",
+      "clipLabel": "Chọn tối đa {{seconds}} giây để phục hồi",
+      "clipReadout": "Đã chọn {{seconds}} giây · khoảng {{frames}} khung hình",
+      "pickVideo": "Hãy chọn một video để chọn đoạn cần phục hồi.",
+      "tooWide": "Video này lớn hơn {{width}} × {{height}}. Hãy chọn video nhỏ hơn.",
+      "videoScaleHint": "Tự động chọn 4× cho video đến 540p và 2× cho các video khác. Không có 4× cho video trên 1080p.",
+      "includeFramesHint": "Thêm vào bản tải xuống một tệp ZIP chứa mọi khung hình đã được cải thiện. Dung lượng lớn.",
+      "estSeconds": "≈ {{value}} giây",
+      "estMinutes": "≈ {{value}} phút",
+      "estHours": "≈ {{value}} giờ",
+      "cropToggle": "Chỉ phục hồi một phần của ảnh",
+      "maxOutputs": "Tối đa {{max}} kết quả mỗi lần chạy"
+    },
+    "multiOutput": {
+      "downloadAll": "Tải xuống tất cả",
+      "loadFailed": "Không thể tải kết quả. Hãy thử lại."
     }
   },
   "tool": {
