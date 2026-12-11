@@ -253,6 +253,11 @@ describe('describe: summary (MM75)', () => {
 function plausibleOutput(row: (typeof TOOLS)[number]): { fileName?: string; mode: ResultMode } {
   const d = row.optionsBuilder(row.defaults) as Record<string, unknown>;
   if (row.webTask === 'extract_frames') return { fileName: 'frames.zip', mode: 'convert' };
+  // MA29: a restoration job's `resultFileName` is its results tarball (the outputs open in the multi-output view).
+  if (row.capability === 'videoRestore')
+    return { fileName: 'restoration_results.tar.gz', mode: 'restore' };
+  if (row.capability === 'imageRestore')
+    return { fileName: 'image_restoration_results.tar.gz', mode: 'image_restore' };
   if (row.webTask === 'transcribe_video')
     return { fileName: `out.${d.format ?? 'srt'}`, mode: 'transcribe' };
   if (row.webTask === 'audio_waveform') {
@@ -289,8 +294,8 @@ const EXCEPTIONS: Record<string, ResultKind> = {
 };
 
 describe('describe() over the app registry', () => {
-  it('covers all 59 rows (38 v1 + aperture, MA50, + 16 Aperture entry rows, MA52, + 4 Voices rows, MA34)', () => {
-    expect(TOOLS).toHaveLength(59);
+  it('covers all 61 rows (38 v1 + aperture, MA50, + 16 Aperture entry rows, MA52, + 4 Voices rows, MA34, + 2 restoration rows, MA29)', () => {
+    expect(TOOLS).toHaveLength(61);
   });
 
   it.each(TOOLS.map((r) => [r.id, r] as const))('%s resolves to its resultHint', (_id, row) => {

@@ -433,7 +433,7 @@ export interface ResultPreviewedProps {
 export interface ResultCompareUsedProps {
   job_id: string;
   kind: string;
-  mode: 'wipe' | 'toggle';
+  mode: 'wipe' | 'toggle' | 'ab';
 }
 
 export interface ResultArchiveEntryOpenedProps {

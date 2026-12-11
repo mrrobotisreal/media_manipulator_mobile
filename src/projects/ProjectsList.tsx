@@ -11,6 +11,9 @@
  *  - Motion rows: the Motion icon (the API serves no thumbnail URL yet), tap or "…": Open on the web.
  *  - Errors are per source: a failing source shows an inline line with Retry, the others still list.
  *  - Pull to refresh refetches every source.
+ *  - MA77: a confirmed Aperture delete also removes the project's draft and pending heal from the
+ *    phone; once per app version, after the Aperture list loads, drafts of projects no longer on
+ *    the account are swept (`src/photo/localCleanup.ts`, which re-lists every page itself).
  */
 import { Image } from 'expo-image';
 import type { Href } from 'expo-router';
@@ -30,7 +33,15 @@ import type { StudioProjectSummary } from '@/api/schemas/studio';
 import { useActiveLocale } from '@/i18n/useActiveLocale';
 import { formatBytes, formatDateTime, formatDuration } from '@/lib/format';
 import { editorHref } from '@/photo/openRequest';
-import { useDeletePhotoProjectMutation, useListPhotoProjectsQuery } from '@/photo/projectsApi';
+import { forgetProjectLocally, sweepOrphanDrafts } from '@/photo/localCleanup';
+import {
+  photoApi,
+  useDeletePhotoProjectMutation,
+  useListPhotoProjectsQuery,
+} from '@/photo/projectsApi';
+import { useAppDispatch } from '@/state/hooks';
+import { mmkvKeys, mmkvStorage } from '@/state/persist';
+import { appVersionString } from '@/lib/userAgent';
 import {
   studioSpriteUri,
   studioThumbAssetId,
@@ -331,6 +342,7 @@ export function ProjectsList({
   const studio = useListStudioProjectsQuery();
   const vector = useListVectorProjectsQuery();
   const [remove] = useDeletePhotoProjectMutation();
+  const dispatch = useAppDispatch();
   const headers = useAuthHeaders();
   const [storedFilter, setFilter] = useProjectsFilter();
   const filter: ProjectsFilter = !aperture && storedFilter === 'aperture' ? 'all' : storedFilter;
@@ -352,6 +364,32 @@ export function ProjectsList({
     [aperture, photo.data, studio.data, vector.data],
   );
   const rows = useMemo(() => filterRows(all, filter), [all, filter]);
+
+  // MA77 decision 3: the one-time orphaned-draft sweep. Starts only after a successful Aperture
+  // list; it fetches every page fresh (never this hook's cache) and does nothing on any failure.
+  const listed = aperture && photo.isSuccess;
+  useEffect(() => {
+    if (!listed) return;
+    void sweepOrphanDrafts({
+      kv: mmkvStorage as never,
+      keys: mmkvKeys,
+      listPage: async (limit, offset) => {
+        const r = dispatch(
+          photoApi.endpoints.listPhotoProjects.initiate(
+            { limit, offset },
+            { subscribe: false, forceRefetch: true },
+          ),
+        );
+        try {
+          return (await r.unwrap()).map((p) => p.id);
+        } finally {
+          r.unsubscribe();
+        }
+      },
+      appVersion: appVersionString(),
+      now: Date.now(),
+    }).catch(() => undefined);
+  }, [listed, dispatch]);
 
   const sources = [
     ...(aperture ? [{ product: 'aperture' as const, q: photo }] : []),
@@ -395,6 +433,8 @@ export function ProjectsList({
     setDeleting(true);
     try {
       await remove(p.id).unwrap();
+      // MA77: only after the API confirmed it; a failed delete keeps everything.
+      await forgetProjectLocally(mmkvStorage as never, p.id);
       trackPhotoProjectDeleted();
       showNotice(t('history.projects.deleted'));
     } catch {

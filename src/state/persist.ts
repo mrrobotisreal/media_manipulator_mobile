@@ -16,6 +16,9 @@ export const mmkvStorage: Storage = {
   },
 };
 
+/** Every key in the app's MMKV instance (MA77: the orphaned-draft sweep lists `photoDraft:*`). */
+export const mmkvKeys = (): string[] => mmkv.getAllKeys();
+
 export const persistConfig = (key: string) => ({ key, storage: mmkvStorage });
 
 /** MMKV instance ids the app owns: redux-persist (`mm-app`) and the analytics outbox (`mm-analytics`). */

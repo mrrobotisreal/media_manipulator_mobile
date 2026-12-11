@@ -10,6 +10,8 @@ import { getIntakeFiles } from '@/files/session';
 import type { IntakeFile } from '@/files/types';
 import { getJobEngine } from '@/jobs/runtime';
 import { QuotaChip } from '@/quota/QuotaChip';
+import { isToolAvailable, useCapabilities, type LiveCapabilities } from '@/tools/availability';
+import { showNotice } from '@/ui/notice';
 import { useAccountLimitsFull } from '@/quota/useAccountLimitsFull';
 import { useAppDispatch } from '@/state/hooks';
 import { toolOpened } from '@/state/slices/settings';
@@ -56,6 +58,12 @@ function ToolScreen({
     ...(tool.presets?.find((p) => p.id === preset)?.defaults ?? {}),
   }));
   const limits = useAccountLimitsFull();
+  // MA29: the restoration rows read their limits, models and estimates from the capabilities.
+  const caps = useCapabilities();
+  const restoreCaps = useMemo(
+    () => ({ videoRestore: caps.videoRestore, imageRestore: caps.imageRestore }),
+    [caps.videoRestore, caps.imageRestore],
+  );
   const first = files[0];
   const ctx = useMemo<ToolContext>(
     () => ({
@@ -75,8 +83,11 @@ function ToolScreen({
         : undefined,
       limits: limits ? { maxOutputHeight: limits.maxOutputHeight } : undefined,
       files,
+      ...(tool.capability === 'videoRestore' || tool.capability === 'imageRestore'
+        ? { caps: restoreCaps }
+        : {}),
     }),
-    [first, files, limits],
+    [first, files, limits, tool.capability, restoreCaps],
   );
 
   // options_changed: keys only, debounced per option (web precedent: sliders are high volume).
@@ -122,12 +133,18 @@ function ToolScreen({
           : tool.analyticsSlug,
       };
       const ids = getJobEngine().startJobs(
-        files.map((file) => ({
-          tool: runTool,
-          file,
-          options: tool.optionsBuilder(ready, ctx),
-          ...(tool.starter ? { starter: tool.starter } : {}),
-        })),
+        files.map((file) => {
+          const options = tool.optionsBuilder(ready, ctx);
+          const extras = tool.jobExtras?.(options, file) ?? {};
+          return {
+            tool: runTool,
+            file,
+            options,
+            ...(tool.starter ? { starter: tool.starter } : {}),
+            ...(extras.optionsHash ? { optionsHash: extras.optionsHash } : {}),
+            ...(extras.sourceFormat ? { sourceFormat: extras.sourceFormat } : {}),
+          };
+        }),
       );
       const firstId = ids[0];
       setFiles([]);
@@ -183,6 +200,27 @@ function ToolScreen({
   );
 }
 
+/**
+ * MA29 decision 2: a deep link (Medi, a push, a recent) to a row the server cannot run lands on the Tools
+ * tab with a toast. Only the restoration gates decide here: they are hidden until the server answered,
+ * so "still loading" waits instead of bouncing.
+ */
+function isGatedOff(
+  tool: NonNullable<ReturnType<typeof getTool>>,
+  caps: LiveCapabilities,
+): boolean {
+  if (tool.capability !== 'videoRestore' && tool.capability !== 'imageRestore') return false;
+  return !isToolAvailable(tool, caps) && caps.restoreSettled[tool.capability];
+}
+
+function Unavailable() {
+  const { t } = useTranslation();
+  useEffect(() => {
+    showNotice(t('tools.unavailable'), 'error');
+  }, [t]);
+  return <Redirect href={TOOLS_TAB} />;
+}
+
 // i18n-keys: tool.kinds.image, tool.kinds.video, tool.kinds.audio, tool.kinds.pdf, tools.metadata.strip.stripEverything, tools.metadata.edit.apply
 export default function ToolRoute() {
   const { family, toolId, from, intake, preset } = useLocalSearchParams<{
@@ -193,7 +231,9 @@ export default function ToolRoute() {
     preset?: string;
   }>();
   const tool = typeof toolId === 'string' ? getTool(toolId) : undefined;
+  const caps = useCapabilities();
   if (!tool || tool.family !== family) return <Redirect href={TOOLS_TAB} />;
+  if (isGatedOff(tool, caps)) return <Unavailable />;
   return (
     <ToolScreen
       // One screen instance per tool (and preset): a deep link from one tool to another reuses this
