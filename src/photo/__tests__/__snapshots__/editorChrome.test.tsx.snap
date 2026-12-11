@@ -154,6 +154,7 @@ exports[`editor chrome in Arabic (RTL) renders the strip and chip in Arabic; the
         testID="photo-redo"
       />
       <View
+        accessibilityLabel="حفظ"
         accessibilityRole="button"
         accessibilityState={
           {
@@ -199,6 +200,7 @@ exports[`editor chrome in Arabic (RTL) renders the strip and chip in Arabic; the
         </Text>
       </View>
       <View
+        accessibilityLabel="تصدير"
         accessibilityRole="button"
         accessibilityState={
           {
@@ -1080,6 +1082,7 @@ exports[`editor chrome in Arabic (RTL) renders the strip and chip in Arabic; the
       اسحب نقطة. انقر على المنحنى لإضافة نقطة.
     </Text>
     <View
+      accessibilityLabel="إعادة ضبط المنحنى"
       accessibilityRole="button"
       accessibilityState={
         {

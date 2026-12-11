@@ -74,6 +74,7 @@ exports[`RTL (Arabic) the migration sheet renders the Arabic copy (snapshot) 1`]
           هي الآن موجودة على هذا الهاتف فقط. وفي حسابك تظهر أيضًا على الويب وعلى أي هاتف تسجّل الدخول عليه.
         </Text>
         <View
+          accessibilityLabel="نقل إلى حسابي"
           accessibilityRole="button"
           accessibilityState={
             {
@@ -119,6 +120,7 @@ exports[`RTL (Arabic) the migration sheet renders the Arabic copy (snapshot) 1`]
           </Text>
         </View>
         <View
+          accessibilityLabel="الاحتفاظ بها على هذا الجهاز"
           accessibilityRole="button"
           accessibilityState={
             {
