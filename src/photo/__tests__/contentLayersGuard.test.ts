@@ -1,5 +1,5 @@
 /**
- * MM221: the web's Compose mode writes content (text) layers this build cannot draw or keep. A
+ * MM221: the web's Compose mode writes content layers (text; MM222 shapes) this build cannot draw or keep. A
  * project whose doc has one is refused with a message pointing to the web, never opened and
  * saved without them; every existing project (adjustment layers only) still opens.
  */
@@ -27,7 +27,13 @@ const textDoc = {
   ],
 };
 
-describe('content layers guard (MM221)', () => {
+const shapeDoc = {
+  version: 1,
+  source: { width: 4000, height: 3000, orientation: 1 },
+  layers: [{ id: 'badge', kind: 'shape', params: { shape: 'rect', radius: 0.25 } }],
+};
+
+describe('content layers guard (MM221, MM222)', () => {
   it('detects a layer with `kind`, and only that', () => {
     expect(hasContentLayers(textDoc)).toBe(true);
     expect(hasContentLayers({ layers: [{ id: 'a', type: 'invert' }] })).toBe(false);
@@ -39,12 +45,19 @@ describe('content layers guard (MM221)', () => {
     expect(docOf(response(textDoc))).toEqual({ ok: false, error: PHOTO_DOC_HAS_CONTENT_LAYERS });
   });
 
+  it('docOf refuses a doc with a shape layer (MM222), including the shared shape fixture', () => {
+    expect(hasContentLayers(shapeDoc)).toBe(true);
+    expect(docOf(response(shapeDoc))).toEqual({ ok: false, error: PHOTO_DOC_HAS_CONTENT_LAYERS });
+    const fixture = JSON.parse(readFileSync(join(DOCS, 'shape-layers.json'), 'utf8'));
+    expect(docOf(response(fixture))).toEqual({ ok: false, error: PHOTO_DOC_HAS_CONTENT_LAYERS });
+  });
+
   it('every existing fixture doc still opens', () => {
     const files = readdirSync(DOCS).filter((f) => f.endsWith('.json') && !isInvalid(f));
     expect(files.length).toBeGreaterThanOrEqual(16);
     for (const f of files) {
       const doc = JSON.parse(readFileSync(join(DOCS, f), 'utf8'));
-      if (hasContentLayers(doc)) continue; // web-only fixtures (text layers) are refused by design
+      if (hasContentLayers(doc)) continue; // web-only fixtures (text and shape layers) are refused by design
       const r = docOf(response(doc));
       expect([f, r.ok]).toEqual([f, true]);
     }
@@ -71,6 +84,6 @@ describe('content layers guard (MM221)', () => {
   });
 
   it('the message points to the web', () => {
-    expect(en.photo.refused.contentLayers).toBe('This project has text layers. Open it on the web to edit it.');
+    expect(en.photo.refused.contentLayers).toBe('This project has text or shape layers. Open it on the web to edit it.');
   });
 });

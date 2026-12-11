@@ -125,9 +125,10 @@ export function addCustomRange(ranges: HslRange[], hue: number, width = 20, feat
   return { id, ranges: [...ranges, { id, center, width, feather, hue: 0, saturation: 0, lightness: 0 }] };
 }
 
-/** A layer's label: its name, else its type (adjustments) or "Text" plus the first words (text layers). */
+/** A layer's label: its name, else its type (adjustments), the shape's kind (shapes) or "Text" plus the first words (text layers). */
 export function layerDisplayName(layer: PhotoLayer, t: (k: string, v?: Record<string, unknown>) => string): string {
   if (layer.name) return layer.name;
+  if (isContentLayer(layer) && layer.kind === 'shape') return t(`photo.compose.shapeKind.${layer.params.shape}`);
   if (isContentLayer(layer)) {
     const first = layer.params.text.split('\n')[0].trim().slice(0, 24);
     return first ? t('photo.compose.layerNamed', { text: first }) : t('photo.compose.layerText');

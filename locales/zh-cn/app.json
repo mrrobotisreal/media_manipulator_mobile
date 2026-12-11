@@ -1339,7 +1339,7 @@
       "projects": "你的套餐最多可保留 {{limit}} 个 Aperture 项目。请在网页端删除一个后再新建。",
       "pixels": "此照片超过 {{mp}} 百万像素，这是 Aperture 可打开的上限。",
       "unsupported": "Aperture 无法打开此类型的文件。",
-      "contentLayers": "此项目包含文字图层。请在网页端打开进行编辑。"
+      "contentLayers": "此项目包含文字或形状图层。请在网页端打开进行编辑。"
     },
     "tools": {
       "none": "未选工具",
