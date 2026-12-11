@@ -4,13 +4,33 @@
  * says `enabled: false` or `render: false`. While the capabilities are loading, or when the call
  * fails, the row is shown (the editor itself says "isn't available right now"). `photoHeal` rows
  * (MA52) are also hidden when `heal` is false.
+ *
+ * MA29 extends this gate (the ticket asked for a new `capabilities.ts`; this file already was that
+ * gate, see the MA29 session log): `videoRestore` / `imageRestore` rows are HIDDEN while their
+ * capabilities load, when the call failed (video answers 503 when restoration is not configured), when
+ * `enabled` is false, and when every model is `available: false`.
  */
 import type { PhotoCapabilities } from '@/api/schemas/photo';
+import type {
+  ImageRestoreCapabilities,
+  RestoreModelInfo,
+  VideoRestoreCapabilities,
+} from '@/api/schemas/restore';
 import type { VoicesCapabilities } from '@/api/schemas/voices';
+import {
+  useGetImageRestoreCapabilitiesQuery,
+  useGetVideoRestoreCapabilitiesQuery,
+} from '@/api/endpoints/restore';
 import { useGetPhotoCapabilitiesQuery } from '@/photo/projectsApi';
 import { useVoicesCapabilities } from '@/voices/useVoicesCapabilities';
 import { isVoiceCapabilityMet } from '@/voices/gating';
 import type { AnyToolDefinition } from './types';
+
+/** The slice of a restoration capabilities answer the gate reads. */
+export interface RestoreGate {
+  enabled: boolean;
+  models: Pick<RestoreModelInfo, 'available'>[];
+}
 
 export interface Capabilities {
   photo?: Pick<PhotoCapabilities, 'enabled' | 'render'> & { heal?: boolean };
@@ -19,6 +39,14 @@ export interface Capabilities {
    * call failed (`undefined`): the rows only appear once the server has answered.
    */
   voices?: Pick<VoicesCapabilities, 'enabled' | 'limits'>;
+  /** MA29: `undefined` while loading or after a failed call (503): the row stays hidden. */
+  videoRestore?: RestoreGate;
+  imageRestore?: RestoreGate;
+}
+
+/** A restoration row runs when the server answered, is enabled, and has at least one usable model. */
+export function isRestoreRunnable(gate: RestoreGate | undefined): boolean {
+  return Boolean(gate?.enabled && gate.models.some((m) => m.available));
 }
 
 export function isToolAvailable(
@@ -33,6 +61,8 @@ export function isToolAvailable(
   ) {
     return isVoiceCapabilityMet(tool.capability, caps.voices);
   }
+  if (tool.capability === 'videoRestore') return isRestoreRunnable(caps.videoRestore);
+  if (tool.capability === 'imageRestore') return isRestoreRunnable(caps.imageRestore);
   if (tool.capability === 'photo' || tool.capability === 'photoHeal') {
     const p = caps.photo;
     if (!p) return true;
@@ -43,10 +73,34 @@ export function isToolAvailable(
   return true;
 }
 
-/** A filter for tool lists (Tools tab, search, intake). */
-export function useToolAvailability(): (tool: AnyToolDefinition) => boolean {
+/** The live answers: the restoration ones in full (the tool screen hands them to the forms). */
+export interface LiveCapabilities extends Capabilities {
+  videoRestore?: VideoRestoreCapabilities;
+  imageRestore?: ImageRestoreCapabilities;
+  /** The restoration calls answered or failed (false while loading): a deep link may decide now. */
+  restoreSettled: { videoRestore: boolean; imageRestore: boolean };
+}
+
+/** The current capability answers (each `undefined` while loading or after an error). */
+export function useCapabilities(): LiveCapabilities {
   const photo = useGetPhotoCapabilitiesQuery();
   const voices = useVoicesCapabilities();
-  const caps: Capabilities = { photo: photo.data, voices: voices.caps };
+  const video = useGetVideoRestoreCapabilitiesQuery();
+  const image = useGetImageRestoreCapabilitiesQuery();
+  return {
+    photo: photo.data,
+    voices: voices.caps,
+    videoRestore: video.isError ? undefined : video.data,
+    imageRestore: image.isError ? undefined : image.data,
+    restoreSettled: {
+      videoRestore: video.isSuccess || video.isError,
+      imageRestore: image.isSuccess || image.isError,
+    },
+  };
+}
+
+/** A filter for tool lists (Tools tab, search, intake). */
+export function useToolAvailability(): (tool: AnyToolDefinition) => boolean {
+  const caps = useCapabilities();
   return (tool) => isToolAvailable(tool, caps);
 }

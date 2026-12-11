@@ -26,6 +26,7 @@ import {
   Mic,
   Mic2,
   Minimize2,
+  MonitorPlay,
   Move,
   Music,
   Palette,
@@ -50,6 +51,7 @@ import {
   Type,
   VolumeX,
   Wand2,
+  WandSparkles,
   Waves,
   Wrench,
   type LucideIcon,
@@ -83,6 +85,7 @@ const ICONS: Record<string, LucideIcon> = {
   Mic,
   Mic2,
   Minimize2,
+  MonitorPlay,
   Move,
   Music,
   Palette,
@@ -107,6 +110,7 @@ const ICONS: Record<string, LucideIcon> = {
   Type,
   VolumeX,
   Wand2,
+  WandSparkles,
   Waves,
 };
 

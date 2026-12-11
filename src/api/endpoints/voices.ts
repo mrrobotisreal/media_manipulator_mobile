@@ -149,6 +149,8 @@ export interface MultipartDeps {
       mimeType: string;
       parameters: Record<string, string>;
       signal: AbortSignal;
+      /** Additive (MA29): bytes sent so far, 0..1 (the restoration upload shows a bar). */
+      onProgress?: (fraction: number) => void;
     },
   ): MultipartTask;
   buildHeaders?: typeof realBuildHeaders;
@@ -167,7 +169,7 @@ function parseJson(text: string): unknown {
 }
 
 /** One multipart POST under `/voices`: a single file part plus string parameters, answer parsed by `schema`. */
-export async function postVoicesMultipart<T>(
+export function postVoicesMultipart<T>(
   path: string,
   file: { uri: string; mimeType: string; fieldName: string },
   parameters: Record<string, string>,
@@ -175,8 +177,25 @@ export async function postVoicesMultipart<T>(
   deps: MultipartDeps,
   signal: AbortSignal = new AbortController().signal,
 ): Promise<MultipartResult<T>> {
+  return postApiMultipart(`/voices${path}`, file, parameters, schema, deps, signal);
+}
+
+/**
+ * One multipart POST to `<API>/<path>` (MA29 generalised the MA34 voices helper: the restoration start
+ * takes the same shape). A single file part plus string parameters; a 2xx is parsed by `schema`.
+ */
+export async function postApiMultipart<T>(
+  path: string,
+  file: { uri: string; mimeType: string; fieldName: string },
+  parameters: Record<string, string>,
+  schema: z.ZodType<T, z.ZodTypeDef, unknown>,
+  deps: MultipartDeps,
+  signal: AbortSignal = new AbortController().signal,
+  onProgress?: (fraction: number) => void,
+): Promise<MultipartResult<T>> {
   const headersFor = deps.buildHeaders ?? realBuildHeaders;
-  const url = `${deps.baseUrl ?? API_BASE_URL}/voices${path}`;
+  const url = `${deps.baseUrl ?? API_BASE_URL}${path}`;
+  const endpoint = path.replace(/^\//, '');
   try {
     const headers = await headersFor({});
     if (signal.aborted) return { ok: false, error: networkError('cancelled') };
@@ -186,6 +205,7 @@ export async function postVoicesMultipart<T>(
       mimeType: file.mimeType,
       parameters,
       signal,
+      ...(onProgress ? { onProgress } : {}),
     });
     const onAbort = () => task.cancel();
     signal.addEventListener('abort', onAbort);
@@ -201,7 +221,7 @@ export async function postVoicesMultipart<T>(
       const parsed = schema.safeParse(body);
       if (parsed.success) return { ok: true, data: parsed.data };
       const issues = [...new Set(parsed.error.issues.map((i) => i.path.join('.') || '(root)'))];
-      return { ok: false, error: contractMismatch(`voices${path}`, issues) };
+      return { ok: false, error: contractMismatch(endpoint, issues) };
     }
     return { ok: false, error: normaliseError(res.status, body, headerBag(res.headers)) };
   } catch (e) {
@@ -253,6 +273,14 @@ export async function createVoice(
 
 /** Real bindings (expo-file-system multipart task + the quota/Account bookkeeping). Lazy requires keep jest light. */
 export function realMultipartDeps(): MultipartDeps {
+  return realApiMultipartDeps(['Voices']);
+}
+
+/**
+ * MA29: the same real bindings for any multipart start route; `successTags` are invalidated on a 2xx
+ * (Voices for the voices routes, nothing for the restoration start).
+ */
+export function realApiMultipartDeps(successTags: readonly 'Voices'[] = []): MultipartDeps {
   /* eslint-disable @typescript-eslint/no-require-imports */
   const { File, UploadType } = require('expo-file-system') as typeof import('expo-file-system');
   const { store } = require('@/state/store') as typeof import('@/state/store');
@@ -269,6 +297,19 @@ export function realMultipartDeps(): MultipartDeps {
         parameters: o.parameters,
         sessionType: 'foreground',
         signal: o.signal,
+        ...(o.onProgress
+          ? {
+              onProgress: ({
+                bytesSent,
+                totalBytes,
+              }: {
+                bytesSent: number;
+                totalBytes: number;
+              }) => {
+                if (totalBytes > 0) o.onProgress?.(Math.min(1, bytesSent / totalBytes));
+              },
+            }
+          : {}),
       }),
     onResponse: (status, headers) => {
       if ((status >= 200 && status < 300) || status === 429) {
@@ -276,7 +317,7 @@ export function realMultipartDeps(): MultipartDeps {
         if (q) store.dispatch(observed(q));
       }
       if (status < 200 || status >= 300) store.dispatch(mmApi.util.invalidateTags(['Account']));
-      else store.dispatch(mmApi.util.invalidateTags(['Voices']));
+      else if (successTags.length > 0) store.dispatch(mmApi.util.invalidateTags([...successTags]));
     },
   };
 }

@@ -4,7 +4,8 @@ import { track, type EventProps } from './track';
 
 /** Catalog vocabulary (analytics `internal/catalog/catalog.go`, MA13 results batch). */
 export type ResultSurface = 'tool_page' | 'history';
-export type ResultCompareMode = 'wipe' | 'toggle';
+/** `ab` (MA29): switching restoration outputs, the web's `RestoreCompare` value (catalog: wipe|side_by_side|toggle|synced|ab). */
+export type ResultCompareMode = 'wipe' | 'toggle' | 'ab';
 export type ResultEntryKind = 'image' | 'video' | 'audio' | 'text' | 'other';
 export type PreviewKind = 'image' | 'video' | 'audio' | 'archive' | 'document';
 
