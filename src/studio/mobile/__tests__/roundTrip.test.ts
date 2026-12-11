@@ -268,6 +268,8 @@ function kitchenSink(): unknown {
       { id: 'm1', t: 1, name: 'Intro', color: '#FF0000', comment: 'start here' },
       { id: 'm2', t: 10, name: 'Cut', color: '#00FF00' },
     ],
+    // MM198: the timing the captions were made against; the phone has no transcript panel.
+    transcriptFingerprint: '0a1b2c3d',
   };
 }
 
@@ -317,6 +319,7 @@ const editable = (p: StudioProject) =>
     captionsEnabled: p.captionsEnabled,
     audio: p.audio,
     markers: p.markers,
+    transcriptFingerprint: p.transcriptFingerprint,
   });
 
 function openStore(input: unknown): { store: StudioStore; parsed: StudioProject } {
@@ -357,6 +360,7 @@ describe('round trip: web fixture -> store -> mutate(no-op) -> save payload', ()
         captionsEnabled: web.captionsEnabled,
         audio: web.audio,
         markers: web.markers,
+        transcriptFingerprint: web.transcriptFingerprint,
         expectedRevision: parsed.revision,
       }),
     );

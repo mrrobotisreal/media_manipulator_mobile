@@ -516,6 +516,9 @@
         "needDetection": "Primero busca rostros para elegir cuáles cubrir.",
         "pickSome": "Toca al menos un rostro para cubrirlo."
       },
+      "background": {
+        "pngNote": "La salida siempre es PNG para conservar la transparencia."
+      },
       "rects": {
         "hint": "Arrastra sobre el objeto que quieres quitar. Agrega más recuadros para más objetos.",
         "needOne": "Dibuja al menos un recuadro sobre el objeto",

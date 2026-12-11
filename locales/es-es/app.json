@@ -516,6 +516,9 @@
         "found_many": "{{count}} caras encontradas",
         "found_other": "{{count}} caras encontradas"
       },
+      "background": {
+        "pngNote": "La salida siempre es PNG para conservar la transparencia."
+      },
       "rects": {
         "hint": "Arrastra sobre el objeto que quieras quitar. Añade más recuadros para más objetos.",
         "needOne": "Dibuja al menos un recuadro sobre el objeto",

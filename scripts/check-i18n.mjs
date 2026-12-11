@@ -4,8 +4,9 @@
  * missing key, extra key, placeholder mismatch, missing plural category, empty string,
  * English-identical leaf (unless allowlisted). Also checks that every literal `t('…')` key in
  * `app/` and `src/` exists (app keys in en-US app.json; `interface:` / `error:` /
- * `accessibility:` keys in the synced en-US web shards). Dynamic keys are declared in a
- * `// i18n-keys: a.b, c.d` comment.
+ * `accessibility:` keys in the synced en-US web shards; a bare key in a file the sync scripts
+ * copied from the web resolves in `interface`, the web's default namespace). Dynamic keys are
+ * declared in a `// i18n-keys: a.b, c.d` comment.
  *
  *   node scripts/check-i18n.mjs [--root <dir>]
  */
@@ -150,18 +151,22 @@ export async function check(root) {
   ];
   const CALL = /(?<![\w.])t\(\s*(['"`])([^'"`$]+)\1/g;
   const DECL = /\/\/\s*i18n-keys:\s*(.+)$/gm;
-  const check1 = (file, raw) => {
+  // A file copied from the web by a sync script runs with the web's `t`, whose default
+  // namespace is `interface`, so its bare keys resolve in the synced web shards, not app.json.
+  const WEB_COPY = /^\/\/ DO NOT EDIT\. Copied from media-manipulator-ui /;
+  const check1 = (file, raw, defaultNs) => {
     const m = /^(?:(\w+):)?(.+)$/.exec(raw);
-    const ns = m[1] && enShards[m[1]] ? m[1] : 'app';
+    const ns = m[1] && enShards[m[1]] ? m[1] : defaultNs;
     const key = m[1] && enShards[m[1]] ? m[2] : raw;
     if (!has(ns, key))
       failures.push(`${file.replace(root + '/', '')}: key "${raw}" not in en-US ${ns}`);
   };
   for (const f of files) {
     const text = readFileSync(f, 'utf8');
-    for (const m of text.matchAll(CALL)) check1(f, m[2]);
+    const defaultNs = WEB_COPY.test(text) ? 'interface' : 'app';
+    for (const m of text.matchAll(CALL)) check1(f, m[2], defaultNs);
     for (const m of text.matchAll(DECL))
-      for (const k of m[1].split(',')) if (k.trim()) check1(f, k.trim());
+      for (const k of m[1].split(',')) if (k.trim()) check1(f, k.trim(), defaultNs);
   }
   return failures;
 }

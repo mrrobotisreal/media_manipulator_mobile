@@ -157,6 +157,7 @@ describe('studio session: open and autosave', () => {
         'name',
         'schemaVersion',
         'tracks',
+        'transcriptFingerprint',
         'width',
       ].sort(),
     );

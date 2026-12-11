@@ -512,6 +512,9 @@
         "found_one": "{{count}} Gesicht gefunden",
         "found_other": "{{count}} Gesichter gefunden"
       },
+      "background": {
+        "pngNote": "Die Ausgabe ist immer PNG, damit die Transparenz erhalten bleibt."
+      },
       "rects": {
         "hint": "Ziehe über das Objekt, das entfernt werden soll. Füge weitere Rahmen für weitere Objekte hinzu.",
         "needOne": "Zeichne mindestens einen Rahmen um das Objekt",

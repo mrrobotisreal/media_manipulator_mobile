@@ -512,6 +512,9 @@
         "needDetection": "Find faces first to choose which ones to cover.",
         "pickSome": "Tap at least one face to cover."
       },
+      "background": {
+        "pngNote": "Output is always PNG so transparency is preserved."
+      },
       "rects": {
         "hint": "Drag over the object to remove. Add more boxes for more objects.",
         "needOne": "Draw at least one box over the object",

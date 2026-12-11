@@ -516,6 +516,9 @@
         "needDetection": "Primeiro encontre os rostos para escolher quais cobrir.",
         "pickSome": "Toque em pelo menos um rosto para cobrir."
       },
+      "background": {
+        "pngNote": "A saída é sempre PNG, para preservar a transparência."
+      },
       "rects": {
         "hint": "Arraste sobre o objeto a remover. Adicione mais caixas para mais objetos.",
         "needOne": "Desenhe pelo menos uma caixa sobre o objeto",

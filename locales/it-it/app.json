@@ -516,6 +516,9 @@
         "needDetection": "Prima trova i volti per scegliere quali coprire.",
         "pickSome": "Tocca almeno un volto da coprire."
       },
+      "background": {
+        "pngNote": "L'output è sempre PNG, così la trasparenza viene preservata."
+      },
       "rects": {
         "hint": "Trascina sull'oggetto da rimuovere. Aggiungi altri riquadri per altri oggetti.",
         "needOne": "Disegna almeno un riquadro sull'oggetto",
