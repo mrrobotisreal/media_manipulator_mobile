@@ -34,11 +34,12 @@
     "nextPage": "Próxima página"
   },
   "quotaMeter": {
-    "gauge": "{{used}} / {{limit}} operações diárias usadas",
-    "gaugeUnlimited": "Sem limite diário de operações",
-    "aiGauge": "{{label}} {{used}} / {{limit}} trabalhos de IA diários usados",
+    "gauge": "{{label}} {{used}} / {{limit}} trabalhos comuns usados hoje",
+    "gaugeUnlimited": "{{label}} ∞: sem limite diário de trabalhos comuns",
+    "aiGauge": "{{label}} {{used}} / {{limit}} trabalhos de IA usados hoje",
     "openUpgrade": "Veja como conseguir uma cota diária maior",
-    "openAccount": "Abrir sua conta"
+    "openAccount": "Abrir sua conta",
+    "loading": "Carregando sua cota diária"
   },
   "accountMenu": {
     "open": "Menu da conta"

@@ -10,6 +10,14 @@
     "languagePlaceholder": "例如 en、es、ja（留空則自動偵測）",
     "languageHint": "BCP-47 簡碼。留空則由 whisper 自動偵測口說語言。",
     "languageTooltip": "BCP-47 簡碼（例如 en、es、ja、de、fr）。留空則由 whisper 自動偵測口說語言。提供正確的提示可提高短片段的逐字稿準確度。",
+    "speakersLabel": "標示說話者",
+    "speakersHint": "依照每個聲音第一次開口的順序，把每一行命名為 Speaker 1、Speaker 2 等，所有格式都一樣。",
+    "speakerCountLabel": "說話者人數",
+    "speakerCountAuto": "自動",
+    "speakerCountHint": "如果你知道有幾個人說話，就設定它；選擇自動時會從錄音判斷。",
+    "wordTimingsLabel": "逐字時間（JSON）",
+    "wordTimingsHint": "在 JSON 檔案的每個片段中加入每個字詞及其開始與結束時間。",
+    "wordTimingsSpeakersHint": "每個字詞也會標出說話者。",
     "transcribing": "轉錄中...",
     "submit": "轉錄檔案",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>移除背景噪音</strong>：DeepFilterNet 降噪，不含潤飾鏈。",
       "tooltipIsolateVocals": "<strong>分離人聲</strong>：Demucs htdemucs 人聲分軌（預設與原檔案格式相同）。",
       "tooltipRemoveVocals": "<strong>移除人聲／卡拉 OK</strong>：Demucs 伴奏分軌。",
+      "tooltipSplitStems": "<strong>拆成分軌</strong>：Demucs 執行一次，就將所有分軌打包成 ZIP 傳回：2 軌（人聲、伴奏）或 4 軌（人聲、鼓、貝斯、其他）。",
       "intro": "AI 音訊工具以 GPU 工作執行，可能比基本轉換花費更長時間。",
       "operationLabel": "操作",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "清理人聲",
         "remove_background_noise": "移除背景噪音",
         "isolate_vocals": "分離人聲",
-        "remove_vocals": "移除人聲／卡拉 OK"
+        "remove_vocals": "移除人聲／卡拉 OK",
+        "split_stems": "拆成分軌"
       },
       "aiActiveNote": "選擇 AI 操作時，會略過位元率、EQ 及其他標準音訊選項。",
       "presetLocked": "此工具的預設組"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · 約 {{size}}",
       "help": "大小為估算值。MP3 仍輸出 MP3；無損檔案（WAV、FLAC、AIFF）則輸出 FLAC。",
       "helpNoEstimate": "MP3 仍輸出 MP3；無損檔案（WAV、FLAC、AIFF）則輸出 FLAC。如需無損，請選擇 FLAC 或 WAV。",
-      "wavHint": "WAV 約為 {{size}}，下載檔案非常大；FLAC 同樣無損，大小約為一半。"
+      "wavHint": "WAV 約為 {{size}}，下載檔案非常大；FLAC 同樣無損，大小約為一半。",
+      "helpStems": "ZIP 中的所有分軌都使用此格式。"
+    },
+    "vocalModes": {
+      "label": "保留什麼",
+      "modes": {
+        "remove": {
+          "label": "移除人聲",
+          "description": "保留沒有歌手的音樂，用於卡拉 OK 與伴奏。"
+        },
+        "isolate": {
+          "label": "分離人聲",
+          "description": "只保留歌聲，去掉樂團。"
+        },
+        "split": {
+          "label": "拆成分軌",
+          "description": "歌曲的每個聲部各成一個檔案，打包在一個 ZIP 中。"
+        }
+      },
+      "countLabel": "分軌數量",
+      "countOption": "{{count}}",
+      "holds": "{{count}} 個檔案：{{stems}}。",
+      "stemNames": {
+        "vocals": "人聲",
+        "instrumental": "伴奏",
+        "drums": "鼓",
+        "bass": "貝斯",
+        "guitar": "吉他",
+        "piano": "鋼琴",
+        "other": "其他"
+      },
+      "twoNote": "人聲是歌聲；伴奏是其餘所有聲音，與「移除人聲」得到的是同一個檔案。",
+      "estimateNote": "鼓、貝斯與其餘分軌是模型對各聲部的估計，並非錄音室的原始分軌：分軌之間會有些許串音。「其他」是剩下的所有聲音：鍵盤、合成器、弦樂與效果。",
+      "sixNote": "六軌會加入吉他與鋼琴。吉他堪用；鋼琴是最弱的分軌，串音與瑕疵最多。",
+      "oneJob": "不論拆成幾軌，都只算一次 AI 工作。"
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "AI 圖片工具",
       "tooltipIntro": "每個工作只執行一項 AI 操作，在我們的本機 GPU 伺服器上進行。該工作會略過標準的 ImageMagick 流程。",
       "tooltipFacePrivacy": "<strong>臉部隱私</strong>：偵測並遮蔽臉部（模糊、像素化或黑色方塊）。",
-      "tooltipRemoveBackground": "<strong>移除背景</strong>：透過 rembg + BiRefNet/ISNet/U2Net 輸出透明 PNG。",
+      "tooltipRemoveBackground": "<strong>移除背景</strong>：透過 rembg + BiRefNet/ISNet/U2Net 去背，輸出透明 PNG 或 WebP，或白色、黑色背景的 JPG。",
       "tooltipAiUpscale": "<strong>AI 放大</strong>：Real-ESRGAN ncnn Vulkan 2 倍或 4 倍。",
       "tooltipRedactText": "<strong>遮蔽文字／個資</strong>：以 OCR 為基礎的遮蔽。",
       "tooltipRemoveObject": "<strong>移除物件</strong>：在不想要的物件上畫出矩形；LaMa 修復會重建其背後的區域。",
@@ -148,7 +192,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net 人像分割"
         },
-        "pngNote": "輸出一律為 PNG，以保留透明度。"
+        "formatNote": "PNG 與 WebP 會保留透明背景。JPG 沒有透明度，請在格式下方選擇白色或黑色。",
+        "jpgWarning": "JPG 沒有透明度：被擦除的背景會變成你在此處選擇的顏色。",
+        "fillLabel": "JPG 背景顏色",
+        "fill": {
+          "white": "白色",
+          "black": "黑色"
+        }
       },
       "upscale": {
         "scaleLabel": "倍率",
@@ -189,6 +239,7 @@
         "ocrNote": "OCR 遮蔽為盡力而為。分享前請先檢查輸出。"
       },
       "aiActiveNote": "選擇 AI 操作時，會略過格式、濾鏡及其他標準圖片選項。",
+      "aiActiveNoteCutout": "移除背景時，會略過濾鏡、色調、文字疊加及其他標準圖片選項；只有格式會生效，WebP 與 JPG 也會使用其品質。",
       "operationLocked": "此工具的預設組"
     },
     "textOverlay": {

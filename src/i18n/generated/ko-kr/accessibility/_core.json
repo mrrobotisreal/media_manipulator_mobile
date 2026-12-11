@@ -2,6 +2,7 @@
   "topNav": {
     "homeLink": "Media Manipulator 홈",
     "openMenu": "메뉴 열기",
+    "menuDescription": "주요 페이지, 편집기, 내 계정으로 가는 링크입니다.",
     "github": "GitHub에서 보기",
     "winapps": "WinApps",
     "creatv": "CreaTV",

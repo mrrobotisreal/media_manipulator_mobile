@@ -6,6 +6,7 @@
     "outputFormat": "Formato de saída:",
     "language": "Idioma: {{language}}",
     "duration": "Duração: {{duration}}",
+    "speakers": "Oradores: {{total}}",
     "noAudioStream": "Sem fluxo de áudio",
     "noSpeech": "Sem fala reconhecível",
     "nothingToTranscribe": "Nada para transcrever",
@@ -80,7 +81,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Largue aqui o seu {{hint}}",
-    "selectHint": "ou clique para selecionar a partir do seu computador. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.",
+    "selectHint": "ou clique para selecionar a partir do seu computador",
     "selectFile": "Selecionar ficheiro",
     "removeFile": "Remover ficheiro",
     "uploadingPercent": "A carregar {{percent}}%",
@@ -110,7 +111,7 @@
       "audio": "áudio",
       "pdf": "PDF"
     },
-    "selectHint": "ou clique para selecionar a partir do seu computador. Os ficheiros são guardados 24 horas para visitantes; com uma conta gratuita, escolhe entre 24 horas e 2 anos.",
+    "selectHint": "ou clique para selecionar a partir do seu computador",
     "selectFile": "Selecionar ficheiro",
     "removeFile": "Remover ficheiro",
     "uploadingPercent": "A carregar {{percent}}%",
@@ -527,7 +528,8 @@
       "generativeBadge": "generativo — não serve de prova",
       "originalCaption": "Original (preparado) · {{w}}×{{h}}",
       "failed": "Este modelo falhou",
-      "compareOriginal": "Original"
+      "compareOriginal": "Original",
+      "compareDescription": "A imagem original ao lado do resultado deste modelo."
     }
   },
   "audioWaveformPanel": {
@@ -1466,6 +1468,8 @@
       "recent": "Os seus projetos",
       "signInFormat": "Inicie sessão para editar este formato.",
       "decodeFailed": "Não foi possível abrir esta fotografia.",
+      "psdNote": "Os ficheiros do Photoshop (PSD, PSB) abrem como uma única imagem achatada. As camadas, o texto e os efeitos são unidos tal como o Photoshop os guardou da última vez.",
+      "psdNoComposite": "Este ficheiro do Photoshop foi guardado sem uma pré-visualização achatada. Abra-o no Photoshop, ative «Maximizar compatibilidade», guarde e tente novamente.",
       "fromFailed": "Não foi possível carregar o resultado.",
       "replace": {
         "title": "Substituir a fotografia guardada neste navegador?",
@@ -1544,7 +1548,8 @@
       "redEye": "Olhos vermelhos",
       "detail": "Detalhe",
       "presets": "Predefinições",
-      "history": "Histórico"
+      "history": "Histórico",
+      "text": "Texto"
     },
     "slider": {
       "reset": "Redefinir",
@@ -1718,7 +1723,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminosidade",
-        "color": "Cor"
+        "color": "Cor",
+        "multiply": "Multiplicar",
+        "screen": "Ecrã",
+        "overlay": "Sobrepor"
       },
       "duplicate": "Duplicar",
       "delete": "Eliminar",
@@ -2085,7 +2093,27 @@
         "maskGesture": "Definição da máscara",
         "geometryGesture": "Definição da geometria",
         "layerGesture": "Definição da camada",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Adicionar texto",
+        "editText": "Editar texto",
+        "moveText": "Mover texto",
+        "resizeText": "Redimensionar texto",
+        "rotateText": "Rodar texto",
+        "lockText": "Bloquear texto",
+        "unlockText": "Desbloquear texto",
+        "alignText": "Alinhar texto",
+        "textColor": "Cor do texto",
+        "background": "Fundo do texto",
+        "bold": "Negrito",
+        "font": "Tipo de letra",
+        "fontSize": "Tamanho do tipo de letra",
+        "letterSpacing": "Espaçamento entre letras",
+        "lineHeight": "Espaçamento entre linhas",
+        "outline": "Contorno",
+        "shadow": "Sombra",
+        "uppercase": "Tudo em maiúsculas",
+        "wrap": "Quebra de linha",
+        "textGesture": "Ajuste do texto"
       }
     },
     "shortcuts": {
@@ -2162,6 +2190,239 @@
         "premium": "As exportações acima de {{mp}} MP estão incluídas no Premium.",
         "pro": "As exportações acima de {{mp}} MP estão incluídas no Pro."
       }
+    },
+    "compose": {
+      "modeLabel": "Modo de edição",
+      "mode": {
+        "develop": "Revelação",
+        "compose": "Composição"
+      },
+      "toolsLabel": "Ferramentas de composição",
+      "tool": {
+        "move": "Mover e transformar",
+        "text": "Texto: clique na fotografia para colocar o texto"
+      },
+      "addText": "Adicionar texto",
+      "defaultText": "O seu texto",
+      "placeholder": "Escreva o seu texto",
+      "noSelection": "Selecione uma camada de texto na fotografia ou em Camadas, ou adicione uma.",
+      "loadingFonts": "A carregar os tipos de letra…",
+      "limit": "Camadas de texto: {{used}} de {{limit}}",
+      "limitReached_one": "O seu plano permite {{count}} camada de texto por fotografia.",
+      "limitReached_many": "O seu plano permite {{count}} camadas de texto por fotografia.",
+      "limitReached_other": "O seu plano permite {{count}} camadas de texto por fotografia.",
+      "text": "Texto",
+      "font": "Tipo de letra",
+      "bold": "Negrito",
+      "uppercase": "Tudo em maiúsculas",
+      "size": "Tamanho",
+      "lineHeight": "Espaçamento entre linhas",
+      "letterSpacing": "Espaçamento entre letras",
+      "align": "Alinhamento",
+      "alignOption": {
+        "left": "À esquerda",
+        "center": "Ao centro",
+        "right": "À direita"
+      },
+      "vAlign": "Alinhamento vertical",
+      "vAlignOption": {
+        "top": "Em cima",
+        "middle": "No meio",
+        "bottom": "Em baixo"
+      },
+      "wrap": "Quebra de linha",
+      "wrapOption": {
+        "box": "Dentro da caixa",
+        "none": "Sem quebra"
+      },
+      "style": "Estilo",
+      "fill": "Cor",
+      "opacity": "Opacidade",
+      "outline": "Contorno",
+      "outlineColor": "Cor do contorno",
+      "outlineWidth": "Espessura do contorno",
+      "shadow": "Sombra",
+      "shadowColor": "Cor da sombra",
+      "shadowX": "Deslocamento horizontal da sombra",
+      "shadowY": "Deslocamento vertical da sombra",
+      "shadowBlur": "Suavidade da sombra",
+      "background": "Fundo do texto",
+      "backgroundColor": "Cor do fundo",
+      "padding": "Margem interna",
+      "radius": "Arredondamento dos cantos",
+      "backgroundMode": "Formato do fundo",
+      "backgroundModeOption": {
+        "block": "Um único bloco",
+        "line": "Por linha"
+      },
+      "box": "Posição",
+      "rotate": "Rotação",
+      "boxWidth": "Largura da caixa",
+      "lock": "Bloquear na fotografia",
+      "unlock": "Desbloquear",
+      "scaleHandle": "Redimensionar",
+      "rotateHandle": "Rodar",
+      "kindText": "Camada de texto",
+      "kindAdjustment": "Camada de ajuste",
+      "layerText": "Texto",
+      "layerNamed": "Texto: {{text}}",
+      "batchNote": "As camadas de texto são aplicadas tal como estão: todas as fotografias recebem os mesmos tipos de letra e as mesmas quebras de linha.",
+      "param": {
+        "text": "Texto",
+        "family": "Tipo de letra",
+        "weight": "Peso",
+        "size": "Tamanho",
+        "lineHeight": "Espaçamento entre linhas",
+        "letterSpacing": "Espaçamento entre letras",
+        "align": "Alinhamento",
+        "vAlign": "Alinhamento vertical",
+        "wrap": "Quebra de linha",
+        "fill": "Cor",
+        "outline": "Contorno",
+        "shadow": "Sombra",
+        "background": "Fundo do texto",
+        "uppercase": "Tudo em maiúsculas",
+        "box": "Posição",
+        "opacity": "Opacidade",
+        "blend": "Modo de mistura",
+        "enabled": "Visível"
+      }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Comprimir por",
+    "modes": {
+      "quality": "Qualidade",
+      "target": "Tamanho-alvo"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "E-mail"
+    },
+    "video": {
+      "label": "Deixar o ficheiro com no máximo",
+      "chipsLabel": "Limites de tamanho dos sítios para onde mais se envia vídeo",
+      "empty": "Escreva um tamanho ou escolha para onde vai o vídeo.",
+      "hint": "O resultado terá {{target}} ou menos. Nós escolhemos a taxa de bits e, se o tamanho o exigir, a resolução.",
+      "alreadyUnder": "Este ficheiro tem {{size}}, já abaixo de {{target}}. Não há nada para comprimir: envie-o tal como está ou escolha um tamanho menor.",
+      "tooSmall": "Este vídeo não consegue ficar tão pequeno. O mínimo possível é cerca de {{size}}, ou corte primeiro o vídeo.",
+      "useSmallest": "Usar {{size}}",
+      "note": "Duas passagens pelo vídeo: a primeira mede-o, a segunda distribui o tamanho que definiu. Demora cerca do dobro do tempo de comprimir por qualidade."
+    },
+    "image": {
+      "label": "Deixar a imagem com no máximo",
+      "chipsLabel": "Limites de tamanho comuns para imagens",
+      "empty": "Escreva um tamanho em KB ou escolha um. Deixe vazio para usar o valor de qualidade.",
+      "hint": "O resultado terá {{target}} ou menos. Primeiro experimentamos qualidades e, se não chegar, reduzimos as dimensões.",
+      "alreadyUnder": "Esta imagem tem {{size}}, já abaixo de {{target}}. Não há nada para comprimir: escolha um tamanho menor.",
+      "formatOnly": "Um tamanho-alvo funciona com JPG ou WebP. O PNG não tem perdas, por isso escolha JPG ou WebP como saída para apontar a um tamanho.",
+      "qualityByTarget": "Definida pelo tamanho-alvo."
+    }
+  },
+  "recorder": {
+    "localNote": "A gravação é feita neste navegador. Nada é carregado, a não ser que envie o ficheiro terminado para outra ferramenta.",
+    "modeLabel": "O que gravar",
+    "modes": {
+      "screen": "Ecrã",
+      "camera": "Câmara",
+      "audio": "Microfone"
+    },
+    "modeHint": {
+      "screen": "O navegador vai perguntar que ecrã, janela ou separador partilhar. Pare a gravação aqui ou na barra «Parar partilha» do navegador.",
+      "camera": "O navegador vai pedir para usar a câmara e, se a opção abaixo estiver ativa, o microfone.",
+      "audio": "O navegador vai pedir para usar o microfone."
+    },
+    "noScreen": "A gravação do ecrã não está disponível aqui porque este navegador não permite que as páginas web capturem o ecrã. A maioria dos navegadores de telemóvel não o permite; use um computador com Chrome, Edge, Firefox ou Safari.",
+    "options": {
+      "microphone": "Gravar também o microfone",
+      "systemSound": "Gravar o som do separador partilhado",
+      "systemSoundHint": "Assinale «Partilhar também o áudio do separador» (ou o áudio do sistema no Windows e no ChromeOS) na janela de partilha do navegador.",
+      "systemSoundUnavailable": "Este navegador não consegue gravar o som de um separador ou do computador juntamente com o ecrã; só é possível adicionar o microfone. O Chrome e o Edge conseguem."
+    },
+    "record": "Gravar",
+    "limit": "Até {{minutes}} minutos por gravação.",
+    "stop": "Parar",
+    "discard": "Descartar",
+    "level": "Nível do microfone",
+    "finishing": "A preparar o ficheiro…",
+    "countdown": "Faltam {{time}} para a gravação parar no limite de tempo.",
+    "tryAgain": "Tentar novamente",
+    "refused": {
+      "screen": "A partilha do ecrã não foi permitida",
+      "camera": "Não foi possível usar a câmara",
+      "microphone": "Não foi possível usar o microfone"
+    },
+    "help": {
+      "denied": {
+        "screen": "Fechou ou cancelou a janela de partilha. Clique novamente em «Gravar», escolha um ecrã, uma janela ou um separador e clique em «Partilhar».",
+        "camera": {
+          "chromium": "O acesso à câmara está bloqueado para este site. Clique no ícone da câmara ou das definições à esquerda da barra de endereço, mude Câmara para «Permitir» e tente novamente.",
+          "firefox": "O acesso à câmara está bloqueado para este site. Clique no ícone da câmara riscada na barra de endereço, retire o bloqueio e tente novamente.",
+          "safari": "O acesso à câmara está bloqueado para este site. No Safari, abra «Definições para este site» (menu Safari), mude Câmara para «Permitir» e tente novamente.",
+          "other": "O acesso à câmara está bloqueado para este site. Permita a câmara para este site nas definições de sites do navegador e tente novamente."
+        },
+        "microphone": {
+          "chromium": "O acesso ao microfone está bloqueado para este site. Clique no ícone das definições à esquerda da barra de endereço, mude Microfone para «Permitir» e tente novamente.",
+          "firefox": "O acesso ao microfone está bloqueado para este site. Clique no ícone do microfone riscado na barra de endereço, retire o bloqueio e tente novamente.",
+          "safari": "O acesso ao microfone está bloqueado para este site. No Safari, abra «Definições para este site» (menu Safari), mude Microfone para «Permitir» e tente novamente.",
+          "other": "O acesso ao microfone está bloqueado para este site. Permita o microfone para este site nas definições de sites do navegador e tente novamente."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "O macOS não deixa o navegador gravar o ecrã. Abra Definições do Sistema > Privacidade e segurança > Gravação do ecrã e áudio do sistema, ative o navegador e depois feche-o e volte a abri-lo.",
+          "camera": "O macOS não deixa o navegador usar a câmara. Abra Definições do Sistema > Privacidade e segurança > Câmara, ative o navegador e recarregue esta página.",
+          "microphone": "O macOS não deixa o navegador usar o microfone. Abra Definições do Sistema > Privacidade e segurança > Microfone, ative o navegador e recarregue esta página."
+        },
+        "windows": {
+          "camera": "O Windows não deixa as aplicações usar a câmara. Abra Definições > Privacidade e segurança > Câmara, permita o acesso das aplicações de ambiente de trabalho e recarregue esta página.",
+          "microphone": "O Windows não deixa as aplicações usar o microfone. Abra Definições > Privacidade e segurança > Microfone, permita o acesso das aplicações de ambiente de trabalho e recarregue esta página."
+        },
+        "other": "O sistema bloqueou o pedido. Confirme nas definições de privacidade do sistema que o navegador pode gravar o ecrã, a câmara ou o microfone e recarregue esta página."
+      },
+      "hostBlocked": "Esta página está a ser apresentada dentro de outro site, que não permite gravar aqui. Abra o Media Manipulator num separador próprio para gravar.",
+      "notFound": {
+        "camera": "Não foi encontrada nenhuma câmara. Ligue uma ou verifique se está ligada e tente novamente.",
+        "microphone": "Não foi encontrado nenhum microfone. Ligue um ou verifique se está ligado e tente novamente."
+      },
+      "busy": "Outra aplicação está a usar o dispositivo ou não foi possível iniciá-lo. Feche a outra aplicação (uma videochamada, por exemplo) e tente novamente.",
+      "unsupported": "Este navegador não consegue gravar. Use uma versão recente do Chrome, Edge, Firefox ou Safari.",
+      "failed": "Não foi possível iniciar a gravação. Tente novamente; se continuar a falhar, recarregue a página."
+    },
+    "recovered": {
+      "body": "Uma gravação de cerca de {{time}} foi interrompida quando a página fechou. Continua neste navegador.",
+      "keep": "Manter",
+      "discard": "Descartar"
+    },
+    "result": {
+      "player": "Reprodução da gravação",
+      "file": "Ficheiro",
+      "length": "Duração",
+      "size": "Tamanho",
+      "notSeekable": "Não foi possível adicionar pontos de procura a este ficheiro, por isso avançar pode não funcionar em todos os leitores. É reproduzido desde o início e as ferramentas abaixo aceitam-no.",
+      "download": "Transferir",
+      "again": "Gravar novamente",
+      "sendTitle": "Enviar para outra ferramenta",
+      "sendHint": "A ferramenta abre com esta gravação já escolhida. Só então é carregada, com os limites habituais dessa ferramenta.",
+      "send": {
+        "darkroom": "Editar no Darkroom",
+        "trim": "Cortar",
+        "compress": "Comprimir",
+        "transcribe": "Transcrever"
+      },
+      "sendFailed": "Este navegador não entregou o ficheiro. Transfira-o e abra-o na ferramenta."
+    },
+    "fileName": {
+      "screen": "Gravação do ecrã",
+      "camera": "Gravação da câmara",
+      "audio": "Gravação de áudio"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Gravar o ecrã",
+        "camera": "Gravar a câmara"
+      },
+      "description": "A gravação é adicionada aos ficheiros multimédia deste projeto quando a parar."
     }
   }
 }

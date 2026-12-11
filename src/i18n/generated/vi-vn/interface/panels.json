@@ -6,6 +6,7 @@
     "outputFormat": "Định dạng đầu ra:",
     "language": "Ngôn ngữ: {{language}}",
     "duration": "Thời lượng: {{duration}}",
+    "speakers": "Người nói: {{total}}",
     "noAudioStream": "Không có luồng âm thanh",
     "noSpeech": "Không có lời nói nhận diện được",
     "nothingToTranscribe": "Không có gì để chép lời",
@@ -79,7 +80,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Thả {{hint}} của bạn vào đây",
-    "selectHint": "hoặc nhấp để chọn từ máy tính. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.",
+    "selectHint": "hoặc nhấp để chọn từ máy tính",
     "selectFile": "Chọn tệp",
     "removeFile": "Gỡ tệp",
     "uploadingPercent": "Đang tải lên {{percent}}%",
@@ -109,7 +110,7 @@
       "audio": "âm thanh",
       "pdf": "PDF"
     },
-    "selectHint": "hoặc nhấp để chọn từ máy tính. Tệp được lưu 24 giờ với khách; với tài khoản miễn phí bạn chọn từ 24 giờ đến 2 năm.",
+    "selectHint": "hoặc nhấp để chọn từ máy tính",
     "selectFile": "Chọn tệp",
     "removeFile": "Gỡ tệp",
     "uploadingPercent": "Đang tải lên {{percent}}%",
@@ -526,7 +527,8 @@
       "generativeBadge": "sinh — không phải bằng chứng",
       "originalCaption": "Bản gốc (đã chuẩn bị) · {{w}}×{{h}}",
       "failed": "Mô hình này thất bại",
-      "compareOriginal": "Bản gốc"
+      "compareOriginal": "Bản gốc",
+      "compareDescription": "Hình ảnh gốc bên cạnh kết quả của mô hình này."
     }
   },
   "audioWaveformPanel": {
@@ -898,9 +900,9 @@
       "title": "Easing",
       "presets": "Thiết lập easing",
       "linear": "Tuyến tính",
-      "easeIn": "Ease in",
-      "easeOut": "Ease out",
-      "easeBoth": "Ease in-out",
+      "easeIn": "Chậm vào",
+      "easeOut": "Chậm ra",
+      "easeBoth": "Chậm vào và ra",
       "hold": "Giữ",
       "custom": "Đường cong",
       "curve": "Đường cong easing",
@@ -1454,6 +1456,8 @@
       "recent": "Dự án của bạn",
       "signInFormat": "Đăng nhập để chỉnh sửa định dạng này.",
       "decodeFailed": "Không thể mở ảnh này.",
+      "psdNote": "Tệp Photoshop (PSD, PSB) được mở thành một ảnh đã gộp phẳng. Các lớp, văn bản và hiệu ứng được gộp đúng như lần lưu cuối cùng trong Photoshop.",
+      "psdNoComposite": "Tệp Photoshop này được lưu mà không có bản xem trước đã gộp phẳng. Hãy mở tệp trong Photoshop, bật “Tối đa hóa khả năng tương thích”, lưu lại rồi thử lại.",
       "fromFailed": "Không thể tải kết quả.",
       "replace": {
         "title": "Thay ảnh đã lưu trong trình duyệt này?",
@@ -1532,7 +1536,8 @@
       "redEye": "Mắt đỏ",
       "detail": "Chi tiết",
       "presets": "Cài đặt sẵn",
-      "history": "Lịch sử"
+      "history": "Lịch sử",
+      "text": "Chữ"
     },
     "slider": {
       "reset": "Đặt lại",
@@ -1706,7 +1711,10 @@
       "blendMode": {
         "normal": "Bình thường",
         "luminosity": "Độ chói",
-        "color": "Màu"
+        "color": "Màu",
+        "multiply": "Nhân",
+        "screen": "Màn chắn",
+        "overlay": "Phủ"
       },
       "duplicate": "Nhân đôi",
       "delete": "Xóa",
@@ -2069,7 +2077,27 @@
         "maskGesture": "Thiết lập mặt nạ",
         "geometryGesture": "Thiết lập hình học",
         "layerGesture": "Thiết lập lớp",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Thêm chữ",
+        "editText": "Sửa chữ",
+        "moveText": "Di chuyển chữ",
+        "resizeText": "Đổi kích thước chữ",
+        "rotateText": "Xoay chữ",
+        "lockText": "Khóa chữ",
+        "unlockText": "Mở khóa chữ",
+        "alignText": "Căn chỉnh chữ",
+        "textColor": "Màu chữ",
+        "background": "Nền chữ",
+        "bold": "In đậm",
+        "font": "Phông chữ",
+        "fontSize": "Cỡ chữ",
+        "letterSpacing": "Khoảng cách ký tự",
+        "lineHeight": "Giãn dòng",
+        "outline": "Viền",
+        "shadow": "Bóng",
+        "uppercase": "Viết hoa toàn bộ",
+        "wrap": "Xuống dòng",
+        "textGesture": "Thiết lập chữ"
       }
     },
     "shortcuts": {
@@ -2134,6 +2162,237 @@
         "premium": "Xuất ảnh trên {{mp}} MP được bao gồm trong Premium.",
         "pro": "Xuất ảnh trên {{mp}} MP được bao gồm trong Pro."
       }
+    },
+    "compose": {
+      "modeLabel": "Chế độ chỉnh sửa",
+      "mode": {
+        "develop": "Hậu kỳ",
+        "compose": "Bố cục"
+      },
+      "toolsLabel": "Công cụ bố cục",
+      "tool": {
+        "move": "Di chuyển và biến đổi",
+        "text": "Chữ: nhấp vào ảnh để đặt chữ"
+      },
+      "addText": "Thêm chữ",
+      "defaultText": "Chữ của bạn",
+      "placeholder": "Nhập chữ của bạn",
+      "noSelection": "Chọn một lớp chữ trên ảnh hoặc trong Lớp, hoặc thêm lớp mới.",
+      "loadingFonts": "Đang tải phông chữ…",
+      "limit": "Lớp chữ: {{used}}/{{limit}}",
+      "limitReached_other": "Gói của bạn cho phép {{count}} lớp chữ trên mỗi ảnh.",
+      "text": "Nội dung",
+      "font": "Phông chữ",
+      "bold": "In đậm",
+      "uppercase": "Viết hoa toàn bộ",
+      "size": "Cỡ",
+      "lineHeight": "Giãn dòng",
+      "letterSpacing": "Khoảng cách ký tự",
+      "align": "Căn chỉnh",
+      "alignOption": {
+        "left": "Trái",
+        "center": "Giữa",
+        "right": "Phải"
+      },
+      "vAlign": "Theo chiều dọc",
+      "vAlignOption": {
+        "top": "Trên",
+        "middle": "Giữa",
+        "bottom": "Dưới"
+      },
+      "wrap": "Xuống dòng",
+      "wrapOption": {
+        "box": "Trong khung",
+        "none": "Không xuống dòng"
+      },
+      "style": "Kiểu",
+      "fill": "Màu",
+      "opacity": "Độ mờ đục",
+      "outline": "Viền",
+      "outlineColor": "Màu viền",
+      "outlineWidth": "Độ dày viền",
+      "shadow": "Bóng",
+      "shadowColor": "Màu bóng",
+      "shadowX": "Độ lệch ngang của bóng",
+      "shadowY": "Độ lệch dọc của bóng",
+      "shadowBlur": "Độ mềm của bóng",
+      "background": "Nền chữ",
+      "backgroundColor": "Màu nền",
+      "padding": "Khoảng đệm",
+      "radius": "Bo góc",
+      "backgroundMode": "Kiểu nền",
+      "backgroundModeOption": {
+        "block": "Một khối",
+        "line": "Theo từng dòng"
+      },
+      "box": "Vị trí",
+      "rotate": "Góc xoay",
+      "boxWidth": "Chiều rộng khung",
+      "lock": "Khóa trên ảnh",
+      "unlock": "Mở khóa",
+      "scaleHandle": "Đổi kích thước",
+      "rotateHandle": "Xoay",
+      "kindText": "Lớp chữ",
+      "kindAdjustment": "Lớp chỉnh sửa",
+      "layerText": "Chữ",
+      "layerNamed": "Chữ: {{text}}",
+      "batchNote": "Lớp chữ được áp dụng nguyên trạng: mọi ảnh đều dùng cùng phông chữ và cùng cách xuống dòng.",
+      "param": {
+        "text": "Nội dung",
+        "family": "Phông chữ",
+        "weight": "Độ đậm",
+        "size": "Cỡ",
+        "lineHeight": "Giãn dòng",
+        "letterSpacing": "Khoảng cách ký tự",
+        "align": "Căn chỉnh",
+        "vAlign": "Căn chỉnh dọc",
+        "wrap": "Xuống dòng",
+        "fill": "Màu",
+        "outline": "Viền",
+        "shadow": "Bóng",
+        "background": "Nền chữ",
+        "uppercase": "Viết hoa toàn bộ",
+        "box": "Vị trí",
+        "opacity": "Độ mờ đục",
+        "blend": "Chế độ hòa trộn",
+        "enabled": "Hiển thị"
+      }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Nén theo",
+    "modes": {
+      "quality": "Chất lượng",
+      "target": "Dung lượng mục tiêu"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "Email"
+    },
+    "video": {
+      "label": "Giữ tệp không lớn hơn",
+      "chipsLabel": "Giới hạn dung lượng ở những nơi hay gửi video",
+      "empty": "Nhập dung lượng, hoặc chọn nơi bạn sẽ gửi video.",
+      "hint": "Kết quả sẽ là {{target}} hoặc nhỏ hơn. Chúng tôi tự chọn bitrate, và cả độ phân giải nếu dung lượng đòi hỏi.",
+      "alreadyUnder": "Tệp này nặng {{size}}, đã dưới {{target}}. Không có gì để nén: hãy gửi nguyên như vậy hoặc chọn dung lượng nhỏ hơn.",
+      "tooSmall": "Video này không thể nhỏ đến vậy. Mức nhỏ nhất có thể là khoảng {{size}}, hoặc hãy cắt bớt video trước.",
+      "useSmallest": "Dùng {{size}}",
+      "note": "Hai lượt xử lý video: lượt đầu đo video, lượt sau phân bổ dung lượng bạn đặt. Mất khoảng gấp đôi thời gian so với nén theo chất lượng."
+    },
+    "image": {
+      "label": "Giữ ảnh không lớn hơn",
+      "chipsLabel": "Giới hạn dung lượng ảnh thường gặp",
+      "empty": "Nhập dung lượng theo KB hoặc chọn một mức. Để trống để dùng giá trị chất lượng.",
+      "hint": "Kết quả sẽ là {{target}} hoặc nhỏ hơn. Trước tiên chúng tôi thử các mức chất lượng, rồi thu nhỏ kích thước nếu vẫn chưa đủ.",
+      "alreadyUnder": "Ảnh này nặng {{size}}, đã dưới {{target}}. Không có gì để nén: hãy chọn dung lượng nhỏ hơn.",
+      "formatOnly": "Dung lượng mục tiêu dùng được với JPG hoặc WebP. PNG là định dạng không mất dữ liệu, nên hãy chọn đầu ra JPG hoặc WebP để nhắm tới một dung lượng.",
+      "qualityByTarget": "Được đặt theo dung lượng mục tiêu."
+    }
+  },
+  "recorder": {
+    "localNote": "Việc ghi diễn ra ngay trong trình duyệt này. Không có gì được tải lên, trừ khi bạn gửi tệp đã hoàn tất sang một công cụ khác.",
+    "modeLabel": "Ghi gì",
+    "modes": {
+      "screen": "Màn hình",
+      "camera": "Camera",
+      "audio": "Micro"
+    },
+    "modeHint": {
+      "screen": "Trình duyệt sẽ hỏi bạn muốn chia sẻ màn hình, cửa sổ hay thẻ nào. Dừng ghi ở đây hoặc từ thanh “Dừng chia sẻ” của trình duyệt.",
+      "camera": "Trình duyệt sẽ xin quyền dùng camera và, nếu bạn bật bên dưới, cả micro.",
+      "audio": "Trình duyệt sẽ xin quyền dùng micro."
+    },
+    "noScreen": "Không có chế độ ghi màn hình ở đây vì trình duyệt này không cho trang web chụp màn hình. Hầu hết trình duyệt trên điện thoại đều không cho phép; hãy dùng máy tính với Chrome, Edge, Firefox hoặc Safari.",
+    "options": {
+      "microphone": "Ghi cả micro",
+      "systemSound": "Ghi âm thanh của thẻ được chia sẻ",
+      "systemSoundHint": "Đánh dấu “Chia sẻ cả âm thanh của thẻ” (hoặc âm thanh hệ thống trên Windows và ChromeOS) trong hộp thoại chia sẻ của trình duyệt.",
+      "systemSoundUnavailable": "Trình duyệt này không ghi được âm thanh của thẻ hoặc của máy tính cùng với màn hình; chỉ có thể thêm micro. Chrome và Edge thì làm được."
+    },
+    "record": "Ghi",
+    "limit": "Tối đa {{minutes}} phút mỗi lần ghi.",
+    "stop": "Dừng",
+    "discard": "Bỏ",
+    "level": "Mức micro",
+    "finishing": "Đang chuẩn bị tệp…",
+    "countdown": "Còn {{time}} trước khi bản ghi dừng ở giới hạn thời gian.",
+    "tryAgain": "Thử lại",
+    "refused": {
+      "screen": "Chưa được phép chia sẻ màn hình",
+      "camera": "Không dùng được camera",
+      "microphone": "Không dùng được micro"
+    },
+    "help": {
+      "denied": {
+        "screen": "Bạn đã đóng hoặc hủy hộp thoại chia sẻ. Nhấn “Ghi” lần nữa, chọn một màn hình, cửa sổ hoặc thẻ, rồi nhấn “Chia sẻ”.",
+        "camera": {
+          "chromium": "Quyền dùng camera đang bị chặn với trang này. Nhấp vào biểu tượng camera hoặc cài đặt ở bên trái thanh địa chỉ, đặt Camera thành “Cho phép” rồi thử lại.",
+          "firefox": "Quyền dùng camera đang bị chặn với trang này. Nhấp vào biểu tượng camera bị gạch chéo trên thanh địa chỉ, bỏ chặn rồi thử lại.",
+          "safari": "Quyền dùng camera đang bị chặn với trang này. Trong Safari, mở “Cài đặt cho trang web này” (menu Safari), đặt Camera thành “Cho phép” rồi thử lại.",
+          "other": "Quyền dùng camera đang bị chặn với trang này. Cho phép camera với trang này trong phần cài đặt trang web của trình duyệt rồi thử lại."
+        },
+        "microphone": {
+          "chromium": "Quyền dùng micro đang bị chặn với trang này. Nhấp vào biểu tượng cài đặt ở bên trái thanh địa chỉ, đặt Micrô thành “Cho phép” rồi thử lại.",
+          "firefox": "Quyền dùng micro đang bị chặn với trang này. Nhấp vào biểu tượng micro bị gạch chéo trên thanh địa chỉ, bỏ chặn rồi thử lại.",
+          "safari": "Quyền dùng micro đang bị chặn với trang này. Trong Safari, mở “Cài đặt cho trang web này” (menu Safari), đặt Micrô thành “Cho phép” rồi thử lại.",
+          "other": "Quyền dùng micro đang bị chặn với trang này. Cho phép micro với trang này trong phần cài đặt trang web của trình duyệt rồi thử lại."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS không cho trình duyệt của bạn ghi màn hình. Mở Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Ghi màn hình & âm thanh hệ thống, bật trình duyệt, rồi thoát trình duyệt và mở lại.",
+          "camera": "macOS không cho trình duyệt của bạn dùng camera. Mở Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Camera, bật trình duyệt rồi tải lại trang này.",
+          "microphone": "macOS không cho trình duyệt của bạn dùng micro. Mở Cài đặt hệ thống > Quyền riêng tư & Bảo mật > Micrô, bật trình duyệt rồi tải lại trang này."
+        },
+        "windows": {
+          "camera": "Windows không cho ứng dụng dùng camera. Mở Cài đặt > Quyền riêng tư & bảo mật > Camera, cho phép ứng dụng trên máy tính truy cập rồi tải lại trang này.",
+          "microphone": "Windows không cho ứng dụng dùng micro. Mở Cài đặt > Quyền riêng tư & bảo mật > Micrô, cho phép ứng dụng trên máy tính truy cập rồi tải lại trang này."
+        },
+        "other": "Hệ thống đã chặn yêu cầu. Kiểm tra trong cài đặt quyền riêng tư của hệ thống rằng trình duyệt được phép ghi màn hình, camera hoặc micro, rồi tải lại trang này."
+      },
+      "hostBlocked": "Trang này đang hiển thị bên trong một trang web khác không cho phép ghi ở đây. Mở Media Manipulator trong một thẻ riêng để ghi.",
+      "notFound": {
+        "camera": "Không tìm thấy camera. Hãy cắm camera hoặc kiểm tra xem camera đã bật chưa rồi thử lại.",
+        "microphone": "Không tìm thấy micro. Hãy cắm micro hoặc kiểm tra xem micro đã bật chưa rồi thử lại."
+      },
+      "busy": "Thiết bị đang được ứng dụng khác dùng hoặc không khởi động được. Đóng ứng dụng kia (chẳng hạn một cuộc gọi video) rồi thử lại.",
+      "unsupported": "Trình duyệt này không ghi được. Hãy dùng phiên bản mới của Chrome, Edge, Firefox hoặc Safari.",
+      "failed": "Không bắt đầu ghi được. Hãy thử lại; nếu vẫn lỗi, hãy tải lại trang."
+    },
+    "recovered": {
+      "body": "Một bản ghi dài khoảng {{time}} đã bị ngắt khi trang đóng. Bản ghi vẫn còn trong trình duyệt này.",
+      "keep": "Giữ lại",
+      "discard": "Bỏ đi"
+    },
+    "result": {
+      "player": "Phát lại bản ghi",
+      "file": "Tệp",
+      "length": "Thời lượng",
+      "size": "Dung lượng",
+      "notSeekable": "Không thêm được điểm tua vào tệp này, nên tua tới có thể không hoạt động trên mọi trình phát. Tệp vẫn phát từ đầu và các công cụ bên dưới vẫn nhận được.",
+      "download": "Tải xuống",
+      "again": "Ghi lại",
+      "sendTitle": "Gửi sang công cụ khác",
+      "sendHint": "Công cụ sẽ mở với bản ghi này đã được chọn sẵn. Chỉ lúc đó bản ghi mới được tải lên, theo các giới hạn thông thường của công cụ đó.",
+      "send": {
+        "darkroom": "Chỉnh sửa trong Darkroom",
+        "trim": "Cắt",
+        "compress": "Nén",
+        "transcribe": "Chép lời"
+      },
+      "sendFailed": "Trình duyệt này không chuyển được tệp. Hãy tải tệp xuống rồi mở trong công cụ."
+    },
+    "fileName": {
+      "screen": "Bản ghi màn hình",
+      "camera": "Bản ghi camera",
+      "audio": "Bản ghi âm"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Ghi màn hình",
+        "camera": "Ghi camera"
+      },
+      "description": "Bản ghi được thêm vào phần media của dự án này khi bạn dừng."
     }
   }
 }

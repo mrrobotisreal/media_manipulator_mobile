@@ -6,6 +6,7 @@
     "outputFormat": "输出格式：",
     "language": "语言：{{language}}",
     "duration": "时长：{{duration}}",
+    "speakers": "说话人：{{total}}",
     "noAudioStream": "没有音频流",
     "noSpeech": "没有可识别的语音",
     "nothingToTranscribe": "没有可转录的内容",
@@ -79,7 +80,7 @@
   },
   "specializedToolShell": {
     "dropHere": "将你的{{hint}}拖放到此处",
-    "selectHint": "或点击从电脑中选择。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。",
+    "selectHint": "或点击从电脑中选择",
     "selectFile": "选择文件",
     "removeFile": "移除文件",
     "uploadingPercent": "上传中{{percent}}%",
@@ -109,7 +110,7 @@
       "audio": "音频",
       "pdf": "PDF"
     },
-    "selectHint": "或点击从电脑中选择。访客的文件保留24小时；注册免费账号后，你可以选择保留24小时至2年。",
+    "selectHint": "或点击从电脑中选择",
     "selectFile": "选择文件",
     "removeFile": "移除文件",
     "uploadingPercent": "上传中{{percent}}%",
@@ -526,7 +527,8 @@
       "generativeBadge": "生成式——不可作为证据",
       "originalCaption": "原始（已预处理）· {{w}}×{{h}}",
       "failed": "此模型失败",
-      "compareOriginal": "原始"
+      "compareOriginal": "原始",
+      "compareDescription": "原始图片与此模型的结果并排显示。"
     }
   },
   "audioWaveformPanel": {
@@ -1454,6 +1456,8 @@
       "recent": "你的项目",
       "signInFormat": "登录后才能编辑此格式。",
       "decodeFailed": "无法打开此照片。",
+      "psdNote": "Photoshop文件（PSD、PSB）会作为一张拼合图像打开。图层、文字和效果会按Photoshop最后一次保存时的样子合并。",
+      "psdNoComposite": "此Photoshop文件保存时没有拼合预览。请在Photoshop中打开它，开启“最大兼容”，保存后再试一次。",
       "fromFailed": "无法加载结果。",
       "replace": {
         "title": "替换保存在此浏览器中的照片？",
@@ -1532,7 +1536,8 @@
       "redEye": "红眼",
       "detail": "细节",
       "presets": "预设",
-      "history": "历史记录"
+      "history": "历史记录",
+      "text": "文字"
     },
     "slider": {
       "reset": "重置",
@@ -1706,7 +1711,10 @@
       "blendMode": {
         "normal": "正常",
         "luminosity": "明度",
-        "color": "颜色"
+        "color": "颜色",
+        "multiply": "正片叠底",
+        "screen": "滤色",
+        "overlay": "叠加"
       },
       "duplicate": "复制",
       "delete": "删除",
@@ -2069,7 +2077,27 @@
         "maskGesture": "蒙版设置",
         "geometryGesture": "几何设置",
         "layerGesture": "图层设置",
-        "medi": "{{brand}}：{{summary}}"
+        "medi": "{{brand}}：{{summary}}",
+        "addText": "添加文字",
+        "editText": "编辑文字",
+        "moveText": "移动文字",
+        "resizeText": "调整文字大小",
+        "rotateText": "旋转文字",
+        "lockText": "锁定文字",
+        "unlockText": "解锁文字",
+        "alignText": "对齐文字",
+        "textColor": "文字颜色",
+        "background": "背景框",
+        "bold": "粗体",
+        "font": "字体",
+        "fontSize": "字号",
+        "letterSpacing": "字间距",
+        "lineHeight": "行距",
+        "outline": "描边",
+        "shadow": "阴影",
+        "uppercase": "全部大写",
+        "wrap": "自动换行",
+        "textGesture": "文字设置"
       }
     },
     "shortcuts": {
@@ -2134,6 +2162,237 @@
         "premium": "超过 {{mp}} MP 的导出包含在 Premium 中。",
         "pro": "超过 {{mp}} MP 的导出包含在 Pro 中。"
       }
+    },
+    "compose": {
+      "modeLabel": "编辑模式",
+      "mode": {
+        "develop": "冲印",
+        "compose": "排版"
+      },
+      "toolsLabel": "排版工具",
+      "tool": {
+        "move": "移动和变换",
+        "text": "文字：点按照片放置文字"
+      },
+      "addText": "添加文字",
+      "defaultText": "在此输入文字",
+      "placeholder": "输入文字",
+      "noSelection": "在照片上或图层中选择一个文字图层，或添加一个。",
+      "loadingFonts": "正在加载字体…",
+      "limit": "文字图层：{{used}}/{{limit}}",
+      "limitReached_other": "你的套餐每张照片最多可添加 {{count}} 个文字图层。",
+      "text": "文字",
+      "font": "字体",
+      "bold": "粗体",
+      "uppercase": "全部大写",
+      "size": "大小",
+      "lineHeight": "行距",
+      "letterSpacing": "字间距",
+      "align": "对齐",
+      "alignOption": {
+        "left": "左对齐",
+        "center": "居中",
+        "right": "右对齐"
+      },
+      "vAlign": "垂直位置",
+      "vAlignOption": {
+        "top": "顶部",
+        "middle": "中间",
+        "bottom": "底部"
+      },
+      "wrap": "换行",
+      "wrapOption": {
+        "box": "在框内换行",
+        "none": "不换行"
+      },
+      "style": "样式",
+      "fill": "颜色",
+      "opacity": "不透明度",
+      "outline": "描边",
+      "outlineColor": "描边颜色",
+      "outlineWidth": "描边粗细",
+      "shadow": "阴影",
+      "shadowColor": "阴影颜色",
+      "shadowX": "阴影水平偏移",
+      "shadowY": "阴影垂直偏移",
+      "shadowBlur": "阴影柔和度",
+      "background": "背景框",
+      "backgroundColor": "背景框颜色",
+      "padding": "内边距",
+      "radius": "圆角",
+      "backgroundMode": "背景框形状",
+      "backgroundModeOption": {
+        "block": "整体一个框",
+        "line": "每行一个框"
+      },
+      "box": "位置",
+      "rotate": "旋转",
+      "boxWidth": "文本框宽度",
+      "lock": "锁定在照片上",
+      "unlock": "解锁",
+      "scaleHandle": "调整大小",
+      "rotateHandle": "旋转",
+      "kindText": "文字图层",
+      "kindAdjustment": "调整图层",
+      "layerText": "文字",
+      "layerNamed": "文字：{{text}}",
+      "batchNote": "文字图层按原样应用：每张照片使用相同的字体和相同的换行。",
+      "param": {
+        "text": "文字",
+        "family": "字体",
+        "weight": "字重",
+        "size": "大小",
+        "lineHeight": "行距",
+        "letterSpacing": "字间距",
+        "align": "对齐",
+        "vAlign": "垂直对齐",
+        "wrap": "换行",
+        "fill": "颜色",
+        "outline": "描边",
+        "shadow": "阴影",
+        "background": "背景框",
+        "uppercase": "全部大写",
+        "box": "位置",
+        "opacity": "不透明度",
+        "blend": "混合模式",
+        "enabled": "显示"
+      }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "压缩依据",
+    "modes": {
+      "quality": "画质",
+      "target": "目标大小"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "电子邮件"
+    },
+    "video": {
+      "label": "文件不超过",
+      "chipsLabel": "常见视频发送渠道的大小上限",
+      "empty": "输入大小，或选择视频要发往哪里。",
+      "hint": "结果将不超过 {{target}}。码率由我们决定，大小需要时也会降低分辨率。",
+      "alreadyUnder": "此文件为 {{size}}，已经小于 {{target}}。无需压缩：直接发送，或选择更小的大小。",
+      "tooSmall": "这个视频无法压到这么小。最小约为 {{size}}，也可以先裁剪视频。",
+      "useSmallest": "使用 {{size}}",
+      "note": "对视频处理两遍：第一遍测量视频，第二遍分配你设定的大小。耗时约为按画质压缩的两倍。"
+    },
+    "image": {
+      "label": "图片不超过",
+      "chipsLabel": "常见的图片大小上限",
+      "empty": "输入以 KB 为单位的大小，或选择一个。留空则使用质量数值。",
+      "hint": "结果将不超过 {{target}}。我们先尝试不同质量，不够时再缩小尺寸。",
+      "alreadyUnder": "此图片为 {{size}}，已经小于 {{target}}。无需压缩：请选择更小的大小。",
+      "formatOnly": "目标大小适用于 JPG 或 WebP。PNG 是无损格式，要压到指定大小，请选择 JPG 或 WebP 作为输出格式。",
+      "qualityByTarget": "由目标大小决定。"
+    }
+  },
+  "recorder": {
+    "localNote": "录制在这个浏览器里进行。除非你把录好的文件发送到其他工具，否则不会上传任何内容。",
+    "modeLabel": "录制什么",
+    "modes": {
+      "screen": "屏幕",
+      "camera": "摄像头",
+      "audio": "麦克风"
+    },
+    "modeHint": {
+      "screen": "浏览器会询问要共享哪个屏幕、窗口或标签页。可以在这里停止录制，也可以用浏览器的“停止共享”栏停止。",
+      "camera": "浏览器会请求使用摄像头；如果下面开启了麦克风，也会请求使用麦克风。",
+      "audio": "浏览器会请求使用麦克风。"
+    },
+    "noScreen": "这里不提供屏幕录制，因为这个浏览器不允许网页捕获屏幕。大多数手机浏览器都不允许；请在电脑上使用 Chrome、Edge、Firefox 或 Safari。",
+    "options": {
+      "microphone": "同时录制麦克风",
+      "systemSound": "录制共享标签页的声音",
+      "systemSoundHint": "在浏览器的共享对话框中勾选“同时共享标签页音频”（在 Windows 和 ChromeOS 上为系统音频）。",
+      "systemSoundUnavailable": "这个浏览器无法在录屏时同时录制标签页或电脑的声音，只能加入麦克风。Chrome 和 Edge 可以。"
+    },
+    "record": "录制",
+    "limit": "每次录制最长 {{minutes}} 分钟。",
+    "stop": "停止",
+    "discard": "丢弃",
+    "level": "麦克风音量",
+    "finishing": "正在准备文件…",
+    "countdown": "还剩 {{time}}，录制将在达到时长上限时停止。",
+    "tryAgain": "重试",
+    "refused": {
+      "screen": "未允许共享屏幕",
+      "camera": "无法使用摄像头",
+      "microphone": "无法使用麦克风"
+    },
+    "help": {
+      "denied": {
+        "screen": "你关闭或取消了共享对话框。请再次点击“录制”，选择一个屏幕、窗口或标签页，然后点击“共享”。",
+        "camera": {
+          "chromium": "这个网站的摄像头权限已被阻止。点击地址栏左侧的摄像头或设置图标，把摄像头设为“允许”，然后重试。",
+          "firefox": "这个网站的摄像头权限已被阻止。点击地址栏中带斜线的摄像头图标，解除阻止，然后重试。",
+          "safari": "这个网站的摄像头权限已被阻止。在 Safari 中打开“此网站的设置”（Safari 菜单），把摄像头设为“允许”，然后重试。",
+          "other": "这个网站的摄像头权限已被阻止。请在浏览器的网站设置中允许这个网站使用摄像头，然后重试。"
+        },
+        "microphone": {
+          "chromium": "这个网站的麦克风权限已被阻止。点击地址栏左侧的设置图标，把麦克风设为“允许”，然后重试。",
+          "firefox": "这个网站的麦克风权限已被阻止。点击地址栏中带斜线的麦克风图标，解除阻止，然后重试。",
+          "safari": "这个网站的麦克风权限已被阻止。在 Safari 中打开“此网站的设置”（Safari 菜单），把麦克风设为“允许”，然后重试。",
+          "other": "这个网站的麦克风权限已被阻止。请在浏览器的网站设置中允许这个网站使用麦克风，然后重试。"
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS 不允许你的浏览器录制屏幕。打开“系统设置 > 隐私与安全性 > 录屏与系统录音”，开启你的浏览器，然后退出并重新打开浏览器。",
+          "camera": "macOS 不允许你的浏览器使用摄像头。打开“系统设置 > 隐私与安全性 > 摄像头”，开启你的浏览器，然后重新加载此页面。",
+          "microphone": "macOS 不允许你的浏览器使用麦克风。打开“系统设置 > 隐私与安全性 > 麦克风”，开启你的浏览器，然后重新加载此页面。"
+        },
+        "windows": {
+          "camera": "Windows 不允许应用使用摄像头。打开“设置 > 隐私和安全性 > 摄像头”，允许桌面应用访问，然后重新加载此页面。",
+          "microphone": "Windows 不允许应用使用麦克风。打开“设置 > 隐私和安全性 > 麦克风”，允许桌面应用访问，然后重新加载此页面。"
+        },
+        "other": "系统阻止了这个请求。请在系统的隐私设置中确认浏览器可以录制屏幕、使用摄像头或麦克风，然后重新加载此页面。"
+      },
+      "hostBlocked": "此页面显示在另一个网站中，该网站不允许在这里录制。请在单独的标签页中打开 Media Manipulator 进行录制。",
+      "notFound": {
+        "camera": "没有找到摄像头。请连接一个摄像头或确认它已开启，然后重试。",
+        "microphone": "没有找到麦克风。请连接一个麦克风或确认它已开启，然后重试。"
+      },
+      "busy": "设备正被其他应用使用，或者无法启动。请关闭其他应用（例如视频通话），然后重试。",
+      "unsupported": "这个浏览器无法录制。请使用新版 Chrome、Edge、Firefox 或 Safari。",
+      "failed": "无法开始录制。请重试；如果仍然失败，请重新加载页面。"
+    },
+    "recovered": {
+      "body": "一段约 {{time}} 的录制在页面关闭时中断了，它仍然保存在这个浏览器里。",
+      "keep": "保留",
+      "discard": "丢弃"
+    },
+    "result": {
+      "player": "录制回放",
+      "file": "文件",
+      "length": "时长",
+      "size": "大小",
+      "notSeekable": "无法为这个文件添加跳转索引，所以在某些播放器中可能无法快进。它可以从头播放，下面的工具也都能接收。",
+      "download": "下载",
+      "again": "再录一次",
+      "sendTitle": "发送到其他工具",
+      "sendHint": "工具打开时会自动选中这段录制。只有到那时才会上传，并适用该工具的常规限制。",
+      "send": {
+        "darkroom": "在 Darkroom 中编辑",
+        "trim": "剪辑",
+        "compress": "压缩",
+        "transcribe": "转录"
+      },
+      "sendFailed": "这个浏览器没有交出文件。请先下载，再在工具中打开。"
+    },
+    "fileName": {
+      "screen": "屏幕录制",
+      "camera": "摄像头录制",
+      "audio": "录音"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "录制屏幕",
+        "camera": "录制摄像头"
+      },
+      "description": "停止录制后，录制内容会添加到这个项目的媒体中。"
     }
   }
 }

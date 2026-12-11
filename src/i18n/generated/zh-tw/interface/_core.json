@@ -115,8 +115,19 @@
     "operatedBy": "由 CreaTV Ltd. 營運 · 美國科羅拉多州",
     "changelog": "更新日誌",
     "status": "服務狀態",
+    "faq": "常見問題",
     "licenses": "開源授權",
-    "deleteAccount": "刪除帳號"
+    "deleteAccount": "刪除帳號",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "編輯器",
+    "descriptor": {
+      "studio": "影片剪輯器",
+      "photo": "照片編輯器",
+      "vector": "SVG 動畫工具",
+      "assistant": "AI 助手"
+    }
   },
   "languageSelector": {
     "label": "語言",
@@ -127,12 +138,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "新功能",
-      "body": "在多軌時間軸上編輯、疊加並混合影片與音訊，再匯出為 MP4、MOV、WebM 或 MKV。這是一款 Premiere Pro 風格的剪輯器，直接在你的瀏覽器中執行。",
+      "body": "在多軌時間軸上編輯、疊加並混合影片與音訊，再匯出，全部直接在你的瀏覽器中完成。",
       "cta": "試用 Darkroom"
     },
     "hero": {
       "title": "免費線上媒體轉換、編輯、轉錄與中繼資料工具",
       "subtitle": "直接在瀏覽器中轉換、壓縮、編輯、轉錄、摘要、檢視中繼資料並清理圖片、影片與音訊檔案。",
+      "rotateTemplate": "直接在瀏覽器中轉換、壓縮、編輯、轉錄、摘要、檢視中繼資料並清理{{media}}檔案。",
+      "rotateWords": [
+        "圖片",
+        "影片",
+        "音訊"
+      ],
       "popularLabel": "熱門工具",
       "allTools": "所有工具",
       "removeExif": "移除 EXIF",
@@ -158,9 +175,13 @@
       "transcodeOptions": "轉碼選項",
       "conversionOptions": "轉換選項",
       "documentScanOptions": "文件掃描選項",
+      "extractAudioOptions": "音訊擷取選項",
+      "compressOptions": "壓縮選項",
       "convert": "轉換",
       "transcribe": "轉錄",
       "transcode": "轉碼",
+      "extractAudio": "擷取音訊",
+      "compress": "壓縮",
       "scanDocument": "掃描為 PDF／Word（AI）"
     },
     "history": {
@@ -220,7 +241,7 @@
     },
     "localAi": {
       "title": "內建本機 AI 工具",
-      "body": "臉部模糊、背景移除、AI 放大、以 OCR 為基礎的文字／個資遮蔽、人聲清理、人聲分離與卡拉 OK 去人聲，全部都在我們自己的 GPU 伺服器上執行。沒有任何第三方 AI 供應商會看到你的檔案。"
+      "body": "臉部模糊、背景移除、AI 放大、以 OCR 為基礎的文字／個資遮蔽、人聲清理、人聲分離與卡拉 OK 去人聲，全部都在我們自己的 GPU 伺服器上執行，因此沒有任何第三方 AI 供應商會看到你交給這些工具的檔案。"
     },
     "notSure": {
       "title": "不知道從哪裡開始？",

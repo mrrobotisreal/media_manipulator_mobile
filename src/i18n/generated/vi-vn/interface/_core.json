@@ -115,8 +115,19 @@
     "operatedBy": "Vận hành bởi CreaTV Ltd. · Colorado, Hoa Kỳ",
     "changelog": "Nhật ký thay đổi",
     "status": "Trạng thái",
+    "faq": "Câu hỏi thường gặp",
     "licenses": "Giấy phép mã nguồn mở",
-    "deleteAccount": "Xóa tài khoản"
+    "deleteAccount": "Xóa tài khoản",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "Trình chỉnh sửa",
+    "descriptor": {
+      "studio": "Trình chỉnh sửa video",
+      "photo": "Trình chỉnh sửa ảnh",
+      "vector": "Trình tạo hoạt ảnh SVG",
+      "assistant": "Trợ lý AI"
+    }
   },
   "languageSelector": {
     "label": "Ngôn ngữ",
@@ -127,12 +138,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "Mới",
-      "body": "Chỉnh sửa, xếp lớp và phối video & âm thanh trên dòng thời gian đa track, rồi xuất MP4, MOV, WebM hoặc MKV — một trình biên tập kiểu Premiere Pro, ngay trong trình duyệt của bạn.",
+      "body": "Chỉnh sửa, xếp lớp và phối video & âm thanh trên dòng thời gian đa track, rồi xuất file, ngay trong trình duyệt của bạn.",
       "cta": "Dùng thử Darkroom"
     },
     "hero": {
       "title": "Công cụ chuyển đổi, chỉnh sửa, chép lời và siêu dữ liệu phương tiện trực tuyến miễn phí",
       "subtitle": "Chuyển đổi, nén, chỉnh sửa, chép lời, tóm tắt, kiểm tra siêu dữ liệu và dọn dẹp tệp hình ảnh, video và âm thanh ngay trên trình duyệt của bạn.",
+      "rotateTemplate": "Chuyển đổi, nén, chỉnh sửa, chép lời, tóm tắt, kiểm tra siêu dữ liệu và dọn dẹp tệp {{media}} ngay trên trình duyệt của bạn.",
+      "rotateWords": [
+        "hình ảnh",
+        "video",
+        "âm thanh"
+      ],
       "popularLabel": "Công cụ phổ biến",
       "allTools": "Tất cả công cụ",
       "removeExif": "Xóa EXIF",
@@ -158,9 +175,13 @@
       "transcodeOptions": "Tùy chọn chuyển mã",
       "conversionOptions": "Tùy chọn chuyển đổi",
       "documentScanOptions": "Tùy chọn quét tài liệu",
+      "extractAudioOptions": "Tùy chọn tách âm thanh",
+      "compressOptions": "Tùy chọn nén",
       "convert": "Chuyển đổi",
       "transcribe": "Chép lời",
       "transcode": "Chuyển mã",
+      "extractAudio": "Tách âm thanh",
+      "compress": "Nén",
       "scanDocument": "Quét sang PDF / Word (AI)"
     },
     "history": {
@@ -220,7 +241,7 @@
     },
     "localAi": {
       "title": "Có sẵn công cụ AI cục bộ",
-      "body": "Làm mờ khuôn mặt, xóa nền, nâng cấp độ phân giải bằng AI, che văn bản/thông tin cá nhân dựa trên OCR, làm sạch giọng nói, tách giọng hát và loại bỏ giọng hát cho karaoke đều chạy trên máy chủ GPU riêng của chúng tôi. Không nhà cung cấp AI bên thứ ba nào thấy tệp của bạn."
+      "body": "Làm mờ khuôn mặt, xóa nền, nâng cấp độ phân giải bằng AI, che văn bản/thông tin cá nhân dựa trên OCR, làm sạch giọng nói, tách giọng hát và loại bỏ giọng hát cho karaoke đều chạy trên máy chủ GPU riêng của chúng tôi, nên không nhà cung cấp AI bên thứ ba nào thấy những tệp bạn giao cho các công cụ này."
     },
     "notSure": {
       "title": "Chưa biết bắt đầu từ đâu?",

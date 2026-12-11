@@ -45,7 +45,7 @@
       "appleSuccess": "已成功通过Apple登录。"
     },
     "contextual": {
-      "signupTitle": "你今天的{{limit}}次免费转换已用完",
+      "signupTitle": "你今天的{{limit}}个免费任务已用完",
       "signupBody": "免费账号可以提高你的每日额度、保留转换历史记录，并保存Darkroom项目。",
       "premiumTitle": "你已达到今天{{limit}}次的上限",
       "premiumBody": "Premium可以提高你的每日额度，解锁4K导出和优先处理，并移除广告。",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/月",
       "premiumUpgrade": "升级到Premium",
       "comparePlans": "比较所有套餐",
-      "opsPerDay": "每天{{count}}次操作",
-      "opsPerDayUnlimited": "每天不限次数操作",
+      "opsPerDay": "每天{{count}}个常规任务",
+      "opsPerDayUnlimited": "每天不限次数常规任务",
       "maxFileSize": "文件最大{{size}}",
       "maxVideoLength": "视频最长{{duration}}",
       "maxOutput": "输出最高{{height}}p",
@@ -158,15 +158,12 @@
     "learnMore": "阅读完整的隐私政策"
   },
   "quotaMeter": {
-    "label": "今天",
+    "opsLabel": "任务",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "今天还剩{{remaining}}/{{limit}}次",
     "atLimit": "已达每日上限",
     "unlimited": "此账号没有每日上限",
-    "resets": "{{when}}重置",
-    "moreCta": "获取更多"
+    "resets": "{{when}}重置"
   },
   "accountMenu": {
     "signIn": "登录",
@@ -191,6 +188,13 @@
     "nudgeBodyFree": "免费账号可以为你提供更高的每日额度，并保留你的历史记录。",
     "nudgeBodyPremium": "Premium新增4K导出、优先处理，并且无广告。",
     "nudgeAction": "看看你能获得什么"
+  },
+  "uploadLimits": {
+    "audioLength": "音频最长{{duration}}",
+    "mediaLength": "视频和音频最长{{duration}}",
+    "guestDeleted": "文件在{{period}}后删除",
+    "noAccount": "无需账号",
+    "accountKept": "文件按你在“账号”中选择的时长保留"
   },
   "consentBanner": {
     "label": "Cookie和分析选项",
@@ -269,7 +273,8 @@
     "processingAudio": "正在处理音频…",
     "captionsReady": "字幕已就绪",
     "binUpdateFailed": "无法更新媒体库",
-    "assetDeleteFailed": "无法删除该媒体"
+    "assetDeleteFailed": "无法删除该媒体",
+    "deriveNothingAdded": "媒体库中未添加任何内容。请稍后再试。"
   },
   "resultPanel": {
     "ariaLabel": "结果",
@@ -289,6 +294,13 @@
     "result": "结果",
     "runAnother": "再来一次",
     "size": "大小",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}，缩小 {{percent}}",
+      "larger": "{{before}} → {{after}}，比原文件更大",
+      "lowerQuality": "想要更小的文件，可以试试更低的质量。",
+      "target": "目标 {{target}}，结果 {{after}}"
+    },
     "keepsUntil": "保留至",
     "loading": "正在加载预览…",
     "loadFailed": "无法加载结果。",
@@ -398,7 +410,18 @@
       "next": "下一个",
       "tooLarge": "文件过大，无法在浏览器中预览。",
       "unreadable": "无法在浏览器中读取此压缩包。",
-      "noSingleEntry": "无法从服务器单独下载单个文件，请下载整个压缩包。"
+      "noSingleEntry": "无法从服务器单独下载单个文件，请下载整个压缩包。",
+      "stemsSummary_other": "{{count}}条音轨",
+      "stemNames": {
+        "vocals": "人声",
+        "instrumental": "伴奏",
+        "drums": "鼓",
+        "bass": "贝斯",
+        "guitar": "吉他",
+        "piano": "钢琴",
+        "other": "其他"
+      },
+      "stemsNote": "每条音轨都可以在下载前在这里试听。“下载”保存整个ZIP；每一行的按钮只保存该音轨。"
     },
     "pdf": {
       "title": "PDF预览",
@@ -537,7 +560,7 @@
       "refresh": "刷新我的套餐",
       "confirmedPro": {
         "title": "欢迎使用Pro",
-        "body": "你的付款已成功，你的套餐现在是Pro：最高的每日限额，以及随着Motion编辑器推出而提供的最大Motion额度。"
+        "body": "你的付款已成功，你的套餐现在是Pro：最高的每日限额，以及最大的每日Motion额度。SVG动画编辑器Motion目前为测试版，向所有人开放；每个套餐每天的导出次数见价格页面的表格。"
       }
     },
     "offer": {
@@ -622,8 +645,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium接受最大{{value}}的文件。",
-      "ops": "Premium每天允许{{value}}次转换。",
-      "opsUnlimited": "Premium没有每日转换次数限制。",
+      "ops": "Premium每天允许{{value}}个常规任务。",
+      "opsUnlimited": "Premium没有每日常规任务限制。",
       "aiOps": "Premium每天允许{{value}}个AI任务。",
       "aiOpsUnlimited": "Premium没有每日AI任务限制。",
       "exports": "Premium每天允许{{value}}次导出。",
@@ -639,8 +662,8 @@
     "noHigherPlan": "没有套餐能进一步提高此限额。请调低设置以继续。",
     "proNote": "升级会在今天收取按比例计算的差价；你的续订日期保持不变。",
     "proChange": {
-      "ops": "Pro每天允许{{value}}次转换。",
-      "opsUnlimited": "Pro没有每日转换次数限制。",
+      "ops": "Pro每天允许{{value}}个常规任务。",
+      "opsUnlimited": "Pro没有每日常规任务限制。",
       "aiOps": "Pro每天允许{{value}}个AI任务。",
       "aiOpsUnlimited": "Pro没有每日AI任务限制。",
       "exports": "Pro每天允许{{value}}次导出。",
@@ -679,8 +702,8 @@
   "quotaChip": {
     "title": "查看Premium套餐",
     "ops": {
-      "remaining": "今天还剩{{remaining}}/{{limit}}次转换",
-      "empty": "今天的{{limit}}次转换已全部用完"
+      "remaining": "今天还剩{{remaining}}/{{limit}}个常规任务",
+      "empty": "今天的{{limit}}个常规任务已全部用完"
     },
     "ai_ops": {
       "remaining": "今天还剩{{remaining}}/{{limit}}个AI任务",
@@ -728,6 +751,7 @@
   "status": {
     "title": "服务状态",
     "intro": "Media Manipulator服务的实时状态。每10秒更新一次。",
+    "noScript": "此页面通过你的浏览器检查服务状态，因此需要JavaScript。请启用JavaScript以查看实时状态。",
     "operational": "正常运行",
     "degraded": "性能下降",
     "down": "服务中断",
@@ -785,8 +809,8 @@
     "title": "套餐速览",
     "current": "你的套餐",
     "free": "免费",
-    "ops": "每天{{value}}次操作",
-    "opsUnlimited": "每天不限次数操作",
+    "ops": "每天{{value}}个常规任务",
+    "opsUnlimited": "每天不限次数常规任务",
     "aiOps": "每天{{value}}个AI任务",
     "aiOpsUnlimited": "每天不限数量的AI任务",
     "fileSize": "文件最大{{value}}",
@@ -794,5 +818,183 @@
   },
   "mediGuideButton": {
     "label": "询问 Media Manipulator 向导 {{brand}}"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Media Manipulator用起来怎么样？",
+      "announce": "可选：为Media Manipulator评分",
+      "notNow": "以后再说",
+      "more": "更多选项",
+      "neverAsk": "不再询问",
+      "starLabels": {
+        "1": "1星：差",
+        "2": "2星：一般",
+        "3": "3星：不错",
+        "4": "4星：很好",
+        "5": "5星：非常好"
+      },
+      "ratingWords": {
+        "1": "差",
+        "2": "一般",
+        "3": "不错",
+        "4": "很好",
+        "5": "非常好"
+      }
+    },
+    "composer": {
+      "ratingLabel": "你的评分",
+      "promptHigh": "你用它做了什么？其他人会看到这条评价。",
+      "promptLow": "我们应该改进什么？",
+      "placeholderTool": "我用{{tool}}来…",
+      "placeholder": "我用Media Manipulator来…",
+      "placeholderLowTool": "{{tool}}出了什么问题？",
+      "placeholderLow": "出了什么问题？",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "{{min}}到{{max}}个字符；也可以留空，只提交星级评分。",
+      "helpLead": "现在就需要处理文件方面的帮助？",
+      "helpLink": "联系支持",
+      "usedLabel": "使用的工具：",
+      "removeTool": "改为评价整个网站",
+      "siteWide": "正在评价整个网站",
+      "restoreTool": "提及{{tool}}",
+      "showNameAs": "名字显示为",
+      "anonymous": "匿名",
+      "roleLabel": "身份（可选）",
+      "rolePlaceholder": "例如：婚礼摄像师",
+      "consent": "允许Media Manipulator在其网站上展示这条评价",
+      "privateNote": "私密反馈：仅Media Manipulator团队可见",
+      "post": "发布评价",
+      "posting": "正在发布…",
+      "cancel": "取消",
+      "postedState": "已发布",
+      "posted": "谢谢，你的评价已提交。通过审核的评价可能会显示在网站上。",
+      "postedPrivate": "谢谢，你的反馈已提交。仅Media Manipulator团队可见。",
+      "edit": "编辑",
+      "errors": {
+        "network": "无法发布你的评价。请检查网络连接后重试。",
+        "tooShort": "请至少写{{min}}个字符，或清空文字，只提交星级评分。",
+        "tooLong": "请将评价缩短到{{max}}个字符以内。",
+        "roleTooLong": "请将身份缩短到{{max}}个字符以内。",
+        "noRating": "请先选择星级评分。",
+        "usage": "请先用任一工具完成一项任务，这样你的评价才能注明所用的工具。",
+        "verify": "请先在“个人资料”标签页验证你的邮箱地址，然后再发布评价。",
+        "rateLimited": "你在短时间内保存了多次。请一小时后再试。",
+        "signIn": "你的会话已结束。请重新登录，然后发布评价。",
+        "failed": "无法发布你的评价。请稍后重试。"
+      }
+    },
+    "status": {
+      "pending": "等待审核",
+      "approved": "已发布",
+      "featured": "已发布，并在首页精选展示",
+      "rejected": "未发布：{{reason}}",
+      "private": "私密反馈：仅Media Manipulator团队可见",
+      "resubmit": "编辑并重新提交",
+      "reasons": {
+        "spam": "垃圾内容",
+        "personal_info": "包含个人信息",
+        "off_topic": "与主题无关",
+        "abusive": "含有辱骂性语言",
+        "duplicate": "重复提交",
+        "other": "不符合评价规则"
+      }
+    },
+    "marquee": {
+      "heading": "来自真实用户的评价",
+      "pause": "暂停滚动评价",
+      "play": "继续滚动评价"
+    },
+    "card": {
+      "stars": "{{rating}}星（满分5星）",
+      "anonymous": "匿名",
+      "used": "使用了",
+      "language": "以{{language}}撰写"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "结果怎么样？",
+      "good": "结果不错",
+      "bad": "结果不好",
+      "thanksUp": "谢谢，很高兴能帮上忙。",
+      "addNote": "添加备注",
+      "whatWrong": "出了什么问题？（可多选）",
+      "noteLabel": "还有其他想说的吗？仅Media Manipulator团队可见。",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "电子邮件（可选，如需回复）",
+      "send": "发送反馈",
+      "sending": "正在发送…",
+      "skip": "跳过",
+      "sent": "谢谢，你的反馈会直接送达团队。",
+      "saveFailed": "保存失败。请稍后重试。",
+      "tooLong": "请控制在{{max}}个字符以内。",
+      "emailInvalid": "请检查邮箱地址，或将其留空。"
+    },
+    "failed": {
+      "tellUs": "告诉我们发生了什么",
+      "whatHappened": "发生了什么？（可多选）"
+    },
+    "reasons": {
+      "quality": "质量不如预期",
+      "not_expected": "和预期不一样",
+      "too_slow": "太慢了",
+      "wrong_settings": "格式或设置不对",
+      "other": "其他",
+      "artifacts": "有明显瑕疵或边缘粗糙",
+      "audio_artifacts": "声音像机器人或发颤",
+      "inaccurate_text": "文字或时间轴不对",
+      "export_mismatch": "导出结果与预览不一致",
+      "failed_on_file": "处理我的文件时失败了",
+      "too_long": "耗时太长",
+      "unhelpful_error": "错误信息没有帮助"
+    },
+    "general": {
+      "link": "发送反馈",
+      "title": "发送反馈",
+      "description": "想法、问题或其他任何内容。仅Media Manipulator团队会阅读。",
+      "kindLabel": "反馈类型",
+      "kinds": {
+        "idea": "想法",
+        "problem": "问题",
+        "other": "其他"
+      },
+      "textLabel": "你的反馈",
+      "textHint": "至少{{min}}个字符。",
+      "sentFrom": "发送页面：{{path}}",
+      "send": "发送反馈",
+      "sending": "正在发送…",
+      "sentTitle": "谢谢，你的反馈会直接送达团队。",
+      "sentBody": "如果你留了邮箱，我们会通过邮件回复。",
+      "done": "完成",
+      "tooShort": "请至少写{{min}}个字符。",
+      "failed": "发送失败。请稍后重试。",
+      "rateLimited": "一小时内的反馈太多了。请稍后再试。",
+      "honeypot": "请将此字段留空"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "Media Manipulator Android 应用即将推出",
+    "noteBody": "同样的工具、同一个账号，装进你的手机。留下你的电子邮件地址，应用推出时我们会给你发一封邮件。iPhone 应用稍后推出。",
+    "footerLine": "Media Manipulator Android 应用即将推出。",
+    "notifyMe": "通知我",
+    "emailLabel": "电子邮件地址",
+    "platformsLegend": "推出时通知我的设备",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "点击“发送”即表示你同意：应用在你勾选的每种手机上推出时，我们给你发一封邮件，之后删除你的地址。",
+    "privacyLink": "查看隐私政策",
+    "send": "发送",
+    "sending": "正在发送…",
+    "honeypot": "请将此字段留空",
+    "invalidEmail": "请输入电子邮件地址，例如 name@example.com。",
+    "invalidPlatforms": "请至少勾选一种手机。",
+    "sentTitle": "请查收邮件并确认",
+    "sentBody": "我们已向 {{email}} 发送了一个链接。只有点击该链接后，你的地址才会加入名单；否则我们会在 7 天后删除它。",
+    "error": "发送失败。请检查你的电子邮件地址后重试。",
+    "tryLater": "目前无法为你登记，请稍后再试。",
+    "linkConfirmed": "你已加入名单。应用在你的手机上推出时，我们会给你发一封邮件。",
+    "linkExpired": "此确认链接已过期。请重新提交表单以获取新链接。",
+    "linkRemoved": "你的地址已从名单中移除。我们不会再就此应用给你发邮件。",
+    "linkUnknown": "此链接与名单中的任何地址都不匹配，该地址可能已被移除。"
   }
 }

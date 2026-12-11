@@ -10,6 +10,14 @@
     "languagePlaceholder": "ví dụ: en, es, ja (để trống để tự nhận diện)",
     "languageHint": "Mã ngắn BCP-47. Để trống để whisper tự nhận diện ngôn ngữ nói.",
     "languageTooltip": "Mã ngắn BCP-47 (ví dụ: en, es, ja, de, fr). Để trống để whisper tự nhận diện ngôn ngữ nói. Cung cấp đúng gợi ý có thể cải thiện độ chính xác của bản chép lời với các đoạn ngắn.",
+    "speakersLabel": "Gắn nhãn người nói",
+    "speakersHint": "Đặt tên mỗi dòng là Speaker 1, Speaker 2 và cứ thế, theo thứ tự các giọng lần đầu cất lời, ở mọi định dạng.",
+    "speakerCountLabel": "Số người nói",
+    "speakerCountAuto": "Tự động",
+    "speakerCountHint": "Đặt số này khi bạn biết có bao nhiêu người nói; ở chế độ tự động, số người được xác định từ bản ghi.",
+    "wordTimingsLabel": "Thời gian từng từ (JSON)",
+    "wordTimingsHint": "Thêm mọi từ cùng thời điểm bắt đầu và kết thúc vào từng đoạn của tệp JSON.",
+    "wordTimingsSpeakersHint": "Mỗi từ cũng ghi rõ người nói.",
     "transcribing": "Đang chép lời...",
     "submit": "Chép lời tệp",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>Loại bỏ tiếng ồn nền</strong> — khử nhiễu DeepFilterNet không kèm chuỗi tinh chỉnh.",
       "tooltipIsolateVocals": "<strong>Tách giọng hát</strong> — stem giọng hát Demucs htdemucs (mặc định cùng định dạng với tệp của bạn).",
       "tooltipRemoveVocals": "<strong>Loại bỏ giọng hát / Karaoke</strong> — stem nhạc nền Demucs.",
+      "tooltipSplitStems": "<strong>Tách thành stem</strong> — một lượt chạy Demucs trả về mọi stem trong một tệp ZIP: 2 (giọng hát, nhạc nền) hoặc 4 (giọng hát, trống, bass, khác).",
       "intro": "Công cụ âm thanh AI chạy dưới dạng tác vụ GPU và có thể mất nhiều thời gian hơn chuyển đổi cơ bản.",
       "operationLabel": "Thao tác",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "Làm sạch giọng nói",
         "remove_background_noise": "Loại bỏ tiếng ồn nền",
         "isolate_vocals": "Tách giọng hát",
-        "remove_vocals": "Loại bỏ giọng hát / Karaoke"
+        "remove_vocals": "Loại bỏ giọng hát / Karaoke",
+        "split_stems": "Tách thành stem"
       },
       "aiActiveNote": "Bitrate, EQ và các tùy chọn âm thanh tiêu chuẩn khác được bỏ qua khi chọn một thao tác AI.",
       "presetLocked": "Thiết lập sẵn cho công cụ này"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · khoảng {{size}}",
       "help": "Dung lượng chỉ là ước tính. Tệp MP3 vẫn là MP3; tệp không mất dữ liệu (WAV, FLAC, AIFF) sẽ trả về dạng FLAC.",
       "helpNoEstimate": "Tệp MP3 vẫn là MP3; tệp không mất dữ liệu (WAV, FLAC, AIFF) sẽ trả về dạng FLAC. Chọn FLAC hoặc WAV để giữ nguyên chất lượng.",
-      "wavHint": "Tệp WAV sẽ khoảng {{size}}. Đây là bản tải rất lớn; FLAC không mất dữ liệu và nhỏ hơn khoảng một nửa."
+      "wavHint": "Tệp WAV sẽ khoảng {{size}}. Đây là bản tải rất lớn; FLAC không mất dữ liệu và nhỏ hơn khoảng một nửa.",
+      "helpStems": "Mọi stem trong ZIP đều dùng định dạng này."
+    },
+    "vocalModes": {
+      "label": "Giữ lại gì",
+      "modes": {
+        "remove": {
+          "label": "Loại bỏ giọng hát",
+          "description": "Giữ phần nhạc không có ca sĩ, cho karaoke và nhạc đệm."
+        },
+        "isolate": {
+          "label": "Tách giọng hát",
+          "description": "Chỉ giữ tiếng hát, không có ban nhạc."
+        },
+        "split": {
+          "label": "Tách thành stem",
+          "description": "Mỗi phần của bài hát là một tệp riêng, gộp trong một ZIP."
+        }
+      },
+      "countLabel": "Số stem",
+      "countOption": "{{count}}",
+      "holds": "{{count}} tệp: {{stems}}.",
+      "stemNames": {
+        "vocals": "giọng hát",
+        "instrumental": "nhạc nền",
+        "drums": "trống",
+        "bass": "bass",
+        "guitar": "guitar",
+        "piano": "piano",
+        "other": "khác"
+      },
+      "twoNote": "Giọng hát là tiếng hát; nhạc nền là mọi thứ còn lại, cùng tệp mà Loại bỏ giọng hát trả về.",
+      "estimateNote": "Trống, bass và các stem còn lại là ước tính của mô hình cho từng phần, không phải các track gốc từ phòng thu: giữa chúng sẽ có chút lẫn tiếng. Khác là phần còn lại: phím, synth, dây và hiệu ứng.",
+      "sixNote": "Sáu stem thêm guitar và piano. Guitar dùng được; piano là stem yếu nhất, lẫn tiếng và nhiễu nhiều nhất.",
+      "oneJob": "Một tác vụ AI, dù bạn chọn bao nhiêu stem."
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "Công cụ hình ảnh AI",
       "tooltipIntro": "Mỗi tác vụ chạy một thao tác AI, trên máy chủ GPU cục bộ của chúng tôi. Quy trình ImageMagick tiêu chuẩn được bỏ qua trong tác vụ đó.",
       "tooltipFacePrivacy": "<strong>Bảo vệ khuôn mặt</strong> — phát hiện và che khuôn mặt (làm mờ, pixel hóa hoặc hộp đen).",
-      "tooltipRemoveBackground": "<strong>Xóa nền</strong> — xuất PNG trong suốt qua rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Xóa nền</strong> — cắt chủ thể qua rembg + BiRefNet/ISNet/U2Net, xuất PNG hoặc WebP trong suốt, hoặc JPG trên nền trắng hay đen.",
       "tooltipAiUpscale": "<strong>Nâng cấp bằng AI</strong> — Real-ESRGAN ncnn Vulkan 2x hoặc 4x.",
       "tooltipRedactText": "<strong>Che văn bản / thông tin cá nhân</strong> — che dựa trên OCR.",
       "tooltipRemoveObject": "<strong>Xóa đối tượng</strong> — vẽ hình chữ nhật lên các đối tượng không mong muốn; inpainting LaMa tái tạo vùng phía sau chúng.",
@@ -148,7 +192,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Đầu ra luôn là PNG để giữ độ trong suốt."
+        "formatNote": "PNG và WebP giữ nền trong suốt. JPG không có độ trong suốt, nên hãy chọn trắng hoặc đen bên dưới định dạng.",
+        "jpgWarning": "JPG không có độ trong suốt: phần nền đã xóa sẽ thành màu bạn chọn ở đây.",
+        "fillLabel": "Màu nền cho JPG",
+        "fill": {
+          "white": "Trắng",
+          "black": "Đen"
+        }
       },
       "upscale": {
         "scaleLabel": "Tỷ lệ",
@@ -189,6 +239,7 @@
         "ocrNote": "Che bằng OCR chỉ ở mức tốt nhất có thể. Vui lòng kiểm tra đầu ra trước khi chia sẻ."
       },
       "aiActiveNote": "Định dạng, bộ lọc và các tùy chọn hình ảnh tiêu chuẩn khác được bỏ qua khi chọn một thao tác AI.",
+      "aiActiveNoteCutout": "Bộ lọc, màu phủ, chữ phủ và các tùy chọn hình ảnh tiêu chuẩn khác được bỏ qua khi xóa nền; chỉ định dạng được áp dụng, kèm chất lượng cho WebP và JPG.",
       "operationLocked": "Thiết lập sẵn cho công cụ này"
     },
     "textOverlay": {
@@ -441,7 +492,7 @@
         "tooltip": "Codec/định dạng chứa đầu ra. MP3 được hỗ trợ ở mọi nơi; WAV/FLAC/ALAC không mất dữ liệu; AAC hiệu quả cho phát trực tuyến; OGG, Opus, AC3 và DTS dành cho các quy trình cụ thể."
       },
       "bitrate": {
-        "label": "Bitrate (kbps)",
+        "label": "Tốc độ bit (kbps)",
         "tooltipAria": "Về bitrate âm thanh",
         "tooltip": "Kiểm soát chất lượng nén so với kích thước tệp cho các định dạng mất dữ liệu. 128 kbps đủ cho podcast, 192–256 kbps là mặc định tốt cho nhạc, và 320 kbps là chất lượng MP3 tối đa. Bỏ qua với WAV, FLAC và ALAC (không mất dữ liệu)."
       },
@@ -622,10 +673,10 @@
       "roomSize": "Kích thước phòng",
       "roomRange": "0% đến 100%",
       "wetDry": "Tỷ lệ Wet/Dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Khô ← → Ướt"
     },
     "delay": {
-      "title": "Delay & Echo",
+      "title": "Delay & tiếng vọng",
       "tooltip": "Thêm một bản sao bị trễ của tín hiệu. Echo là một lần lặp; multi-tap thêm nhiều tiếng vọng lệch nhau; ping-pong nảy qua lại giữa trái và phải. Thời gian (ms), % hồi tiếp và mức wet định hình các lần lặp.",
       "enable": "Bật Delay",
       "typeLabel": "Loại delay",

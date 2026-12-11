@@ -45,7 +45,7 @@
       "appleSuccess": "Accesso effettuato con Apple."
     },
     "contextual": {
-      "signupTitle": "Hai usato le tue {{limit}} conversioni gratuite di oggi",
+      "signupTitle": "Hai usato i tuoi {{limit}} lavori gratuiti di oggi",
       "signupBody": "Un account gratuito aumenta la quota giornaliera, conserva la cronologia delle conversioni e salva i progetti Darkroom.",
       "premiumTitle": "Hai raggiunto il limite di oggi: {{limit}}",
       "premiumBody": "Premium aumenta la quota giornaliera, sblocca le esportazioni in 4K e l'elaborazione prioritaria, e toglie la pubblicità.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/mese",
       "premiumUpgrade": "Passa a Premium",
       "comparePlans": "Confronta tutti i piani",
-      "opsPerDay": "{{count}} operazioni al giorno",
-      "opsPerDayUnlimited": "Operazioni illimitate al giorno",
+      "opsPerDay": "{{count}} lavori standard al giorno",
+      "opsPerDayUnlimited": "Lavori standard illimitati al giorno",
       "maxFileSize": "File fino a {{size}}",
       "maxVideoLength": "Video fino a {{duration}}",
       "maxOutput": "Output fino a {{height}}p",
@@ -160,15 +160,12 @@
     "learnMore": "Leggi l'Informativa sulla privacy completa"
   },
   "quotaMeter": {
-    "label": "Oggi",
+    "opsLabel": "Lavori",
     "aiLabel": "IA",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} di {{limit}} rimaste per oggi",
     "atLimit": "Limite giornaliero raggiunto",
     "unlimited": "Nessun limite giornaliero su questo account",
-    "resets": "Si rinnova {{when}}",
-    "moreCta": "Ottieni di più"
+    "resets": "Si rinnova {{when}}"
   },
   "accountMenu": {
     "signIn": "Accedi",
@@ -193,6 +190,13 @@
     "nudgeBodyFree": "Un account gratuito ti dà una quota giornaliera più ampia e conserva la cronologia.",
     "nudgeBodyPremium": "Premium aggiunge esportazioni in 4K, elaborazione prioritaria e niente pubblicità.",
     "nudgeAction": "Scopri cosa ottieni"
+  },
+  "uploadLimits": {
+    "audioLength": "Audio fino a {{duration}}",
+    "mediaLength": "Video e audio fino a {{duration}}",
+    "guestDeleted": "File eliminati dopo {{period}}",
+    "noAccount": "Nessun account richiesto",
+    "accountKept": "File conservati per il tempo scelto in Account"
   },
   "consentBanner": {
     "label": "Scelte su cookie e analisi",
@@ -271,7 +275,8 @@
     "processingAudio": "Elaborazione dell'audio…",
     "captionsReady": "Sottotitoli pronti",
     "binUpdateFailed": "Impossibile aggiornare il contenitore multimediale",
-    "assetDeleteFailed": "Impossibile eliminare quel file multimediale"
+    "assetDeleteFailed": "Impossibile eliminare quel file multimediale",
+    "deriveNothingAdded": "Non è stato aggiunto nulla al contenitore multimediale. Riprova tra un momento."
   },
   "resultPanel": {
     "ariaLabel": "Risultato",
@@ -291,6 +296,13 @@
     "result": "Risultato",
     "runAnother": "Eseguine un'altra",
     "size": "Dimensione",
+    "sizeSummary": {
+      "sizes": "Da {{before}} a {{after}}",
+      "smaller": "Da {{before}} a {{after}}, {{percent}} più leggero",
+      "larger": "Da {{before}} a {{after}}, più pesante dell'originale",
+      "lowerQuality": "Prova una qualità più bassa per ottenere un file più leggero.",
+      "target": "Obiettivo {{target}}, risultato {{after}}"
+    },
     "keepsUntil": "Conservato fino al",
     "loading": "Caricamento dell'anteprima…",
     "loadFailed": "Impossibile caricare il risultato.",
@@ -401,7 +413,19 @@
       "next": "Successivo",
       "tooLarge": "Troppo grande per l'anteprima nel browser.",
       "unreadable": "Impossibile leggere questo archivio nel browser.",
-      "noSingleEntry": "I singoli file non possono essere scaricati dal server, quindi scarica l'archivio completo."
+      "noSingleEntry": "I singoli file non possono essere scaricati dal server, quindi scarica l'archivio completo.",
+      "stemsSummary_one": "{{count}} stem",
+      "stemsSummary_other": "{{count}} stem",
+      "stemNames": {
+        "vocals": "Voce",
+        "instrumental": "Base strumentale",
+        "drums": "Batteria",
+        "bass": "Basso",
+        "guitar": "Chitarra",
+        "piano": "Pianoforte",
+        "other": "Altro"
+      },
+      "stemsNote": "Ogni stem si può ascoltare qui prima del download. Scarica salva l'intero ZIP; il pulsante di una riga salva solo quello stem."
     },
     "pdf": {
       "title": "Anteprima PDF",
@@ -540,7 +564,7 @@
       "refresh": "Aggiorna il mio piano",
       "confirmedPro": {
         "title": "Benvenuto in Pro",
-        "body": "Il pagamento è andato a buon fine e il tuo piano ora è Pro: i limiti giornalieri più alti e la quota Motion più ampia, man mano che l'editor Motion viene rilasciato."
+        "body": "Il pagamento è andato a buon fine e il tuo piano ora è Pro: i limiti giornalieri più alti e la quota Motion giornaliera più ampia. Motion, l'editor di animazioni SVG, è in beta e aperto a tutti; le esportazioni giornaliere di ogni piano sono nella tabella della pagina dei prezzi."
       }
     },
     "offer": {
@@ -625,8 +649,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium accetta file fino a {{value}}.",
-      "ops": "Premium consente {{value}} conversioni al giorno.",
-      "opsUnlimited": "Premium non ha limiti giornalieri di conversioni.",
+      "ops": "Premium consente {{value}} lavori standard al giorno.",
+      "opsUnlimited": "Premium non ha limiti giornalieri di lavori standard.",
       "aiOps": "Premium consente {{value}} lavori IA al giorno.",
       "aiOpsUnlimited": "Premium non ha limiti giornalieri di lavori IA.",
       "exports": "Premium consente {{value}} esportazioni al giorno.",
@@ -642,8 +666,8 @@
     "noHigherPlan": "Nessun piano alza ulteriormente questo limite. Riduci l'impostazione per continuare.",
     "proNote": "Il passaggio addebita oggi la differenza proporzionale; la data di rinnovo resta la stessa.",
     "proChange": {
-      "ops": "Pro consente {{value}} conversioni al giorno.",
-      "opsUnlimited": "Pro non ha limiti giornalieri di conversioni.",
+      "ops": "Pro consente {{value}} lavori standard al giorno.",
+      "opsUnlimited": "Pro non ha limiti giornalieri di lavori standard.",
       "aiOps": "Pro consente {{value}} lavori IA al giorno.",
       "aiOpsUnlimited": "Pro non ha limiti giornalieri di lavori IA.",
       "exports": "Pro consente {{value}} esportazioni al giorno.",
@@ -682,8 +706,8 @@
   "quotaChip": {
     "title": "Vedi i piani Premium",
     "ops": {
-      "remaining": "{{remaining}} di {{limit}} conversioni rimaste per oggi",
-      "empty": "Tutte le {{limit}} conversioni di oggi sono state usate"
+      "remaining": "{{remaining}} di {{limit}} lavori standard rimasti per oggi",
+      "empty": "Tutti i {{limit}} lavori standard di oggi sono stati usati"
     },
     "ai_ops": {
       "remaining": "{{remaining}} di {{limit}} lavori IA rimasti per oggi",
@@ -731,6 +755,7 @@
   "status": {
     "title": "Stato del servizio",
     "intro": "Stato in tempo reale del servizio Media Manipulator. Si aggiorna ogni 10 secondi.",
+    "noScript": "Questa pagina controlla il servizio dal tuo browser, quindi richiede JavaScript. Attiva JavaScript per vedere lo stato in tempo reale.",
     "operational": "Operativo",
     "degraded": "Degradato",
     "down": "Non disponibile",
@@ -788,8 +813,8 @@
     "title": "I piani in breve",
     "current": "Il tuo piano",
     "free": "Gratuito",
-    "ops": "{{value}} operazioni al giorno",
-    "opsUnlimited": "Operazioni illimitate al giorno",
+    "ops": "{{value}} lavori standard al giorno",
+    "opsUnlimited": "Lavori standard illimitati al giorno",
     "aiOps": "{{value}} lavori IA al giorno",
     "aiOpsUnlimited": "Lavori IA illimitati al giorno",
     "fileSize": "File fino a {{value}}",
@@ -797,5 +822,183 @@
   },
   "mediGuideButton": {
     "label": "Chiedi a {{brand}}, la guida di Media Manipulator"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Come ti trovi con Media Manipulator?",
+      "announce": "Facoltativo: valuta Media Manipulator",
+      "notNow": "Non ora",
+      "more": "Altre opzioni",
+      "neverAsk": "Non chiedermelo più",
+      "starLabels": {
+        "1": "1 stella: Scarso",
+        "2": "2 stelle: Sufficiente",
+        "3": "3 stelle: Buono",
+        "4": "4 stelle: Ottimo",
+        "5": "5 stelle: Eccellente"
+      },
+      "ratingWords": {
+        "1": "Scarso",
+        "2": "Sufficiente",
+        "3": "Buono",
+        "4": "Ottimo",
+        "5": "Eccellente"
+      }
+    },
+    "composer": {
+      "ratingLabel": "Il tuo voto",
+      "promptHigh": "Cosa ci hai realizzato? Altre persone leggeranno la tua recensione.",
+      "promptLow": "Cosa dovremmo migliorare?",
+      "placeholderTool": "Ho usato {{tool}} per…",
+      "placeholder": "Ho usato Media Manipulator per…",
+      "placeholderLowTool": "Cosa non ha funzionato con {{tool}}?",
+      "placeholderLow": "Cosa non ha funzionato?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "Da {{min}} a {{max}} caratteri, oppure lascia vuoto per pubblicare solo le stelle.",
+      "helpLead": "Ti serve subito aiuto con un file?",
+      "helpLink": "Contatta l'assistenza",
+      "usedLabel": "Strumento usato:",
+      "removeTool": "Recensisci invece tutto il sito",
+      "siteWide": "Recensione di tutto il sito",
+      "restoreTool": "Cita {{tool}}",
+      "showNameAs": "Mostra il mio nome come",
+      "anonymous": "Anonimo",
+      "roleLabel": "Ruolo (facoltativo)",
+      "rolePlaceholder": "es. Videomaker di matrimoni",
+      "consent": "Media Manipulator può mostrare questa recensione sul suo sito",
+      "privateNote": "Feedback privato: lo vede solo il team di Media Manipulator",
+      "post": "Pubblica recensione",
+      "posting": "Pubblicazione…",
+      "cancel": "Annulla",
+      "postedState": "Pubblicata",
+      "posted": "Grazie, abbiamo ricevuto la tua recensione. Le recensioni approvate possono comparire sul sito.",
+      "postedPrivate": "Grazie, abbiamo ricevuto il tuo feedback. Lo vede solo il team di Media Manipulator.",
+      "edit": "Modifica",
+      "errors": {
+        "network": "Impossibile pubblicare la recensione. Controlla la connessione e riprova.",
+        "tooShort": "Scrivi almeno {{min}} caratteri, oppure cancella il testo per pubblicare solo le stelle.",
+        "tooLong": "Accorcia la recensione a {{max}} caratteri o meno.",
+        "roleTooLong": "Accorcia il ruolo a {{max}} caratteri o meno.",
+        "noRating": "Prima scegli un voto in stelle.",
+        "usage": "Prima completa un'operazione con uno strumento qualsiasi, così la recensione potrà indicare cosa hai usato.",
+        "verify": "Verifica il tuo indirizzo email nella scheda Profilo, poi pubblica la recensione.",
+        "rateLimited": "Hai salvato più volte in poco tempo. Riprova tra un'ora.",
+        "signIn": "La sessione è scaduta. Accedi di nuovo, poi pubblica la recensione.",
+        "failed": "Impossibile pubblicare la recensione. Riprova tra poco."
+      }
+    },
+    "status": {
+      "pending": "In attesa di approvazione",
+      "approved": "Pubblicata",
+      "featured": "Pubblicata e in evidenza nella home page",
+      "rejected": "Non pubblicata: {{reason}}",
+      "private": "Feedback privato: lo vede solo il team di Media Manipulator",
+      "resubmit": "Modifica e invia di nuovo",
+      "reasons": {
+        "spam": "spam",
+        "personal_info": "contiene informazioni personali",
+        "off_topic": "fuori tema",
+        "abusive": "linguaggio offensivo",
+        "duplicate": "è un duplicato",
+        "other": "non rispetta le regole per le recensioni"
+      }
+    },
+    "marquee": {
+      "heading": "Da chi lo usa",
+      "pause": "Metti in pausa le recensioni",
+      "play": "Riproduci le recensioni"
+    },
+    "card": {
+      "stars": "{{rating}} stelle su 5",
+      "anonymous": "Anonimo",
+      "used": "Ha usato",
+      "language": "Scritta in {{language}}"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "Com'è venuto il risultato?",
+      "good": "Risultato buono",
+      "bad": "Risultato scarso",
+      "thanksUp": "Grazie, ci fa piacere che abbia funzionato.",
+      "addNote": "Aggiungi una nota",
+      "whatWrong": "Cosa non ha funzionato? (scegli quanti vuoi)",
+      "noteLabel": "Altro da aggiungere? Lo vede solo il team di Media Manipulator.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "Email (facoltativa, se vuoi una risposta)",
+      "send": "Invia feedback",
+      "sending": "Invio in corso…",
+      "skip": "Salta",
+      "sent": "Grazie, arriva direttamente al team.",
+      "saveFailed": "Non è stato salvato. Riprova tra poco.",
+      "tooLong": "Resta sotto i {{max}} caratteri.",
+      "emailInvalid": "Controlla l'indirizzo email, oppure lascia vuoto il campo."
+    },
+    "failed": {
+      "tellUs": "Raccontaci cos'è successo",
+      "whatHappened": "Cos'è successo? (scegli quanti vuoi)"
+    },
+    "reasons": {
+      "quality": "Qualità peggiore del previsto",
+      "not_expected": "Non quello che mi aspettavo",
+      "too_slow": "Troppo lento",
+      "wrong_settings": "Formato o impostazioni sbagliati",
+      "other": "Altro",
+      "artifacts": "Artefatti visibili o bordi imprecisi",
+      "audio_artifacts": "Suono robotico o tremolante",
+      "inaccurate_text": "Parole o tempi sbagliati",
+      "export_mismatch": "L'esportazione non corrisponde all'anteprima",
+      "failed_on_file": "Non ha funzionato con il mio file",
+      "too_long": "Ci ha messo troppo",
+      "unhelpful_error": "Il messaggio di errore non è stato utile"
+    },
+    "general": {
+      "link": "Invia feedback",
+      "title": "Invia feedback",
+      "description": "Un'idea, un problema, qualsiasi altra cosa. Lo legge solo il team di Media Manipulator.",
+      "kindLabel": "Tipo di feedback",
+      "kinds": {
+        "idea": "Idea",
+        "problem": "Problema",
+        "other": "Altro"
+      },
+      "textLabel": "Il tuo feedback",
+      "textHint": "Almeno {{min}} caratteri.",
+      "sentFrom": "Inviato da: {{path}}",
+      "send": "Invia feedback",
+      "sending": "Invio in corso…",
+      "sentTitle": "Grazie, arriva direttamente al team.",
+      "sentBody": "Se hai lasciato un'email, ti risponderemo lì.",
+      "done": "Fatto",
+      "tooShort": "Scrivi almeno {{min}} caratteri.",
+      "failed": "Non è stato inviato. Riprova tra poco.",
+      "rateLimited": "Hai inviato molti feedback in un'ora. Riprova un po' più tardi.",
+      "honeypot": "Lascia vuoto questo campo"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "L’app Media Manipulator per Android sta arrivando",
+    "noteBody": "Gli stessi strumenti e lo stesso account, sul tuo telefono. Lasciaci il tuo indirizzo email e ti manderemo una sola email quando uscirà. Un’app per iPhone arriverà più avanti.",
+    "footerLine": "L’app Media Manipulator per Android sta arrivando.",
+    "notifyMe": "Avvisami",
+    "emailLabel": "Indirizzo email",
+    "platformsLegend": "Avvisatemi quando esce per",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Premendo Invia accetti che ti mandiamo una sola email quando l’app uscirà per ogni telefono che hai selezionato e che poi cancelliamo il tuo indirizzo.",
+    "privacyLink": "Leggi l’Informativa sulla privacy",
+    "send": "Invia",
+    "sending": "Invio in corso…",
+    "honeypot": "Lascia vuoto questo campo",
+    "invalidEmail": "Inserisci un indirizzo email, ad esempio nome@esempio.com.",
+    "invalidPlatforms": "Seleziona almeno un telefono.",
+    "sentTitle": "Controlla la posta per confermare",
+    "sentBody": "Abbiamo inviato un link a {{email}}. Il tuo indirizzo entra nella lista solo quando lo apri; altrimenti lo cancelliamo dopo 7 giorni.",
+    "error": "Invio non riuscito. Controlla il tuo indirizzo email e riprova.",
+    "tryLater": "Al momento non possiamo aggiungerti. Riprova più tardi.",
+    "linkConfirmed": "Sei nella lista. Ti manderemo una sola email quando l’app uscirà per il tuo telefono.",
+    "linkExpired": "Questo link di conferma è scaduto. Invia di nuovo il modulo per riceverne uno nuovo.",
+    "linkRemoved": "Il tuo indirizzo è stato tolto dalla lista. Non ti scriveremo a proposito dell’app.",
+    "linkUnknown": "Questo link non corrisponde a nessun indirizzo della lista. Forse è già stato rimosso."
   }
 }

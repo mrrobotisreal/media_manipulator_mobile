@@ -118,8 +118,19 @@
     "operatedBy": "Operado por CreaTV Ltd. · Colorado, EE. UU.",
     "changelog": "Registro de cambios",
     "status": "Estado",
+    "faq": "Preguntas frecuentes",
     "licenses": "Licencias de código abierto",
-    "deleteAccount": "Eliminar cuenta"
+    "deleteAccount": "Eliminar cuenta",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "Editores",
+    "descriptor": {
+      "studio": "Editor de video",
+      "photo": "Editor de fotos",
+      "vector": "Animador SVG",
+      "assistant": "Copiloto de IA"
+    }
   },
   "languageSelector": {
     "label": "Idioma",
@@ -130,12 +141,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "Nuevo",
-      "body": "Edita, superpone capas y mezcla video y audio en una línea de tiempo multipista, y luego exporta a MP4, MOV, WebM o MKV: un editor al estilo Premiere Pro, directamente en tu navegador.",
+      "body": "Edita, superpón y mezcla video y audio en una línea de tiempo multipista y, después, exporta, directamente en tu navegador.",
       "cta": "Probar Darkroom"
     },
     "hero": {
       "title": "Convertidor, editor, transcriptor y herramienta de metadatos multimedia en línea gratuitos",
       "subtitle": "Convierte, comprime, edita, transcribe, resume, inspecciona metadatos y limpia archivos de imagen, video y audio directamente desde tu navegador.",
+      "rotateTemplate": "Convierte, comprime, edita, transcribe, resume, inspecciona metadatos y limpia archivos de {{media}} directamente desde tu navegador.",
+      "rotateWords": [
+        "imagen",
+        "video",
+        "audio"
+      ],
       "popularLabel": "Herramientas populares",
       "allTools": "Todas las herramientas",
       "removeExif": "Eliminar EXIF",
@@ -161,9 +178,13 @@
       "transcodeOptions": "Opciones de transcodificación",
       "conversionOptions": "Opciones de conversión",
       "documentScanOptions": "Opciones de escaneo de documentos",
+      "extractAudioOptions": "Opciones de extracción de audio",
+      "compressOptions": "Opciones de compresión",
       "convert": "Convertir",
       "transcribe": "Transcribir",
       "transcode": "Transcodificar",
+      "extractAudio": "Extraer audio",
+      "compress": "Comprimir",
       "scanDocument": "Escanear a PDF / Word (IA)"
     },
     "history": {
@@ -223,7 +244,7 @@
     },
     "localAi": {
       "title": "Incluye herramientas de IA local",
-      "body": "El desenfoque facial, la eliminación de fondo, el escalado con IA, la redacción de texto/PII basada en OCR, la limpieza de voz, el aislamiento vocal y la eliminación de voz estilo karaoke se ejecutan todos en nuestro propio servidor GPU. Ningún proveedor de IA externo ve tus archivos."
+      "body": "El desenfoque facial, la eliminación de fondo, el escalado con IA, la redacción de texto/PII basada en OCR, la limpieza de voz, el aislamiento vocal y la eliminación de voz estilo karaoke se ejecutan todos en nuestro propio servidor GPU, así que ningún proveedor de IA externo ve los archivos que les das."
     },
     "notSure": {
       "title": "¿No sabes por dónde empezar?",

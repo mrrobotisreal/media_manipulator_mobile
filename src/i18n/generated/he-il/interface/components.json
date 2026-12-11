@@ -16,7 +16,7 @@
     },
     "fields": {
       "fullName": "שם מלא",
-      "fullNamePlaceholder": "John Doe",
+      "fullNamePlaceholder": "ישראל ישראלי",
       "email": "אימייל",
       "emailPlaceholder": "john@example.com",
       "password": "סיסמה",
@@ -45,7 +45,7 @@
       "appleSuccess": "ההתחברות עם Apple בוצעה בהצלחה."
     },
     "contextual": {
-      "signupTitle": "ניצלתם היום את {{limit}} ההמרות החינמיות שלכם",
+      "signupTitle": "ניצלתם היום את {{limit}} המשימות החינמיות שלכם",
       "signupBody": "חשבון חינמי מגדיל את המכסה היומית שלכם, שומר את היסטוריית ההמרות ומאפשר לשמור פרויקטים ב־Darkroom.",
       "premiumTitle": "הגעתם למגבלה היומית של {{limit}}",
       "premiumBody": "Premium מגדיל את המכסה היומית שלכם, פותח ייצוא ב־4K ועיבוד בעדיפות גבוהה, ומסיר פרסומות.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/חודש",
       "premiumUpgrade": "שדרגו לפרימיום",
       "comparePlans": "השוואת כל התוכניות",
-      "opsPerDay": "{{count}} פעולות ביום",
-      "opsPerDayUnlimited": "פעולות ללא הגבלה ביום",
+      "opsPerDay": "{{count}} משימות רגילות ביום",
+      "opsPerDayUnlimited": "משימות רגילות ללא הגבלה ביום",
       "maxFileSize": "קבצים עד {{size}}",
       "maxVideoLength": "סרטונים עד {{duration}}",
       "maxOutput": "פלט עד {{height}}p",
@@ -164,15 +164,12 @@
     "learnMore": "קראו את מדיניות הפרטיות המלאה"
   },
   "quotaMeter": {
-    "label": "היום",
+    "opsLabel": "משימות",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} מתוך {{limit}} נותרו היום",
     "atLimit": "הגעתם למגבלה היומית",
     "unlimited": "לחשבון זה אין מגבלה יומית",
-    "resets": "מתאפס ב-{{when}}",
-    "moreCta": "קבלו עוד"
+    "resets": "מתאפס ב-{{when}}"
   },
   "accountMenu": {
     "signIn": "התחברות",
@@ -197,6 +194,13 @@
     "nudgeBodyFree": "חשבון חינמי נותן לכם מכסה יומית גדולה יותר ושומר את ההיסטוריה שלכם.",
     "nudgeBodyPremium": "Premium מוסיף ייצוא ב־4K, עיבוד בעדיפות גבוהה וללא פרסומות.",
     "nudgeAction": "גלו מה תקבלו"
+  },
+  "uploadLimits": {
+    "audioLength": "קובצי אודיו עד {{duration}}",
+    "mediaLength": "סרטונים וקובצי אודיו עד {{duration}}",
+    "guestDeleted": "הקבצים נמחקים אחרי {{period}}",
+    "noAccount": "לא צריך חשבון",
+    "accountKept": "הקבצים נשמרים לפרק הזמן שבחרתם בחשבון"
   },
   "consentBanner": {
     "label": "העדפות עוגיות וניתוח נתונים",
@@ -274,13 +278,14 @@
     "audioAdded": "האודיו נוסף",
     "processingAudio": "מעבדים אודיו…",
     "captionsReady": "הכתוביות מוכנות",
-    "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "binUpdateFailed": "לא ניתן היה לעדכן את תיבת המדיה",
+    "assetDeleteFailed": "לא ניתן היה למחוק את המדיה הזו",
+    "deriveNothingAdded": "לא נוסף דבר למדיה. נסו שוב בעוד רגע."
   },
   "resultPanel": {
-    "ariaLabel": "Result",
-    "download": "Download",
-    "downloadFailed": "Download failed. Try again.",
+    "ariaLabel": "תוצאה",
+    "download": "הורדה",
+    "downloadFailed": "ההורדה נכשלה. נסו שוב.",
     "downloadStatus": {
       "preparing": "מכינים את ההורדה…",
       "started": "ההורדה התחילה — בדקו את ההורדות בדפדפן.",
@@ -290,144 +295,164 @@
       "retry": "נסו שוב",
       "noRecharge": "הורדה חוזרת אף פעם לא מריצה את העבודה מחדש ולא גובה עליה."
     },
-    "compare": "Compare",
-    "original": "Original",
-    "result": "Result",
-    "runAnother": "Run another",
-    "size": "Size",
-    "keepsUntil": "Keeps until",
-    "loading": "Loading preview…",
-    "loadFailed": "Could not load the result.",
-    "retry": "Try again",
+    "compare": "השוואה",
+    "original": "מקור",
+    "result": "תוצאה",
+    "runAnother": "עיבוד קובץ נוסף",
+    "size": "גודל",
+    "sizeSummary": {
+      "sizes": "מ־{{before}} ל־{{after}}",
+      "smaller": "מ־{{before}} ל־{{after}}, קטן ב־{{percent}}",
+      "larger": "מ־{{before}} ל־{{after}}, גדול מהמקור",
+      "lowerQuality": "נסו איכות נמוכה יותר כדי לקבל קובץ קטן יותר.",
+      "target": "יעד {{target}}, תוצאה {{after}}"
+    },
+    "keepsUntil": "נשמר עד",
+    "loading": "טוען תצוגה מקדימה…",
+    "loadFailed": "לא ניתן היה לטעון את התוצאה.",
+    "retry": "נסו שוב",
     "kind": {
-      "image": "Image",
-      "gif": "Animated GIF",
-      "video": "Video",
-      "audio": "Audio",
-      "transcript": "Transcript",
-      "captions": "Captions",
-      "pdf": "PDF document",
-      "archive": "Archive",
-      "hls": "HLS package",
-      "dash": "DASH package",
-      "metadata": "Metadata",
-      "unknown": "File",
+      "image": "תמונה",
+      "gif": "GIF מונפש",
+      "video": "וידאו",
+      "audio": "אודיו",
+      "transcript": "תמלול",
+      "captions": "כתוביות",
+      "pdf": "מסמך PDF",
+      "archive": "ארכיון",
+      "hls": "חבילת HLS",
+      "dash": "חבילת DASH",
+      "metadata": "מטא-נתונים",
+      "unknown": "קובץ",
       "summary": "סיכום"
     },
     "image": {
-      "zoom": "Zoom",
-      "fit": "Fit",
-      "transparencyGrid": "Transparency grid",
-      "dimensions": "Dimensions",
-      "originalAlt": "Original image {{fileName}}",
-      "resultAlt": "Result image {{fileName}}"
+      "zoom": "זום",
+      "fit": "התאמה",
+      "transparencyGrid": "רשת שקיפות",
+      "dimensions": "ממדים",
+      "originalAlt": "התמונה המקורית {{fileName}}",
+      "resultAlt": "תמונת התוצאה {{fileName}}"
     },
     "gif": {
-      "alt": "Animated GIF {{fileName}}"
+      "alt": "GIF מונפש {{fileName}}"
     },
     "audio": {
-      "waveform": "Audio waveform"
+      "waveform": "צורת גל של האודיו"
     },
     "unknown": {
-      "body": "This result has no in-browser preview yet. Download it to open it.",
-      "type": "Type",
-      "size": "Size"
+      "body": "לתוצאה הזו עדיין אין תצוגה מקדימה בדפדפן. הורידו אותה כדי לפתוח אותה.",
+      "type": "סוג",
+      "size": "גודל"
     },
     "transcript": {
-      "search": "Search transcript",
-      "searchPlaceholder": "Search…",
-      "matchCount": "{{current}} of {{total}}",
-      "noMatches": "No matches",
-      "prevMatch": "Previous match",
-      "nextMatch": "Next match",
-      "copyAll": "Copy all",
-      "copied": "Copied",
-      "format": "Format",
-      "rawPreview": "Raw text",
-      "seekTo": "Jump to {{time}}",
-      "showMore": "Show more ({{count}} left)",
-      "details": "Language, audio description and AI review"
+      "search": "חיפוש בתמלול",
+      "searchPlaceholder": "חיפוש…",
+      "matchCount": "{{current}} מתוך {{total}}",
+      "noMatches": "אין התאמות",
+      "prevMatch": "ההתאמה הקודמת",
+      "nextMatch": "ההתאמה הבאה",
+      "copyAll": "העתקת הכול",
+      "copied": "הועתק",
+      "format": "פורמט",
+      "rawPreview": "טקסט גולמי",
+      "seekTo": "קפיצה ל-{{time}}",
+      "showMore": "הצגת עוד ({{count}} נותרו)",
+      "details": "שפה, תיאור האודיו וסקירת AI"
     },
     "captions": {
-      "cues": "Cues",
-      "sourceCues": "Source cues",
-      "skipped": "Skipped blocks",
-      "countMismatch": "The source has {{source}} cues but the translation has {{translated}}. Extra rows are shown against an empty cell.",
-      "source": "Source",
-      "translated": "Translated",
-      "timingDiffers": "timing differs",
-      "empty": "(none)"
+      "cues": "קטעי כתוביות",
+      "sourceCues": "קטעי המקור",
+      "skipped": "בלוקים שדולגו",
+      "countMismatch": "במקור יש {{source}} קטעי כתוביות, אבל בתרגום יש {{translated}}. שורות עודפות מוצגות מול תא ריק.",
+      "source": "מקור",
+      "translated": "תרגום",
+      "timingDiffers": "התזמון שונה",
+      "empty": "(אין)"
     },
     "compareModes": {
-      "label": "Compare view",
-      "slider": "Comparison position",
+      "label": "תצוגת השוואה",
+      "slider": "מיקום ההשוואה",
       "sliderValue": "{{before}} {{beforePct}}%, {{after}} {{afterPct}}%",
-      "wipe": "Wipe",
-      "side_by_side": "Side by side",
-      "toggle": "Toggle",
+      "wipe": "וויפ",
+      "side_by_side": "זה לצד זה",
+      "toggle": "החלפה",
       "ab": "A/B",
       "a": "A",
       "b": "B",
-      "transport": "Playback controls",
-      "play": "Play",
-      "pause": "Pause",
-      "seek": "Seek",
-      "rate": "Speed",
-      "mute": "Mute",
-      "unmute": "Unmute result sound",
-      "prevFrame": "Previous frame",
-      "nextFrame": "Next frame",
-      "fpsValue": "{{fps}} fps",
-      "fpsTarget": "{{fps}} fps (target)",
-      "largeNotice": "Preview is capped at the container width; very large videos may play slowly.",
-      "videoOriginal": "Original video",
-      "videoResult": "Result video",
-      "audibleLabel": "Audible side",
-      "audioOriginal": "Original audio",
-      "audioResult": "Result audio",
-      "otherPeaks": "Other side waveform",
+      "transport": "פקדי ניגון",
+      "play": "הפעלה",
+      "pause": "השהיה",
+      "seek": "מיקום בניגון",
+      "rate": "מהירות",
+      "mute": "השתקה",
+      "unmute": "ביטול השתקת הצליל של התוצאה",
+      "prevFrame": "הפריים הקודם",
+      "nextFrame": "הפריים הבא",
+      "fpsValue": "{{fps}} פריימים לשנייה",
+      "fpsTarget": "{{fps}} פריימים לשנייה (יעד)",
+      "largeNotice": "התצוגה המקדימה מוגבלת לרוחב המסגרת; סרטונים גדולים מאוד עלולים להתנגן לאט.",
+      "videoOriginal": "הווידאו המקורי",
+      "videoResult": "וידאו התוצאה",
+      "audibleLabel": "הצד שנשמע",
+      "audioOriginal": "האודיו המקורי",
+      "audioResult": "אודיו התוצאה",
+      "otherPeaks": "צורת הגל של הצד השני",
       "time": "{{current}} / {{total}}"
     },
     "archive": {
-      "summary_one": "{{count}} file",
-      "summary_other": "{{count}} files",
-      "truncated": "The archive is cut short; showing what could be read.",
-      "search": "Search files",
-      "view": "View",
-      "gallery": "Gallery",
-      "list": "List",
-      "noMatches": "No files match.",
-      "play": "Play {{name}}",
-      "open": "Open",
-      "downloadEntry": "Download {{name}}",
-      "lightbox": "Image preview",
-      "previous": "Previous",
-      "next": "Next",
-      "tooLarge": "Too large to preview in the browser.",
-      "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "summary_one": "קובץ {{count}}",
+      "summary_two": "{{count}} קבצים",
+      "summary_other": "{{count}} קבצים",
+      "truncated": "הארכיון קטוע; מוצג מה שניתן היה לקרוא.",
+      "search": "חיפוש קבצים",
+      "view": "תצוגה",
+      "gallery": "גלריה",
+      "list": "רשימה",
+      "noMatches": "אין קבצים תואמים.",
+      "play": "הפעלת {{name}}",
+      "open": "פתיחה",
+      "downloadEntry": "הורדת {{name}}",
+      "lightbox": "תצוגה מקדימה של תמונה",
+      "previous": "הקודם",
+      "next": "הבא",
+      "tooLarge": "גדול מדי לתצוגה מקדימה בדפדפן.",
+      "unreadable": "לא ניתן היה לקרוא את הארכיון הזה בדפדפן.",
+      "noSingleEntry": "אי אפשר להוריד קבצים בודדים מהשרת, לכן הורידו את הארכיון כולו.",
+      "stemsSummary_one": "סטם {{count}}",
+      "stemsSummary_other": "{{count}} סטמים",
+      "stemNames": {
+        "vocals": "שירה",
+        "instrumental": "פלייבק",
+        "drums": "תופים",
+        "bass": "בס",
+        "guitar": "גיטרה",
+        "piano": "פסנתר",
+        "other": "אחר"
+      },
+      "stemsNote": "אפשר להשמיע כל סטם כאן לפני ההורדה. ״הורדה״ שומרת את כל קובץ ה-ZIP; הכפתור בשורה שומר רק את הסטם הזה."
     },
     "pdf": {
-      "title": "PDF preview",
-      "openInNewTab": "Open in new tab",
-      "fallback": "Your browser cannot show this PDF inline."
+      "title": "תצוגה מקדימה של PDF",
+      "openInNewTab": "פתיחה בכרטיסייה חדשה",
+      "fallback": "הדפדפן שלכם לא יכול להציג את ה-PDF הזה בתוך הדף."
     },
     "stream": {
-      "rung": "Quality",
-      "auto": "Auto",
-      "rungLabel": "{{height}}p, {{bitrate}} kbps",
-      "unsupported": "This stream cannot be played in the browser, so here is its report.",
-      "loading": "Preparing the stream",
-      "av1": "This browser cannot decode AV1."
+      "rung": "איכות",
+      "auto": "אוטומטי",
+      "rungLabel": "{{height}}p, ‏{{bitrate}} קילוביט/ש׳",
+      "unsupported": "אי אפשר לנגן את הזרם הזה בדפדפן, אז הנה הדוח שלו.",
+      "loading": "מכין את הזרם",
+      "av1": "הדפדפן הזה לא יכול לפענח AV1."
     },
     "restore": {
-      "picker": "Model",
-      "original": "Original",
-      "modelOption": "{{name}}, {{duration}}s, {{size}}",
-      "failedTitle": "Models that failed",
+      "picker": "מודל",
+      "original": "מקור",
+      "modelOption": "{{name}}, ‏{{duration}} שנ׳, {{size}}",
+      "failedTitle": "מודלים שנכשלו",
       "failedItem": "{{name}}: {{error}}",
-      "loading": "Loading the restored clips",
-      "download": "Download all results"
+      "loading": "טוען את הקליפים המשוחזרים",
+      "download": "הורדת כל התוצאות"
     },
     "summary": {
       "loading": "טוען את הסיכום",
@@ -544,7 +569,7 @@
       "refresh": "רענון המסלול שלי",
       "confirmedPro": {
         "title": "ברוכים הבאים ל־Pro",
-        "body": "התשלום עבר והמסלול שלכם הוא עכשיו Pro: המגבלות היומיות הגבוהות ביותר, והמכסה הגדולה ביותר ב־Motion עם הפצת עורך Motion."
+        "body": "התשלום עבר והמסלול שלכם הוא עכשיו Pro: המגבלות היומיות הגבוהות ביותר והמכסה היומית הגדולה ביותר ב־Motion. Motion, עורך האנימציה ל־SVG, נמצא בגרסת בטא ופתוח לכולם; מספר הייצואים היומי בכל מסלול מופיע בטבלה שבדף התמחור."
       }
     },
     "offer": {
@@ -629,8 +654,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium מקבל קבצים עד {{value}}.",
-      "ops": "Premium מאפשר {{value}} המרות ביום.",
-      "opsUnlimited": "ב-Premium אין הגבלה יומית על המרות.",
+      "ops": "Premium מאפשר {{value}} משימות רגילות ביום.",
+      "opsUnlimited": "ב-Premium אין הגבלה יומית על משימות רגילות.",
       "aiOps": "Premium מאפשר {{value}} משימות AI ביום.",
       "aiOpsUnlimited": "ב-Premium אין הגבלה יומית על משימות AI.",
       "exports": "Premium מאפשר {{value}} ייצואים ביום.",
@@ -646,8 +671,8 @@
     "noHigherPlan": "אין מסלול שמגדיל את המגבלה הזו עוד. הקטינו את ההגדרה כדי להמשיך.",
     "proNote": "שדרוג מחייב היום את ההפרש היחסי; תאריך החידוש נשאר זהה.",
     "proChange": {
-      "ops": "Pro מאפשר {{value}} המרות ביום.",
-      "opsUnlimited": "ב-Pro אין הגבלה יומית על המרות.",
+      "ops": "Pro מאפשר {{value}} משימות רגילות ביום.",
+      "opsUnlimited": "ב-Pro אין הגבלה יומית על משימות רגילות.",
       "aiOps": "Pro מאפשר {{value}} משימות AI ביום.",
       "aiOpsUnlimited": "ב-Pro אין הגבלה יומית על משימות AI.",
       "exports": "Pro מאפשר {{value}} ייצואים ביום.",
@@ -686,8 +711,8 @@
   "quotaChip": {
     "title": "לצפייה בתוכניות Premium",
     "ops": {
-      "remaining": "נותרו {{remaining}} מתוך {{limit}} המרות להיום",
-      "empty": "כל {{limit}} ההמרות להיום נוצלו"
+      "remaining": "נותרו {{remaining}} מתוך {{limit}} משימות רגילות להיום",
+      "empty": "כל {{limit}} המשימות הרגילות להיום נוצלו"
     },
     "ai_ops": {
       "remaining": "נותרו {{remaining}} מתוך {{limit}} משימות AI להיום",
@@ -735,6 +760,7 @@
   "status": {
     "title": "סטטוס השירות",
     "intro": "המצב הנוכחי של השירות Media Manipulator. מתעדכן כל 10 שניות.",
+    "noScript": "הדף הזה בודק את השירות מהדפדפן שלכם, ולכן הוא צריך JavaScript. הפעילו JavaScript כדי לראות את המצב הנוכחי.",
     "operational": "פועל",
     "degraded": "תקלות חלקיות",
     "down": "לא זמין",
@@ -792,8 +818,8 @@
     "title": "התוכניות במבט מהיר",
     "current": "התוכנית שלכם",
     "free": "חינמי",
-    "ops": "{{value}} פעולות ביום",
-    "opsUnlimited": "פעולות ללא הגבלה ביום",
+    "ops": "{{value}} משימות רגילות ביום",
+    "opsUnlimited": "משימות רגילות ללא הגבלה ביום",
     "aiOps": "{{value}} משימות AI ביום",
     "aiOpsUnlimited": "משימות AI ללא הגבלה ביום",
     "fileSize": "קבצים עד {{value}}",
@@ -801,5 +827,183 @@
   },
   "mediGuideButton": {
     "label": "לשאול את {{brand}}, המדריך של Media Manipulator"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "איך Media Manipulator עובד בשבילכם?",
+      "announce": "אופציונלי: דרגו את Media Manipulator",
+      "notNow": "לא עכשיו",
+      "more": "אפשרויות נוספות",
+      "neverAsk": "לא לשאול שוב",
+      "starLabels": {
+        "1": "כוכב אחד: גרוע",
+        "2": "2 כוכבים: סביר",
+        "3": "3 כוכבים: טוב",
+        "4": "4 כוכבים: טוב מאוד",
+        "5": "5 כוכבים: מצוין"
+      },
+      "ratingWords": {
+        "1": "גרוע",
+        "2": "סביר",
+        "3": "טוב",
+        "4": "טוב מאוד",
+        "5": "מצוין"
+      }
+    },
+    "composer": {
+      "ratingLabel": "הדירוג שלכם",
+      "promptHigh": "מה יצרתם בעזרתו? אחרים יקראו את זה.",
+      "promptLow": "מה כדאי לנו לתקן?",
+      "placeholderTool": "השתמשתי בכלי {{tool}} כדי…",
+      "placeholder": "השתמשתי ב־Media Manipulator כדי…",
+      "placeholderLowTool": "מה השתבש בכלי {{tool}}?",
+      "placeholderLow": "מה השתבש?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "בין {{min}} ל־{{max}} תווים, או השאירו ריק כדי לפרסם רק את הכוכבים.",
+      "helpLead": "צריכים עזרה עם קובץ כרגע?",
+      "helpLink": "פנו לתמיכה",
+      "usedLabel": "כלי:",
+      "removeTool": "ביקורת על האתר כולו במקום זאת",
+      "siteWide": "ביקורת על האתר כולו",
+      "restoreTool": "לציין את {{tool}}",
+      "showNameAs": "הצגת השם שלי",
+      "anonymous": "בעילום שם",
+      "roleLabel": "תפקיד (לא חובה)",
+      "rolePlaceholder": "לדוגמה: צילום וידאו לחתונות",
+      "consent": "Media Manipulator רשאי להציג את הביקורת הזו באתר שלו",
+      "privateNote": "משוב פרטי: רק צוות Media Manipulator רואה אותו",
+      "post": "פרסום ביקורת",
+      "posting": "מפרסמים…",
+      "cancel": "ביטול",
+      "postedState": "פורסמה",
+      "posted": "תודה, הביקורת שלכם התקבלה. ביקורות שאושרו עשויות להופיע באתר.",
+      "postedPrivate": "תודה, המשוב שלכם התקבל. רק צוות Media Manipulator רואה אותו.",
+      "edit": "עריכה",
+      "errors": {
+        "network": "לא הצלחנו לפרסם את הביקורת שלכם. בדקו את החיבור ונסו שוב.",
+        "tooShort": "כתבו לפחות {{min}} תווים, או מחקו את הטקסט כדי לפרסם רק את הכוכבים.",
+        "tooLong": "קצרו את הביקורת ל־{{max}} תווים לכל היותר.",
+        "roleTooLong": "קצרו את התפקיד ל־{{max}} תווים לכל היותר.",
+        "noRating": "בחרו קודם דירוג כוכבים.",
+        "usage": "השלימו קודם משימה אחת בכלי כלשהו, כדי שהביקורת תוכל לציין במה השתמשתם.",
+        "verify": "אמתו את כתובת האימייל שלכם בלשונית הפרופיל, ואז פרסמו את הביקורת.",
+        "rateLimited": "שמרתם כמה פעמים בזמן קצר. נסו שוב בעוד שעה.",
+        "signIn": "פג תוקף ההתחברות שלכם. התחברו שוב ואז פרסמו את הביקורת.",
+        "failed": "לא הצלחנו לפרסם את הביקורת שלכם. נסו שוב בעוד רגע."
+      }
+    },
+    "status": {
+      "pending": "ממתינה לאישור",
+      "approved": "פורסמה",
+      "featured": "פורסמה ומוצגת בדף הבית",
+      "rejected": "לא פורסמה: {{reason}}",
+      "private": "משוב פרטי: רק צוות Media Manipulator רואה אותו",
+      "resubmit": "עריכה ושליחה מחדש",
+      "reasons": {
+        "spam": "ספאם",
+        "personal_info": "היא חושפת מידע אישי",
+        "off_topic": "לא קשורה לנושא",
+        "abusive": "שפה פוגענית",
+        "duplicate": "כפילות",
+        "other": "היא אינה עומדת בכללי הביקורות"
+      }
+    },
+    "marquee": {
+      "heading": "מהאנשים שמשתמשים בו",
+      "pause": "השהיית הביקורות",
+      "play": "הפעלת הביקורות"
+    },
+    "card": {
+      "stars": "{{rating}} מתוך 5 כוכבים",
+      "anonymous": "בעילום שם",
+      "used": "כלי",
+      "language": "שפת הכתיבה: {{language}}"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "איך יצאה התוצאה?",
+      "good": "תוצאה טובה",
+      "bad": "תוצאה גרועה",
+      "thanksUp": "תודה, שמחים שזה עבד.",
+      "addNote": "הוספת הערה",
+      "whatWrong": "מה השתבש? (אפשר לבחור כמה)",
+      "noteLabel": "משהו נוסף? רק צוות Media Manipulator רואה את זה.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "אימייל (לא חובה, אם תרצו תשובה)",
+      "send": "שליחת משוב",
+      "sending": "שולחים…",
+      "skip": "דילוג",
+      "sent": "תודה, זה מגיע ישירות לצוות.",
+      "saveFailed": "זה לא נשמר. נסו שוב בעוד רגע.",
+      "tooLong": "שמרו על פחות מ־{{max}} תווים.",
+      "emailInvalid": "בדקו את כתובת האימייל, או השאירו את השדה ריק."
+    },
+    "failed": {
+      "tellUs": "ספרו לנו מה קרה",
+      "whatHappened": "מה קרה? (אפשר לבחור כמה)"
+    },
+    "reasons": {
+      "quality": "האיכות גרועה מהצפוי",
+      "not_expected": "לא מה שציפיתי",
+      "too_slow": "איטי מדי",
+      "wrong_settings": "פורמט או הגדרות שגויים",
+      "other": "אחר",
+      "artifacts": "פגמים גלויים או קצוות לא נקיים",
+      "audio_artifacts": "הקול נשמע רובוטי או רועד",
+      "inaccurate_text": "המילים או התזמון שגויים",
+      "export_mismatch": "הייצוא לא תואם לתצוגה המקדימה",
+      "failed_on_file": "נכשל על הקובץ שלי",
+      "too_long": "זה לקח יותר מדי זמן",
+      "unhelpful_error": "הודעת השגיאה לא עזרה"
+    },
+    "general": {
+      "link": "שליחת משוב",
+      "title": "שליחת משוב",
+      "description": "רעיון, בעיה או כל דבר אחר. רק צוות Media Manipulator קורא את זה.",
+      "kindLabel": "סוג המשוב",
+      "kinds": {
+        "idea": "רעיון",
+        "problem": "בעיה",
+        "other": "אחר"
+      },
+      "textLabel": "המשוב שלכם",
+      "textHint": "לפחות {{min}} תווים.",
+      "sentFrom": "נשלח מהדף: {{path}}",
+      "send": "שליחת משוב",
+      "sending": "שולחים…",
+      "sentTitle": "תודה, זה מגיע ישירות לצוות.",
+      "sentBody": "אם השארתם אימייל, נענה לכם שם.",
+      "done": "סיום",
+      "tooShort": "כתבו לפחות {{min}} תווים.",
+      "failed": "זה לא נשלח. נסו שוב בעוד רגע.",
+      "rateLimited": "זה הרבה משוב לשעה אחת. נסו שוב מעט מאוחר יותר.",
+      "honeypot": "השאירו שדה זה ריק"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "אפליקציית Media Manipulator ל-Android בדרך",
+    "noteBody": "אותם כלים ואותו חשבון, בטלפון שלכם. השאירו כתובת אימייל ונשלח לכם אימייל אחד כשהיא תצא. אפליקציה ל-iPhone תגיע מאוחר יותר.",
+    "footerLine": "אפליקציית Media Manipulator ל-Android בדרך.",
+    "notifyMe": "עדכנו אותי",
+    "emailLabel": "כתובת אימייל",
+    "platformsLegend": "עדכנו אותי כשהיא תצא עבור",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "בלחיצה על „שליחה” אתם מסכימים שנשלח לכם אימייל אחד כשהאפליקציה תצא לכל טלפון שסימנתם, ואז נמחק את הכתובת שלכם.",
+    "privacyLink": "ראו את מדיניות הפרטיות",
+    "send": "שליחה",
+    "sending": "שולחים…",
+    "honeypot": "השאירו שדה זה ריק",
+    "invalidEmail": "הזינו כתובת אימייל, למשל name@example.com.",
+    "invalidPlatforms": "סמנו לפחות טלפון אחד.",
+    "sentTitle": "בדקו את תיבת הדואר כדי לאשר",
+    "sentBody": "שלחנו קישור אל {{email}}. הכתובת שלכם תיכנס לרשימה רק אחרי שתלחצו עליו; אם לא, נמחק אותה אחרי 7 ימים.",
+    "error": "השליחה לא הצליחה. בדקו את כתובת האימייל ונסו שוב.",
+    "tryLater": "איננו יכולים להוסיף אתכם כרגע. נסו שוב מאוחר יותר.",
+    "linkConfirmed": "אתם ברשימה. נשלח לכם אימייל אחד כשהאפליקציה תצא לטלפון שלכם.",
+    "linkExpired": "תוקף קישור האישור הזה פג. שלחו את הטופס שוב כדי לקבל קישור חדש.",
+    "linkRemoved": "הכתובת שלכם הוסרה מהרשימה. לא נשלח לכם אימיילים על האפליקציה.",
+    "linkUnknown": "הקישור הזה לא תואם לאף כתובת ברשימה. ייתכן שהיא כבר הוסרה."
   }
 }

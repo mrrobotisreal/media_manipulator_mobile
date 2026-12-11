@@ -10,6 +10,14 @@
     "languagePlaceholder": "例如 en、es、ja（留空则自动检测）",
     "languageHint": "BCP-47短代码。留空则由whisper自动检测所说的语言。",
     "languageTooltip": "BCP-47短代码（例如 en、es、ja、de、fr）。留空则由whisper自动检测所说的语言。提供正确的提示可以提高短片段的转录准确度。",
+    "speakersLabel": "标注说话人",
+    "speakersHint": "按各个声音首次开口的顺序，把每一行命名为 Speaker 1、Speaker 2 等，所有格式都一样。",
+    "speakerCountLabel": "说话人数",
+    "speakerCountAuto": "自动",
+    "speakerCountHint": "如果你知道有几个人说话，就设置它；选择自动时会根据录音判断。",
+    "wordTimingsLabel": "逐词时间（JSON）",
+    "wordTimingsHint": "在JSON文件的每个分段中加入每个词及其开始和结束时间。",
+    "wordTimingsSpeakersHint": "每个词也会标出说话人。",
     "transcribing": "转录中...",
     "submit": "转录文件",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>移除背景噪音</strong>——DeepFilterNet降噪，不含润色链。",
       "tooltipIsolateVocals": "<strong>人声分离</strong>——Demucs htdemucs人声音轨（默认与原文件格式相同）。",
       "tooltipRemoveVocals": "<strong>消除人声/卡拉OK</strong>——Demucs伴奏音轨。",
+      "tooltipSplitStems": "<strong>拆分为音轨</strong>——Demucs运行一次，将所有音轨打包成ZIP返回：2轨（人声、伴奏）或4轨（人声、鼓、贝斯、其他）。",
       "intro": "AI音频工具作为GPU任务运行，可能比基础转换耗时更长。",
       "operationLabel": "操作",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "人声清理",
         "remove_background_noise": "移除背景噪音",
         "isolate_vocals": "人声分离",
-        "remove_vocals": "消除人声/卡拉OK"
+        "remove_vocals": "消除人声/卡拉OK",
+        "split_stems": "拆分为音轨"
       },
       "aiActiveNote": "选择AI操作后，比特率、均衡器和其他标准音频选项将被跳过。",
       "presetLocked": "此工具的预设"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · 约{{size}}",
       "help": "大小为估算值。MP3仍输出MP3；无损文件（WAV、FLAC、AIFF）则输出FLAC。",
       "helpNoEstimate": "MP3仍输出MP3；无损文件（WAV、FLAC、AIFF）则输出FLAC。如需无损，请选择FLAC或WAV。",
-      "wavHint": "WAV约为{{size}}，下载体积非常大；FLAC同样无损，体积约为一半。"
+      "wavHint": "WAV约为{{size}}，下载体积非常大；FLAC同样无损，体积约为一半。",
+      "helpStems": "ZIP中的所有音轨都使用此格式。"
+    },
+    "vocalModes": {
+      "label": "保留什么",
+      "modes": {
+        "remove": {
+          "label": "消除人声",
+          "description": "保留去掉歌手的音乐，用于卡拉OK和伴奏。"
+        },
+        "isolate": {
+          "label": "分离人声",
+          "description": "只保留歌声，去掉乐队。"
+        },
+        "split": {
+          "label": "拆分为音轨",
+          "description": "歌曲的每个声部各成一个文件，打包在一个ZIP中。"
+        }
+      },
+      "countLabel": "音轨数量",
+      "countOption": "{{count}}",
+      "holds": "{{count}}个文件：{{stems}}。",
+      "stemNames": {
+        "vocals": "人声",
+        "instrumental": "伴奏",
+        "drums": "鼓",
+        "bass": "贝斯",
+        "guitar": "吉他",
+        "piano": "钢琴",
+        "other": "其他"
+      },
+      "twoNote": "人声是歌声；伴奏是其余所有声音，与“消除人声”得到的是同一个文件。",
+      "estimateNote": "鼓、贝斯和其余音轨是模型对各声部的估计，并非录音棚的原始分轨：音轨之间会有一些串音。“其他”是剩下的所有声音：键盘、合成器、弦乐和效果。",
+      "sixNote": "六轨会增加吉他和钢琴。吉他效果可用；钢琴是最弱的音轨，串音和瑕疵最多。",
+      "oneJob": "无论拆分几轨，都只算一次AI任务。"
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "AI图片工具",
       "tooltipIntro": "每个任务在我们本地的GPU服务器上运行一项AI操作。该任务会跳过标准的ImageMagick处理流程。",
       "tooltipFacePrivacy": "<strong>人脸隐私</strong>——检测并遮盖人脸（模糊、像素化或黑色遮挡）。",
-      "tooltipRemoveBackground": "<strong>移除背景</strong>——通过rembg + BiRefNet/ISNet/U2Net输出透明PNG。",
+      "tooltipRemoveBackground": "<strong>移除背景</strong>——通过rembg + BiRefNet/ISNet/U2Net抠出主体，输出透明PNG或WebP，或白色、黑色背景的JPG。",
       "tooltipAiUpscale": "<strong>AI超分辨率</strong>——Real-ESRGAN ncnn Vulkan 2倍或4倍放大。",
       "tooltipRedactText": "<strong>涂抹文本/个人信息</strong>——基于OCR的涂抹。",
       "tooltipRemoveObject": "<strong>移除物体</strong>——在不需要的物体上绘制矩形；LaMa修复算法会重建其背后的区域。",
@@ -148,7 +192,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net人像分割"
         },
-        "pngNote": "输出始终为PNG，以保留透明度。"
+        "formatNote": "PNG和WebP会保留透明背景。JPG没有透明度，请在格式下方选择白色或黑色。",
+        "jpgWarning": "JPG没有透明度：被擦除的背景会变成你在此处选择的颜色。",
+        "fillLabel": "JPG背景颜色",
+        "fill": {
+          "white": "白色",
+          "black": "黑色"
+        }
       },
       "upscale": {
         "scaleLabel": "放大倍数",
@@ -189,6 +239,7 @@
         "ocrNote": "OCR涂抹仅尽力而为。分享前请检查输出。"
       },
       "aiActiveNote": "选择AI操作后，格式、滤镜和其他标准图片选项将被跳过。",
+      "aiActiveNoteCutout": "移除背景时，滤镜、色调、文字叠加和其他标准图片选项将被跳过；只有格式生效，WebP和JPG还会使用其质量。",
       "operationLocked": "此工具的预设"
     },
     "textOverlay": {

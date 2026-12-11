@@ -34,11 +34,12 @@
     "nextPage": "下一頁"
   },
   "quotaMeter": {
-    "gauge": "已使用 {{used}} / {{limit}} 次每日操作",
-    "gaugeUnlimited": "沒有每日操作上限",
-    "aiGauge": "{{label}} {{used}} / {{limit}}：已使用的每日 AI 工作",
+    "gauge": "{{label}} {{used}} / {{limit}}：今天已使用的一般工作",
+    "gaugeUnlimited": "{{label}} ∞：一般工作沒有每日上限",
+    "aiGauge": "{{label}} {{used}} / {{limit}}：今天已使用的 AI 工作",
     "openUpgrade": "了解如何取得更高的每日額度",
-    "openAccount": "開啟你的帳號"
+    "openAccount": "開啟你的帳號",
+    "loading": "正在載入你的每日額度"
   },
   "accountMenu": {
     "open": "帳號選單"

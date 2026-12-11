@@ -118,8 +118,19 @@
     "operatedBy": "Betrieben von CreaTV Ltd. · Colorado, USA",
     "changelog": "Änderungsprotokoll",
     "status": "Status",
+    "faq": "Häufige Fragen",
     "licenses": "Open-Source-Lizenzen",
-    "deleteAccount": "Konto löschen"
+    "deleteAccount": "Konto löschen",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "Editoren",
+    "descriptor": {
+      "studio": "Videoeditor",
+      "photo": "Fotoeditor",
+      "vector": "SVG-Animator",
+      "assistant": "KI-Copilot"
+    }
   },
   "languageSelector": {
     "label": "Sprache",
@@ -130,12 +141,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "Neu",
-      "body": "Bearbeiten, layern und mischen Sie Video und Audio auf einer Multitrack-Zeitleiste und exportieren Sie als MP4, MOV, WebM oder MKV — ein Editor im Stil von Premiere Pro, direkt in Ihrem Browser.",
+      "body": "Bearbeiten, überlagern und mischen Sie Video und Audio auf einer Multitrack-Timeline und exportieren Sie dann, direkt in Ihrem Browser.",
       "cta": "Darkroom ausprobieren"
     },
     "hero": {
       "title": "Kostenloser Online-Mediakonverter, -Editor, -Transkriptionsdienst und Metadaten-Tool",
       "subtitle": "Konvertieren, komprimieren, bearbeiten, transkribieren, zusammenfassen, Metadaten prüfen und Bild-, Video- und Audiodateien direkt im Browser bereinigen.",
+      "rotateTemplate": "Konvertieren, komprimieren, bearbeiten, transkribieren, zusammenfassen, Metadaten prüfen und {{media}} direkt im Browser bereinigen.",
+      "rotateWords": [
+        "Bilder",
+        "Videos",
+        "Audiodateien"
+      ],
       "popularLabel": "Beliebte Tools",
       "allTools": "Alle Tools",
       "removeExif": "EXIF entfernen",
@@ -161,9 +178,13 @@
       "transcodeOptions": "Transcodierungsoptionen",
       "conversionOptions": "Konvertierungsoptionen",
       "documentScanOptions": "Dokumentenscan-Optionen",
+      "extractAudioOptions": "Optionen für Audio-Extraktion",
+      "compressOptions": "Komprimierungsoptionen",
       "convert": "Konvertieren",
       "transcribe": "Transkribieren",
       "transcode": "Transcodieren",
+      "extractAudio": "Audio extrahieren",
+      "compress": "Komprimieren",
       "scanDocument": "Zu PDF / Word scannen (KI)"
     },
     "history": {
@@ -223,7 +244,7 @@
     },
     "localAi": {
       "title": "Enthält lokale KI-Tools",
-      "body": "Gesichtsunschärfe, Hintergrundentfernung, KI-Hochskalierung, OCR-basierte Text-/PII-Schwärzung, Sprachbereinigung, Stimmisolierung und Karaoke-Gesangsentfernung laufen alle auf unserem eigenen GPU-Server. Keine KI-Anbieter von Drittanbietern sehen Ihre Dateien."
+      "body": "Gesichtsunschärfe, Hintergrundentfernung, KI-Hochskalierung, OCR-basierte Text-/PII-Schwärzung, Sprachbereinigung, Stimmisolierung und Karaoke-Gesangsentfernung laufen alle auf unserem eigenen GPU-Server, sodass kein KI-Anbieter eines Drittunternehmens die Dateien sieht, die Sie ihnen geben."
     },
     "notSure": {
       "title": "Nicht sicher, wo Sie anfangen sollen?",

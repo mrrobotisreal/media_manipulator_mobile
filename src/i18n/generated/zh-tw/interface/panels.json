@@ -6,6 +6,7 @@
     "outputFormat": "輸出格式：",
     "language": "語言：{{language}}",
     "duration": "長度：{{duration}}",
+    "speakers": "說話者：{{total}}",
     "noAudioStream": "沒有音訊串流",
     "noSpeech": "沒有可辨識的語音",
     "nothingToTranscribe": "沒有可轉錄的內容",
@@ -79,7 +80,7 @@
   },
   "specializedToolShell": {
     "dropHere": "將你的{{hint}}拖放到這裡",
-    "selectHint": "或點選以從電腦中選擇。訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。",
+    "selectHint": "或點選以從電腦中選擇",
     "selectFile": "選擇檔案",
     "removeFile": "移除檔案",
     "uploadingPercent": "上傳中 {{percent}}%",
@@ -109,7 +110,7 @@
       "audio": "音訊",
       "pdf": "PDF"
     },
-    "selectHint": "或點選以從電腦中選擇。訪客的檔案保留 24 小時；使用免費帳號可自行選擇 24 小時到 2 年。",
+    "selectHint": "或點選以從電腦中選擇",
     "selectFile": "選擇檔案",
     "removeFile": "移除檔案",
     "uploadingPercent": "上傳中 {{percent}}%",
@@ -526,7 +527,8 @@
       "generativeBadge": "生成式，不可作為證據",
       "originalCaption": "原始（已預處理）· {{w}}×{{h}}",
       "failed": "此模型失敗",
-      "compareOriginal": "原始"
+      "compareOriginal": "原始",
+      "compareDescription": "原始圖片與此模型的結果並排顯示。"
     }
   },
   "audioWaveformPanel": {
@@ -1454,6 +1456,8 @@
       "recent": "你的專案",
       "signInFormat": "登入後才能編輯此格式。",
       "decodeFailed": "無法開啟此照片。",
+      "psdNote": "Photoshop 檔案（PSD、PSB）會以一張平面化影像開啟。圖層、文字和效果會依 Photoshop 最後一次儲存時的樣子合併。",
+      "psdNoComposite": "這個 Photoshop 檔案儲存時沒有平面化預覽。請在 Photoshop 中開啟它，開啟「最大相容性」，儲存後再試一次。",
       "fromFailed": "無法載入結果。",
       "replace": {
         "title": "取代儲存在此瀏覽器中的照片？",
@@ -1532,7 +1536,8 @@
       "redEye": "紅眼",
       "detail": "細節",
       "presets": "預設集",
-      "history": "歷程記錄"
+      "history": "歷程記錄",
+      "text": "文字"
     },
     "slider": {
       "reset": "重設",
@@ -1706,7 +1711,10 @@
       "blendMode": {
         "normal": "正常",
         "luminosity": "明度",
-        "color": "色彩"
+        "color": "色彩",
+        "multiply": "色彩增值",
+        "screen": "濾色",
+        "overlay": "覆蓋"
       },
       "duplicate": "複製",
       "delete": "刪除",
@@ -2069,7 +2077,27 @@
         "maskGesture": "遮色片設定",
         "geometryGesture": "幾何設定",
         "layerGesture": "圖層設定",
-        "medi": "{{brand}}：{{summary}}"
+        "medi": "{{brand}}：{{summary}}",
+        "addText": "新增文字",
+        "editText": "編輯文字",
+        "moveText": "移動文字",
+        "resizeText": "調整文字大小",
+        "rotateText": "旋轉文字",
+        "lockText": "鎖定文字",
+        "unlockText": "解除鎖定文字",
+        "alignText": "對齊文字",
+        "textColor": "文字顏色",
+        "background": "背景框",
+        "bold": "粗體",
+        "font": "字型",
+        "fontSize": "字級",
+        "letterSpacing": "字距",
+        "lineHeight": "行距",
+        "outline": "外框",
+        "shadow": "陰影",
+        "uppercase": "全部大寫",
+        "wrap": "自動換行",
+        "textGesture": "文字設定"
       }
     },
     "shortcuts": {
@@ -2134,6 +2162,237 @@
         "premium": "超過 {{mp}} MP 的匯出包含在 Premium 中。",
         "pro": "超過 {{mp}} MP 的匯出包含在 Pro 中。"
       }
+    },
+    "compose": {
+      "modeLabel": "編輯模式",
+      "mode": {
+        "develop": "沖印",
+        "compose": "排版"
+      },
+      "toolsLabel": "排版工具",
+      "tool": {
+        "move": "移動與變形",
+        "text": "文字：點按相片即可放置文字"
+      },
+      "addText": "新增文字",
+      "defaultText": "在此輸入文字",
+      "placeholder": "輸入文字",
+      "noSelection": "請在相片上或圖層中選取文字圖層，或新增一個。",
+      "loadingFonts": "正在載入字型…",
+      "limit": "文字圖層：{{used}}/{{limit}}",
+      "limitReached_other": "你的方案每張相片最多可新增 {{count}} 個文字圖層。",
+      "text": "文字",
+      "font": "字型",
+      "bold": "粗體",
+      "uppercase": "全部大寫",
+      "size": "大小",
+      "lineHeight": "行距",
+      "letterSpacing": "字距",
+      "align": "對齊",
+      "alignOption": {
+        "left": "靠左",
+        "center": "置中",
+        "right": "靠右"
+      },
+      "vAlign": "垂直位置",
+      "vAlignOption": {
+        "top": "上方",
+        "middle": "中間",
+        "bottom": "下方"
+      },
+      "wrap": "換行",
+      "wrapOption": {
+        "box": "在框內換行",
+        "none": "不換行"
+      },
+      "style": "樣式",
+      "fill": "顏色",
+      "opacity": "不透明度",
+      "outline": "外框",
+      "outlineColor": "外框顏色",
+      "outlineWidth": "外框粗細",
+      "shadow": "陰影",
+      "shadowColor": "陰影顏色",
+      "shadowX": "陰影水平位移",
+      "shadowY": "陰影垂直位移",
+      "shadowBlur": "陰影柔和度",
+      "background": "背景框",
+      "backgroundColor": "背景框顏色",
+      "padding": "內距",
+      "radius": "圓角",
+      "backgroundMode": "背景框形狀",
+      "backgroundModeOption": {
+        "block": "整段一個框",
+        "line": "每行一個框"
+      },
+      "box": "位置",
+      "rotate": "旋轉",
+      "boxWidth": "文字框寬度",
+      "lock": "鎖定在相片上",
+      "unlock": "解除鎖定",
+      "scaleHandle": "調整大小",
+      "rotateHandle": "旋轉",
+      "kindText": "文字圖層",
+      "kindAdjustment": "調整圖層",
+      "layerText": "文字",
+      "layerNamed": "文字：{{text}}",
+      "batchNote": "文字圖層會原樣套用：每張相片都使用相同的字型和相同的換行。",
+      "param": {
+        "text": "文字",
+        "family": "字型",
+        "weight": "字重",
+        "size": "大小",
+        "lineHeight": "行距",
+        "letterSpacing": "字距",
+        "align": "對齊",
+        "vAlign": "垂直對齊",
+        "wrap": "換行",
+        "fill": "顏色",
+        "outline": "外框",
+        "shadow": "陰影",
+        "background": "背景框",
+        "uppercase": "全部大寫",
+        "box": "位置",
+        "opacity": "不透明度",
+        "blend": "混合模式",
+        "enabled": "顯示"
+      }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "壓縮依據",
+    "modes": {
+      "quality": "畫質",
+      "target": "目標大小"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "電子郵件"
+    },
+    "video": {
+      "label": "檔案不超過",
+      "chipsLabel": "常見影片傳送管道的大小上限",
+      "empty": "輸入大小，或選擇影片要傳到哪裡。",
+      "hint": "結果將不超過 {{target}}。位元率由我們決定，大小需要時也會降低解析度。",
+      "alreadyUnder": "這個檔案為 {{size}}，已經小於 {{target}}。不需要壓縮：直接傳送，或選擇更小的大小。",
+      "tooSmall": "這部影片無法壓到這麼小。最小約為 {{size}}，也可以先剪短影片。",
+      "useSmallest": "使用 {{size}}",
+      "note": "對影片處理兩次：第一次測量影片，第二次分配你設定的大小。耗時約為依畫質壓縮的兩倍。"
+    },
+    "image": {
+      "label": "圖片不超過",
+      "chipsLabel": "常見的圖片大小上限",
+      "empty": "輸入以 KB 為單位的大小，或選擇一個。留空則使用品質數值。",
+      "hint": "結果將不超過 {{target}}。我們會先嘗試不同品質，不夠時再縮小尺寸。",
+      "alreadyUnder": "這張圖片為 {{size}}，已經小於 {{target}}。不需要壓縮：請選擇更小的大小。",
+      "formatOnly": "目標大小適用於 JPG 或 WebP。PNG 是無損格式，要壓到指定大小，請選擇 JPG 或 WebP 作為輸出格式。",
+      "qualityByTarget": "由目標大小決定。"
+    }
+  },
+  "recorder": {
+    "localNote": "錄製在這個瀏覽器裡進行。除非你把錄好的檔案傳送到其他工具，否則不會上傳任何內容。",
+    "modeLabel": "要錄製什麼",
+    "modes": {
+      "screen": "螢幕",
+      "camera": "攝影機",
+      "audio": "麥克風"
+    },
+    "modeHint": {
+      "screen": "瀏覽器會詢問要分享哪個螢幕、視窗或分頁。可以在這裡停止錄製，也可以用瀏覽器的「停止分享」列停止。",
+      "camera": "瀏覽器會要求使用攝影機；如果下方開啟了麥克風，也會要求使用麥克風。",
+      "audio": "瀏覽器會要求使用麥克風。"
+    },
+    "noScreen": "這裡不提供螢幕錄製，因為這個瀏覽器不允許網頁擷取螢幕。大多數手機瀏覽器都不允許；請在電腦上使用 Chrome、Edge、Firefox 或 Safari。",
+    "options": {
+      "microphone": "同時錄製麥克風",
+      "systemSound": "錄製分享分頁的聲音",
+      "systemSoundHint": "在瀏覽器的分享對話框中勾選「同時分享分頁音訊」（在 Windows 和 ChromeOS 上為系統音訊）。",
+      "systemSoundUnavailable": "這個瀏覽器無法在錄製螢幕時同時錄下分頁或電腦的聲音，只能加入麥克風。Chrome 和 Edge 可以。"
+    },
+    "record": "錄製",
+    "limit": "每次錄製最長 {{minutes}} 分鐘。",
+    "stop": "停止",
+    "discard": "捨棄",
+    "level": "麥克風音量",
+    "finishing": "正在準備檔案…",
+    "countdown": "還剩 {{time}}，錄製將在達到時間上限時停止。",
+    "tryAgain": "重試",
+    "refused": {
+      "screen": "未允許分享螢幕",
+      "camera": "無法使用攝影機",
+      "microphone": "無法使用麥克風"
+    },
+    "help": {
+      "denied": {
+        "screen": "你關閉或取消了分享對話框。請再按一次「錄製」，選擇一個螢幕、視窗或分頁，然後按「分享」。",
+        "camera": {
+          "chromium": "這個網站的攝影機權限已被封鎖。按一下網址列左側的攝影機或設定圖示，將攝影機設為「允許」，然後重試。",
+          "firefox": "這個網站的攝影機權限已被封鎖。按一下網址列中有斜線的攝影機圖示，解除封鎖，然後重試。",
+          "safari": "這個網站的攝影機權限已被封鎖。在 Safari 中開啟「此網站的設定」（Safari 選單），將相機設為「允許」，然後重試。",
+          "other": "這個網站的攝影機權限已被封鎖。請在瀏覽器的網站設定中允許這個網站使用攝影機，然後重試。"
+        },
+        "microphone": {
+          "chromium": "這個網站的麥克風權限已被封鎖。按一下網址列左側的設定圖示，將麥克風設為「允許」，然後重試。",
+          "firefox": "這個網站的麥克風權限已被封鎖。按一下網址列中有斜線的麥克風圖示，解除封鎖，然後重試。",
+          "safari": "這個網站的麥克風權限已被封鎖。在 Safari 中開啟「此網站的設定」（Safari 選單），將麥克風設為「允許」，然後重試。",
+          "other": "這個網站的麥克風權限已被封鎖。請在瀏覽器的網站設定中允許這個網站使用麥克風，然後重試。"
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS 不允許你的瀏覽器錄製螢幕。開啟「系統設定 > 隱私權與安全性 > 螢幕與系統錄音」，開啟你的瀏覽器，然後結束並重新開啟瀏覽器。",
+          "camera": "macOS 不允許你的瀏覽器使用攝影機。開啟「系統設定 > 隱私權與安全性 > 相機」，開啟你的瀏覽器，然後重新載入此頁面。",
+          "microphone": "macOS 不允許你的瀏覽器使用麥克風。開啟「系統設定 > 隱私權與安全性 > 麥克風」，開啟你的瀏覽器，然後重新載入此頁面。"
+        },
+        "windows": {
+          "camera": "Windows 不允許應用程式使用攝影機。開啟「設定 > 隱私權與安全性 > 相機」，允許桌面應用程式存取，然後重新載入此頁面。",
+          "microphone": "Windows 不允許應用程式使用麥克風。開啟「設定 > 隱私權與安全性 > 麥克風」，允許桌面應用程式存取，然後重新載入此頁面。"
+        },
+        "other": "系統封鎖了這個要求。請在系統的隱私權設定中確認瀏覽器可以錄製螢幕、使用攝影機或麥克風，然後重新載入此頁面。"
+      },
+      "hostBlocked": "此頁面顯示在另一個網站中，而該網站不允許在這裡錄製。請在獨立的分頁中開啟 Media Manipulator 進行錄製。",
+      "notFound": {
+        "camera": "找不到攝影機。請連接一台攝影機或確認它已開啟，然後重試。",
+        "microphone": "找不到麥克風。請連接一支麥克風或確認它已開啟，然後重試。"
+      },
+      "busy": "裝置正被其他應用程式使用，或無法啟動。請關閉其他應用程式（例如視訊通話），然後重試。",
+      "unsupported": "這個瀏覽器無法錄製。請使用新版 Chrome、Edge、Firefox 或 Safari。",
+      "failed": "無法開始錄製。請重試；如果仍然失敗，請重新載入頁面。"
+    },
+    "recovered": {
+      "body": "一段約 {{time}} 的錄製在頁面關閉時中斷了，它仍然保存在這個瀏覽器裡。",
+      "keep": "保留",
+      "discard": "捨棄"
+    },
+    "result": {
+      "player": "錄製播放",
+      "file": "檔案",
+      "length": "長度",
+      "size": "大小",
+      "notSeekable": "無法為這個檔案加入跳轉索引，因此在某些播放器中可能無法快轉。它可以從頭播放，下方的工具也都能接收。",
+      "download": "下載",
+      "again": "再錄一次",
+      "sendTitle": "傳送到其他工具",
+      "sendHint": "工具開啟時會自動選取這段錄製。只有到那時才會上傳，並適用該工具的一般限制。",
+      "send": {
+        "darkroom": "在 Darkroom 中編輯",
+        "trim": "裁剪",
+        "compress": "壓縮",
+        "transcribe": "轉錄"
+      },
+      "sendFailed": "這個瀏覽器沒有交出檔案。請先下載，再在工具中開啟。"
+    },
+    "fileName": {
+      "screen": "螢幕錄製",
+      "camera": "攝影機錄製",
+      "audio": "錄音"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "錄製螢幕",
+        "camera": "錄製攝影機"
+      },
+      "description": "停止錄製後，錄製內容會加入這個專案的媒體。"
     }
   }
 }

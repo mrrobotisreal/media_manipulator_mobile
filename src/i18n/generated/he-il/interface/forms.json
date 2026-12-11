@@ -10,6 +10,14 @@
     "languagePlaceholder": "לדוגמה: en, es, ja (השאירו ריק לזיהוי אוטומטי)",
     "languageHint": "קוד קצר לפי BCP-47. השאירו ריק כדי לאפשר ל-whisper לזהות את שפת הדיבור אוטומטית.",
     "languageTooltip": "קוד קצר לפי BCP-47 (למשל en, es, ja, de, fr). השאירו ריק כדי לאפשר ל-whisper לזהות את שפת הדיבור אוטומטית. מתן רמז נכון יכול לשפר את דיוק התמלול בקליפים קצרים.",
+    "speakersLabel": "תיוג דוברים",
+    "speakersHint": "מכנה כל שורה Speaker 1, Speaker 2 וכן הלאה, לפי הסדר שבו הקולות מדברים לראשונה, בכל הפורמטים.",
+    "speakerCountLabel": "מספר הדוברים",
+    "speakerCountAuto": "אוטומטי",
+    "speakerCountHint": "הגדירו אותו כשאתם יודעים כמה אנשים מדברים; במצב אוטומטי הוא נקבע מתוך ההקלטה.",
+    "wordTimingsLabel": "תזמוני מילים (JSON)",
+    "wordTimingsHint": "מוסיף לכל מקטע בקובץ ה־JSON כל מילה עם זמן ההתחלה והסיום שלה.",
+    "wordTimingsSpeakersHint": "כל מילה מציינת גם את הדובר שלה.",
     "transcribing": "מתמלל...",
     "submit": "תמלול קובץ",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>הסרת רעש רקע</strong> — הפחתת רעש DeepFilterNet ללא שרשרת הליטוש.",
       "tooltipIsolateVocals": "<strong>בידוד קול</strong> — ערוץ שירה של Demucs htdemucs (ברירת מחדל: אותו פורמט כמו הקובץ שלכם).",
       "tooltipRemoveVocals": "<strong>הסרת קול / קריוקי</strong> — ערוץ אינסטרומנטלי של Demucs.",
+      "tooltipSplitStems": "<strong>פיצול לסטמים</strong> — ריצה אחת של Demucs מחזירה את כל הסטמים בקובץ ZIP: 2 (שירה, פלייבק) או 4 (שירה, תופים, בס, אחר).",
       "intro": "כלי AI לאודיו פועלים כעבודות GPU ועשויים לקחת יותר זמן מהמרה בסיסית.",
       "operationLabel": "פעולה",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "ניקוי קול",
         "remove_background_noise": "הסרת רעש רקע",
         "isolate_vocals": "בידוד קול",
-        "remove_vocals": "הסרת קול / קריוקי"
+        "remove_vocals": "הסרת קול / קריוקי",
+        "split_stems": "פיצול לסטמים"
       },
       "aiActiveNote": "קצב סיביות, אקולייזר ואפשרויות אודיו רגילות אחרות מדולגים כאשר נבחרת פעולת בינה מלאכותית.",
       "presetLocked": "מוגדר מראש לכלי זה"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · כ-{{size}}",
       "help": "הגדלים הם הערכות. קובץ MP3 נשאר MP3; קובץ ללא אובדן איכות (WAV, FLAC, AIFF) חוזר כ-FLAC.",
       "helpNoEstimate": "קובץ MP3 נשאר MP3; קובץ ללא אובדן איכות (WAV, FLAC, AIFF) חוזר כ-FLAC. בחרו FLAC או WAV לאיכות ללא אובדן.",
-      "wavHint": "קובץ ה-WAV יהיה כ-{{size}}. זו הורדה גדולה מאוד; FLAC הוא ללא אובדן איכות וקטן בכמחצית."
+      "wavHint": "קובץ ה-WAV יהיה כ-{{size}}. זו הורדה גדולה מאוד; FLAC הוא ללא אובדן איכות וקטן בכמחצית.",
+      "helpStems": "כל הסטמים בקובץ ה-ZIP יהיו בפורמט הזה."
+    },
+    "vocalModes": {
+      "label": "מה לשמור",
+      "modes": {
+        "remove": {
+          "label": "הסרת שירה",
+          "description": "שמירת המוזיקה בלי הזמר, לקריוקי ולפלייבקים."
+        },
+        "isolate": {
+          "label": "בידוד שירה",
+          "description": "שמירת השירה בלבד, בלי הלהקה."
+        },
+        "split": {
+          "label": "פיצול לסטמים",
+          "description": "כל חלק בשיר כקובץ נפרד, בקובץ ZIP אחד."
+        }
+      },
+      "countLabel": "מספר סטמים",
+      "countOption": "{{count}}",
+      "holds": "{{count}} קבצים: {{stems}}.",
+      "stemNames": {
+        "vocals": "שירה",
+        "instrumental": "פלייבק",
+        "drums": "תופים",
+        "bass": "בס",
+        "guitar": "גיטרה",
+        "piano": "פסנתר",
+        "other": "אחר"
+      },
+      "twoNote": "שירה היא הקול השר; פלייבק הוא כל השאר, אותו קובץ שמחזירה ״הסרת שירה״.",
+      "estimateNote": "תופים, בס ושאר הסטמים הם הערכה של המודל לכל חלק, לא הערוצים המקוריים מהאולפן: צפו לקצת דליפה ביניהם. ״אחר״ הוא כל מה שנשאר: קלידים, סינתים, כלי מיתר ואפקטים.",
+      "sixNote": "שישה סטמים מוסיפים גיטרה ופסנתר. הגיטרה שמישה; הפסנתר הוא הסטם החלש ביותר, עם הכי הרבה דליפה וארטיפקטים.",
+      "oneJob": "משימת AI אחת, בכל מספר סטמים."
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "כלי AI לתמונות",
       "tooltipIntro": "פעולת בינה מלאכותית אחת רצה לכל עבודה, בשרת ה־GPU המקומי שלנו. צינור העיבוד הרגיל של ImageMagick מדולג עבור עבודה זו.",
       "tooltipFacePrivacy": "<strong>פרטיות פנים</strong> — זיהוי והסתרת פנים (טשטוש, פיקסול או ריבוע שחור).",
-      "tooltipRemoveBackground": "<strong>הסרת רקע</strong> — פלט PNG שקוף באמצעות rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>הסרת רקע</strong> — גוזר את הנושא באמצעות rembg + BiRefNet/ISNet/U2Net ומפיק PNG או WebP שקוף, או JPG על רקע לבן או שחור.",
       "tooltipAiUpscale": "<strong>הגדלת AI</strong> — Real-ESRGAN ncnn Vulkan פי 2 או פי 4.",
       "tooltipRedactText": "<strong>השחרת טקסט / מידע מזהה</strong> — השחרה מבוססת OCR.",
       "tooltipRemoveObject": "<strong>הסרת אובייקט</strong> — ציירו מלבנים מעל אובייקטים לא רצויים; LaMa inpainting משחזר את השטח שמאחוריהם.",
@@ -151,7 +195,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "הפלט תמיד יהיה PNG כדי לשמר שקיפות."
+        "formatNote": "PNG ו־WebP שומרים על הרקע השקוף. ל־JPG אין שקיפות, לכן בחרו לבן או שחור מתחת לפורמט.",
+        "jpgWarning": "ל־JPG אין שקיפות: הרקע שנמחק הופך לצבע שתבחרו כאן.",
+        "fillLabel": "צבע רקע ל־JPG",
+        "fill": {
+          "white": "לבן",
+          "black": "שחור"
+        }
       },
       "upscale": {
         "scaleLabel": "קנה מידה",
@@ -195,6 +245,7 @@
         "ocrNote": "השחרת OCR היא מיטב המאמץ. אנא בדקו את הפלט לפני שיתוף."
       },
       "aiActiveNote": "פורמט, מסננים ואפשרויות תמונה רגילות אחרות מדולגים כאשר נבחרת פעולת בינה מלאכותית.",
+      "aiActiveNoteCutout": "מסננים, גוון, שכבת טקסט ואפשרויות תמונה רגילות אחרות מדולגים בהסרת רקע; רק הפורמט חל, עם האיכות שלו ב־WebP וב־JPG.",
       "operationLocked": "מוגדר מראש לכלי זה"
     },
     "textOverlay": {
