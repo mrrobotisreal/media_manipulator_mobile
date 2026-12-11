@@ -71,6 +71,7 @@ import { realAiDeps } from '../aiApi';
 import { useToolOverlay } from '../tools/ToolOverlay';
 import { useEditorWorkspace, type WorkspaceIo } from './useEditorWorkspace';
 import { createSession, type UploadStatus } from '../session';
+import { phoneDocUpgrader } from '../upgrade';
 import { loadLocalPreview, loadProxyPreview, type PreviewSource } from '../source';
 import { ConflictSheet, DraftSheet, UnsavedSheet } from './ConflictSheet';
 import { EditorProvider } from './EditorContext';
@@ -153,7 +154,15 @@ export function PhotoEditorScreen({
   const { t } = useTranslation();
   const store = useMemo(() => makePhotoStore(), []);
   const session = useMemo(
-    () => createSession({ api: sessionApi(), store, drafts: mmkvStorage as never, now: Date.now }),
+    () =>
+      createSession({
+        api: sessionApi(),
+        store,
+        drafts: mmkvStorage as never,
+        now: Date.now,
+        // MA82: version 1 documents and drafts open with their masks moved to source space.
+        upgrade: phoneDocUpgrader(Skia),
+      }),
     [store],
   );
   const request = useMemo(
@@ -619,11 +628,7 @@ export function PhotoEditorScreen({
               <SheetBody
                 tool={sheet}
                 histogram={histogram}
-                hooks={{
-                  encodePng: ws.encodePng,
-                  brushAlpha: ws.brushAlpha,
-                  onMaskAdded: ws.onMaskAdded,
-                }}
+                hooks={{ onMaskAdded: ws.onMaskAdded }}
               />
             ) : null}
           </ScrollView>

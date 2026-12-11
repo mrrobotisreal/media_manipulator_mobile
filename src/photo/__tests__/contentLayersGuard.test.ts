@@ -15,7 +15,14 @@ import { createSession, type SessionApi } from '../session';
 const DOCS = join(__dirname, '..', 'fixtures', 'docs');
 const isInvalid = (f: string) => f.startsWith('invalid-') || f === 'oversize-brush.json';
 
-const project = { id: 'p1', name: 'IMG_1', revision: 3, status: 'ready', width: 4000, height: 3000 };
+const project = {
+  id: 'p1',
+  name: 'IMG_1',
+  revision: 3,
+  status: 'ready',
+  width: 4000,
+  height: 3000,
+};
 const response = (doc: unknown): PhotoProjectResponse => ({ project, doc }) as PhotoProjectResponse;
 
 const textDoc = {
@@ -65,7 +72,10 @@ describe('content layers guard (MM221, MM222)', () => {
 
   it('openProject returns the refusal and loads nothing', async () => {
     const store = makePhotoStore();
-    const fail = async () => ({ ok: false as const, error: { status: 500, code: 'api:x' as const, details: {} } });
+    const fail = async () => ({
+      ok: false as const,
+      error: { status: 500, code: 'api:x' as const, details: {} },
+    });
     const api: SessionApi = {
       createProject: fail,
       getProject: async () => ({ ok: true, response: response(textDoc) }),
@@ -76,7 +86,7 @@ describe('content layers guard (MM221, MM222)', () => {
       getItem: async () => undefined,
       removeItem: async () => undefined,
     };
-    const session = createSession({ api, store, drafts, now: () => 1000 });
+    const session = createSession({ api, store, drafts, now: () => 1000, upgrade: async (d) => d });
     const before = store.getState().doc;
     const r = await session.openProject('p1');
     expect(r).toEqual({ ok: false, error: PHOTO_DOC_HAS_CONTENT_LAYERS });
@@ -84,6 +94,8 @@ describe('content layers guard (MM221, MM222)', () => {
   });
 
   it('the message points to the web', () => {
-    expect(en.photo.refused.contentLayers).toBe('This project has text or shape layers. Open it on the web to edit it.');
+    expect(en.photo.refused.contentLayers).toBe(
+      'This project has text or shape layers. Open it on the web to edit it.',
+    );
   });
 });

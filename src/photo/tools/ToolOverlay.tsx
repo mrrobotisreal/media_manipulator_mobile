@@ -15,17 +15,34 @@
  *
  * Every gesture is ONE undo step (`gestureBegan` / `gestureEnded` around live handle drags, one
  * `mutate` for drawn components). Coordinates: normalized geometry space (`canvasMath.ts`).
+ *
+ * MA82 (MM143, the web's `tool-overlay.tsx` `frameOf` / `store` / `shown` / `brushSpace`): a
+ * version 2 document keeps masks in SOURCE-image space. The tools still draw and hit-test in the
+ * displayed (geometry-corrected) frame and go through the document's geometry plan both ways:
+ * `toSource` stores a drawn component, `toDisplay` shows a stored one (handles), the brush raster
+ * is source-sized and painted through display → source, and red-eye stores its circle in source
+ * space. `frameOf` is null when nothing needs mapping (version 1, or no geometry). A crop is one
+ * synchronous `applyCrop`: masks no longer need a re-map on any geometry edit.
  */
 import { Circle, Group, Line, Path, Rect, Skia, vec } from 'react-native-skia';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Gesture } from 'react-native-gesture-handler';
 import type { SharedValue } from 'react-native-reanimated';
-import { applyCropRemap, patchGeometry } from '../geometryOps';
+import { applyCrop, patchGeometry } from '../geometryOps';
 import type { PngEncoder } from '../brushEngine';
-import { geometryOutputSize, type AlphaImage } from '../colorMath';
-import { addComponent, maskOfLayer, setBrushComponent, updateComponent } from '../maskOps';
+import { geometryOutputSize, type AlphaImage, type GeometryPlan } from '../colorMath';
+import {
+  addComponent,
+  componentToDisplay,
+  componentToSource,
+  displayToSourcePoint,
+  maskOfLayer,
+  setBrushComponent,
+  toolFrame,
+  updateComponent,
+} from '../maskOps';
 import { mutate, photoActions, type PhotoStore } from '../photoStore';
-import type { PhotoDoc } from '../photoTypes';
+import type { MaskComponent, PhotoDoc } from '../photoTypes';
 import {
   aspectValue,
   dragCrop,
@@ -107,6 +124,43 @@ const FULL: CropRectN = { x: 0, y: 0, width: 1, height: 1 };
 export const outputSizeOf = (doc: PhotoDoc, source: { width: number; height: number }) =>
   geometryOutputSize(doc.geometry, source.width, source.height);
 
+/**
+ * MA82: the display ↔ source mapping the tools go through for `doc` (the synced `toolFrame`), or
+ * null when masks are drawn as stored (version 1, or no geometry).
+ */
+export const frameOf = (
+  doc: PhotoDoc,
+  source: { width: number; height: number },
+): GeometryPlan | null => toolFrame(doc, source.width, source.height);
+
+/** A component drawn in the displayed frame, as the document stores it (source space for v2). */
+export const toSource = (c: MaskComponent, frame: GeometryPlan | null): MaskComponent =>
+  frame ? componentToSource(c, frame) : c;
+
+/** A stored component as the canvas shows it (the displayed frame). */
+export const toDisplay = (c: MaskComponent, frame: GeometryPlan | null): MaskComponent =>
+  frame ? componentToDisplay(c, frame) : c;
+
+/**
+ * The brush raster's frame for `doc`: its size in source pixels (the source for a version 2
+ * document, the output otherwise) and the displayed → raster point map (MA82).
+ */
+export function brushFrame(
+  doc: PhotoDoc,
+  source: { width: number; height: number },
+): { width: number; height: number; toRaster?: (p: Point) => Point } {
+  const f = frameOf(doc, source);
+  if (!f) {
+    const out = outputSizeOf(doc, source);
+    return { width: out.width, height: out.height };
+  }
+  return {
+    width: source.width,
+    height: source.height,
+    toRaster: (p) => displayToSourcePoint(f, p),
+  };
+}
+
 export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost {
   const { store, tools } = deps;
   const tool = useToolState(tools, (s) => s.tool);
@@ -133,8 +187,10 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
     const d = docNow();
     const id = selection();
     if (!d || !id) return [];
-    const c = maskOfLayer(d, id)?.components[tools.get().component];
-    if (!c) return [];
+    const stored = maskOfLayer(d, id)?.components[tools.get().component];
+    if (!stored) return [];
+    // Handles sit on the component as shown (MA82: a version 2 mask is stored in source space).
+    const c = toDisplay(stored, frameOf(d, depsRef.current.sourceSize));
     if (c.kind === 'gradient' && tool === 'gradient')
       return [
         { id: 'from', at: c.from },
@@ -190,8 +246,10 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
     const d = docNow();
     if (!id || !d) return;
     const idx = tools.get().component;
-    const c = maskOfLayer(d, id)?.components[idx];
-    if (!c) return;
+    const stored = maskOfLayer(d, id)?.components[idx];
+    if (!stored) return;
+    // Edit the component as shown (display frame), then store it (source space for version 2).
+    const c = toDisplay(stored, frameOf(d, depsRef.current.sourceSize));
     const r4 = (v: number) => Math.round(v * 10_000) / 10_000;
     const q = { x: r4(n.x), y: r4(n.y) };
     let patch: Record<string, unknown> | null = null;
@@ -216,7 +274,12 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
         };
       else if (h === 'rot') patch = { rotate: handleAngle(c.center, n, asp) };
     }
-    if (patch) mutate(store, 'mask', (dd) => updateComponent(dd, id, idx, patch as never));
+    if (patch) {
+      const edited = { ...c, ...patch } as MaskComponent;
+      mutate(store, 'mask', (dd) =>
+        updateComponent(dd, id, idx, toSource(edited, frameOf(dd, depsRef.current.sourceSize))),
+      );
+    }
   };
 
   const onStart = (p: Point) => {
@@ -237,11 +300,12 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
         depsRef.current.onRefused?.('no_layer');
         return;
       }
-      const out = outputSizeOf(d, depsRef.current.sourceSize);
+      // MA82: a version 2 brush raster covers the source; strokes map display → source.
+      const bf = brushFrame(d, depsRef.current.sourceSize);
       const idx = brushIndexOf(d, id, tools.get().component);
       const comp = idx !== undefined ? maskOfLayer(d, id)?.components[idx] : undefined;
       const existing = comp?.kind === 'brush' ? depsRef.current.brushAlpha(comp.png) : null;
-      session.current = beginBrush(out.width, out.height, existing, idx);
+      session.current = beginBrush(bf.width, bf.height, existing, idx, bf.toRaster);
       drag.current = { kind: 'brush', pts: [n] };
     } else if (t === 'heal') drag.current = { kind: 'heal', pts: [n] };
     else if (t === 'crop') {
@@ -345,7 +409,9 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
           st.kind === 'gradient-new' ? gradientComponent(st.a, st.b) : radialComponent(st.a, st.b);
         if (!comp) break;
         const before = maskOfLayer(d, id)?.components.length ?? 0;
-        mutate(store, 'addMask', (dd) => addComponent(dd, id, comp));
+        mutate(store, 'addMask', (dd) =>
+          addComponent(dd, id, toSource(comp, frameOf(dd, dp.sourceSize))),
+        );
         const after = maskOfLayer(docNow()!, id)?.components.length ?? 0;
         if (after > before) {
           tools.set({ component: after - 1 });
@@ -397,9 +463,7 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
       case 'crop': {
         const draft = cropDraft;
         if (!draft) break;
-        void applyCropRemap(d, draft, dp.encodePng, async (png) => dp.brushAlpha(png)).then(
-          (next) => mutate(store, 'crop', () => next),
-        );
+        mutate(store, 'crop', (dd) => applyCrop(dd, draft));
         break;
       }
       case 'line': {
@@ -440,7 +504,14 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
       });
     } else if (t === 'redEye') {
       const out = outputSizeOf(d, dp.sourceSize);
-      const r = redEyeAt(d, n, tools.get().redEyeRadius, out.width, out.height);
+      const r = redEyeAt(
+        d,
+        n,
+        tools.get().redEyeRadius,
+        out.width,
+        out.height,
+        frameOf(d, dp.sourceSize),
+      );
       if (r) mutate(store, 'redEye', () => r.doc, r.layerId);
     } else if (t === 'brush' || t === 'heal') {
       // A tap paints one dab.

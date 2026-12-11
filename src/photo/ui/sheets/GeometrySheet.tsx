@@ -2,8 +2,9 @@
  * Geometry (ticket MA51 decision 4; web `panels/geometry-panel.tsx`): crop on the live canvas with
  * the aspect chips (Free · 1:1 · 4:3 · 3:2 · 16:9 · 9:16 · 4:5 · 5:4 · Original), straighten
  * (-45..45 with a grid, plus the "draw a line" tool), rotate 90 / 180 / 270, flip, perspective
- * (four corner handles on the canvas, auto-crop toggle) and the fill of empty corners. Every crop
- * change re-maps the masks (the web's `applyCropRemap`) in the same edit.
+ * (four corner handles on the canvas, auto-crop toggle) and the fill of empty corners. A crop is
+ * one synchronous edit (the web's `applyCrop`): since MM143 / MA82 masks live in source space and
+ * follow every geometry edit with no re-map.
  */
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -12,8 +13,8 @@ import { Chips } from '@/ui/components/Chips';
 import { Swatches } from '@/ui/components/Swatches';
 import { Text } from '@/ui/components/Text';
 import { ToggleRow } from '@/ui/components/ToggleRow';
-import { autoCropRect, geometryOutputSize, type AlphaImage } from '../../colorMath';
-import { applyCropRemap, patchGeometry, rotateBy } from '../../geometryOps';
+import { autoCropRect, geometryOutputSize } from '../../colorMath';
+import { applyCrop, patchGeometry, rotateBy } from '../../geometryOps';
 import type { Geometry, PhotoDoc } from '../../photoTypes';
 import {
   ASPECT_PRESETS,
@@ -23,23 +24,15 @@ import {
   type AspectPreset,
 } from '../../toolMath';
 import { useToolState } from '../../tools/toolState';
-import { useEdit, useEditor, useEditorTools, usePhotoSelector } from '../EditorContext';
+import { useEdit, useEditorTools, usePhotoSelector } from '../EditorContext';
 import { ParamSlider } from '../ParamSlider';
-import type { PngEncoder } from '../../brushEngine';
 
 // The straighten slider keeps the 90-degree steps: rotate = step + fine.
 const stepOf = (r: number) => Math.round(r / 90) * 90;
 
-export function GeometrySheet({
-  encodePng,
-  brushAlpha,
-}: {
-  encodePng: PngEncoder;
-  brushAlpha: (png: string) => AlphaImage | null;
-}) {
+export function GeometrySheet() {
   const { t } = useTranslation();
   const { edit } = useEdit();
-  const { store } = useEditor();
   const x = useEditorTools();
   const doc = usePhotoSelector((s) => s.doc);
   const tool = useToolState(x.tools, (s) => s.tool);
@@ -50,19 +43,15 @@ export function GeometrySheet({
   const fine = Math.round((g.rotate - step) * 10) / 10;
   const src = x.sourceSize;
 
-  const crop = async (next: { x: number; y: number; width: number; height: number } | null) => {
-    const d = store.getState().doc;
-    if (!d) return;
-    const out = await applyCropRemap(d, next, encodePng, async (png) => brushAlpha(png));
-    edit('crop', () => out);
-  };
+  const crop = (next: { x: number; y: number; width: number; height: number } | null) =>
+    edit('crop', (d: PhotoDoc) => applyCrop(d, next));
 
   const chooseAspect = (a: AspectPreset) => {
     x.tools.set({ aspect: a, tool: 'crop' });
     const v = aspectValue(a, src.width, src.height);
     if (v === null) return;
     const canvas = geometryOutputSize({ ...g, crop: null }, src.width, src.height);
-    void crop(normalizeCrop(fitAspectRect(v, canvas.width, canvas.height)));
+    crop(normalizeCrop(fitAspectRect(v, canvas.width, canvas.height)));
   };
 
   const autoCrop = (on: boolean) =>
@@ -108,7 +97,7 @@ export function GeometrySheet({
             variant="secondary"
             label={t('interface:photo.geometry.resetCrop')}
             disabled={!g.crop}
-            onPress={() => void crop(null)}
+            onPress={() => crop(null)}
           />
         </View>
       </View>

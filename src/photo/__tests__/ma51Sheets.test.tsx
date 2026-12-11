@@ -4,7 +4,6 @@
  * Heal press reports, history jumps; RTL snapshot of the Masks and Geometry sheets.
  */
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { PNG } from 'pngjs';
 import { I18nextProvider } from 'react-i18next';
 import { I18nManager } from 'react-native';
 import { changeAppLanguage, i18n } from '@/i18n';
@@ -29,12 +28,6 @@ jest.mock('expo-sharing', () => ({ shareAsync: jest.fn() }));
 jest.mock('expo-document-picker', () => ({ getDocumentAsync: jest.fn() }));
 jest.mock('@/quota/QuotaChip', () => ({ QuotaChip: () => null }));
 jest.mock('expo-image', () => ({ Image: () => null }));
-
-const pngEncoder = async (rgba: Uint8ClampedArray, width: number, height: number) => {
-  const png = new PNG({ width, height });
-  png.data = Buffer.from(rgba);
-  return `data:image/png;base64,${PNG.sync.write(png).toString('base64')}`;
-};
 
 function docWith(): PhotoDoc {
   const r = parsePhotoDoc({
@@ -116,7 +109,7 @@ describe('Masks sheet', () => {
 
 describe('Geometry sheet', () => {
   it('an aspect chip writes a normalized crop (16:9 on 4:3) and rotate steps add', async () => {
-    const { store } = await setup(<GeometrySheet encodePng={pngEncoder} brushAlpha={() => null} />);
+    const { store } = await setup(<GeometrySheet />);
     await fireEvent.press(screen.getByTestId('photo-aspect-16:9'));
     await waitFor(() => expect(store.getState().doc!.geometry.crop).not.toBeNull());
     const c = store.getState().doc!.geometry.crop!;
@@ -197,7 +190,7 @@ describe('RTL (Arabic)', () => {
     const { r } = await setup(
       <>
         <MasksSheet />
-        <GeometrySheet encodePng={pngEncoder} brushAlpha={() => null} />
+        <GeometrySheet />
       </>,
     );
     expect(screen.queryByText('Linear gradient')).toBeNull();

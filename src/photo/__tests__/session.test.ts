@@ -2,9 +2,11 @@ import type { MmError } from '@/api/errors';
 import type { PhotoProjectResponse } from '@/api/schemas/photo';
 import { draftKey, localDraftKey, readDraft, writeDraft, type DraftStorage } from '../drafts';
 import { upsertAdjustment } from '../layerOps';
-import { makePhotoStore, mutate } from '../photoStore';
-import { canonicalPhotoDoc, newPhotoDoc, type PhotoDoc } from '../photoTypes';
+import { maskOfLayer, masksToSourceSpace } from '../maskOps';
+import { makePhotoStore, mutate, photoActions } from '../photoStore';
+import { canonicalPhotoDoc, newPhotoDoc, parsePhotoDoc, type PhotoDoc } from '../photoTypes';
 import { createSession, type SessionApi } from '../session';
+import type { DocUpgrader } from '../upgrade';
 
 const memory = (): DraftStorage & { map: Map<string, string> } => {
   const map = new Map<string, string>();
@@ -34,6 +36,8 @@ const conflict = (revision: number): MmError => ({
   code: 'revision_conflict',
   details: { revision },
 });
+/** The parametric part of the conversion (no brushes in these docs; no Skia in this test). */
+const parametric: DocUpgrader = async (d) => masksToSourceSpace(d);
 const setEv = (ev: number) => (d: PhotoDoc) =>
   upsertAdjustment(d, 'exposure', (p) => ({ ...p, ev })).doc;
 
@@ -43,7 +47,7 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-function setup(api: Partial<SessionApi> = {}) {
+function setup(api: Partial<SessionApi> = {}, upgrade: DocUpgrader = async (d) => d) {
   const store = makePhotoStore();
   const drafts = memory();
   const calls = { save: [] as { id: string; revision: number }[] };
@@ -60,7 +64,7 @@ function setup(api: Partial<SessionApi> = {}) {
         return { ok: true, response: response(i.doc, { revision: i.revision + 1 }) };
       }),
   };
-  const session = createSession({ api: full, store, drafts, now: () => 1000 });
+  const session = createSession({ api: full, store, drafts, now: () => 1000, upgrade });
   return { store, drafts, session, calls };
 }
 
@@ -218,5 +222,101 @@ describe('editor session', () => {
     const r = await session.openFile(file);
     expect(r).toEqual({ kind: 'failed', error: err });
     expect(store.getState().doc).not.toBeNull();
+  });
+
+  describe('MA82: version 1 documents and drafts open converted (MM143 decision 2)', () => {
+    /** A version 1 doc: rotated 90 with a radial mask in the displayed frame. */
+    const v1 = (): PhotoDoc => {
+      const r = parsePhotoDoc({
+        version: 1,
+        source: { width: 4032, height: 3024, orientation: 1 },
+        geometry: { rotate: 90 },
+        layers: [
+          {
+            id: 'm',
+            type: 'exposure',
+            params: { ev: 1 },
+            mask: {
+              components: [{ kind: 'radial', center: { x: 0.25, y: 0.75 }, rx: 0.1, ry: 0.1 }],
+            },
+          },
+        ],
+      });
+      if (!r.ok) throw new Error(r.error);
+      return r.doc;
+    };
+    const upgrade = jest.fn(parametric);
+
+    beforeEach(() => upgrade.mockClear());
+
+    it('a server project opens as version 2 with its masks in source space (no save)', async () => {
+      const { store, session, calls } = setup(
+        { getProject: async () => ({ ok: true, response: response(v1()) }) },
+        upgrade,
+      );
+      const r = await session.openProject('p1');
+      expect(r.ok).toBe(true);
+      const d = store.getState().doc!;
+      expect(d.version).toBe(2);
+      expect(maskOfLayer(d, 'm')).toEqual(maskOfLayer(masksToSourceSpace(v1()), 'm'));
+      expect(store.getState().dirty).toBe(false);
+      expect(calls.save).toEqual([]);
+    });
+
+    it('a version 1 crash-recovery draft (photoDraft:<id>) is converted the same way and offered', async () => {
+      const { store, session, drafts } = setup(
+        { getProject: async () => ({ ok: true, response: response(v1()) }) },
+        upgrade,
+      );
+      const edited = upsertAdjustment(v1(), 'exposure', (p) => ({ ...p, ev: 2 })).doc;
+      expect(edited.version).toBe(1);
+      await writeDraft(drafts, draftKey('p1'), { doc: edited, baseRevision: 1, savedAt: 900 });
+      const r = await session.openProject('p1');
+      if (!r.ok) throw new Error('open');
+      expect(r.recovered).not.toBeNull();
+      expect(r.recovered!.doc.version).toBe(2);
+      expect(maskOfLayer(r.recovered!.doc, 'm')).toEqual(maskOfLayer(store.getState().doc!, 'm'));
+      session.recover(r.recovered!);
+      expect(store.getState().doc!.version).toBe(2);
+      expect(store.getState().dirty).toBe(true);
+    });
+
+    it('an unchanged version 1 draft is not offered (it converts to the same document)', async () => {
+      const { session, drafts } = setup(
+        { getProject: async () => ({ ok: true, response: response(v1()) }) },
+        upgrade,
+      );
+      await writeDraft(drafts, draftKey('p1'), { doc: v1(), baseRevision: 1, savedAt: 900 });
+      const r = await session.openProject('p1');
+      expect(r.ok && r.recovered).toBeNull();
+    });
+
+    it('a version 1 pre-upload draft (photoDraft:local:<intake>) opens converted', async () => {
+      const { store, session, drafts } = setup({}, upgrade);
+      await writeDraft(drafts, localDraftKey(file.intakeId), {
+        doc: v1(),
+        baseRevision: null,
+        savedAt: 900,
+      });
+      await session.openFile(file);
+      expect(store.getState().doc!.version).toBe(2);
+      expect(upgrade).toHaveBeenCalled();
+    });
+
+    it('Load theirs converts the server document too', async () => {
+      const { store, session } = setup(
+        { getProject: async () => ({ ok: true, response: response(v1()) }) },
+        upgrade,
+      );
+      store.dispatch(photoActions.loaded({ projectId: 'p1', doc: newPhotoDoc(4032, 3024) }));
+      expect(await session.loadTheirs()).toBe(true);
+      expect(store.getState().doc!.version).toBe(2);
+    });
+
+    it('new documents are version 2', async () => {
+      const { store, session } = setup({}, upgrade);
+      await session.openFile(file);
+      expect(store.getState().doc!.version).toBe(2);
+    });
   });
 });

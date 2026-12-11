@@ -24,8 +24,6 @@ import { HealSheet } from './sheets/HealSheet';
 import { DetailSheet } from './sheets/DetailSheet';
 import { PresetsSheet } from './sheets/PresetsSheet';
 import { HistorySheet } from './sheets/HistorySheet';
-import type { PngEncoder } from '../brushEngine';
-import type { AlphaImage } from '../colorMath';
 import type { MaskComponent } from '../photoTypes';
 import { STRIP, type StripTool } from './stripTools';
 
@@ -158,8 +156,6 @@ export function ToolStrip({
 }
 
 export interface SheetHooks {
-  encodePng: PngEncoder;
-  brushAlpha: (png: string) => AlphaImage | null;
   onMaskAdded?: (kind: MaskComponent['kind']) => void;
 }
 
@@ -191,9 +187,7 @@ export function SheetBody({
     case 'masks':
       return <MasksSheet onMaskAdded={hooks?.onMaskAdded} />;
     case 'geometry':
-      return hooks ? (
-        <GeometrySheet encodePng={hooks.encodePng} brushAlpha={hooks.brushAlpha} />
-      ) : null;
+      return hooks ? <GeometrySheet /> : null;
     case 'heal':
       return <HealSheet />;
     case 'detail':
