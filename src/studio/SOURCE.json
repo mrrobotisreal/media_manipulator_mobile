@@ -1,10 +1,10 @@
 {
   "webRepo": "media-manipulator-ui",
-  "webCommit": "fd25a430c420a939651ccccf161138a838bf224b",
-  "syncedAt": "2026-11-26T02:21:10.844Z",
+  "webCommit": "1c0aa24d4a551e68c30f7abb04818d097e0a3b86",
+  "syncedAt": "2026-12-11T05:13:19.878Z",
   "files": {
-    "studioTypes.ts": "5cb8299e93f6bc7934920efcdcbbe5a0f552fa181a1cd7b6c3630d12724dac56",
-    "timelineOps.ts": "c15c64e317555deaed465034fcd3f54e3ee642a77c58784e34020a1194f7c700",
+    "studioTypes.ts": "9d779c3bdee00fd68919bb5e71952ce8964e51a5fea60bd887260adea2120c5b",
+    "timelineOps.ts": "c481bd7c64160cbc3b75674feeb771b44a0d69caff70227b29047823590e11b3",
     "proTrim.ts": "292c203c3185ba614fa590c00908292536d6e6bfc579f1fa7e4489a0470b794a",
     "speed.ts": "8c9cc2c13de808ab5c2ad9c5f7abe815c967ea500fb16ef2062cb71214d1bb29",
     "keyframes.ts": "432251139ba2d126c4f08caa552a50ede25a903cba22ce6e53743d5ae4b97994",

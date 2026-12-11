@@ -20,6 +20,8 @@ import {
  */
 
 export const MIN_CLIP_SECONDS = 0.1;
+/** Default hold for a freshly placed still image (ADR-0008); the store and Medi's add_clip share it. */
+export const DEFAULT_IMAGE_SECONDS = 5;
 
 export const clampRange = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 
