@@ -90,6 +90,10 @@ export function createSession(deps: SessionDeps) {
   };
   let upload: UploadStatus = { kind: 'idle' };
   let created: PhotoProjectResponse['project'] | null = null;
+  /** The picked file's intake id (its pre-upload draft is `photoDraft:local:<id>`). */
+  let intakeId: string | null = null;
+  /** MA96: "Discard unsaved changes" was chosen; no draft is written or moved after it. */
+  let discarded = false;
   const listeners = new Set<() => void>();
   const abort = new AbortController();
   const emit = () => listeners.forEach((l) => l());
@@ -108,6 +112,7 @@ export function createSession(deps: SessionDeps) {
     file: LocalFile,
     opts: { onLoaded?: (info: { fresh: boolean }) => void } = {},
   ): Promise<UploadStatus> {
+    intakeId = file.intakeId;
     const stored = await readDraft(deps.drafts, localDraftKey(file.intakeId));
     // Awaited only when there is a version 1 draft: a picked file shows at once, as before.
     const draft = stored && stored.doc.version !== 2 ? await upgradeDraft(stored) : stored;
@@ -157,14 +162,16 @@ export function createSession(deps: SessionDeps) {
           atRevision: store.getState().revision,
         }),
       );
-    // The pre-upload draft (if any) now belongs to the project.
-    const local = await readDraft(deps.drafts, localDraftKey(file.intakeId));
-    if (local) {
+    // The pre-upload draft (if any) now belongs to the project; never after a discard (MA96), even
+    // one chosen while this move was reading it.
+    const local = discarded ? null : await readDraft(deps.drafts, localDraftKey(file.intakeId));
+    if (local && !discarded) {
       await writeDraft(deps.drafts, draftKey(created.id), {
         ...local,
         baseRevision: created.revision,
       }).catch(() => undefined);
       await deps.drafts.removeItem(localDraftKey(file.intakeId)).catch(() => undefined);
+      if (discarded) await deps.drafts.removeItem(draftKey(created.id)).catch(() => undefined);
     }
     setUpload({ kind: 'ready' });
     return upload;
@@ -202,6 +209,24 @@ export function createSession(deps: SessionDeps) {
       recovered: shouldOfferRecovery(draft, opened) ? draft : null,
       response: res.response,
     };
+  }
+
+  /**
+   * MA96, "Discard unsaved changes": removes this session's crash-recovery drafts, the project's
+   * (`photoDraft:<id>`) and the picked file's (`photoDraft:local:<intakeId>`), and keeps the upload
+   * from moving one to the project afterwards. The editor stops its draft writer first.
+   */
+  async function discardDrafts(): Promise<void> {
+    discarded = true;
+    const id = store.getState().projectId ?? created?.id ?? null;
+    if (id) await deps.drafts.removeItem(draftKey(id)).catch(() => undefined);
+    if (intakeId) await deps.drafts.removeItem(localDraftKey(intakeId)).catch(() => undefined);
+  }
+
+  /** The recovery sheet's Discard: the offered draft is removed, so it is not offered again. */
+  async function forgetRecoveredDraft(): Promise<void> {
+    const id = store.getState().projectId;
+    if (id) await deps.drafts.removeItem(draftKey(id)).catch(() => undefined);
   }
 
   /** Applies a recovered draft (dirty, so Save stays enabled). */
@@ -272,6 +297,8 @@ export function createSession(deps: SessionDeps) {
     retryUpload: uploadFile,
     openProject,
     recover,
+    discardDrafts,
+    forgetRecoveredDraft,
     save,
     keepMine,
     loadTheirs,

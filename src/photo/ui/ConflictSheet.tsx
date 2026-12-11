@@ -60,24 +60,34 @@ export function UnsavedSheet({
   );
 }
 
-/** A recovered draft on reopen. */
+/**
+ * A recovered draft on reopen. Discard removes the draft (MA96); dismissing the sheet (back, a tap
+ * outside) only hides it and keeps the draft, so an accidental tap never loses edits.
+ */
 export function DraftSheet({
   visible,
   onRestore,
   onDiscard,
+  onDismiss = onDiscard,
 }: {
   visible: boolean;
   onRestore: () => void;
   onDiscard: () => void;
+  onDismiss?: () => void;
 }) {
   const { t } = useTranslation();
   return (
-    <Sheet visible={visible} onClose={onDiscard}>
+    <Sheet visible={visible} onClose={onDismiss}>
       <View className="gap-3" testID="photo-draft-sheet">
         <Text className="text-lg font-semibold">{t('photo.draftPrompt.title')}</Text>
         <Text className="text-muted-fg">{t('photo.draftPrompt.body')}</Text>
         <Button label={t('photo.draftPrompt.restore')} onPress={onRestore} />
-        <Button variant="secondary" label={t('photo.draftPrompt.discard')} onPress={onDiscard} />
+        <Button
+          testID="photo-draft-discard"
+          variant="secondary"
+          label={t('photo.draftPrompt.discard')}
+          onPress={onDiscard}
+        />
       </View>
     </Sheet>
   );
