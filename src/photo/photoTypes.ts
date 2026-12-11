@@ -376,7 +376,7 @@ export const layerSchema = z.discriminatedUnion(
 
 export const CONTENT_BLEND_MODES = ['normal', 'multiply', 'screen', 'overlay'] as const;
 export type ContentBlendMode = (typeof CONTENT_BLEND_MODES)[number];
-export const CONTENT_KINDS = ['text'] as const;
+export const CONTENT_KINDS = ['text', 'shape'] as const;
 export type ContentKind = (typeof CONTENT_KINDS)[number];
 /** Hard ceiling of content layers per doc; the plan cap is `photoContentLayers` on /api/tiers (never a literal in UI copy). */
 export const PHOTO_MAX_CONTENT_LAYERS = 32;
@@ -522,7 +522,44 @@ export const shapedTextSchema = obj({
 });
 export type ShapedText = z.infer<typeof shapedTextSchema>;
 
-export const contentLayerSchema = obj({
+// MM222: shape layers (design §7.1). The outline is COMPUTED from these params by
+// `lib/photo/content/shapePath.ts` (and its port in photo_render.py), never stored.
+// Box-local points and gradient ends are fractions of the box (0,0 = its top-left
+// corner before rotation); the stroke width is in H units (the full line width).
+export const SHAPE_KINDS = ['rect', 'ellipse', 'line', 'polygon'] as const;
+export type ShapeKind = (typeof SHAPE_KINDS)[number];
+export const SHAPE_DASHES = ['solid', 'dash', 'dot'] as const;
+export const SHAPE_ARROWS = ['none', 'end', 'both'] as const;
+export const SHAPE_MAX_POINTS = 256;
+export const SHAPE_MAX_STROKE = 0.05;
+/** A box-local point whose missing fields default to (dx, dy), as Go's `pt(dx, dy)`. */
+const boxPt = (dx: number, dy: number) => obj({ x: rng(-1, 2, dx), y: rng(-1, 2, dy) }).default({});
+const shapeParamsShape = {
+  shape: z.enum(SHAPE_KINDS).default('rect'),
+  /** none, a colour with alpha, or (with `gradient`) a two-stop linear gradient from this colour to the gradient's. Closed shapes only. */
+  fill: obj({
+    color: hex('#ffffff'),
+    alpha: unit.default(1),
+    gradient: obj({ color: hex('#000000'), alpha: unit.default(1), from: boxPt(0.5, 0), to: boxPt(0.5, 1) }).nullable().default(null),
+  })
+    .nullable()
+    .default(null),
+  stroke: obj({ color: hex('#000000'), alpha: unit.default(1), width: rng(0, SHAPE_MAX_STROKE, 0.005), dash: z.enum(SHAPE_DASHES).default('solid') }).nullable().default(null),
+  /** rect: corner radius as a fraction of the shorter side (0..0.5). */
+  radius: z.preprocess(clampTo(0, 0.5, false), num.min(0).max(0.5)).optional() as unknown as z.ZodOptional<z.ZodNumber>,
+  /** line: [p0, p1] (absent = corner to corner); polygon: 3..256 points. Box-local 0..1. */
+  points: z.array(obj({ x: rng(0, 1, 0), y: rng(0, 1, 0) })).max(SHAPE_MAX_POINTS).optional(),
+  /** line: arrow heads (absent = none), filled with the stroke colour. */
+  arrow: z.enum(SHAPE_ARROWS).optional(),
+};
+export const shapeParamsSchema = obj(shapeParamsShape).superRefine((p, ctx) => {
+  const n = p.points?.length ?? 0;
+  if (p.shape === 'polygon' && n < 3) ctx.addIssue({ code: 'custom', message: 'a polygon needs 3..256 points', path: ['points'] });
+  if (p.shape === 'line' && p.points && n !== 2) ctx.addIssue({ code: 'custom', message: 'a line has exactly 2 points', path: ['points'] });
+});
+export type ShapeParams = z.infer<typeof shapeParamsSchema>;
+
+const contentBase = {
   id: photoIdSchema,
   name: z.string().max(80).optional(),
   group: z.string().max(80).optional(),
@@ -530,14 +567,20 @@ export const contentLayerSchema = obj({
   opacity: unit.default(1),
   blend: z.enum(CONTENT_BLEND_MODES).default('normal'),
   mask: layerMaskSchema.nullable().default(null),
-  kind: z.literal('text'),
   box: box.default({}),
   /** Editor only: not selectable on the canvas; absent when unset. */
   lock: z.boolean().optional(),
+};
+export const textLayerSchema = obj({
+  ...contentBase,
+  kind: z.literal('text'),
   params: textParamsSchema.default({}),
   /** Glyph outlines; null until the browser shapes the text (Medi never writes it). */
   shaped: shapedTextSchema.nullable().default(null),
 });
+export const shapeLayerSchema = obj({ ...contentBase, kind: z.literal('shape'), params: shapeParamsSchema.default({}) });
+/** Any content layer, by `kind` (an unknown kind is refused). */
+export const contentLayerSchema = z.discriminatedUnion('kind', [textLayerSchema, shapeLayerSchema]);
 export type TextLayer = {
   id: string;
   name?: string;
@@ -554,9 +597,29 @@ export type TextLayer = {
   /** Never present: lets code that only knows adjustments read `layer.type` on any layer (undefined here). */
   type?: never;
 };
-export type ContentLayer = TextLayer;
+export type ShapeLayer = {
+  id: string;
+  name?: string;
+  group?: string;
+  enabled: boolean;
+  opacity: number;
+  blend: ContentBlendMode;
+  mask: LayerMask | null;
+  kind: 'shape';
+  box: ContentBox;
+  lock?: boolean;
+  params: ShapeParams;
+  type?: never;
+};
+export type ContentLayer = TextLayer | ShapeLayer;
 export type PhotoLayer = AdjustmentLayer | ContentLayer;
 export const isContentLayer = (l: PhotoLayer | null | undefined): l is ContentLayer => !!l && 'kind' in l && typeof (l as { kind?: unknown }).kind === 'string';
+export const isTextLayer = (l: PhotoLayer | null | undefined): l is TextLayer => isContentLayer(l) && l.kind === 'text';
+export const isShapeLayer = (l: PhotoLayer | null | undefined): l is ShapeLayer => isContentLayer(l) && l.kind === 'shape';
+/** The text layers of a stack. */
+export const textLayers = (layers: readonly PhotoLayer[]): TextLayer[] => layers.filter(isTextLayer);
+/** Whether a content layer has anything to draw yet (text waits for its outlines; a shape is computed). */
+export const contentDrawable = (l: ContentLayer): boolean => (l.kind === 'text' ? !!l.shaped : true);
 export const isAdjustmentLayer = (l: PhotoLayer | null | undefined): l is AdjustmentLayer => !!l && !isContentLayer(l);
 /** The adjustment layers of a stack (renderers and panels that only know adjustments). */
 export const adjustmentLayers = (layers: readonly PhotoLayer[]): AdjustmentLayer[] => layers.filter(isAdjustmentLayer);
