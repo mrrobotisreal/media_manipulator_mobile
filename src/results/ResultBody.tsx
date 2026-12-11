@@ -25,8 +25,19 @@ import {
 import { viewerFor } from './viewers';
 import { MetadataResultLine } from '@/metadata/ui/MetadataResultLine';
 import { EditAgainButton } from '@/photo/ui/EditAgainButton';
-import { MultiOutputResult } from './restore/MultiOutputResult';
+import type { MultiOutputResult as MultiOutputResultType } from './restore/MultiOutputResult';
 import { restoreKindOf } from './restore/outputs';
+
+/**
+ * Loaded on first use: the multi-output screen pulls the compare, zoom and video player modules, which
+ * one-file results (and their tests) never need.
+ */
+function MultiOutputResult(props: Parameters<typeof MultiOutputResultType>[0]) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const Screen = require('./restore/MultiOutputResult')
+    .MultiOutputResult as typeof MultiOutputResultType;
+  return <Screen {...props} />;
+}
 
 export interface ResultSource {
   job: ConversionJob;
