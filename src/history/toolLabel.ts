@@ -37,6 +37,9 @@ export const TOOL_ID_BY_API_TOOL: Readonly<Record<string, string>> = {
   voice_shift: 'voice-shift',
   // MA30: the API records document scans with tool `document_scan`.
   document_scan: 'document-scan',
+  // MA29: restoration jobs re-open the multi-output result.
+  video_restore: 'video-restore',
+  image_restore: 'image-restore',
 };
 
 const CONVERT_BY_KIND: Readonly<Record<string, string>> = {
@@ -52,8 +55,6 @@ export const FALLBACK_LABEL_TOOLS = [
   'stitch_audio_to_video',
   'video_transcode',
   'document_scan',
-  'image_restore',
-  'video_restore',
   'studio_derive',
   'studio_captions',
   'studio_export',

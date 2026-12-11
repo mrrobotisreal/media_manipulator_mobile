@@ -32,6 +32,9 @@
     "Gamma",
     "Aperture",
     "{{brand}}",
+    "≈ {{value}} s",
+    "≈ {{value}} min",
+    "≈ {{value}} h",
     "Motion"
   ],
   "keys": [

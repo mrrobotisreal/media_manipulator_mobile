@@ -208,6 +208,14 @@
         "title": "Varia la voce",
         "description": "Alza o abbassa la tonalità di una registrazione, oppure scegli una preimpostazione."
       },
+      "video-restore": {
+        "title": "Restaura video",
+        "description": "Rendi più nitido e ingrandisci un breve clip con modelli di IA, e confronta i risultati."
+      },
+      "image-restore": {
+        "title": "Restaura foto",
+        "description": "Pulisci, ingrandisci e correggi i volti di una foto vecchia o sfocata con modelli di IA."
+      },
       "document-scan": {
         "title": "Scansiona documenti",
         "description": "Scansiona le pagine con la fotocamera e ottieni un PDF ricercabile o un file Word."
@@ -654,6 +662,25 @@
         "loadFailed": "Impossibile caricare le tue voci.",
         "openClone": "Crea una voce"
       }
+    },
+    "unavailable": "Questo strumento non è disponibile al momento.",
+    "restore": {
+      "gpuNote": "Il restauro viene eseguito sulle nostre GPU e può richiedere diversi minuti. Ti avviseremo quando sarà pronto.",
+      "clipLabel": "Scegli fino a {{seconds}} s da restaurare",
+      "clipReadout": "{{seconds}} s selezionati · circa {{frames}} fotogrammi",
+      "pickVideo": "Scegli un video per selezionare la parte da restaurare.",
+      "tooWide": "Questo video supera {{width}} × {{height}}. Scegli un video più piccolo.",
+      "videoScaleHint": "Auto sceglie 4× per i video fino a 540p e 2× negli altri casi. 4× non è disponibile per i video oltre 1080p.",
+      "includeFramesHint": "Aggiunge al download uno ZIP con ogni fotogramma migliorato. Pesante.",
+      "estSeconds": "≈ {{value}} sec",
+      "estMinutes": "≈ {{value}} min",
+      "estHours": "≈ {{value}} ore",
+      "cropToggle": "Restaura solo una parte della foto",
+      "maxOutputs": "Fino a {{max}} risultati per esecuzione"
+    },
+    "multiOutput": {
+      "downloadAll": "Scarica tutto",
+      "loadFailed": "Impossibile caricare i risultati. Riprova."
     },
     "documentScan": {
       "cameraPermission": {

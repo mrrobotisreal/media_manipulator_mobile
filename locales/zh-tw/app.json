@@ -208,6 +208,14 @@
         "title": "變調",
         "description": "調高或調低錄音的音高，或選擇一個預設。"
       },
+      "video-restore": {
+        "title": "修復影片",
+        "description": "用 AI 模型讓一段短片更清晰並放大，再比較各個結果。"
+      },
+      "image-restore": {
+        "title": "修復相片",
+        "description": "用 AI 模型清理、放大老舊或模糊的相片，並修復人臉。"
+      },
       "document-scan": {
         "title": "掃描文件",
         "description": "用相機掃描頁面，取得可搜尋的 PDF 或 Word 檔案。"
@@ -644,6 +652,25 @@
         "loadFailed": "無法載入你的語音。",
         "openClone": "建立語音"
       }
+    },
+    "unavailable": "此工具目前無法使用。",
+    "restore": {
+      "gpuNote": "修復會在我們的 GPU 上執行，可能需要幾分鐘。完成後我們會通知你。",
+      "clipLabel": "選擇最多 {{seconds}} 秒進行修復",
+      "clipReadout": "已選 {{seconds}} 秒 · 約 {{frames}} 格",
+      "pickVideo": "選擇一部影片，再挑選要修復的片段。",
+      "tooWide": "這部影片大於 {{width}} × {{height}}。請選擇較小的影片。",
+      "videoScaleHint": "自動模式對 540p 以下的影片選擇 4×，其他選擇 2×。超過 1080p 的影片不提供 4×。",
+      "includeFramesHint": "在下載中加入包含每一格增強畫面的 ZIP。檔案較大。",
+      "estSeconds": "≈ {{value}} 秒",
+      "estMinutes": "≈ {{value}} 分鐘",
+      "estHours": "≈ {{value}} 小時",
+      "cropToggle": "只修復相片的一部分",
+      "maxOutputs": "每次執行最多 {{max}} 個結果"
+    },
+    "multiOutput": {
+      "downloadAll": "全部下載",
+      "loadFailed": "無法載入結果。請再試一次。"
     },
     "documentScan": {
       "cameraPermission": {

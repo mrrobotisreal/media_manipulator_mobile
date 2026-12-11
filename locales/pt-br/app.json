@@ -208,6 +208,14 @@
         "title": "Deslocar voz",
         "description": "Aumente ou diminua o tom de uma gravação, ou escolha uma predefinição."
       },
+      "video-restore": {
+        "title": "Restaurar vídeo",
+        "description": "Deixe um clipe curto mais nítido e amplie-o com modelos de IA, e compare os resultados."
+      },
+      "image-restore": {
+        "title": "Restaurar foto",
+        "description": "Limpe, amplie e corrija rostos em uma foto antiga ou desfocada com modelos de IA."
+      },
       "document-scan": {
         "title": "Escanear documentos",
         "description": "Escaneie páginas com a câmera e receba um PDF pesquisável ou um arquivo do Word."
@@ -654,6 +662,25 @@
         "loadFailed": "Não foi possível carregar suas vozes.",
         "openClone": "Criar uma voz"
       }
+    },
+    "unavailable": "Esta ferramenta não está disponível no momento.",
+    "restore": {
+      "gpuNote": "A restauração roda nas nossas GPUs e pode levar vários minutos. Vamos avisar quando terminar.",
+      "clipLabel": "Escolha até {{seconds}} s para restaurar",
+      "clipReadout": "{{seconds}} s selecionados · cerca de {{frames}} quadros",
+      "pickVideo": "Escolha um vídeo para selecionar a parte a restaurar.",
+      "tooWide": "Este vídeo é maior que {{width}} × {{height}}. Escolha um vídeo menor.",
+      "videoScaleHint": "Automática escolhe 4× para vídeos de até 540p e 2× nos demais. 4× não é oferecido para vídeos acima de 1080p.",
+      "includeFramesHint": "Adiciona ao download um ZIP com cada quadro aprimorado. Arquivo grande.",
+      "estSeconds": "≈ {{value}} seg",
+      "estMinutes": "≈ {{value}} min",
+      "estHours": "≈ {{value}} h",
+      "cropToggle": "Restaurar só uma parte da foto",
+      "maxOutputs": "Até {{max}} resultados por execução"
+    },
+    "multiOutput": {
+      "downloadAll": "Baixar tudo",
+      "loadFailed": "Não foi possível carregar os resultados. Tente novamente."
     },
     "documentScan": {
       "cameraPermission": {

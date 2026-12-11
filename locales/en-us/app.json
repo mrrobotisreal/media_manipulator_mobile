@@ -208,6 +208,14 @@
         "title": "Shift voice",
         "description": "Raise or lower the pitch of a recording, or pick a preset."
       },
+      "video-restore": {
+        "title": "Restore video",
+        "description": "Sharpen and upscale a short clip with AI models, and compare them."
+      },
+      "image-restore": {
+        "title": "Restore photo",
+        "description": "Clean up, upscale and fix faces in an old or blurry photo with AI models."
+      },
       "document-scan": {
         "title": "Scan documents",
         "description": "Scan pages with the camera and get a searchable PDF or a Word file."
@@ -649,6 +657,25 @@
         "loadFailed": "Couldn't load your voices.",
         "openClone": "Create a voice"
       }
+    },
+    "unavailable": "This tool isn't available right now.",
+    "restore": {
+      "gpuNote": "Restoration runs on our GPUs and can take several minutes. We'll notify you when it's done.",
+      "clipLabel": "Choose up to {{seconds}} s to restore",
+      "clipReadout": "{{seconds}} s selected · about {{frames}} frames",
+      "pickVideo": "Choose a video to pick the part to restore.",
+      "tooWide": "This video is larger than {{width}} × {{height}}. Choose a smaller video.",
+      "videoScaleHint": "Auto picks 4× for videos up to 540p and 2× otherwise. 4× is not offered for videos above 1080p.",
+      "includeFramesHint": "Adds a ZIP of every enhanced frame to the download. Large.",
+      "estSeconds": "≈ {{value}} s",
+      "estMinutes": "≈ {{value}} min",
+      "estHours": "≈ {{value}} h",
+      "cropToggle": "Restore only part of the photo",
+      "maxOutputs": "Up to {{max}} results per run"
+    },
+    "multiOutput": {
+      "downloadAll": "Download everything",
+      "loadFailed": "Couldn't load the results. Try again."
     },
     "documentScan": {
       "cameraPermission": {

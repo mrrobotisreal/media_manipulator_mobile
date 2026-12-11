@@ -68,19 +68,32 @@ export interface StartInput {
   starter?: string;
   /** Optional `options_hash` override (a starter's documented recipe); default FNV of `options`. */
   optionsHash?: string;
+  /** Additive (MA29): `job_started.source_format` override (the web's restoration recipe); default the extension. */
+  sourceFormat?: string;
+}
+
+/** Additive (MA29): what the engine offers a starter that moves bytes itself. */
+export interface StarterHooks {
+  /** 0..1 of the file sent (throttled by the engine like an upload's). */
+  onProgress(fraction: number): void;
+  /** The bytes are delivered (a presigned PUT finished); the record moves to `finalizing`. */
+  onBytesSent(): void;
 }
 
 /** A registered starter: sends the request that creates the server job. */
 export interface JobStarter {
-  /**
-   * `onProgress` (additive, MA30): a starter that uploads (document scan's multi-page body) reports the
-   * sent fraction; the engine applies it to `uploadProgress` with the same throttle as an upload.
-   */
   start(
     record: JobRecord,
     signal: AbortSignal,
-    onProgress?: (fraction: number) => void,
+    hooks?: StarterHooks,
   ): Promise<{ ok: true; jobId: string } | Failure>;
+  /**
+   * Additive (MA29): the record's file is an intake copy the job owns, exactly like an upload's (the
+   * restoration starters upload the picked file). The engine then checks it exists before the start,
+   * releases it once the server has the bytes (image originals are kept for the compare first), and on a
+   * refusal. Without it a starter's file belongs to its screen (Aperture, the Voices recorder).
+   */
+  ownsSource?: boolean;
   /**
    * Once per job, after the engine's own events, when it ends `completed` / `failed` (server) or
    * `rejected` / `upload_failed` (the start request): the starter's feature events go here.
@@ -112,10 +125,15 @@ export function createJobEngine(deps: JobEngineDeps) {
 
   /**
    * A starter job (MA50) never owns its source file: the Aperture editor keeps using it (retry
-   * upload, the next export), so the engine must not delete it.
+   * upload, the next export), so the engine must not delete it. MA29: unless the starter says it does.
    */
+  function ownsSource(rec: JobRecord): boolean {
+    if (rec.transport !== 'starter') return true;
+    return Boolean(rec.starter && deps.starters?.[rec.starter]?.ownsSource);
+  }
+
   function releaseCopy(rec: JobRecord): void {
-    if (rec.transport !== 'starter') deps.files.release(rec.intakeFileId);
+    if (ownsSource(rec)) deps.files.release(rec.intakeFileId);
   }
 
   function apply(localId: string, event: JobEvent): JobRecord | undefined {
@@ -131,7 +149,7 @@ export function createJobEngine(deps: JobEngineDeps) {
   function startJobs(inputs: StartInput[]): string[] {
     const ids: string[] = [];
     const batchId = inputs.length > 1 ? `batch_${deps.newId()}` : undefined;
-    for (const { tool, file, options, starter, optionsHash: hash } of inputs) {
+    for (const { tool, file, options, starter, optionsHash: hash, sourceFormat } of inputs) {
       const t = starter ? 'starter' : resolveTransport(tool, file.mediaKind);
       if (t === 'metadataInspect')
         throw new Error('metadataInspect does not run through the job engine');
@@ -156,6 +174,7 @@ export function createJobEngine(deps: JobEngineDeps) {
         mediaKind: file.mediaKind,
         options,
         optionsHash: hash ?? optionsHash(options),
+        ...(sourceFormat ? { sourceFormat } : {}),
         state: 'queued',
         uploadProgress: 0,
         progress: 0,
@@ -258,6 +277,17 @@ export function createJobEngine(deps: JobEngineDeps) {
     const guard = await deps.beforeUpload?.(rec);
     if (guard) {
       const ended = apply(localId, { type: 'rejected', error: guard });
+      releaseCopy(rec);
+      if (ended) starterSettled(ended);
+      return;
+    }
+    if (abort.signal.aborted) return;
+    // MA29: a starter that uploads the picked file needs it; say so instead of "no connection".
+    if (rec.transport === 'starter' && ownsSource(rec) && !deps.files.exists(rec.fileUri)) {
+      const ended = apply(localId, {
+        type: 'upload_failed',
+        error: { status: 'FETCH_ERROR', code: 'file_gone', details: {} },
+      });
       if (ended) starterSettled(ended);
       return;
     }
@@ -271,12 +301,17 @@ export function createJobEngine(deps: JobEngineDeps) {
     }
     let outcome: Awaited<ReturnType<JobStarter['start']>>;
     try {
-      outcome = await starter.start(rec, abort.signal, (fraction) => {
-        const t = deps.now();
-        if (fraction < 1 && t - (lastProgressAt.get(localId) ?? 0) < PROGRESS_THROTTLE_MS) return;
-        lastProgressAt.set(localId, t);
-        if (store.get(localId)?.state === 'uploading')
-          apply(localId, { type: 'progress', fraction });
+      outcome = await starter.start(rec, abort.signal, {
+        onProgress: (fraction) => {
+          const t = deps.now();
+          if (fraction < 1 && t - (lastProgressAt.get(localId) ?? 0) < PROGRESS_THROTTLE_MS) return;
+          lastProgressAt.set(localId, t);
+          if (store.get(localId)?.state === 'uploading')
+            apply(localId, { type: 'progress', fraction });
+        },
+        onBytesSent: () => {
+          if (store.get(localId)?.state === 'uploading') apply(localId, { type: 'upload_sent' });
+        },
       });
     } catch (e) {
       outcome = {
@@ -291,6 +326,7 @@ export function createJobEngine(deps: JobEngineDeps) {
         reason: 'unknown',
       };
     }
+    lastProgressAt.delete(localId);
     const cur = store.get(localId);
     if (!cur || cur.state === 'cancelled') return;
     if (outcome.ok) return accepted(localId, outcome.jobId);
@@ -299,6 +335,7 @@ export function createJobEngine(deps: JobEngineDeps) {
       type: outcome.kind === 'rejected' ? 'rejected' : 'upload_failed',
       error: outcome.error,
     });
+    if (outcome.kind === 'rejected') releaseCopy(cur);
     if (ended) starterSettled(ended);
   }
 
@@ -346,7 +383,7 @@ export function createJobEngine(deps: JobEngineDeps) {
   function retry(localId: string): boolean {
     const rec = store.get(localId);
     if (!rec || rec.state !== 'upload_failed') return false;
-    if (rec.transport !== 'starter' && !deps.files.exists(rec.fileUri)) {
+    if (ownsSource(rec) && !deps.files.exists(rec.fileUri)) {
       store.put({
         ...rec,
         error: { status: 'FETCH_ERROR', code: 'file_gone', details: {} },
@@ -487,7 +524,11 @@ export function createJobEngine(deps: JobEngineDeps) {
     if (rec.state === 'completed') {
       events.trackJobCompleted(rec, job, duration);
       void activate(rec);
-      if (rec.mediaKind === 'image') deps.files.keepOriginal(rec);
+      if (rec.mediaKind === 'image') {
+        deps.files.keepOriginal(rec);
+        // MA29: a starter's original is copied, so its own intake copy goes now (no-op for the others).
+        if (rec.transport === 'starter') releaseCopy(rec);
+      }
       // MA34: a voice convert / shift keeps its recording for the result's A/B toggle (copied, not moved).
       else if (rec.transport === 'starter' && rec.mediaKind === 'audio' && rec.fileUri)
         deps.files.keepOriginal(rec);

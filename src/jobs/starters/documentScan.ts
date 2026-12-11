@@ -117,7 +117,7 @@ function parseJson(text: string): unknown {
 
 export function makeDocumentScanStarter(getDeps: () => DocumentScanDeps): JobStarter {
   return {
-    async start(record: JobRecord, signal: AbortSignal, onProgress) {
+    async start(record: JobRecord, signal: AbortSignal, hooks) {
       const o = record.options;
       if (!isDocumentScanJobOptions(o) || o.pages.length === 0) {
         return failure({
@@ -145,7 +145,7 @@ export function makeDocumentScanStarter(getDeps: () => DocumentScanDeps): JobSta
           `${deps.baseUrl ?? API_BASE_URL}/document-scan/start`,
           documentScanParts(o),
           headers,
-          { signal, onProgress },
+          { signal, onProgress: hooks?.onProgress },
         );
       } catch (e) {
         if (signal.aborted) return cancelled();

@@ -36,6 +36,13 @@ import {
   rtkExportCall,
 } from './starters/photoExport';
 import {
+  IMAGE_RESTORE_STARTER,
+  makeImageRestoreStarter,
+  makeVideoRestoreStarter,
+  rtkVideoStartCall,
+  VIDEO_RESTORE_STARTER,
+} from './starters/restore';
+import {
   makeStudioExportStarter,
   rtkStudioExportCall,
   STUDIO_EXPORT_STARTER,
@@ -176,6 +183,12 @@ export function getJobEngine(): JobEngine {
       [STUDIO_EXPORT_STARTER]: makeStudioExportStarter(rtkStudioExportCall(dispatch)),
       // MA30: AI document scan (multipart pages + options).
       [DOCUMENT_SCAN_STARTER]: makeDocumentScanStarter(realDocumentScanDeps),
+      // MA29: restoration. The starters upload the picked file themselves (presigned PUT / multipart).
+      [VIDEO_RESTORE_STARTER]: makeVideoRestoreStarter(
+        () => transport,
+        rtkVideoStartCall(dispatch),
+      ),
+      [IMAGE_RESTORE_STARTER]: makeImageRestoreStarter(),
     },
   };
   engine = createJobEngine(deps);
