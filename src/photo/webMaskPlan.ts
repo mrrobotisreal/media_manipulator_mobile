@@ -10,7 +10,7 @@
  * `shaders/maskGeoSource.ts`. Unit tested; `photoRenderer.ts` executes it.
  */
 import { LUMA, COLOR_RANGE_MAX_DE, featherSigma, planGeometry, resolveLayerMask, rgbToLab, trig, type AlphaImage, type GeometryPlan } from './colorMath';
-import { isContentLayer, type AdjustmentLayer, type ContentLayer, type Geometry, type Mask, type MaskComponent, type PhotoDoc, type PhotoLayer } from './photoTypes';
+import { contentDrawable, isContentLayer, type AdjustmentLayer, type ContentLayer, type Geometry, type Mask, type MaskComponent, type PhotoDoc, type PhotoLayer } from './photoTypes';
 import { isGpuLayer } from './webUniforms';
 
 export { LUMA };
@@ -41,7 +41,7 @@ export type RenderPass =
   | { kind: 'geometry' }
   | { kind: 'mask'; key: string; mask: Mask }
   | { kind: 'adjust'; layer: AdjustmentLayer; maskKey: string | null }
-  /** MM221: a content (text) layer composited in stack order; its mask scales the layer's alpha. */
+  /** MM221: a content (text or shape) layer composited in stack order; its mask scales the layer's alpha. */
   | { kind: 'content'; layer: ContentLayer; maskKey: string | null };
 
 const isIdentity = (g: Geometry) => g.rotate === 0 && !g.flipH && !g.flipV && !g.perspective && !g.crop;
@@ -55,7 +55,7 @@ export const hasGeometry = (g: Geometry): boolean => !isIdentity(g);
 export function planPasses(doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>, sourceId = 'src'): RenderPass[] {
   const out: RenderPass[] = [];
   if (doc.geometry && hasGeometry(doc.geometry)) out.push({ kind: 'geometry' });
-  const layers = doc.layers.filter((l): l is PhotoLayer => l.enabled && l.opacity > 0 && (isContentLayer(l) ? !!l.shaped : isGpuLayer(l.type)));
+  const layers = doc.layers.filter((l): l is PhotoLayer => l.enabled && l.opacity > 0 && (isContentLayer(l) ? contentDrawable(l) : isGpuLayer(l.type)));
   const geo = doc.geometry ?? ({ rotate: 0, flipH: false, flipV: false, perspective: null, crop: null, fill: 'transparent' } as Geometry);
   const seen = new Set<string>();
   const keys = new Map<PhotoLayer, string | null>();
