@@ -3,7 +3,8 @@
  * display size expo-image reports in `onLoad` (a downsampled decode: "996 × 996" for 3000 × 3000).
  */
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { headerSizeOf, ImageViewer } from '../viewers/ImageViewer';
+import { headerSizeOf } from '@/files/imagePixelSize';
+import { ImageViewer } from '../viewers/ImageViewer';
 import type { ResultDescriptor } from '../describe';
 
 function pngHeader(w: number, h: number): Uint8Array {

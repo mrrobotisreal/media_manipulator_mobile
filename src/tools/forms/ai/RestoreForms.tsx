@@ -1,7 +1,7 @@
-import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
 import { EVENTS } from '@/analytics/events';
 import { track } from '@/analytics/track';
+import { useImagePixelSize } from '@/files/imagePixelSize';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import type { ImageRestoreModelInfo, RestoreModelInfo } from '@/api/schemas/restore';
@@ -364,6 +364,15 @@ export function ImageRestoreForm({ value, onChange, ctx }: ToolFormProps<ImageRe
   const caps = ctx?.caps?.imageRestore;
   const uri = ctx?.input?.uri;
   const [cropOn, setCropOn] = useState(value.crop !== null);
+  // The oriented size the crop and the output budget are measured against, for the file picked now
+  // (MA96's shared helper: the file header, else a full-size probe). Kept in the form state because
+  // the options builder reads it; a crop drawn on another photo is dropped with the old size.
+  const { size: measured, probe } = useImagePixelSize(uri);
+  useEffect(() => {
+    const cur = value.imageSize;
+    if (cur?.width === measured?.width && cur?.height === measured?.height) return;
+    onChange({ ...value, imageSize: measured, crop: cur ? null : value.crop });
+  }, [measured, value, onChange]);
   const big = Boolean(
     caps &&
     ctx?.input?.sizeBytes &&
@@ -412,21 +421,7 @@ export function ImageRestoreForm({ value, onChange, ctx }: ToolFormProps<ImageRe
 
       {uri ? (
         <Field label={t('interface:imageRestore.selector.title')}>
-          {!size ? (
-            // The probe is 1 px: without `allowDownscaling={false}` Android decodes it downsampled and
-            // `onLoad` reports that size (a 480 × 360 photo read as 4 × 3 on the S25).
-            <Image
-              source={{ uri }}
-              style={{ width: 1, height: 1, opacity: 0 }}
-              allowDownscaling={false}
-              onLoad={(e) =>
-                onChange({
-                  ...value,
-                  imageSize: { width: e.source.width, height: e.source.height },
-                })
-              }
-            />
-          ) : null}
+          {probe}
           <ToggleRow
             label={t('tools.restore.cropToggle')}
             hint={t('interface:imageRestore.selector.dragHint')}
@@ -438,6 +433,7 @@ export function ImageRestoreForm({ value, onChange, ctx }: ToolFormProps<ImageRe
           />
           {cropOn && size ? (
             <CropRectEditor
+              key={uri}
               uri={uri}
               sourceWidth={size.width}
               sourceHeight={size.height}

@@ -1,38 +1,19 @@
 import { Image } from 'expo-image';
-import type { File } from 'expo-file-system';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { SvgUri } from 'react-native-svg';
 import { trackResultPreviewed } from '@/analytics/resultEvents';
+import { headerSizeOf } from '@/files/imagePixelSize';
 import { Num, Text } from '@/ui/components/Text';
 import { Checkerboard } from '../Checkerboard';
 import { ImageCompare } from '../compare/ImageCompare';
 import { ZoomContainer, useZoomState } from '../ZoomContainer';
-import { IMAGE_HEADER_BYTES, imageSizeOf, type PixelSize } from '../imageSize';
 import { useResultFile } from '../useResultFile';
 import { LoadState } from './LoadState';
 import type { ViewerProps } from './types';
 
 const HAS_ALPHA = new Set(['png', 'webp', 'avif', 'ico', 'svg']);
-
-/**
- * MA79: the file's own pixel size (its header), not the decoded display size, which expo-image
- * downsamples to the view (a 3000 × 3000 export showed "996 × 996"). Null for formats the header
- * reader does not know or a file it cannot open: the decoded size is shown then, as before.
- */
-export function headerSizeOf(file: Pick<File, 'open'>): PixelSize | null {
-  try {
-    const h = file.open();
-    try {
-      return imageSizeOf(h.readBytes(IMAGE_HEADER_BYTES));
-    } finally {
-      h.close();
-    }
-  } catch {
-    return null;
-  }
-}
 
 /** Downloads to the result cache, then a pinch-zoom image (SVG through `SvgUri`) with an optional compare. */
 export function ImageViewer({ descriptor, context }: ViewerProps) {
@@ -51,7 +32,9 @@ export function ImageViewer({ descriptor, context }: ViewerProps) {
     if (isSvg && state.status === 'ready') trackResultPreviewed(context, 'image');
   }, [isSvg, state.status, context]);
   const file = state.status === 'ready' ? state.file : null;
-  // One small synchronous header read per downloaded file (at most IMAGE_HEADER_BYTES).
+  // MA79: the file's own pixel size (its header), not the decoded display size, which expo-image
+  // downsamples to the view (a 3000 × 3000 export showed "996 × 996"). One small synchronous read
+  // per downloaded file (MA96's shared helper); the decoded size is shown when the header cannot say.
   const fileDims = useMemo(() => {
     const s = file && !isSvg ? headerSizeOf(file) : null;
     return s ? { w: s.width, h: s.height } : null;
