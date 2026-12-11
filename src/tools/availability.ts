@@ -9,7 +9,12 @@
  * gate, see the MA29 session log): `videoRestore` / `imageRestore` rows are HIDDEN while their
  * capabilities load, when the call failed (video answers 503 when restoration is not configured), when
  * `enabled` is false, and when every model is `available: false`.
+ *
+ * MA30: the `documentScan` row (`GET /document-scan/capabilities`) is HIDDEN while loading, when the call
+ * failed, when `enabled` is false, and when neither printed OCR nor handwriting is available (ticket
+ * decision 5; the ticket's `capabilities.ts` is this file, parity review §2.2).
  */
+import type { DocumentScanCapabilities } from '@/api/schemas/documentScan';
 import type { PhotoCapabilities } from '@/api/schemas/photo';
 import type {
   ImageRestoreCapabilities,
@@ -17,6 +22,7 @@ import type {
   VideoRestoreCapabilities,
 } from '@/api/schemas/restore';
 import type { VoicesCapabilities } from '@/api/schemas/voices';
+import { useGetDocumentScanCapabilitiesQuery } from '@/api/endpoints/documentScan';
 import {
   useGetImageRestoreCapabilitiesQuery,
   useGetVideoRestoreCapabilitiesQuery,
@@ -42,6 +48,16 @@ export interface Capabilities {
   /** MA29: `undefined` while loading or after a failed call (503): the row stays hidden. */
   videoRestore?: RestoreGate;
   imageRestore?: RestoreGate;
+  /** MA30: hidden until the server has answered (like voices). */
+  documentScan?: Pick<
+    DocumentScanCapabilities,
+    'enabled' | 'printedAvailable' | 'handwritingAvailable'
+  >;
+}
+
+/** MA30 decision 5: the document scanner row needs the feature on and at least one recognizer. */
+export function isDocumentScanAvailable(caps: Capabilities['documentScan']): boolean {
+  return !!caps && caps.enabled && (caps.printedAvailable || caps.handwritingAvailable);
 }
 
 /** A restoration row runs when the server answered, is enabled, and has at least one usable model. */
@@ -63,6 +79,7 @@ export function isToolAvailable(
   }
   if (tool.capability === 'videoRestore') return isRestoreRunnable(caps.videoRestore);
   if (tool.capability === 'imageRestore') return isRestoreRunnable(caps.imageRestore);
+  if (tool.capability === 'documentScan') return isDocumentScanAvailable(caps.documentScan);
   if (tool.capability === 'photo' || tool.capability === 'photoHeal') {
     const p = caps.photo;
     if (!p) return true;
@@ -87,11 +104,17 @@ export function useCapabilities(): LiveCapabilities {
   const voices = useVoicesCapabilities();
   const video = useGetVideoRestoreCapabilitiesQuery();
   const image = useGetImageRestoreCapabilitiesQuery();
+  const documentScan = useGetDocumentScanCapabilitiesQuery(undefined, {
+    refetchOnMountOrArgChange: 60,
+    refetchOnFocus: true,
+    refetchOnReconnect: true,
+  });
   return {
     photo: photo.data,
     voices: voices.caps,
     videoRestore: video.isError ? undefined : video.data,
     imageRestore: image.isError ? undefined : image.data,
+    documentScan: documentScan.isError ? undefined : documentScan.data,
     restoreSettled: {
       videoRestore: video.isSuccess || video.isError,
       imageRestore: image.isSuccess || image.isError,

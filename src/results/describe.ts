@@ -168,6 +168,8 @@ const KIND_BY_TASK: Record<string, ResultKind> = {
   aperture: 'image',
   // MA58: a Darkroom render is a video unless its extension says audio (mp3/wav/opus/flac).
   studio_export: 'video',
+  // MA30: a document scan's default result (`?format=pdf`); the result screen lists every output itself.
+  document_scan: 'pdf',
   transcribe_video: 'transcript',
   srt_generator: 'captions',
   caption_translator: 'captions',

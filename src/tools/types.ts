@@ -140,8 +140,9 @@ export interface ToolDefinition<F = ToolOptions> {
    * capability is off (`useToolAvailability`). `photo` = `GET /photo/capabilities` enabled + render;
    * `photoHeal` (MA52, the Remove blemishes row) = `photo` and `heal`. `videoRestore` / `imageRestore`
    * (MA29) = the restoration capabilities answered, `enabled`, and at least one model available.
+   * `documentScan` (MA30) = `GET /document-scan/capabilities` enabled with printed or handwriting available.
    */
-  capability?: 'photo' | 'photoHeal' | VoiceCapability | RestoreCapability;
+  capability?: 'photo' | 'photoHeal' | 'documentScan' | VoiceCapability | RestoreCapability;
   /**
    * Additive (MA34): the Form owns its input (the Voices tools record or pick a sample themselves), so the
    * tool screen shows no file area and no "Accepts" line.

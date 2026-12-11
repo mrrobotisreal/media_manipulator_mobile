@@ -23,6 +23,8 @@ const AI_OPS_JOB_TOOLS: ReadonlySet<string> = new Set([
   'voice_convert',
   'voice_clone',
   'voice_design',
+  // MA30: `POST /document-scan/start` is an `ai_ops` quota row; the job record's options carry this tool.
+  'document_scan',
   // MA29: `/video-restore/start` and `/image-restore/start` are `MetricAIOps` quota rows.
   'video_restore',
   'image_restore',

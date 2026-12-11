@@ -72,6 +72,8 @@ const EXPECTED_IDS = [
   'voice-design',
   'voice-change',
   'voice-shift',
+  // MA30: AI document scan
+  'document-scan',
   // MA29: restoration
   'video-restore',
   'image-restore',
@@ -81,19 +83,19 @@ const en = JSON.parse(readFileSync(join(__dirname, '../../../locales/en-us/app.j
 const lookup = (key: string): unknown => key.split('.').reduce((o: any, k) => o?.[k], en);
 
 describe('tool registry invariants', () => {
-  it('has exactly the 38 v1 ids plus aperture (MA50), its 16 entry rows (MA52), the 4 Voices rows (MA34) and the 2 restoration rows (MA29) with unique kebab-case ids', () => {
+  it('has exactly the 38 v1 ids plus aperture (MA50), its 16 entry rows (MA52), the 4 Voices rows (MA34) the 2 restoration rows (MA29) and document scan (MA30) with unique kebab-case ids', () => {
     expect(TOOLS.map((t) => t.id).sort()).toEqual([...EXPECTED_IDS].sort());
-    expect(new Set(TOOLS.map((t) => t.id)).size).toBe(61);
+    expect(new Set(TOOLS.map((t) => t.id)).size).toBe(62);
     for (const t of TOOLS) expect(t.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-    expect(TOOL_BY_ID.size).toBe(61);
+    expect(TOOL_BY_ID.size).toBe(62);
   });
 
-  it('family sizes are 27/10/4/13/4/3 (image/video/audio/ai/voices/metadata)', () => {
+  it('family sizes are 27/10/4/14/4/3 (image/video/audio/ai/voices/metadata)', () => {
     expect(
       (['image', 'video', 'audio', 'ai', 'voices', 'metadata'] as const).map(
         (f) => toolsByFamily(f).length,
       ),
-    ).toEqual([27, 10, 4, 13, 4, 3]);
+    ).toEqual([27, 10, 4, 14, 4, 3]);
   });
 
   it('every title/description key exists in en-US app.json', () => {

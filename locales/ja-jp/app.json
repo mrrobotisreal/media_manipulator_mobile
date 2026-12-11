@@ -215,6 +215,10 @@
       "image-restore": {
         "title": "写真を復元",
         "description": "AIモデルで古い写真やぼやけた写真をきれいにし、拡大して顔を補正します。"
+      },
+      "document-scan": {
+        "title": "書類をスキャン",
+        "description": "カメラでページをスキャンして、検索可能なPDFまたはWordファイルにします。"
       }
     },
     "metadata": {
@@ -667,6 +671,33 @@
     "multiOutput": {
       "downloadAll": "すべてダウンロード",
       "loadFailed": "結果を読み込めませんでした。もう一度お試しください。"
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulatorは、変換する書類をスキャンするためにカメラを使用します。"
+      },
+      "scanPages": "ページをスキャン",
+      "choosePhotos": "写真を選択",
+      "intakeHint": "カメラでスキャンするか、ページの写真を選択してください（最大{{max}}ページ）。",
+      "preparing": "ページを準備中… {{done}}/{{total}}",
+      "scannerUnavailable": "このスマートフォンでは書類スキャナーを利用できません。",
+      "pickInstead": "代わりに写真を選択",
+      "unreadable_other": "{{count}}ページを読み取れませんでした。その写真でもう一度お試しください。",
+      "overBudget": "大きなページが多すぎます。いくつか削除するか、書類を分割してください（合計{{max}}まで）。",
+      "total_other": "{{count}}ページ · {{size}}",
+      "addPagesFirst": "スキャンするページを追加",
+      "summaryTitle": "AI要約",
+      "aboutResult": "この結果について",
+      "kind": {
+        "printed": "印刷",
+        "handwriting": "手書き"
+      },
+      "confidence": {
+        "high": "信頼度：高",
+        "medium": "信頼度：中",
+        "low": "信頼度：低"
+      },
+      "unclear_other": "不明瞭な語 {{count}}件"
     }
   },
   "tool": {

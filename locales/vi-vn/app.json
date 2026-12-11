@@ -215,6 +215,10 @@
       "image-restore": {
         "title": "Phục hồi ảnh",
         "description": "Làm sạch, phóng to và chỉnh khuôn mặt trong ảnh cũ hoặc bị mờ bằng các mô hình AI."
+      },
+      "document-scan": {
+        "title": "Quét tài liệu",
+        "description": "Quét các trang bằng camera và nhận tệp PDF có thể tìm kiếm hoặc tệp Word."
       }
     },
     "metadata": {
@@ -667,6 +671,33 @@
     "multiOutput": {
       "downloadAll": "Tải xuống tất cả",
       "loadFailed": "Không thể tải kết quả. Hãy thử lại."
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator dùng camera để quét các tài liệu bạn chọn chuyển đổi."
+      },
+      "scanPages": "Quét trang",
+      "choosePhotos": "Chọn ảnh",
+      "intakeHint": "Quét bằng camera hoặc chọn ảnh chụp các trang của bạn, tối đa {{max}} trang.",
+      "preparing": "Đang chuẩn bị trang… {{done}}/{{total}}",
+      "scannerUnavailable": "Trình quét tài liệu không khả dụng trên điện thoại này.",
+      "pickInstead": "Chọn ảnh thay thế",
+      "unreadable_other": "Không đọc được {{count}} trang. Hãy thử lại với ảnh đó.",
+      "overBudget": "Quá nhiều trang dung lượng lớn — hãy xóa bớt hoặc chia nhỏ tài liệu (tổng cộng tối đa {{max}}).",
+      "total_other": "{{count}} trang · {{size}}",
+      "addPagesFirst": "Thêm trang để quét",
+      "summaryTitle": "Tóm tắt AI",
+      "aboutResult": "Về kết quả này",
+      "kind": {
+        "printed": "Bản in",
+        "handwriting": "Chữ viết tay"
+      },
+      "confidence": {
+        "high": "độ tin cậy cao",
+        "medium": "độ tin cậy trung bình",
+        "low": "độ tin cậy thấp"
+      },
+      "unclear_other": "{{count}} từ không rõ"
     }
   },
   "tool": {

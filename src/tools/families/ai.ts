@@ -12,6 +12,9 @@ import {
   VoiceForm,
 } from '../forms/ai/MediaAiForms';
 import { ensureFreshDetection } from '../forms/ai/faceSession';
+import { DocumentScanForm } from '../forms/ai/DocumentScanFormLazy';
+import { DOCUMENT_SCAN_STARTER } from '@/jobs/starters/documentScan';
+import * as ds from '../options/documentScan';
 import { ImageRestoreForm, VideoRestoreForm } from '../forms/ai/RestoreForms';
 import { IMAGE_RESTORE_STARTER, VIDEO_RESTORE_STARTER } from '@/jobs/starters/restore';
 import * as r from '../options/restore';
@@ -321,7 +324,8 @@ function restoreRows(): AnyToolDefinition[] {
 }
 
 /**
- * The eleven AI tools (MA20) + the two restoration rows (MA29). All run on the GPU server; metric per `quota_metric.go`
+ * The eleven AI tools (MA20), the two restoration rows (MA29) and AI document scan (MA30). All run on the GPU
+ * server; metric per `quota_metric.go`
  * (remove-background, clean-voice, remove-noise spend `ops`; the rest `ai_ops`).
  */
 export const aiTools: AnyToolDefinition[] = [
@@ -405,5 +409,39 @@ export const aiTools: AnyToolDefinition[] = [
       transcribePreset('generate-vtt-captions', 'vtt'),
     ],
   }),
+  // MA30: AI document scan. The Form owns intake (scanner / photo picker -> page strip) and Start (the
+  // `documentScan` starter); hidden until `GET /document-scan/capabilities` allows it.
+  {
+    ...row({
+      id: 'document-scan',
+      family: 'ai',
+      icon: 'ScanText',
+      accepts: {
+        kinds: ['image'],
+        mime: ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'],
+        extensions: ['jpg', 'jpeg', 'png', 'webp', 'heic', 'heif'],
+      },
+      endpoint: 'upload',
+      defaults: {},
+      metric: 'ai_ops',
+      analyticsSlug: 'ai-document-scan',
+      webTask: 'document_scan',
+      resultHint: 'pdf',
+      keywords: ['ai-document-scan', 'scan', 'ocr', 'pdf', 'handwriting', 'camera', 'docx'],
+    }),
+    Form: DocumentScanForm,
+    defaults: ds.documentScanDefaults,
+    // The request is built by the Form (it owns the pages); this is what quota and the registry tests read.
+    optionsBuilder: (f: ds.DocumentScanForm) => ({
+      tool: 'document_scan',
+      request: ds.buildDocumentScanOptions(f, 0),
+      pages: [],
+    }),
+    starter: DOCUMENT_SCAN_STARTER,
+    capability: 'documentScan',
+    noFileArea: true,
+    noRunButton: true,
+    noIntake: true,
+  },
   ...restoreRows(),
 ];

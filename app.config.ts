@@ -11,21 +11,26 @@ export type Variant = 'development' | 'preview' | 'production';
 export const ANDROID_PACKAGE = 'com.mediamanipulator.app';
 export const IOS_BUNDLE_ID = 'com.mediamanipulator.app';
 
-// The system Photo Picker / Storage Access Framework need none of these; keep them out of the merged manifest.
 /**
- * iOS `NSMicrophoneUsageDescription` per locale, from `locales/<dir>/app.json` `tools.voices.micPermission.iosUsage`
- * (all 18 locales, ticket MA34 decision 12), keyed by the lproj name iOS expects. Built at config time.
- * Nested under `ios`: Expo writes a locale's top-level keys to BOTH platforms, and Android's lint fails the
- * build on an iOS-only key in the values strings.xml files ("translated here but not found in default locale",
- * preview build 6, 2026-11-07).
+ * iOS permission strings per locale, keyed by the lproj name iOS expects. Built at config time from
+ * `locales/<dir>/app.json`: `NSMicrophoneUsageDescription` from `tools.voices.micPermission.iosUsage` (MA34
+ * decision 12) and `NSCameraUsageDescription` from `tools.documentScan.cameraPermission.iosUsage` (MA30
+ * decision 3, the VisionKit document scanner). Nested under `ios`: Expo writes a locale's top-level keys to
+ * BOTH platforms, and Android's lint fails the build on an iOS-only key in the values strings.xml files
+ * ("translated here but not found in default locale", preview build 6, 2026-11-07).
  */
 const LPROJ: Record<string, string> = { 'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant' };
 
-export function microphoneLocales(
+export interface IosUsageStrings {
+  NSMicrophoneUsageDescription?: string;
+  NSCameraUsageDescription?: string;
+}
+
+export function iosUsageLocales(
   read: (p: string) => string = (p) => fs.readFileSync(p, 'utf8'),
   root: string = __dirname,
-): Record<string, { ios: { NSMicrophoneUsageDescription: string } }> {
-  const out: Record<string, { ios: { NSMicrophoneUsageDescription: string } }> = {};
+): Record<string, { ios: IosUsageStrings }> {
+  const out: Record<string, { ios: IosUsageStrings }> = {};
   const codes = [
     'en-US',
     'uk-UA',
@@ -49,14 +54,21 @@ export function microphoneLocales(
   for (const code of codes) {
     try {
       const json = JSON.parse(read(`${root}/locales/${code.toLowerCase()}/app.json`)) as {
-        tools?: { voices?: { micPermission?: { iosUsage?: string } } };
+        tools?: {
+          voices?: { micPermission?: { iosUsage?: string } };
+          documentScan?: { cameraPermission?: { iosUsage?: string } };
+        };
       };
-      const text = json.tools?.voices?.micPermission?.iosUsage;
-      if (text)
+      const ios: IosUsageStrings = {};
+      const mic = json.tools?.voices?.micPermission?.iosUsage;
+      const camera = json.tools?.documentScan?.cameraPermission?.iosUsage;
+      if (mic) ios.NSMicrophoneUsageDescription = mic;
+      if (camera) ios.NSCameraUsageDescription = camera;
+      if (mic || camera)
         out[
           LPROJ[code] ??
             (code.startsWith('pt') || code.startsWith('es-MX') ? code : code.split('-')[0]!)
-        ] = { ios: { NSMicrophoneUsageDescription: text } };
+        ] = { ios };
     } catch {
       // a missing locale file just falls back to the English default
     }
@@ -64,6 +76,7 @@ export function microphoneLocales(
   return out;
 }
 
+// The system Photo Picker / Storage Access Framework need none of these; keep them out of the merged manifest.
 export const BLOCKED_ANDROID_PERMISSIONS = [
   'android.permission.READ_MEDIA_IMAGES',
   'android.permission.READ_MEDIA_VIDEO',
@@ -73,15 +86,24 @@ export const BLOCKED_ANDROID_PERMISSIONS = [
   // WRITE_EXTERNAL_STORAGE is NOT blocked: MediaStore inserts on Android 8-9 (minSdk 26) need it. It is
   // capped to API <= 28 by `withWriteStorageMaxSdk28` below, so it is absent on Android 10+ (MA14).
   'android.permission.CAMERA',
+  // CAMERA stays blocked with the MA30 document scanner: Google's ML Kit scanner runs in Play services' own
+  // activity and needs no CAMERA in our manifest (react-native-document-scanner-plugin declares none).
   // RECORD_AUDIO is NOT blocked since MA34: the Voices recorder (clone, change, shift) needs the microphone.
   // It is requested at runtime on the first Record tap only, and the expo-audio plugin below adds it.
 ];
 
 export const APP_VERSION = '1.0.0';
 
-/** iOS `NSMicrophoneUsageDescription` default (English); the per-locale strings live in `locales/<code>/infoplist.json`. */
+/** iOS `NSMicrophoneUsageDescription` default (English); the per-locale strings come from `iosUsageLocales`. */
 export const MICROPHONE_USAGE =
   'Media Manipulator uses the microphone only when you record a voice sample or a recording to change.';
+
+/**
+ * iOS `NSCameraUsageDescription` default (English), for the VisionKit document scanner (MA30 decision 3); the
+ * per-locale strings come from `iosUsageLocales`. Android needs no camera permission for the ML Kit scanner.
+ */
+export const CAMERA_USAGE =
+  'Media Manipulator uses the camera to scan documents you choose to convert.';
 
 const BACKGROUND = '#0A0B0D';
 const CORAL = '#FF6B4A';
@@ -137,6 +159,11 @@ export function buildConfig(
         ios: { deploymentTarget: '16.4', useFrameworks: 'static' },
       },
     ],
+    // MA30: the document scanner (ML Kit on Android, VisionKit on iOS). Its plugin only sets the iOS
+    // NSCameraUsageDescription; it adds no Android permission. Registered BEFORE expo-image-picker on purpose:
+    // later plugins' mods run first, and the picker's `cameraPermission: false` DELETES the key, so the
+    // scanner's mod must run after it (= be registered before it). app.config.test.ts checks the order.
+    ['react-native-document-scanner-plugin', { cameraPermission: CAMERA_USAGE }],
     // File intake (MA11). System pickers need no storage permissions (ARCHITECTURE section 11).
     // MA34: `microphonePermission` is the same string as expo-audio's, not `false`: `false` makes this plugin
     // BLOCK RECORD_AUDIO for the whole app (it would remove the Voices recorder's permission).
@@ -254,7 +281,7 @@ export function buildConfig(
       usesAppleSignIn: true,
       ...(hasIosFirebase ? { googleServicesFile: googleServiceInfoPlist } : {}),
     },
-    locales: microphoneLocales(),
+    locales: iosUsageLocales(),
     experiments: { typedRoutes: true },
     plugins,
   };
