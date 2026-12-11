@@ -23,6 +23,8 @@ const VOICE_AI_OPS_TOOLS: ReadonlySet<string> = new Set([
   'voice_convert',
   'voice_clone',
   'voice_design',
+  // MA30: `POST /document-scan/start` is an `ai_ops` quota row; the job record's options carry this tool.
+  'document_scan',
 ]);
 
 export function quotaMetricForJob(options: ToolOptions): 'ops' | 'ai_ops' {

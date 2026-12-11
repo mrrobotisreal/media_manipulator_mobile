@@ -128,9 +128,10 @@ export interface ToolDefinition<F = ToolOptions> {
   /**
    * Additive (MA50): a server capability the row needs; the Tools tab hides the row when the
    * capability is off (`useToolAvailability`). `photo` = `GET /photo/capabilities` enabled + render;
-   * `photoHeal` (MA52, the Remove blemishes row) = `photo` and `heal`.
+   * `photoHeal` (MA52, the Remove blemishes row) = `photo` and `heal`. `documentScan` (MA30) =
+   * `GET /document-scan/capabilities` enabled with printed or handwriting available.
    */
-  capability?: 'photo' | 'photoHeal' | VoiceCapability;
+  capability?: 'photo' | 'photoHeal' | 'documentScan' | VoiceCapability;
   /**
    * Additive (MA34): the Form owns its input (the Voices tools record or pick a sample themselves), so the
    * tool screen shows no file area and no "Accepts" line.

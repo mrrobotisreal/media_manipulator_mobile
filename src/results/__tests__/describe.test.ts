@@ -263,6 +263,8 @@ function plausibleOutput(row: (typeof TOOLS)[number]): { fileName?: string; mode
     };
   }
   if (row.webTask === 'inspect_metadata') return { fileName: undefined, mode: 'convert' };
+  // MA30: a document scan names no result file; its mode is `document_scan`.
+  if (row.webTask === 'document_scan') return { fileName: undefined, mode: 'document_scan' };
   // AI rows that default to no format keep the input's family: images stay PNG, audio WAV.
   const fallback =
     row.resultHint === 'audio'
@@ -289,8 +291,8 @@ const EXCEPTIONS: Record<string, ResultKind> = {
 };
 
 describe('describe() over the app registry', () => {
-  it('covers all 59 rows (38 v1 + aperture, MA50, + 16 Aperture entry rows, MA52, + 4 Voices rows, MA34)', () => {
-    expect(TOOLS).toHaveLength(59);
+  it('covers all 60 rows (38 v1 + aperture, MA50, + 16 Aperture entry rows, MA52, + 4 Voices rows, MA34, + document scan, MA30)', () => {
+    expect(TOOLS).toHaveLength(60);
   });
 
   it.each(TOOLS.map((r) => [r.id, r] as const))('%s resolves to its resultHint', (_id, row) => {

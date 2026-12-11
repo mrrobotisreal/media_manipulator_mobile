@@ -35,6 +35,8 @@ export const TOOL_ID_BY_API_TOOL: Readonly<Record<string, string>> = {
   voice_tts: 'voice-clone',
   voice_convert: 'voice-change',
   voice_shift: 'voice-shift',
+  // MA30: the API records document scans with tool `document_scan`.
+  document_scan: 'document-scan',
 };
 
 const CONVERT_BY_KIND: Readonly<Record<string, string>> = {
