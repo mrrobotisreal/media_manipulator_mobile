@@ -212,7 +212,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "4x ist die Standardeinstellung und liefert die konsistentesten Ergebnisse. 2x führt dasselbe Modell mit halbem Maßstab aus und kann bei manchen Bildern leicht beschnitten wirken.",
+        "experimentalNote": "2x macht das Bild doppelt so breit und doppelt so hoch. Beim Foto- und den Anime-Modellen läuft 4x und das Ergebnis wird danach halbiert, sodass das ganze Bild erhalten bleibt.",
         "eightNote": "8x ist für kleine Bilder bis etwa {{side}} x {{side}} Pixel. Es braucht zwei KI-Durchläufe und dauert daher länger als 4x.",
         "method": {
           "x4x2": "Dieses Modell erzeugt 8x in zwei Durchläufen: 4x, dann sein eigenes 2x.",

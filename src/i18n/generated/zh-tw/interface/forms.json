@@ -211,7 +211,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "4 倍是預設值，結果最穩定。2 倍以一半的比例執行同一個模型，在某些圖片上可能看起來略有裁切。",
+        "experimentalNote": "2 倍會把圖片的寬和高各放大為兩倍。相片模型和動漫模型會先放大 4 倍，再把結果縮小一半，因此完整保留整個畫面。",
         "eightNote": "8 倍適用於小圖片，最大約 {{side}} x {{side}} 像素。它要進行兩次 AI 處理，因此比 4 倍花更久。",
         "method": {
           "x4x2": "此模型分兩次處理得到 8 倍：先 4 倍，再用它自己的 2 倍。",

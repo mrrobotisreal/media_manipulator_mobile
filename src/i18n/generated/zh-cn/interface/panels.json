@@ -370,9 +370,9 @@
       "selected": "已选择",
       "frames": "帧",
       "estimate": "约",
-      "fpsAssumption": "帧数估算假设为30fps——服务器会使用你视频的真实帧率",
+      "fpsAssumption": "帧数估算假设为{{fps}} fps——服务器会使用你视频的真实帧率",
       "overRecommended": "超过{{seconds}}秒的选择也可以，但处理时间会迅速增加——较短的片段同样适合对比。",
-      "overFrameBudget": "按30fps计算，此选择可能超过{{maxFrames}}帧的上限。如果你视频的真实帧率高于约30fps，请缩短选择范围。"
+      "overFrameBudget": "按{{fps}} fps计算，此选择可能超过{{maxFrames}}帧的上限。如果你视频的真实帧率更高，请缩短选择范围。"
     },
     "picker": {
       "title": "修复模型",
@@ -385,7 +385,8 @@
       "includeFramesHint": "将逐帧模型生成的每一个增强帧添加到下载中，与视频并列。",
       "includeFramesWarning": "帧可能让下载大小成倍增加——一个10秒的片段每个模型可能添加数百张大型PNG。",
       "noneSelected": "请至少选择一个模型以继续。",
-      "runningTotal": "已选择{{count}}个模型 · 总处理时间估计{{estimate}}"
+      "runningTotal": "已选择{{count}}个模型 · 总处理时间估计{{estimate}}",
+      "framesOnlyShort": "只有不超过{{frames}}帧的片段才会包含增强后的帧。"
     },
     "models": {
       "realesrgan": {
@@ -413,7 +414,7 @@
       "notAVideo": "请选择一个视频文件。",
       "tooLarge": "此视频超过了{{max}}的上传限制。",
       "dropTitle": "将视频拖放到此处，或点击选择",
-      "dropHint": "你将选择一个短片段（最长15秒）进行修复——长视频也没问题。",
+      "dropHint": "你将选择视频中要修复的部分——长视频也没问题。",
       "fileLabel": "文件：",
       "changeFile": "更换文件",
       "preparingUpload": "正在准备上传…",
@@ -432,7 +433,34 @@
       "downloadSizeHint": "此压缩包很大——下载前请确保至少有{{size}}的可用磁盘空间。",
       "linkExpiresIn": "链接将在{{countdown}}后过期",
       "linkExpired": "下载链接已过期——请重新运行修复",
-      "restoreAnother": "修复另一个片段"
+      "restoreAnother": "修复另一个片段",
+      "submitLong": "使用{{model}}修复"
+    },
+    "mode": {
+      "label": "修复内容",
+      "compare": "对比模型",
+      "compareHint": "一个短片段交给多个模型，并排对比",
+      "long": "长视频",
+      "longHint": "用一个模型处理更长的片段，最长{{duration}}",
+      "longLocked": "长视频 · 付费方案",
+      "oneModel": "长视频只使用一个模型。请选择你在对比中满意的那个。",
+      "framesNotIncluded": "长视频不包含增强后的帧。",
+      "sourceTooLarge": "长视频最大为{{width}} × {{height}}。此视频为{{videoWidth}} × {{videoHeight}}；请使用“对比模型”，或先缩小尺寸。"
+    },
+    "cost": {
+      "uses_other": "消耗{{count}}个AI任务（每开始一段{{unit}}计1个）",
+      "usesRun": "每次运行消耗1个AI任务",
+      "left_other": "今天还剩{{count}}个",
+      "notEnough": "今天剩余的AI任务不足以处理这个长度。请缩短选择范围，或在额度重置后再来。",
+      "estimate": "处理约需{{duration}}，另加可能的排队等待时间"
+    },
+    "upgrade": {
+      "signupClip": "没有账号时片段最长{{current}}。注册免费账号可对比最长{{next}}。",
+      "premiumLong": "免费账号可对比最长{{current}}。Premium可用一个模型修复最长{{next}}的完整视频。",
+      "proLong": "Premium最长可修复{{current}}。Pro最长可修复{{next}}。",
+      "signupAction": "创建免费账号",
+      "premiumAction": "升级到Premium",
+      "proAction": "了解Pro"
     }
   },
   "imageRestore": {

@@ -371,9 +371,9 @@
       "selected": "selecionado",
       "frames": "quadros",
       "estimate": "est.",
-      "fpsAssumption": "a estimativa de quadros assume 30fps; o servidor usa a taxa de quadros real do seu vídeo",
+      "fpsAssumption": "a estimativa de quadros assume {{fps}} fps; o servidor usa a taxa de quadros real do seu vídeo",
       "overRecommended": "Seleções com mais de {{seconds}}s funcionam, mas o tempo de processamento cresce rápido; trechos mais curtos servem igualmente bem para comparar.",
-      "overFrameBudget": "Esta seleção provavelmente ultrapassa o limite de {{maxFrames}} quadros a 30fps. Se a taxa de quadros real do seu vídeo for maior que ~30fps, encurte a seleção."
+      "overFrameBudget": "Esta seleção provavelmente ultrapassa o limite de {{maxFrames}} quadros a {{fps}} fps. Se a taxa de quadros real do seu vídeo for maior, encurte a seleção."
     },
     "picker": {
       "title": "Modelos de restauração",
@@ -386,7 +386,8 @@
       "includeFramesHint": "Adiciona ao download cada quadro aprimorado dos modelos quadro a quadro, ao lado dos vídeos.",
       "includeFramesWarning": "Os quadros podem multiplicar o tamanho do download: um clipe de 10s pode adicionar centenas de PNGs grandes por modelo.",
       "noneSelected": "Selecione pelo menos um modelo para continuar.",
-      "runningTotal": "{{count}} modelo(s) selecionado(s) · {{estimate}} de estimativa total de processamento"
+      "runningTotal": "{{count}} modelo(s) selecionado(s) · {{estimate}} de estimativa total de processamento",
+      "framesOnlyShort": "Os quadros aprimorados só são incluídos em clipes de até {{frames}} quadros."
     },
     "models": {
       "realesrgan": {
@@ -414,7 +415,7 @@
       "notAVideo": "Escolha um arquivo de vídeo.",
       "tooLarge": "Este vídeo ultrapassa o limite de envio de {{max}}.",
       "dropTitle": "Solte um vídeo aqui ou clique para escolher",
-      "dropHint": "Você vai escolher um trecho curto (até 15s) para restaurar. Vídeos longos não são problema.",
+      "dropHint": "Você vai escolher qual parte do vídeo restaurar. Vídeos longos não são problema.",
       "fileLabel": "Arquivo:",
       "changeFile": "Trocar arquivo",
       "preparingUpload": "Preparando o envio…",
@@ -433,7 +434,38 @@
       "downloadSizeHint": "Este arquivo é grande. Confira se você tem pelo menos {{size}} de espaço livre em disco antes de baixar.",
       "linkExpiresIn": "o link expira em {{countdown}}",
       "linkExpired": "o link de download expirou; rode a restauração de novo",
-      "restoreAnother": "Restaurar outro trecho"
+      "restoreAnother": "Restaurar outro trecho",
+      "submitLong": "Restaurar com {{model}}"
+    },
+    "mode": {
+      "label": "O que restaurar",
+      "compare": "Comparar modelos",
+      "compareHint": "Um clipe curto passando por vários modelos, lado a lado",
+      "long": "Vídeo longo",
+      "longHint": "Um único modelo em um trecho mais longo, de até {{duration}}",
+      "longLocked": "Vídeo longo · planos pagos",
+      "oneModel": "Um vídeo longo roda com um único modelo. Escolha o que você gostou em uma comparação.",
+      "framesNotIncluded": "Vídeos longos não incluem quadros aprimorados.",
+      "sourceTooLarge": "Vídeos longos podem ter até {{width}} × {{height}}. Este tem {{videoWidth}} × {{videoHeight}}; use Comparar modelos ou reduza o vídeo primeiro."
+    },
+    "cost": {
+      "uses_one": "Gasta {{count}} trabalho de IA (um por bloco de {{unit}} iniciado)",
+      "uses_many": "Gasta {{count}} trabalhos de IA (um por bloco de {{unit}} iniciado)",
+      "uses_other": "Gasta {{count}} trabalhos de IA (um por bloco de {{unit}} iniciado)",
+      "usesRun": "Gasta um trabalho de IA por execução",
+      "left_one": "resta {{count}} hoje",
+      "left_many": "restam {{count}} hoje",
+      "left_other": "restam {{count}} hoje",
+      "notEnough": "Não restam trabalhos de IA suficientes hoje para essa duração. Encurte a seleção ou volte depois da renovação.",
+      "estimate": "Cerca de {{duration}} de processamento, mais a eventual espera na fila"
+    },
+    "upgrade": {
+      "signupClip": "Clipes de até {{current}} sem conta. Com uma conta gratuita, você compara até {{next}}.",
+      "premiumLong": "Contas gratuitas comparam até {{current}}. O Premium restaura vídeos inteiros de até {{next}} com um único modelo.",
+      "proLong": "O Premium restaura até {{current}}. O Pro restaura até {{next}}.",
+      "signupAction": "Criar uma conta gratuita",
+      "premiumAction": "Assinar o Premium",
+      "proAction": "Conhecer o Pro"
     }
   },
   "imageRestore": {

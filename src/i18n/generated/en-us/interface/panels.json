@@ -371,9 +371,9 @@
       "selected": "selected",
       "frames": "frames",
       "estimate": "est.",
-      "fpsAssumption": "frame estimate assumes 30fps — the server uses your video's real frame rate",
+      "fpsAssumption": "frame estimate assumes {{fps}} fps; the server uses your video's real frame rate",
       "overRecommended": "Selections longer than {{seconds}}s work, but processing time grows fast — shorter snippets compare just as well.",
-      "overFrameBudget": "This selection likely exceeds the {{maxFrames}}-frame cap at 30fps. If your video's real frame rate is higher than ~30fps, shorten the selection."
+      "overFrameBudget": "This selection likely exceeds the {{maxFrames}}-frame cap at {{fps}} fps. If your video's real frame rate is higher, shorten the selection."
     },
     "picker": {
       "title": "Restoration models",
@@ -386,7 +386,8 @@
       "includeFramesHint": "Adds every enhanced frame from the frame-by-frame models to the download, next to the videos.",
       "includeFramesWarning": "Frames can multiply the download size — a 10s clip can add hundreds of large PNGs per model.",
       "noneSelected": "Select at least one model to continue.",
-      "runningTotal": "{{count}} model(s) selected · {{estimate}} total processing estimate"
+      "runningTotal": "{{count}} model(s) selected · {{estimate}} total processing estimate",
+      "framesOnlyShort": "Enhanced frames are only included for clips of up to {{frames}} frames."
     },
     "models": {
       "realesrgan": {
@@ -414,7 +415,7 @@
       "notAVideo": "Please choose a video file.",
       "tooLarge": "This video exceeds the {{max}} upload limit.",
       "dropTitle": "Drop a video here, or click to choose",
-      "dropHint": "You'll pick a short snippet (up to 15s) to restore — long videos are fine.",
+      "dropHint": "You'll pick a stretch of the video to restore — long videos are fine.",
       "fileLabel": "File:",
       "changeFile": "Change file",
       "preparingUpload": "Preparing upload…",
@@ -433,7 +434,36 @@
       "downloadSizeHint": "This archive is large — make sure you have at least {{size}} of free disk space before downloading.",
       "linkExpiresIn": "link expires in {{countdown}}",
       "linkExpired": "download link expired — run the restoration again",
-      "restoreAnother": "Restore another snippet"
+      "restoreAnother": "Restore another snippet",
+      "submitLong": "Restore with {{model}}"
+    },
+    "mode": {
+      "label": "What to restore",
+      "compare": "Compare models",
+      "compareHint": "A short clip through several models, side by side",
+      "long": "Long video",
+      "longHint": "One model over a longer stretch, up to {{duration}}",
+      "longLocked": "Long video · paid plans",
+      "oneModel": "Long video runs one model. Pick the one you liked in a comparison.",
+      "framesNotIncluded": "Enhanced frames are not included for long videos.",
+      "sourceTooLarge": "Long videos can be up to {{width}} × {{height}}. This one is {{videoWidth}} × {{videoHeight}}; use Compare models, or scale it down first."
+    },
+    "cost": {
+      "uses_one": "Uses {{count}} AI job (one per started {{unit}})",
+      "uses_other": "Uses {{count}} AI jobs (one per started {{unit}})",
+      "left_one": "{{count}} left today",
+      "left_other": "{{count}} left today",
+      "notEnough": "Not enough AI jobs left today for this length. Shorten the selection or come back after the reset.",
+      "estimate": "About {{duration}} of processing, plus any wait in the queue",
+      "usesRun": "Uses one AI job per run"
+    },
+    "upgrade": {
+      "signupClip": "Clips up to {{current}} without an account. A free account compares up to {{next}}.",
+      "premiumLong": "Free accounts compare up to {{current}}. Premium restores whole videos up to {{next}} with one model.",
+      "proLong": "Premium restores up to {{current}}. Pro restores up to {{next}}.",
+      "signupAction": "Create a free account",
+      "premiumAction": "Upgrade to Premium",
+      "proAction": "See Pro"
     }
   },
   "imageRestore": {

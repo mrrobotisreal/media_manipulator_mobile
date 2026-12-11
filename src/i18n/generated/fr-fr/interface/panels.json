@@ -371,9 +371,9 @@
       "selected": "sélectionné",
       "frames": "images",
       "estimate": "env.",
-      "fpsAssumption": "l'estimation du nombre d'images suppose 30 fps ; le serveur utilise la fréquence réelle de votre vidéo",
+      "fpsAssumption": "l'estimation du nombre d'images suppose {{fps}} fps ; le serveur utilise la fréquence réelle de votre vidéo",
       "overRecommended": "Les sélections de plus de {{seconds}} s fonctionnent, mais le temps de traitement augmente vite ; des extraits plus courts se comparent tout aussi bien.",
-      "overFrameBudget": "Cette sélection dépasse probablement la limite de {{maxFrames}} images à 30 fps. Si la fréquence réelle de votre vidéo est supérieure à ~30 fps, raccourcissez la sélection."
+      "overFrameBudget": "Cette sélection dépasse probablement la limite de {{maxFrames}} images à {{fps}} fps. Si la fréquence réelle de votre vidéo est supérieure, raccourcissez la sélection."
     },
     "picker": {
       "title": "Modèles de restauration",
@@ -386,7 +386,8 @@
       "includeFramesHint": "Ajoute au téléchargement chaque image améliorée par les modèles image par image, à côté des vidéos.",
       "includeFramesWarning": "Les images peuvent multiplier la taille du téléchargement : un clip de 10 s peut ajouter des centaines de gros PNG par modèle.",
       "noneSelected": "Sélectionnez au moins un modèle pour continuer.",
-      "runningTotal": "{{count}} modèle(s) sélectionné(s) · {{estimate}} de traitement estimé au total"
+      "runningTotal": "{{count}} modèle(s) sélectionné(s) · {{estimate}} de traitement estimé au total",
+      "framesOnlyShort": "Les images améliorées ne sont incluses que pour les clips de {{frames}} images au plus."
     },
     "models": {
       "realesrgan": {
@@ -414,7 +415,7 @@
       "notAVideo": "Veuillez choisir un fichier vidéo.",
       "tooLarge": "Cette vidéo dépasse la limite d'envoi de {{max}}.",
       "dropTitle": "Déposez une vidéo ici, ou cliquez pour en choisir une",
-      "dropHint": "Vous choisirez un court extrait (jusqu'à 15 s) à restaurer ; les vidéos longues conviennent aussi.",
+      "dropHint": "Vous choisirez la partie de la vidéo à restaurer ; les vidéos longues conviennent aussi.",
       "fileLabel": "Fichier :",
       "changeFile": "Changer de fichier",
       "preparingUpload": "Préparation de l'envoi…",
@@ -433,7 +434,38 @@
       "downloadSizeHint": "Cette archive est volumineuse : assurez-vous de disposer d'au moins {{size}} d'espace disque libre avant de la télécharger.",
       "linkExpiresIn": "le lien expire dans {{countdown}}",
       "linkExpired": "lien de téléchargement expiré : relancez la restauration",
-      "restoreAnother": "Restaurer un autre extrait"
+      "restoreAnother": "Restaurer un autre extrait",
+      "submitLong": "Restaurer avec {{model}}"
+    },
+    "mode": {
+      "label": "Que restaurer",
+      "compare": "Comparer les modèles",
+      "compareHint": "Un court extrait passé dans plusieurs modèles, côte à côte",
+      "long": "Vidéo longue",
+      "longHint": "Un seul modèle sur une partie plus longue, jusqu'à {{duration}}",
+      "longLocked": "Vidéo longue · formules payantes",
+      "oneModel": "Une vidéo longue passe dans un seul modèle. Choisissez celui qui vous a plu lors d'une comparaison.",
+      "framesNotIncluded": "Les images améliorées ne sont pas incluses pour les vidéos longues.",
+      "sourceTooLarge": "Les vidéos longues peuvent aller jusqu'à {{width}} × {{height}}. Celle-ci fait {{videoWidth}} × {{videoHeight}} ; utilisez « Comparer les modèles » ou réduisez-la d'abord."
+    },
+    "cost": {
+      "uses_one": "Consomme {{count}} tâche IA (une par tranche de {{unit}} entamée)",
+      "uses_many": "Consomme {{count}} tâches IA (une par tranche de {{unit}} entamée)",
+      "uses_other": "Consomme {{count}} tâches IA (une par tranche de {{unit}} entamée)",
+      "usesRun": "Consomme une tâche IA par exécution",
+      "left_one": "il vous en reste {{count}} aujourd'hui",
+      "left_many": "il vous en reste {{count}} aujourd'hui",
+      "left_other": "il vous en reste {{count}} aujourd'hui",
+      "notEnough": "Il ne vous reste pas assez de tâches IA aujourd'hui pour cette durée. Raccourcissez la sélection ou revenez après la réinitialisation.",
+      "estimate": "Environ {{duration}} de traitement, plus l'éventuelle attente dans la file"
+    },
+    "upgrade": {
+      "signupClip": "Clips jusqu'à {{current}} sans compte. Avec un compte gratuit, vous comparez jusqu'à {{next}}.",
+      "premiumLong": "Les comptes gratuits comparent jusqu'à {{current}}. Premium restaure des vidéos entières jusqu'à {{next}} avec un seul modèle.",
+      "proLong": "Premium restaure jusqu'à {{current}}. Pro restaure jusqu'à {{next}}.",
+      "signupAction": "Créer un compte gratuit",
+      "premiumAction": "Passer à Premium",
+      "proAction": "Découvrir Pro"
     }
   },
   "imageRestore": {
