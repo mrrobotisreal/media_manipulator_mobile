@@ -16,6 +16,11 @@ import { thumbUri } from '@/projects/ProjectsList';
 import { makeReadyStore } from '@/state/testing';
 import { flattenHistory } from '../cacheOps';
 import { isHiddenInHistory, toolLabel } from '../toolLabel';
+import { appVersionString } from '@/lib/userAgent';
+import { draftKey, localDraftKey } from '@/photo/drafts';
+import { HEAL_JOBS_KEY, pendingHealKey, savePendingHeal } from '@/photo/healPending';
+import { ORPHAN_SWEEP_FLAG } from '@/photo/localCleanup';
+import { mmkvKeys, mmkvStorage } from '@/state/persist';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({
@@ -75,6 +80,8 @@ interface Fake {
   projectStatus: number;
   capabilities: Record<string, unknown>;
   calls: { method: string; url: string }[];
+  /** DELETE /photo/projects/:id status (MA77). */
+  deleteStatus?: number;
 }
 let fake: Fake;
 const realFetch = global.fetch;
@@ -99,6 +106,8 @@ function installFetch() {
       return json(200, { projects: fake.projects });
     const m = /^\/photo\/projects\/([^/]+)$/.exec(path);
     if (m && method === 'DELETE') {
+      if (fake.deleteStatus && fake.deleteStatus >= 400)
+        return json(fake.deleteStatus, { error: 'Projects are temporarily unavailable' });
       fake.projects = fake.projects.filter((p) => p.id !== m[1]);
       return json(200, { deleted: { objects: 3, bytes: 10 }, pending: 0 });
     }
@@ -291,5 +300,99 @@ describe('History: Projects segment (MA52 decision 4)', () => {
     expect(fake.calls.some((c) => c.method === 'GET' && /\/photo\/projects$/.test(c.url))).toBe(
       false,
     );
+  });
+});
+
+describe('History: deleting an Aperture project clears its local state (MA77)', () => {
+  const old = (savedAt: number) => JSON.stringify({ v: 1, doc: '{}', baseRevision: 3, savedAt });
+
+  async function deleteFromList(id: string) {
+    await mount(<HistoryTab />);
+    fireEvent.press(await screen.findByText('Projects'));
+    fireEvent(await screen.findByTestId(`project-row-${id}`), 'longPress');
+    fireEvent.press(await screen.findByTestId('project-delete-confirm'));
+  }
+
+  beforeEach(async () => {
+    for (const k of mmkvKeys()) await mmkvStorage.removeItem(k);
+    // The once-per-version sweep has run already: these cases are about the delete alone.
+    await mmkvStorage.setItem(ORPHAN_SWEEP_FLAG, appVersionString());
+  });
+
+  it('a confirmed delete removes the draft and the pending heal; other projects keep theirs', async () => {
+    fake.projects = [project(PID, 'Beach'), project(PID2, 'Dog')];
+    await mmkvStorage.setItem(draftKey(PID), old(Date.now()));
+    await mmkvStorage.setItem(draftKey(PID2), old(Date.now()));
+    await savePendingHeal(mmkvStorage as never, {
+      jobId: 'job-1',
+      projectId: PID,
+      base: '',
+      startedAt: Date.now(),
+    });
+    await deleteFromList(PID);
+    await waitFor(() => expect(screen.queryByTestId(`project-row-${PID}`)).toBeNull());
+    await waitFor(async () => expect(await mmkvStorage.getItem(draftKey(PID))).toBeUndefined());
+    expect(await mmkvStorage.getItem(pendingHealKey(PID))).toBeUndefined();
+    expect(await mmkvStorage.getItem(HEAL_JOBS_KEY)).toBeUndefined();
+    expect(await mmkvStorage.getItem(draftKey(PID2))).toBeTruthy();
+  });
+
+  it('a failed delete keeps the draft and the pending heal', async () => {
+    fake.projects = [project(PID, 'Beach')];
+    fake.deleteStatus = 503;
+    await mmkvStorage.setItem(draftKey(PID), old(Date.now()));
+    await savePendingHeal(mmkvStorage as never, {
+      jobId: 'job-1',
+      projectId: PID,
+      base: '',
+      startedAt: Date.now(),
+    });
+    await deleteFromList(PID);
+    await waitFor(() => expect(fake.calls.some((c) => c.method === 'DELETE')).toBe(true));
+    // The failure closes the confirm and keeps the row (the notice is drawn by the app's host).
+    await waitFor(() => expect(screen.queryByTestId('project-delete-sheet')).toBeNull());
+    expect(screen.getByTestId(`project-row-${PID}`)).toBeTruthy();
+    expect(await mmkvStorage.getItem(draftKey(PID))).toBeTruthy();
+    expect(await mmkvStorage.getItem(pendingHealKey(PID))).toBeTruthy();
+  });
+
+  it('the list sweeps old orphaned drafts once per app version, with a fresh paged list', async () => {
+    await mmkvStorage.removeItem(ORPHAN_SWEEP_FLAG);
+    fake.projects = [project(PID, 'Beach')];
+    const longAgo = Date.now() - 3 * 86_400_000;
+    await mmkvStorage.setItem(draftKey(PID), old(longAgo));
+    await mmkvStorage.setItem(draftKey('deleted-elsewhere'), old(longAgo));
+    await mmkvStorage.setItem(draftKey('created-just-now'), old(Date.now()));
+    await mmkvStorage.setItem(localDraftKey('intake-1'), old(longAgo));
+    await mount(<HistoryTab />);
+    fireEvent.press(await screen.findByText('Projects'));
+    await screen.findByTestId(`project-row-${PID}`);
+    await waitFor(async () =>
+      expect(await mmkvStorage.getItem(ORPHAN_SWEEP_FLAG)).toBe(appVersionString()),
+    );
+    expect(await mmkvStorage.getItem(draftKey('deleted-elsewhere'))).toBeUndefined();
+    expect(await mmkvStorage.getItem(draftKey(PID))).toBeTruthy();
+    expect(await mmkvStorage.getItem(draftKey('created-just-now'))).toBeTruthy();
+    expect(await mmkvStorage.getItem(localDraftKey('intake-1'))).toBeTruthy();
+    expect(fake.calls).toContainEqual({
+      method: 'GET',
+      url: expect.stringMatching(/\/photo\/projects\?limit=200&offset=0$/),
+    });
+  });
+
+  it('a failing list does not sweep', async () => {
+    await mmkvStorage.removeItem(ORPHAN_SWEEP_FLAG);
+    await mmkvStorage.setItem(draftKey('deleted-elsewhere'), old(Date.now() - 3 * 86_400_000));
+    const ok = global.fetch;
+    global.fetch = jest.fn((url: string, init?: { method?: string }) =>
+      new URL(url).pathname === '/api/photo/projects'
+        ? json(503, { error: 'Projects are temporarily unavailable' })
+        : (ok as unknown as (u: string, i?: unknown) => Promise<unknown>)(url, init),
+    ) as unknown as typeof fetch;
+    await mount(<HistoryTab />);
+    fireEvent.press(await screen.findByText('Projects'));
+    await screen.findByTestId('projects-error-aperture');
+    expect(await mmkvStorage.getItem(draftKey('deleted-elsewhere'))).toBeTruthy();
+    expect(await mmkvStorage.getItem(ORPHAN_SWEEP_FLAG)).toBeUndefined();
   });
 });
