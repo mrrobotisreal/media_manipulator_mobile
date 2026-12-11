@@ -1562,7 +1562,8 @@
       "detail": "פרטים",
       "presets": "הגדרות מוכנות",
       "history": "היסטוריה",
-      "text": "טקסט"
+      "text": "טקסט",
+      "shape": "צורות"
     },
     "slider": {
       "reset": "איפוס",
@@ -2126,7 +2127,20 @@
         "shadow": "צל",
         "uppercase": "אותיות רישיות בלבד",
         "wrap": "גלישת שורות",
-        "textGesture": "הגדרת טקסט"
+        "textGesture": "הגדרת טקסט",
+        "addShape": "הוספת צורה",
+        "moveShape": "הזזת צורה",
+        "resizeShape": "שינוי גודל הצורה",
+        "rotateShape": "סיבוב צורה",
+        "lockShape": "נעילת צורה",
+        "unlockShape": "ביטול נעילת צורה",
+        "shapeFill": "מילוי הצורה",
+        "shapeOutline": "קו המתאר של הצורה",
+        "gradient": "מעבר צבע",
+        "cornerRounding": "עיגול פינות",
+        "arrowHeads": "ראשי חץ",
+        "lineStyle": "סגנון קו",
+        "shapeGesture": "הגדרת צורה"
       }
     },
     "shortcuts": {
@@ -2213,17 +2227,18 @@
       "toolsLabel": "כלי קומפוזיציה",
       "tool": {
         "move": "הזזה ושינוי צורה",
-        "text": "טקסט: לחצו על התמונה כדי למקם טקסט"
+        "text": "טקסט: לחצו על התמונה כדי למקם טקסט",
+        "shape": "צורות: ציירו מלבן, אליפסה, קו או מצולע"
       },
       "addText": "הוספת טקסט",
       "defaultText": "הטקסט שלכם",
       "placeholder": "הקלידו את הטקסט",
       "noSelection": "בחרו שכבת טקסט על התמונה או בחלונית השכבות, או הוסיפו אחת.",
       "loadingFonts": "טוען גופנים…",
-      "limit": "שכבות טקסט: {{used}} מתוך {{limit}}",
-      "limitReached_one": "התוכנית שלכם מאפשרת שכבת טקסט {{count}} לכל תמונה.",
-      "limitReached_two": "התוכנית שלכם מאפשרת {{count}} שכבות טקסט לכל תמונה.",
-      "limitReached_other": "התוכנית שלכם מאפשרת {{count}} שכבות טקסט לכל תמונה.",
+      "limit": "שכבות טקסט וצורות: {{used}} מתוך {{limit}}",
+      "limitReached_one": "התוכנית שלכם מאפשרת שכבת טקסט או צורה {{count}} לכל תמונה.",
+      "limitReached_two": "התוכנית שלכם מאפשרת {{count}} שכבות טקסט וצורות לכל תמונה.",
+      "limitReached_other": "התוכנית שלכם מאפשרת {{count}} שכבות טקסט וצורות לכל תמונה.",
       "text": "טקסט",
       "font": "גופן",
       "bold": "מודגש",
@@ -2271,15 +2286,52 @@
       "box": "מיקום",
       "rotate": "סיבוב",
       "boxWidth": "רוחב התיבה",
+      "boxHeight": "גובה התיבה",
       "lock": "נעילה על התמונה",
       "unlock": "ביטול נעילה",
       "scaleHandle": "שינוי גודל",
       "rotateHandle": "סיבוב",
       "kindText": "שכבת טקסט",
+      "kindShape": "שכבת צורה",
       "kindAdjustment": "שכבת התאמה",
       "layerText": "טקסט",
       "layerNamed": "טקסט: {{text}}",
       "batchNote": "שכבות טקסט מוחלות כמו שהן: כל תמונה מקבלת את אותם גופנים ואת אותן שבירות שורה.",
+      "drawShape": "ציור צורה",
+      "shapeKind": {
+        "rect": "מלבן",
+        "ellipse": "אליפסה",
+        "line": "קו",
+        "polygon": "מצולע"
+      },
+      "noShapeSelection": "בחרו צורה למעלה וגררו אותה על התמונה, או בחרו שכבת צורה.",
+      "polygonHint": "לחצו על התמונה כדי להוסיף נקודות. כדי לסגור את הצורה לחצו על הנקודה הראשונה, לחצו לחיצה כפולה או הקישו Enter; Esc מבטל.",
+      "polygonPoints_one": "קודקוד {{count}}",
+      "polygonPoints_two": "{{count}} קודקודים",
+      "polygonPoints_other": "{{count}} קודקודים",
+      "shapeFill": "מילוי",
+      "fillType": "סוג מילוי",
+      "fillTypeOption": {
+        "solid": "אחיד",
+        "gradient": "מעבר צבע"
+      },
+      "gradientStart": "תחילת מעבר הצבע",
+      "gradientEnd": "סוף מעבר הצבע",
+      "gradientHint": "גררו את שתי הידיות העגולות על התמונה כדי לכוון את מעבר הצבע.",
+      "arrow": "ראשי חץ",
+      "arrowOption": {
+        "none": "ללא",
+        "end": "בסוף",
+        "both": "בשני הקצוות"
+      },
+      "lineColor": "צבע הקו",
+      "lineWidth": "עובי הקו",
+      "dash": "סגנון קו",
+      "dashOption": {
+        "solid": "רציף",
+        "dash": "מקווקו",
+        "dot": "מנוקד"
+      },
       "param": {
         "text": "טקסט",
         "family": "גופן",
@@ -2298,7 +2350,12 @@
         "box": "מיקום",
         "opacity": "אטימות",
         "blend": "מצב מיזוג",
-        "enabled": "גלוי"
+        "enabled": "גלוי",
+        "shape": "צורה",
+        "stroke": "קו מתאר",
+        "radius": "עיגול פינות",
+        "points": "קודקודים",
+        "arrow": "ראשי חץ"
       }
     }
   },

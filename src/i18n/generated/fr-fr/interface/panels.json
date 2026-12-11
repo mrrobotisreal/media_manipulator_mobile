@@ -1549,7 +1549,8 @@
       "detail": "Détail",
       "presets": "Préréglages",
       "history": "Historique",
-      "text": "Texte"
+      "text": "Texte",
+      "shape": "Formes"
     },
     "slider": {
       "reset": "Réinitialiser",
@@ -2113,7 +2114,20 @@
         "shadow": "Ombre",
         "uppercase": "Tout en majuscules",
         "wrap": "Retour à la ligne",
-        "textGesture": "Réglage du texte"
+        "textGesture": "Réglage du texte",
+        "addShape": "Ajouter une forme",
+        "moveShape": "Déplacer la forme",
+        "resizeShape": "Redimensionner la forme",
+        "rotateShape": "Faire pivoter la forme",
+        "lockShape": "Verrouiller la forme",
+        "unlockShape": "Déverrouiller la forme",
+        "shapeFill": "Remplissage de la forme",
+        "shapeOutline": "Contour de la forme",
+        "gradient": "Dégradé",
+        "cornerRounding": "Arrondi des coins",
+        "arrowHeads": "Pointes de flèche",
+        "lineStyle": "Style de trait",
+        "shapeGesture": "Réglage de la forme"
       }
     },
     "shortcuts": {
@@ -2200,17 +2214,18 @@
       "toolsLabel": "Outils de composition",
       "tool": {
         "move": "Déplacer et transformer",
-        "text": "Texte : cliquez sur la photo pour placer du texte"
+        "text": "Texte : cliquez sur la photo pour placer du texte",
+        "shape": "Formes : dessiner un rectangle, une ellipse, une ligne ou un polygone"
       },
       "addText": "Ajouter du texte",
       "defaultText": "Votre texte",
       "placeholder": "Saisissez votre texte",
       "noSelection": "Sélectionnez un calque de texte sur la photo ou dans Calques, ou ajoutez-en un.",
       "loadingFonts": "Chargement des polices…",
-      "limit": "Calques de texte : {{used}} sur {{limit}}",
-      "limitReached_one": "Votre formule permet {{count}} calque de texte par photo.",
-      "limitReached_many": "Votre formule permet {{count}} calques de texte par photo.",
-      "limitReached_other": "Votre formule permet {{count}} calques de texte par photo.",
+      "limit": "Calques de texte et de forme : {{used}} sur {{limit}}",
+      "limitReached_one": "Votre formule permet {{count}} calque de texte ou de forme par photo.",
+      "limitReached_many": "Votre formule permet {{count}} calques de texte et de forme par photo.",
+      "limitReached_other": "Votre formule permet {{count}} calques de texte et de forme par photo.",
       "text": "Texte",
       "font": "Police",
       "bold": "Gras",
@@ -2258,15 +2273,52 @@
       "box": "Emplacement",
       "rotate": "Angle",
       "boxWidth": "Largeur du cadre",
+      "boxHeight": "Hauteur du cadre",
       "lock": "Verrouiller sur la photo",
       "unlock": "Déverrouiller",
       "scaleHandle": "Redimensionner",
       "rotateHandle": "Faire pivoter",
       "kindText": "Calque de texte",
+      "kindShape": "Calque de forme",
       "kindAdjustment": "Calque de réglage",
       "layerText": "Texte",
       "layerNamed": "Texte : {{text}}",
       "batchNote": "Les calques de texte sont appliqués tels quels : chaque photo reçoit les mêmes polices et les mêmes retours à la ligne.",
+      "drawShape": "Dessiner une forme",
+      "shapeKind": {
+        "rect": "Rectangle",
+        "ellipse": "Ellipse",
+        "line": "Ligne",
+        "polygon": "Polygone"
+      },
+      "noShapeSelection": "Choisissez une forme ci-dessus et faites-la glisser sur la photo, ou sélectionnez un calque de forme.",
+      "polygonHint": "Cliquez sur la photo pour ajouter des points. Cliquez sur le premier point, double-cliquez ou appuyez sur Entrée pour fermer la forme ; Échap annule.",
+      "polygonPoints_one": "{{count}} point",
+      "polygonPoints_many": "{{count}} points",
+      "polygonPoints_other": "{{count}} points",
+      "shapeFill": "Remplissage",
+      "fillType": "Type de remplissage",
+      "fillTypeOption": {
+        "solid": "Uni",
+        "gradient": "Dégradé"
+      },
+      "gradientStart": "Début du dégradé",
+      "gradientEnd": "Fin du dégradé",
+      "gradientHint": "Faites glisser les deux poignées rondes sur la photo pour orienter le dégradé.",
+      "arrow": "Pointes de flèche",
+      "arrowOption": {
+        "none": "Aucune",
+        "end": "À la fin",
+        "both": "Aux deux bouts"
+      },
+      "lineColor": "Couleur du trait",
+      "lineWidth": "Épaisseur du trait",
+      "dash": "Style de trait",
+      "dashOption": {
+        "solid": "Plein",
+        "dash": "Tirets",
+        "dot": "Pointillés"
+      },
       "param": {
         "text": "Texte",
         "family": "Police",
@@ -2285,7 +2337,12 @@
         "box": "Emplacement",
         "opacity": "Opacité",
         "blend": "Mode de fusion",
-        "enabled": "Affiché"
+        "enabled": "Affiché",
+        "shape": "Forme",
+        "stroke": "Contour",
+        "radius": "Arrondi des coins",
+        "points": "Points",
+        "arrow": "Pointes de flèche"
       }
     }
   },

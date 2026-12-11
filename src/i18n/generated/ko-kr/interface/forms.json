@@ -141,7 +141,7 @@
       "tooltipIntro": "작업당 하나의 AI 작업이 저희 로컬 GPU 서버에서 실행됩니다. 해당 작업에서는 표준 ImageMagick 파이프라인을 건너뜁니다.",
       "tooltipFacePrivacy": "<strong>얼굴 보호</strong> — 얼굴을 감지해 가립니다(흐림, 픽셀화 또는 검은 상자).",
       "tooltipRemoveBackground": "<strong>배경 제거</strong> — rembg + BiRefNet/ISNet/U2Net으로 피사체를 잘라 내 투명 PNG나 WebP, 또는 흰색이나 검은색 배경의 JPG로 출력합니다.",
-      "tooltipAiUpscale": "<strong>AI 업스케일</strong> — Real-ESRGAN ncnn Vulkan 2배 또는 4배.",
+      "tooltipAiUpscale": "<strong>AI 업스케일</strong> — Real-ESRGAN ncnn Vulkan 2배 또는 4배, 양식에 표시될 때는 작은 이미지용 8배.",
       "tooltipRedactText": "<strong>텍스트 / 개인정보 가리기</strong> — OCR 기반 가리기.",
       "tooltipRemoveObject": "<strong>개체 제거</strong> — 원하지 않는 개체 위에 사각형을 그리면 LaMa 인페인팅이 그 뒤의 영역을 다시 채웁니다.",
       "intro": "AI 도구는 변환당 하나의 작업을 실행해요. 민감한 미디어를 게시하기 전에 출력물을 먼저 확인하는 것이 좋아요.",
@@ -204,6 +204,7 @@
         "scaleLabel": "배율",
         "scale4x": "4배",
         "scale2x": "2배",
+        "scale8x": "8배",
         "modelLabel": "모델",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus (사진)",
@@ -211,6 +212,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4배가 기본값이며 가장 일관된 결과를 내요. 2배는 같은 모델을 절반 배율로 실행하므로 일부 이미지에서 약간 잘려 보일 수 있어요.",
+        "eightNote": "8배는 약 {{side}} x {{side}}픽셀까지의 작은 이미지용입니다. AI 처리를 두 번 거치므로 4배보다 오래 걸립니다.",
+        "method": {
+          "x4x2": "이 모델은 두 번의 처리로 8배를 만듭니다: 4배 다음에 모델 자체의 2배입니다.",
+          "x4x4half": "이 모델에는 자체 2배 처리가 없어서, 8배는 4배를 두 번 실행한 뒤(16배) Lanczos 필터로 결과를 절반으로 줄입니다."
+        },
+        "limitNote": "이 이미지는 {{width}} x {{height}}픽셀입니다. 결과는 {{limit}}메가픽셀로 제한되므로, 이 이미지에 쓸 수 있는 가장 큰 배율은 {{largest}}배입니다.",
+        "limitNoneNote": "이 이미지는 {{width}} x {{height}}픽셀입니다. 2배로도 {{limit}}메가픽셀 한도를 넘으므로, 먼저 이미지 크기 조절로 줄이세요.",
         "pngNote": "출력은 기본적으로 PNG입니다."
       },
       "removeObject": {

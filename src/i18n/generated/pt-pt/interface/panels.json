@@ -1549,7 +1549,8 @@
       "detail": "Detalhe",
       "presets": "Predefinições",
       "history": "Histórico",
-      "text": "Texto"
+      "text": "Texto",
+      "shape": "Formas"
     },
     "slider": {
       "reset": "Redefinir",
@@ -2113,7 +2114,20 @@
         "shadow": "Sombra",
         "uppercase": "Tudo em maiúsculas",
         "wrap": "Quebra de linha",
-        "textGesture": "Ajuste do texto"
+        "textGesture": "Ajuste do texto",
+        "addShape": "Adicionar forma",
+        "moveShape": "Mover forma",
+        "resizeShape": "Redimensionar forma",
+        "rotateShape": "Rodar forma",
+        "lockShape": "Bloquear forma",
+        "unlockShape": "Desbloquear forma",
+        "shapeFill": "Preenchimento da forma",
+        "shapeOutline": "Contorno da forma",
+        "gradient": "Gradiente",
+        "cornerRounding": "Arredondamento dos cantos",
+        "arrowHeads": "Pontas de seta",
+        "lineStyle": "Estilo da linha",
+        "shapeGesture": "Ajuste da forma"
       }
     },
     "shortcuts": {
@@ -2200,17 +2214,18 @@
       "toolsLabel": "Ferramentas de composição",
       "tool": {
         "move": "Mover e transformar",
-        "text": "Texto: clique na fotografia para colocar o texto"
+        "text": "Texto: clique na fotografia para colocar o texto",
+        "shape": "Formas: desenhe um retângulo, uma elipse, uma linha ou um polígono"
       },
       "addText": "Adicionar texto",
       "defaultText": "O seu texto",
       "placeholder": "Escreva o seu texto",
       "noSelection": "Selecione uma camada de texto na fotografia ou em Camadas, ou adicione uma.",
       "loadingFonts": "A carregar os tipos de letra…",
-      "limit": "Camadas de texto: {{used}} de {{limit}}",
-      "limitReached_one": "O seu plano permite {{count}} camada de texto por fotografia.",
-      "limitReached_many": "O seu plano permite {{count}} camadas de texto por fotografia.",
-      "limitReached_other": "O seu plano permite {{count}} camadas de texto por fotografia.",
+      "limit": "Camadas de texto e de forma: {{used}} de {{limit}}",
+      "limitReached_one": "O seu plano permite {{count}} camada de texto ou de forma por fotografia.",
+      "limitReached_many": "O seu plano permite {{count}} camadas de texto e de forma por fotografia.",
+      "limitReached_other": "O seu plano permite {{count}} camadas de texto e de forma por fotografia.",
       "text": "Texto",
       "font": "Tipo de letra",
       "bold": "Negrito",
@@ -2258,15 +2273,52 @@
       "box": "Posição",
       "rotate": "Rotação",
       "boxWidth": "Largura da caixa",
+      "boxHeight": "Altura da caixa",
       "lock": "Bloquear na fotografia",
       "unlock": "Desbloquear",
       "scaleHandle": "Redimensionar",
       "rotateHandle": "Rodar",
       "kindText": "Camada de texto",
+      "kindShape": "Camada de forma",
       "kindAdjustment": "Camada de ajuste",
       "layerText": "Texto",
       "layerNamed": "Texto: {{text}}",
       "batchNote": "As camadas de texto são aplicadas tal como estão: todas as fotografias recebem os mesmos tipos de letra e as mesmas quebras de linha.",
+      "drawShape": "Desenhar uma forma",
+      "shapeKind": {
+        "rect": "Retângulo",
+        "ellipse": "Elipse",
+        "line": "Linha",
+        "polygon": "Polígono"
+      },
+      "noShapeSelection": "Escolha uma forma acima e arraste-a sobre a fotografia, ou selecione uma camada de forma.",
+      "polygonHint": "Clique na fotografia para adicionar pontos. Clique no primeiro ponto, faça duplo clique ou prima Enter para fechar a forma; Esc cancela.",
+      "polygonPoints_one": "{{count}} vértice",
+      "polygonPoints_many": "{{count}} vértices",
+      "polygonPoints_other": "{{count}} vértices",
+      "shapeFill": "Preenchimento",
+      "fillType": "Tipo de preenchimento",
+      "fillTypeOption": {
+        "solid": "Sólido",
+        "gradient": "Gradiente"
+      },
+      "gradientStart": "Início do gradiente",
+      "gradientEnd": "Fim do gradiente",
+      "gradientHint": "Arraste as duas pegas redondas sobre a fotografia para orientar o gradiente.",
+      "arrow": "Pontas de seta",
+      "arrowOption": {
+        "none": "Nenhuma",
+        "end": "No fim",
+        "both": "Nas duas extremidades"
+      },
+      "lineColor": "Cor da linha",
+      "lineWidth": "Espessura da linha",
+      "dash": "Estilo da linha",
+      "dashOption": {
+        "solid": "Contínua",
+        "dash": "Tracejada",
+        "dot": "Pontilhada"
+      },
       "param": {
         "text": "Texto",
         "family": "Tipo de letra",
@@ -2285,7 +2337,12 @@
         "box": "Posição",
         "opacity": "Opacidade",
         "blend": "Modo de mistura",
-        "enabled": "Visível"
+        "enabled": "Visível",
+        "shape": "Forma",
+        "stroke": "Contorno",
+        "radius": "Arredondamento dos cantos",
+        "points": "Vértices",
+        "arrow": "Pontas de seta"
       }
     }
   },

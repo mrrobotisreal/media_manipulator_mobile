@@ -1597,7 +1597,8 @@
       "detail": "التفاصيل",
       "presets": "الإعدادات المسبقة",
       "history": "السجل",
-      "text": "النص"
+      "text": "النص",
+      "shape": "الأشكال"
     },
     "slider": {
       "reset": "إعادة ضبط",
@@ -2167,7 +2168,20 @@
         "shadow": "الظل",
         "uppercase": "أحرف كبيرة",
         "wrap": "التفاف الأسطر",
-        "textGesture": "إعداد النص"
+        "textGesture": "إعداد النص",
+        "addShape": "إضافة شكل",
+        "moveShape": "نقل الشكل",
+        "resizeShape": "تغيير حجم الشكل",
+        "rotateShape": "تدوير الشكل",
+        "lockShape": "قفل الشكل",
+        "unlockShape": "إلغاء قفل الشكل",
+        "shapeFill": "تعبئة الشكل",
+        "shapeOutline": "حد الشكل",
+        "gradient": "التدرّج",
+        "cornerRounding": "استدارة الزوايا",
+        "arrowHeads": "رؤوس الأسهم",
+        "lineStyle": "نمط الخط",
+        "shapeGesture": "إعداد الشكل"
       }
     },
     "shortcuts": {
@@ -2272,20 +2286,21 @@
       "toolsLabel": "أدوات التركيب",
       "tool": {
         "move": "النقل والتحويل",
-        "text": "النص: انقر على الصورة لوضع نص"
+        "text": "النص: انقر على الصورة لوضع نص",
+        "shape": "الأشكال: ارسم مستطيلًا أو شكلًا بيضاويًا أو خطًا أو مضلعًا"
       },
       "addText": "إضافة نص",
       "defaultText": "نصك هنا",
       "placeholder": "اكتب نصك",
       "noSelection": "حدد طبقة نص على الصورة أو في الطبقات، أو أضف واحدة.",
       "loadingFonts": "جارٍ تحميل الخطوط…",
-      "limit": "طبقات النص: {{used}} من {{limit}}",
-      "limitReached_zero": "لا تتيح باقتك أي طبقة نص في الصورة ({{count}}).",
-      "limitReached_one": "تتيح باقتك طبقة نص واحدة لكل صورة ({{count}}).",
-      "limitReached_two": "تتيح باقتك طبقتَي نص لكل صورة ({{count}}).",
-      "limitReached_few": "تتيح باقتك {{count}} طبقات نص لكل صورة.",
-      "limitReached_many": "تتيح باقتك {{count}} طبقة نص لكل صورة.",
-      "limitReached_other": "تتيح باقتك {{count}} طبقة نص لكل صورة.",
+      "limit": "طبقات النص والأشكال: {{used}} من {{limit}}",
+      "limitReached_zero": "لا تتيح باقتك أي طبقة نص أو شكل في الصورة ({{count}}).",
+      "limitReached_one": "تتيح باقتك طبقة نص أو شكل واحدة لكل صورة ({{count}}).",
+      "limitReached_two": "تتيح باقتك طبقتَي نص أو شكل لكل صورة ({{count}}).",
+      "limitReached_few": "تتيح باقتك {{count}} طبقات نص وأشكال لكل صورة.",
+      "limitReached_many": "تتيح باقتك {{count}} طبقة نص وأشكال لكل صورة.",
+      "limitReached_other": "تتيح باقتك {{count}} طبقة نص وأشكال لكل صورة.",
       "text": "النص",
       "font": "الخط",
       "bold": "عريض",
@@ -2333,15 +2348,55 @@
       "box": "الموضع",
       "rotate": "الدوران",
       "boxWidth": "عرض المربع",
+      "boxHeight": "ارتفاع المربع",
       "lock": "قفل على الصورة",
       "unlock": "إلغاء القفل",
       "scaleHandle": "تغيير الحجم",
       "rotateHandle": "تدوير",
       "kindText": "طبقة نص",
+      "kindShape": "طبقة شكل",
       "kindAdjustment": "طبقة تعديل",
       "layerText": "نص",
       "layerNamed": "نص: {{text}}",
       "batchNote": "تُطبَّق طبقات النص كما هي: تحصل كل صورة على الخطوط نفسها وفواصل الأسطر نفسها.",
+      "drawShape": "رسم شكل",
+      "shapeKind": {
+        "rect": "مستطيل",
+        "ellipse": "شكل بيضاوي",
+        "line": "خط",
+        "polygon": "مضلع"
+      },
+      "noShapeSelection": "اختر شكلًا من الأعلى واسحبه على الصورة، أو حدد طبقة شكل.",
+      "polygonHint": "انقر على الصورة لإضافة النقاط. انقر على النقطة الأولى أو انقر نقرًا مزدوجًا أو اضغط Enter لإغلاق الشكل؛ ويلغي Esc الرسم.",
+      "polygonPoints_zero": "{{count}} رؤوس",
+      "polygonPoints_one": "رأس واحد ({{count}})",
+      "polygonPoints_two": "رأسان ({{count}})",
+      "polygonPoints_few": "{{count}} رؤوس",
+      "polygonPoints_many": "{{count}} رأسًا",
+      "polygonPoints_other": "{{count}} رأس",
+      "shapeFill": "التعبئة",
+      "fillType": "نوع التعبئة",
+      "fillTypeOption": {
+        "solid": "لون واحد",
+        "gradient": "تدرّج"
+      },
+      "gradientStart": "بداية التدرّج",
+      "gradientEnd": "نهاية التدرّج",
+      "gradientHint": "اسحب المقبضين الدائريين على الصورة لتوجيه التدرّج.",
+      "arrow": "رؤوس الأسهم",
+      "arrowOption": {
+        "none": "بلا",
+        "end": "في النهاية",
+        "both": "في الطرفين"
+      },
+      "lineColor": "لون الخط",
+      "lineWidth": "سُمك الخط",
+      "dash": "نمط الخط",
+      "dashOption": {
+        "solid": "متصل",
+        "dash": "متقطع",
+        "dot": "منقّط"
+      },
       "param": {
         "text": "النص",
         "family": "الخط",
@@ -2360,7 +2415,12 @@
         "box": "الموضع",
         "opacity": "التعتيم",
         "blend": "وضع المزج",
-        "enabled": "مرئي"
+        "enabled": "مرئي",
+        "shape": "الشكل",
+        "stroke": "الحد",
+        "radius": "استدارة الزوايا",
+        "points": "الرؤوس",
+        "arrow": "رؤوس الأسهم"
       }
     }
   },

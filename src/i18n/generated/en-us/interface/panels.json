@@ -1549,7 +1549,8 @@
       "detail": "Detail",
       "presets": "Presets",
       "history": "History",
-      "text": "Text"
+      "text": "Text",
+      "shape": "Shapes"
     },
     "slider": {
       "reset": "Reset",
@@ -2111,7 +2112,20 @@
         "shadow": "Shadow",
         "uppercase": "All caps",
         "wrap": "Wrap",
-        "textGesture": "Text setting"
+        "textGesture": "Text setting",
+        "addShape": "Add shape",
+        "moveShape": "Move shape",
+        "resizeShape": "Resize shape",
+        "rotateShape": "Rotate shape",
+        "lockShape": "Lock shape",
+        "unlockShape": "Unlock shape",
+        "shapeFill": "Shape fill",
+        "shapeOutline": "Shape outline",
+        "gradient": "Gradient",
+        "cornerRounding": "Corner rounding",
+        "arrowHeads": "Arrow heads",
+        "lineStyle": "Line style",
+        "shapeGesture": "Shape setting"
       }
     },
     "shortcuts": {
@@ -2192,16 +2206,17 @@
       "toolsLabel": "Compose tools",
       "tool": {
         "move": "Move and transform",
-        "text": "Text: click the photo to place text"
+        "text": "Text: click the photo to place text",
+        "shape": "Shapes: draw a rectangle, ellipse, line or polygon"
       },
       "addText": "Add text",
       "defaultText": "Your text",
       "placeholder": "Type your text",
       "noSelection": "Select a text layer on the photo or in Layers, or add one.",
       "loadingFonts": "Loading fonts…",
-      "limit": "Text layers: {{used}} of {{limit}}",
-      "limitReached_one": "Your plan allows {{count}} text layer per photo.",
-      "limitReached_other": "Your plan allows {{count}} text layers per photo.",
+      "limit": "Text and shape layers: {{used}} of {{limit}}",
+      "limitReached_one": "Your plan allows {{count}} text or shape layer per photo.",
+      "limitReached_other": "Your plan allows {{count}} text and shape layers per photo.",
       "text": "Text",
       "font": "Font",
       "bold": "Bold",
@@ -2249,15 +2264,51 @@
       "box": "Position",
       "rotate": "Rotation",
       "boxWidth": "Box width",
+      "boxHeight": "Box height",
       "lock": "Lock on the photo",
       "unlock": "Unlock",
       "scaleHandle": "Resize",
       "rotateHandle": "Rotate",
       "kindText": "Text layer",
+      "kindShape": "Shape layer",
       "kindAdjustment": "Adjustment layer",
       "layerText": "Text",
       "layerNamed": "Text: {{text}}",
       "batchNote": "Text layers are applied as they are: every photo gets the same fonts and line breaks.",
+      "drawShape": "Draw a shape",
+      "shapeKind": {
+        "rect": "Rectangle",
+        "ellipse": "Ellipse",
+        "line": "Line",
+        "polygon": "Polygon"
+      },
+      "noShapeSelection": "Pick a shape above and drag on the photo, or select a shape layer.",
+      "polygonHint": "Click the photo to add points. Click the first point, double-click or press Enter to close the shape; Escape cancels.",
+      "polygonPoints_one": "{{count}} point",
+      "polygonPoints_other": "{{count}} points",
+      "shapeFill": "Fill",
+      "fillType": "Fill type",
+      "fillTypeOption": {
+        "solid": "Solid",
+        "gradient": "Gradient"
+      },
+      "gradientStart": "Gradient start",
+      "gradientEnd": "Gradient end",
+      "gradientHint": "Drag the two round handles on the photo to set the gradient’s direction.",
+      "arrow": "Arrow heads",
+      "arrowOption": {
+        "none": "None",
+        "end": "End",
+        "both": "Both ends"
+      },
+      "lineColor": "Line color",
+      "lineWidth": "Line width",
+      "dash": "Line style",
+      "dashOption": {
+        "solid": "Solid",
+        "dash": "Dashed",
+        "dot": "Dotted"
+      },
       "param": {
         "text": "Text",
         "family": "Font",
@@ -2276,7 +2327,12 @@
         "box": "Position",
         "opacity": "Opacity",
         "blend": "Blend",
-        "enabled": "Visible"
+        "enabled": "Visible",
+        "shape": "Shape",
+        "stroke": "Outline",
+        "radius": "Corner rounding",
+        "points": "Points",
+        "arrow": "Arrow heads"
       }
     }
   },

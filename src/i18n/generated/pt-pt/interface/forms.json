@@ -141,7 +141,7 @@
       "tooltipIntro": "Por tarefa é executada uma operação de IA, no nosso servidor GPU local. A cadeia normal do ImageMagick é ignorada nessa tarefa.",
       "tooltipFacePrivacy": "<strong>Privacidade de rostos</strong>: deteta e oculta rostos (desfocagem, pixelização ou caixa preta).",
       "tooltipRemoveBackground": "<strong>Remover fundo</strong>: recorta o motivo através de rembg + BiRefNet/ISNet/U2Net, como PNG ou WebP transparente, ou como JPG sobre branco ou preto.",
-      "tooltipAiUpscale": "<strong>Ampliação por IA</strong>: Real-ESRGAN ncnn Vulkan 2x ou 4x.",
+      "tooltipAiUpscale": "<strong>Ampliação por IA</strong>: Real-ESRGAN ncnn Vulkan 2x ou 4x, e 8x para imagens pequenas onde o formulário o oferecer.",
       "tooltipRedactText": "<strong>Censurar texto / dados pessoais</strong>: censura baseada em OCR.",
       "tooltipRemoveObject": "<strong>Remover objeto</strong>: desenhe retângulos sobre objetos indesejados; o preenchimento LaMa reconstrói a área por trás deles.",
       "intro": "As ferramentas de IA executam uma operação por conversão. Para melhores resultados, pré-visualize o resultado antes de publicar conteúdos sensíveis.",
@@ -205,6 +205,7 @@
         "scaleLabel": "Escala",
         "scale4x": "4x",
         "scale2x": "2x",
+        "scale8x": "8x",
         "modelLabel": "Modelo",
         "models": {
           "realesrgan-x4plus": "realesrgan-x4plus (fotografias)",
@@ -212,6 +213,13 @@
           "realesr-animevideov3": "realesr-animevideov3"
         },
         "experimentalNote": "4x é a predefinição e dá os resultados mais consistentes. 2x executa o mesmo modelo a metade da escala e pode parecer ligeiramente cortado em algumas imagens.",
+        "eightNote": "O 8x é para imagens pequenas, até cerca de {{side}} x {{side}} píxeis. Faz duas passagens de IA, por isso demora mais do que o 4x.",
+        "method": {
+          "x4x2": "Este modelo faz o 8x em duas passagens: 4x e depois o seu próprio 2x.",
+          "x4x4half": "Este modelo não tem uma passagem de 2x própria, por isso o 8x executa o 4x duas vezes (16x) e depois reduz o resultado a metade com um filtro Lanczos."
+        },
+        "limitNote": "Esta imagem tem {{width}} x {{height}} píxeis. Os resultados estão limitados a {{limit}} megapíxeis, por isso o maior tamanho que aceita é {{largest}}x.",
+        "limitNoneNote": "Esta imagem tem {{width}} x {{height}} píxeis. Até o 2x passaria o limite de {{limit}} megapíxeis: reduza-a primeiro com o redimensionamento de imagem.",
         "pngNote": "A saída é PNG por predefinição."
       },
       "removeObject": {

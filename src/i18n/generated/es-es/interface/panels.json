@@ -1549,7 +1549,8 @@
       "detail": "Detalle",
       "presets": "Preajustes",
       "history": "Historial",
-      "text": "Texto"
+      "text": "Texto",
+      "shape": "Formas"
     },
     "slider": {
       "reset": "Restablecer",
@@ -2113,7 +2114,20 @@
         "shadow": "Sombra",
         "uppercase": "Todo en mayúsculas",
         "wrap": "Ajuste de línea",
-        "textGesture": "Ajuste del texto"
+        "textGesture": "Ajuste del texto",
+        "addShape": "Añadir forma",
+        "moveShape": "Mover forma",
+        "resizeShape": "Cambiar tamaño de la forma",
+        "rotateShape": "Girar forma",
+        "lockShape": "Bloquear forma",
+        "unlockShape": "Desbloquear forma",
+        "shapeFill": "Relleno de la forma",
+        "shapeOutline": "Contorno de la forma",
+        "gradient": "Degradado",
+        "cornerRounding": "Redondeo de esquinas",
+        "arrowHeads": "Puntas de flecha",
+        "lineStyle": "Estilo de línea",
+        "shapeGesture": "Ajuste de la forma"
       }
     },
     "shortcuts": {
@@ -2200,17 +2214,18 @@
       "toolsLabel": "Herramientas de composición",
       "tool": {
         "move": "Mover y transformar",
-        "text": "Texto: haz clic en la foto para colocar texto"
+        "text": "Texto: haz clic en la foto para colocar texto",
+        "shape": "Formas: dibuja un rectángulo, una elipse, una línea o un polígono"
       },
       "addText": "Añadir texto",
       "defaultText": "Tu texto",
       "placeholder": "Escribe tu texto",
       "noSelection": "Selecciona una capa de texto en la foto o en Capas, o añade una.",
       "loadingFonts": "Cargando fuentes…",
-      "limit": "Capas de texto: {{used}} de {{limit}}",
-      "limitReached_one": "Tu plan permite {{count}} capa de texto por foto.",
-      "limitReached_many": "Tu plan permite {{count}} capas de texto por foto.",
-      "limitReached_other": "Tu plan permite {{count}} capas de texto por foto.",
+      "limit": "Capas de texto y de forma: {{used}} de {{limit}}",
+      "limitReached_one": "Tu plan permite {{count}} capa de texto o de forma por foto.",
+      "limitReached_many": "Tu plan permite {{count}} capas de texto y de forma por foto.",
+      "limitReached_other": "Tu plan permite {{count}} capas de texto y de forma por foto.",
       "text": "Texto",
       "font": "Fuente",
       "bold": "Negrita",
@@ -2258,15 +2273,52 @@
       "box": "Posición",
       "rotate": "Rotación",
       "boxWidth": "Ancho del cuadro",
+      "boxHeight": "Alto del cuadro",
       "lock": "Bloquear en la foto",
       "unlock": "Desbloquear",
       "scaleHandle": "Cambiar tamaño",
       "rotateHandle": "Girar",
       "kindText": "Capa de texto",
+      "kindShape": "Capa de forma",
       "kindAdjustment": "Capa de ajuste",
       "layerText": "Texto",
       "layerNamed": "Texto: {{text}}",
       "batchNote": "Las capas de texto se aplican tal cual: todas las fotos reciben las mismas fuentes y los mismos saltos de línea.",
+      "drawShape": "Dibujar una forma",
+      "shapeKind": {
+        "rect": "Rectángulo",
+        "ellipse": "Elipse",
+        "line": "Línea",
+        "polygon": "Polígono"
+      },
+      "noShapeSelection": "Elige una forma arriba y arrástrala sobre la foto, o selecciona una capa de forma.",
+      "polygonHint": "Haz clic en la foto para añadir puntos. Haz clic en el primer punto, doble clic o pulsa Intro para cerrar la forma; Esc cancela.",
+      "polygonPoints_one": "{{count}} vértice",
+      "polygonPoints_many": "{{count}} vértices",
+      "polygonPoints_other": "{{count}} vértices",
+      "shapeFill": "Relleno",
+      "fillType": "Tipo de relleno",
+      "fillTypeOption": {
+        "solid": "Sólido",
+        "gradient": "Degradado"
+      },
+      "gradientStart": "Inicio del degradado",
+      "gradientEnd": "Fin del degradado",
+      "gradientHint": "Arrastra los dos tiradores redondos sobre la foto para orientar el degradado.",
+      "arrow": "Puntas de flecha",
+      "arrowOption": {
+        "none": "Ninguna",
+        "end": "Al final",
+        "both": "En ambos extremos"
+      },
+      "lineColor": "Color de la línea",
+      "lineWidth": "Grosor de la línea",
+      "dash": "Estilo de línea",
+      "dashOption": {
+        "solid": "Continua",
+        "dash": "Discontinua",
+        "dot": "Punteada"
+      },
       "param": {
         "text": "Texto",
         "family": "Fuente",
@@ -2285,7 +2337,12 @@
         "box": "Posición",
         "opacity": "Opacidad",
         "blend": "Modo de fusión",
-        "enabled": "Visibilidad"
+        "enabled": "Visibilidad",
+        "shape": "Forma",
+        "stroke": "Contorno",
+        "radius": "Redondeo de esquinas",
+        "points": "Vértices",
+        "arrow": "Puntas de flecha"
       }
     }
   },

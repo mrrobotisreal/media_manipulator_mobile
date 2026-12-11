@@ -1537,7 +1537,8 @@
       "detail": "Chi tiết",
       "presets": "Cài đặt sẵn",
       "history": "Lịch sử",
-      "text": "Chữ"
+      "text": "Chữ",
+      "shape": "Hình"
     },
     "slider": {
       "reset": "Đặt lại",
@@ -2097,7 +2098,20 @@
         "shadow": "Bóng",
         "uppercase": "Viết hoa toàn bộ",
         "wrap": "Xuống dòng",
-        "textGesture": "Thiết lập chữ"
+        "textGesture": "Thiết lập chữ",
+        "addShape": "Thêm hình",
+        "moveShape": "Di chuyển hình",
+        "resizeShape": "Đổi kích thước hình",
+        "rotateShape": "Xoay hình",
+        "lockShape": "Khóa hình",
+        "unlockShape": "Mở khóa hình",
+        "shapeFill": "Tô màu hình",
+        "shapeOutline": "Viền hình",
+        "gradient": "Chuyển sắc",
+        "cornerRounding": "Bo góc",
+        "arrowHeads": "Đầu mũi tên",
+        "lineStyle": "Kiểu nét",
+        "shapeGesture": "Thiết lập hình"
       }
     },
     "shortcuts": {
@@ -2172,15 +2186,16 @@
       "toolsLabel": "Công cụ bố cục",
       "tool": {
         "move": "Di chuyển và biến đổi",
-        "text": "Chữ: nhấp vào ảnh để đặt chữ"
+        "text": "Chữ: nhấp vào ảnh để đặt chữ",
+        "shape": "Hình: vẽ hình chữ nhật, hình elip, đường thẳng hoặc đa giác"
       },
       "addText": "Thêm chữ",
       "defaultText": "Chữ của bạn",
       "placeholder": "Nhập chữ của bạn",
       "noSelection": "Chọn một lớp chữ trên ảnh hoặc trong Lớp, hoặc thêm lớp mới.",
       "loadingFonts": "Đang tải phông chữ…",
-      "limit": "Lớp chữ: {{used}}/{{limit}}",
-      "limitReached_other": "Gói của bạn cho phép {{count}} lớp chữ trên mỗi ảnh.",
+      "limit": "Lớp chữ và hình: {{used}}/{{limit}}",
+      "limitReached_other": "Gói của bạn cho phép tổng cộng {{count}} lớp chữ và hình trên mỗi ảnh.",
       "text": "Nội dung",
       "font": "Phông chữ",
       "bold": "In đậm",
@@ -2228,15 +2243,50 @@
       "box": "Vị trí",
       "rotate": "Góc xoay",
       "boxWidth": "Chiều rộng khung",
+      "boxHeight": "Chiều cao khung",
       "lock": "Khóa trên ảnh",
       "unlock": "Mở khóa",
       "scaleHandle": "Đổi kích thước",
       "rotateHandle": "Xoay",
       "kindText": "Lớp chữ",
+      "kindShape": "Lớp hình",
       "kindAdjustment": "Lớp chỉnh sửa",
       "layerText": "Chữ",
       "layerNamed": "Chữ: {{text}}",
       "batchNote": "Lớp chữ được áp dụng nguyên trạng: mọi ảnh đều dùng cùng phông chữ và cùng cách xuống dòng.",
+      "drawShape": "Vẽ hình",
+      "shapeKind": {
+        "rect": "Hình chữ nhật",
+        "ellipse": "Hình elip",
+        "line": "Đường thẳng",
+        "polygon": "Đa giác"
+      },
+      "noShapeSelection": "Chọn một hình ở trên rồi kéo trên ảnh, hoặc chọn một lớp hình.",
+      "polygonHint": "Nhấp vào ảnh để thêm điểm. Nhấp vào điểm đầu tiên, nhấp đúp hoặc nhấn Enter để khép hình; nhấn Esc để hủy.",
+      "polygonPoints_other": "{{count}} đỉnh",
+      "shapeFill": "Tô màu",
+      "fillType": "Kiểu tô",
+      "fillTypeOption": {
+        "solid": "Một màu",
+        "gradient": "Chuyển sắc"
+      },
+      "gradientStart": "Màu đầu chuyển sắc",
+      "gradientEnd": "Màu cuối chuyển sắc",
+      "gradientHint": "Kéo hai tay nắm tròn trên ảnh để định hướng chuyển sắc.",
+      "arrow": "Đầu mũi tên",
+      "arrowOption": {
+        "none": "Không có",
+        "end": "Ở cuối",
+        "both": "Cả hai đầu"
+      },
+      "lineColor": "Màu nét",
+      "lineWidth": "Độ dày nét",
+      "dash": "Kiểu nét",
+      "dashOption": {
+        "solid": "Liền",
+        "dash": "Gạch",
+        "dot": "Chấm"
+      },
       "param": {
         "text": "Nội dung",
         "family": "Phông chữ",
@@ -2255,7 +2305,12 @@
         "box": "Vị trí",
         "opacity": "Độ mờ đục",
         "blend": "Chế độ hòa trộn",
-        "enabled": "Hiển thị"
+        "enabled": "Hiển thị",
+        "shape": "Hình",
+        "stroke": "Viền",
+        "radius": "Bo góc",
+        "points": "Đỉnh",
+        "arrow": "Đầu mũi tên"
       }
     }
   },
