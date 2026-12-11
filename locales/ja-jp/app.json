@@ -207,6 +207,14 @@
       "voice-shift": {
         "title": "声をシフト",
         "description": "録音のピッチを上げ下げするか、プリセットを選びます。"
+      },
+      "video-restore": {
+        "title": "動画を復元",
+        "description": "AIモデルで短いクリップを鮮明にして拡大し、結果を比較します。"
+      },
+      "image-restore": {
+        "title": "写真を復元",
+        "description": "AIモデルで古い写真やぼやけた写真をきれいにし、拡大して顔を補正します。"
       }
     },
     "metadata": {
@@ -640,6 +648,25 @@
         "loadFailed": "ボイスを読み込めませんでした。",
         "openClone": "ボイスを作成"
       }
+    },
+    "unavailable": "このツールは現在利用できません。",
+    "restore": {
+      "gpuNote": "復元は当社のGPUで実行され、数分かかることがあります。完了したらお知らせします。",
+      "clipLabel": "復元する範囲を最大{{seconds}}秒選んでください",
+      "clipReadout": "{{seconds}}秒を選択中 · 約{{frames}}フレーム",
+      "pickVideo": "動画を選んで、復元する部分を指定してください。",
+      "tooWide": "この動画は{{width}} × {{height}}を超えています。もっと小さい動画を選んでください。",
+      "videoScaleHint": "自動では540p以下の動画に4倍、それ以外に2倍を選びます。1080pを超える動画では4倍は選べません。",
+      "includeFramesHint": "強化したすべてのフレームのZIPをダウンロードに追加します。容量が大きくなります。",
+      "estSeconds": "約{{value}}秒",
+      "estMinutes": "約{{value}}分",
+      "estHours": "約{{value}}時間",
+      "cropToggle": "写真の一部だけを復元",
+      "maxOutputs": "1回の実行で最大{{max}}件の結果"
+    },
+    "multiOutput": {
+      "downloadAll": "すべてダウンロード",
+      "loadFailed": "結果を読み込めませんでした。もう一度お試しください。"
     }
   },
   "tool": {

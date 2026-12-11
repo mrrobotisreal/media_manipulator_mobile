@@ -25,6 +25,19 @@ import {
 import { viewerFor } from './viewers';
 import { MetadataResultLine } from '@/metadata/ui/MetadataResultLine';
 import { EditAgainButton } from '@/photo/ui/EditAgainButton';
+import type { MultiOutputResult as MultiOutputResultType } from './restore/MultiOutputResult';
+import { restoreKindOf } from './restore/outputs';
+
+/**
+ * Loaded on first use: the multi-output screen pulls the compare, zoom and video player modules, which
+ * one-file results (and their tests) never need.
+ */
+function MultiOutputResult(props: Parameters<typeof MultiOutputResultType>[0]) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const Screen = require('./restore/MultiOutputResult')
+    .MultiOutputResult as typeof MultiOutputResultType;
+  return <Screen {...props} />;
+}
 
 export interface ResultSource {
   job: ConversionJob;
@@ -57,8 +70,31 @@ export function buildDescriptor(src: ResultSource): ResultDescriptor {
   });
 }
 
-/** The completed-job body: viewer, then the info row (kind, size, "Keeps until"). MA14's actions bar goes below. */
+/**
+ * The completed-job body. MA29: a restoration job (mode `restore` / `image_restore`) has several outputs
+ * and its own results routes, so it gets the multi-output result instead of the one-file viewer.
+ */
 export function ResultBody({ source, surface }: { source: ResultSource; surface: ResultSurface }) {
+  const restore = restoreKindOf(source.job.mode, source.tool?.id);
+  if (restore) {
+    return (
+      <MultiOutputResult
+        kind={restore}
+        job={source.job}
+        surface={surface}
+        toolSlug={source.toolSlug ?? restoreSlug(restore)}
+      />
+    );
+  }
+  return <SingleResultBody source={source} surface={surface} />;
+}
+
+/** Web slugs for a restoration job opened by id (no registry row in hand). */
+const restoreSlug = (kind: 'video' | 'image') =>
+  kind === 'video' ? 'ai-video-restoration' : 'ai-image-restoration';
+
+/** The one-file body: viewer, then the info row (kind, size, "Keeps until"). MA14's actions bar goes below. */
+function SingleResultBody({ source, surface }: { source: ResultSource; surface: ResultSurface }) {
   const { t } = useTranslation();
   const descriptor = useMemo(() => buildDescriptor(source), [source]);
   const context = useMemo<ResultContext>(
