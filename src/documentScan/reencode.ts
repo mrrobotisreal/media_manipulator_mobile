@@ -55,8 +55,12 @@ async function encode(uri: string, sessionDir: string, name: string): Promise<En
     const dir = new Directory(sessionDir);
     dir.create({ intermediates: true, idempotent: true });
     const target = new File(dir, name);
-    new File(saved.uri).move(target);
-    return { uri: target.uri, width: saved.width, height: saved.height, sizeBytes: target.size };
+    // SDK 56+: `move()` returns a Promise; `moveSync` finishes before the size is read (an un-awaited
+    // `move` reported 0 B on the S25 and would leave the budget check blind).
+    new File(saved.uri).moveSync(target);
+    const sizeBytes = new File(target.uri).size;
+    if (!(sizeBytes > 0)) throw new Error('page re-encode produced an empty file');
+    return { uri: target.uri, width: saved.width, height: saved.height, sizeBytes };
   } finally {
     for (const r of refs) {
       try {
