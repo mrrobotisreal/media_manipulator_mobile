@@ -140,8 +140,12 @@ const STROKE_SMOOTH = 0.5 / STROKE_SS;
 /** Distance from a pixel centre to its farthest sub-sample, plus the smoothing: beyond it the pixel is uniform. */
 const STROKE_BAND = Math.SQRT2 * (0.5 - 0.5 / STROKE_SS) + STROKE_SMOOTH;
 
-/** Round-join stroke coverage: the area of each pixel within `r` of an edge (exact away from the edge band, 4×4 area samples in it). */
-export function strokeCoverage(contours: readonly number[][], r: number, w: number, h: number): Float32Array {
+/**
+ * Round-join stroke coverage: the area of each pixel within `r` of an edge (exact away from the
+ * edge band, 4×4 area samples in it). Contours are closed unless `closed` is false (MM222: open
+ * polylines with round caps; a one-point contour is a dot).
+ */
+export function strokeCoverage(contours: readonly number[][], r: number, w: number, h: number, closed = true): Float32Array {
   const out = new Float32Array(w * h);
   if (r <= 0) return out;
   const reach = r + STROKE_BAND;
@@ -152,8 +156,9 @@ export function strokeCoverage(contours: readonly number[][], r: number, w: numb
   const segs: number[] = [];
   for (const c of contours) {
     const n = c.length / 2;
-    for (let k = 0; k < n; k += 1) {
-      const j = (k + 1) % n;
+    const segCount = closed ? n : Math.max(1, n - 1);
+    for (let k = 0; k < segCount; k += 1) {
+      const j = closed ? (k + 1) % n : Math.min(k + 1, n - 1);
       const x0 = c[k * 2];
       const y0 = c[k * 2 + 1];
       const x1 = c[j * 2];

@@ -62,6 +62,10 @@ export const TS_FILES = {
   'lib/photo/text/raster.ts': 'text/raster.ts',
   'lib/photo/text/fill.ts': 'text/fill.ts',
   'lib/photo/text/glyphPath.ts': 'text/glyphPath.ts',
+  // MM222: shape layers (geometry and raster; colorMath composites every content layer through
+  // contentRaster). The phone still refuses content-layer docs.
+  'lib/photo/content/shapePath.ts': 'content/shapePath.ts',
+  'lib/photo/content/contentRaster.ts': 'content/contentRaster.ts',
   // The brand constant goldens.ts names the PNGs' generator with (dependency-free).
   'lib/photo/brand.ts': 'brand.ts',
 };

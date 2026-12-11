@@ -24,7 +24,8 @@
  */
 import type { TextLayer } from '../photoTypes';
 import { fillCoverage, strokeCoverage } from './fill';
-import { flattenPath, parseGlyphPath, pathBounds, roundRectPath, type Affine, type PathCmd } from './glyphPath';
+import { rectPath } from '../content/shapePath';
+import { flattenPath, parseGlyphPath, pathBounds, type Affine, type PathCmd } from './glyphPath';
 
 /** cos/sin in degrees, exact at multiples of 90 (colorMath `trig`, inlined to avoid an import cycle). */
 export function trigDeg(deg: number): [number, number] {
@@ -108,7 +109,7 @@ export function layerDrawList(layer: TextLayer, W: number, H: number): TextDrawL
   const bg: DrawItem[] = [];
   if (p.background && p.background.alpha > 0) {
     const mb = compose(B, [H, 0, 0, H, ax, ay]);
-    for (const [x, y, w, h, r] of sh.bg) bg.push({ cmds: roundRectPath(x, y, w, h, r), m: mb });
+    for (const [x, y, w, h, r] of sh.bg) bg.push({ cmds: rectPath(x, y, w, h, r), m: mb });
   }
   const strokeR = p.outline && p.outline.alpha > 0 && p.outline.width > 0 ? p.outline.width * H : 0;
   const shadow = p.shadow && p.shadow.alpha > 0 ? { dx: p.shadow.dx * H, dy: p.shadow.dy * H, sigma: shadowSigma(p.shadow.blur, H) } : null;
@@ -144,12 +145,12 @@ export function layerRegion(list: TextDrawList, W: number, H: number): { x0: num
   return { x0: rx0, y0: ry0, w: rx1 - rx0, h: ry1 - ry0 };
 }
 
-/** Flatten items into region pixels (translated by the region origin and an extra output-frame offset). */
-export function regionContours(items: DrawItem[], rx: number, ry: number, ox = 0, oy = 0): number[][] {
+/** Flatten items into region pixels (translated by the region origin and an extra output-frame offset); `open` keeps stroke centrelines open. */
+export function regionContours(items: DrawItem[], rx: number, ry: number, ox = 0, oy = 0, open = false): number[][] {
   const out: number[][] = [];
   for (const it of items) {
     const m: Affine = [it.m[0], it.m[1], it.m[2], it.m[3], it.m[4] + ox - rx, it.m[5] + oy - ry];
-    for (const c of flattenPath(it.cmds, m)) out.push(c);
+    for (const c of flattenPath(it.cmds, m, undefined, open)) out.push(c);
   }
   return out;
 }
