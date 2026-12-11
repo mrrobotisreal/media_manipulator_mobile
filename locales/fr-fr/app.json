@@ -207,6 +207,14 @@
       "voice-shift": {
         "title": "Décaler la voix",
         "description": "Montez ou baissez la hauteur d’un enregistrement, ou choisissez un préréglage."
+      },
+      "video-restore": {
+        "title": "Restaurer une vidéo",
+        "description": "Rendez plus net et agrandissez un court extrait avec des modèles d’IA, puis comparez les résultats."
+      },
+      "image-restore": {
+        "title": "Restaurer une photo",
+        "description": "Nettoyez, agrandissez et corrigez les visages d’une photo ancienne ou floue avec des modèles d’IA."
       }
     },
     "metadata": {
@@ -650,6 +658,25 @@
         "loadFailed": "Impossible de charger vos voix.",
         "openClone": "Créer une voix"
       }
+    },
+    "unavailable": "Cet outil n’est pas disponible pour le moment.",
+    "restore": {
+      "gpuNote": "La restauration s’exécute sur nos GPU et peut prendre plusieurs minutes. Nous vous préviendrons quand elle sera terminée.",
+      "clipLabel": "Choisissez jusqu’à {{seconds}} s à restaurer",
+      "clipReadout": "{{seconds}} s sélectionnées · environ {{frames}} images",
+      "pickVideo": "Choisissez une vidéo pour sélectionner la partie à restaurer.",
+      "tooWide": "Cette vidéo dépasse {{width}} × {{height}}. Choisissez une vidéo plus petite.",
+      "videoScaleHint": "Auto choisit 4× pour les vidéos jusqu’à 540p et 2× sinon. 4× n’est pas proposé au-delà de 1080p.",
+      "includeFramesHint": "Ajoute au téléchargement un ZIP de chaque image améliorée. Volumineux.",
+      "estSeconds": "≈ {{value}} s",
+      "estMinutes": "≈ {{value}} min",
+      "estHours": "≈ {{value}} h",
+      "cropToggle": "Restaurer seulement une partie de la photo",
+      "maxOutputs": "Jusqu’à {{max}} résultats par exécution"
+    },
+    "multiOutput": {
+      "downloadAll": "Tout télécharger",
+      "loadFailed": "Impossible de charger les résultats. Réessayez."
     }
   },
   "tool": {

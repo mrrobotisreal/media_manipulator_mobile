@@ -207,6 +207,14 @@
       "voice-shift": {
         "title": "Alterar tom da voz",
         "description": "Suba ou baixe o tom de uma gravação, ou escolha uma predefinição."
+      },
+      "video-restore": {
+        "title": "Restaurar vídeo",
+        "description": "Torne mais nítido e amplie um clipe curto com modelos de IA, e compare os resultados."
+      },
+      "image-restore": {
+        "title": "Restaurar fotografia",
+        "description": "Limpe, amplie e corrija rostos numa fotografia antiga ou desfocada com modelos de IA."
       }
     },
     "metadata": {
@@ -650,6 +658,25 @@
         "loadFailed": "Não foi possível carregar as suas vozes.",
         "openClone": "Criar uma voz"
       }
+    },
+    "unavailable": "Esta ferramenta não está disponível de momento.",
+    "restore": {
+      "gpuNote": "A restauração é executada nas nossas GPU e pode demorar vários minutos. Avisamos quando estiver concluída.",
+      "clipLabel": "Escolha até {{seconds}} s para restaurar",
+      "clipReadout": "{{seconds}} s selecionados · cerca de {{frames}} fotogramas",
+      "pickVideo": "Escolha um vídeo para selecionar a parte a restaurar.",
+      "tooWide": "Este vídeo é maior do que {{width}} × {{height}}. Escolha um vídeo mais pequeno.",
+      "videoScaleHint": "Auto escolhe 4× para vídeos até 540p e 2× nos restantes. 4× não está disponível para vídeos acima de 1080p.",
+      "includeFramesHint": "Acrescenta à transferência um ZIP com cada fotograma melhorado. Ocupa muito espaço.",
+      "estSeconds": "≈ {{value}} seg",
+      "estMinutes": "≈ {{value}} min",
+      "estHours": "≈ {{value}} h",
+      "cropToggle": "Restaurar apenas uma parte da fotografia",
+      "maxOutputs": "Até {{max}} resultados por execução"
+    },
+    "multiOutput": {
+      "downloadAll": "Transferir tudo",
+      "loadFailed": "Não foi possível carregar os resultados. Tente novamente."
     }
   },
   "tool": {

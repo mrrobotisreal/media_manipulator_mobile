@@ -207,6 +207,14 @@
       "voice-shift": {
         "title": "Stimme verschieben",
         "description": "Heben oder senken Sie die Tonhöhe einer Aufnahme oder wählen Sie eine Voreinstellung."
+      },
+      "video-restore": {
+        "title": "Video restaurieren",
+        "description": "Schärfen und vergrößern Sie einen kurzen Clip mit KI-Modellen und vergleichen Sie die Ergebnisse."
+      },
+      "image-restore": {
+        "title": "Foto restaurieren",
+        "description": "Bereinigen und vergrößern Sie ein altes oder unscharfes Foto und verbessern Sie Gesichter mit KI-Modellen."
       }
     },
     "metadata": {
@@ -645,6 +653,25 @@
         "loadFailed": "Ihre Stimmen konnten nicht geladen werden.",
         "openClone": "Stimme erstellen"
       }
+    },
+    "unavailable": "Dieses Tool ist gerade nicht verfügbar.",
+    "restore": {
+      "gpuNote": "Die Restaurierung läuft auf unseren GPUs und kann mehrere Minuten dauern. Wir benachrichtigen Sie, wenn sie fertig ist.",
+      "clipLabel": "Wählen Sie bis zu {{seconds}} s zum Restaurieren",
+      "clipReadout": "{{seconds}} s ausgewählt · etwa {{frames}} Einzelbilder",
+      "pickVideo": "Wählen Sie ein Video, um den zu restaurierenden Teil festzulegen.",
+      "tooWide": "Dieses Video ist größer als {{width}} × {{height}}. Wählen Sie ein kleineres Video.",
+      "videoScaleHint": "Automatisch wählt 4× für Videos bis 540p und sonst 2×. 4× wird für Videos über 1080p nicht angeboten.",
+      "includeFramesHint": "Fügt dem Download ein ZIP mit jedem optimierten Einzelbild hinzu. Groß.",
+      "estSeconds": "≈ {{value}} Sek.",
+      "estMinutes": "≈ {{value}} Min.",
+      "estHours": "≈ {{value}} Std.",
+      "cropToggle": "Nur einen Teil des Fotos restaurieren",
+      "maxOutputs": "Bis zu {{max}} Ergebnisse pro Durchlauf"
+    },
+    "multiOutput": {
+      "downloadAll": "Alles herunterladen",
+      "loadFailed": "Die Ergebnisse konnten nicht geladen werden. Versuchen Sie es erneut."
     }
   },
   "tool": {
