@@ -55,6 +55,9 @@ export interface DocFeed {
   subscribe(listener: () => void): () => void;
 }
 
+/** MA79: the two-finger compare tap gives up at once after a one-finger release (see below). */
+export const COMPARE_TAP_MAX_DELAY_MS = 0;
+
 /** What the canvas needs from the tool layer (the editor wires `ToolOverlay`). */
 export interface CanvasToolHost {
   /** One finger is the tool's (brush, gradient, radial, crop, …); two fingers still pan/zoom. */
@@ -351,9 +354,16 @@ export function PhotoCanvas({
     (mode: CompareGesture, on: boolean) => onCompare?.(mode, on),
     [onCompare],
   );
+  // maxDelay(0), MA79: after a ONE-finger release this recogniser only fails once `maxDelay` has
+  // passed (RNGH default 200 ms). The armed tool's tap waits for it (`Exclusive(twoFingerTap,
+  // tool)` below): it has already ended and sits awaiting, and an ended handler ignores new touches
+  // until it is reset, so a second tap inside that window was never seen (two taps 0.15 s apart
+  // registered once, and the first one 200 ms late). For a one-tap recogniser the delay only
+  // postpones its failure; a real two-finger tap ends on its last finger up, unchanged.
   const twoFingerTap = Gesture.Tap()
     .minPointers(2)
     .maxDuration(250)
+    .maxDelay(COMPARE_TAP_MAX_DELAY_MS)
     .onEnd(() => {
       toggled.value = !toggled.value;
       showBefore.value = toggled.value;

@@ -116,6 +116,18 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
   const [, force] = useState(0);
   const rerender = useCallback(() => force((n) => n + 1), []);
   const view = useRef<ViewState | null>(null);
+  // MA79: the canvas's live view. Arming a tool re-fits the canvas through shared values alone (no
+  // re-render, so `overlay()` is not called again); a gesture reads the view at its start from here,
+  // not from the last render, or the first tap after arming lands where the old fit put it (~88 px).
+  const viewSv = useRef<SharedValue<ViewState> | null>(null);
+  const refreshView = () => {
+    try {
+      const v = viewSv.current?.value;
+      if (v && v.canvasW > 0) view.current = v;
+    } catch {
+      // keep the last rendered view
+    }
+  };
   const drag = useRef<Drag | null>(null);
   const session = useRef<BrushSession | null>(null);
   // Eyedropper picks apply in tap order (each waits for the previous one's async readback), so
@@ -220,6 +232,7 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
   };
 
   const onStart = (p: Point) => {
+    refreshView();
     const v = view.current;
     const d = docNow();
     if (!v || !d) return;
@@ -417,6 +430,7 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
   };
 
   const onTap = (p: Point, long: boolean) => {
+    refreshView();
     const d = docNow();
     const t = tools.get().tool;
     const dp = depsRef.current;
@@ -451,6 +465,7 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
 
   const gesture = useMemo(() => {
     const pan = Gesture.Pan()
+      .withTestId('photo-tool-pan')
       .runOnJS(true)
       .maxPointers(1)
       .minDistance(0)
@@ -458,6 +473,7 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
       .onUpdate((e) => onMove({ x: e.x, y: e.y }))
       .onFinalize(() => onEnd());
     const tap = Gesture.Tap()
+      .withTestId('photo-tool-tap')
       .runOnJS(true)
       .maxDuration(400)
       .onEnd((e) => onTap({ x: e.x, y: e.y }, false));
@@ -470,6 +486,7 @@ export function useToolOverlay(deps: ToolDeps, revision: number): CanvasToolHost
   }, [tool]);
 
   const overlay = (sv: SharedValue<ViewState>): ReactNode => {
+    viewSv.current = sv;
     view.current = sv.value;
     const v = sv.value;
     if (!v || v.canvasW === 0) return null;
