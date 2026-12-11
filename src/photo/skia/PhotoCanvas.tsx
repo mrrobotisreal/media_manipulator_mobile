@@ -32,7 +32,7 @@ import {
   withTiming,
   type SharedValue,
 } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
 import { reportClientError } from '@/analytics/errorHandlers';
 import { colors } from '@/ui/tokens';
 import {
@@ -45,7 +45,7 @@ import type { PhotoDoc } from '../photoTypes';
 import type { ViewState } from '../tools/canvasMath';
 import { actualScale, clampOffset, doubleTapTarget, fitScale, pinchTo } from '../view';
 import type { MaskView, PhotoPipeline, PipelineSource } from './pipeline';
-import { disposeLater, disposeNow } from './lifetime';
+import { disposeLater, disposeNow, PICTURE_RETIRE_MS, RETIRE_MS } from './lifetime';
 import { createRenderPump } from './renderPump';
 
 export type CompareGesture = 'hold' | 'toggle';
@@ -165,11 +165,33 @@ export function PhotoCanvas({
     };
     // MA60 (Skia 3): what is on screen now. When a newer render replaces it, its pictures and the
     // render's GPU intermediates are released a moment later (the UI thread may still be drawing
-    // the old picture in the frame the swap lands in); on unmount, after the same delay.
-    let shown: { pictures: SkPicture[]; release: () => void } | null = null;
-    const retire = (old: typeof shown) => {
+    // the old picture in the frame the swap lands in); on unmount, after `RETIRE_MS`.
+    // MA80: the clock starts when the UI runtime has the new pictures (an acknowledgement queued
+    // behind the shared-value writes), then `PICTURE_RETIRE_MS`; with a fixed second from the JS
+    // side, every render of the last second stayed alive during a slider burst. A missing
+    // acknowledgement still retires it after `RETIRE_MS * 2`.
+    type Shown = { pictures: SkPicture[]; release: () => void };
+    let shown: Shown | null = null;
+    const retiring = new Map<number, Shown>();
+    let nextId = 0;
+    const dispose = (old: Shown, ms: number) =>
+      disposeLater([...old.pictures, { dispose: old.release }], ms);
+    const settle = (id: number) => {
+      const old = retiring.get(id);
       if (!old) return;
-      disposeLater([...old.pictures, { dispose: old.release }]);
+      retiring.delete(id);
+      dispose(old, PICTURE_RETIRE_MS);
+    };
+    const retire = (old: Shown | null) => {
+      if (!old) return;
+      nextId += 1;
+      const id = nextId;
+      retiring.set(id, old);
+      scheduleOnUI(() => {
+        'worklet';
+        scheduleOnRN(settle, id);
+      });
+      setTimeout(() => settle(id), RETIRE_MS * 2);
     };
     const pump = createRenderPump({
       get: doc.get,
@@ -229,8 +251,11 @@ export function PhotoCanvas({
     return () => {
       pump.stop();
       unsub();
-      // The next effect run publishes its own pictures; this one's go after the delay.
-      retire(shown);
+      // The next effect run publishes its own pictures; this one's go after the delay (the native
+      // view keeps its own reference to what it shows).
+      for (const old of retiring.values()) dispose(old, RETIRE_MS);
+      retiring.clear();
+      if (shown) dispose(shown, RETIRE_MS);
       shown = null;
     };
   }, [

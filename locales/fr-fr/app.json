@@ -1390,7 +1390,7 @@
       "projects": "Votre offre permet jusqu’à {{limit}} projets Aperture. Supprimez-en un sur le web pour en commencer un autre.",
       "pixels": "Cette photo dépasse {{mp}} Mpx, le maximum qu’Aperture peut ouvrir.",
       "unsupported": "Aperture ne peut pas ouvrir ce type de fichier.",
-      "contentLayers": "Ce projet contient des calques de texte. Ouvrez-le sur le web pour le modifier."
+      "contentLayers": "Ce projet contient des calques de texte ou de forme. Ouvrez-le sur le web pour le modifier."
     },
     "tools": {
       "none": "Aucun outil",

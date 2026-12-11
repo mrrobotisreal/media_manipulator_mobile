@@ -48,7 +48,6 @@ import {
 } from '../photoTypes';
 import {
   hasGeometry,
-  KeyedCache,
   maskCacheKey,
   MAX_GPU_COLOR_TARGETS,
   MODE_INDEX,
@@ -185,6 +184,69 @@ const effectsFor = (api: SkiaApi) => {
   return e;
 };
 
+/**
+ * MA80: an LRU cache (cap `max`) that also drops what the last `keepCalls` pipeline calls (renders
+ * and readbacks) did not use. Finished masks are keyed by mask + geometry + source, so every tick of
+ * a crop / rotate / perspective drag makes new keys: under the plain cap-12 LRU the dead masks of the
+ * previous geometries stayed alive (a full-preview texture each, about 32 MB at 8 MP), up to 12 of
+ * them. A slider drag uses every mask of the doc on every call, so nothing it needs is dropped.
+ * Entries an in-flight call looked up are never dropped (a render may still build a shader from
+ * them after an await). Not the synced `KeyedCache` (web code, not edited here).
+ */
+export class RecentCache<V> {
+  private map = new Map<string, { v: V; used: number }>();
+  computes = 0;
+  constructor(
+    private readonly max: number,
+    private readonly keepCalls: number,
+    private readonly onEvict: (v: V) => void,
+  ) {}
+
+  get(key: string, make: () => V, call: number): V {
+    const hit = this.map.get(key);
+    if (hit) {
+      this.map.delete(key);
+      hit.used = Math.max(hit.used, call);
+      this.map.set(key, hit);
+      return hit.v;
+    }
+    const v = make();
+    this.computes += 1;
+    this.map.set(key, { v, used: call });
+    while (this.map.size > this.max) {
+      const oldest = this.map.keys().next().value as string;
+      this.onEvict(this.map.get(oldest)!.v);
+      this.map.delete(oldest);
+    }
+    return v;
+  }
+
+  /**
+   * Drop the entries last used before `call - keepCalls + 1`, but none used at or after
+   * `protectFrom` (the oldest call still in flight).
+   */
+  sweep(call: number, protectFrom = Infinity): void {
+    const before = Math.min(call - this.keepCalls + 1, protectFrom);
+    for (const [k, e] of this.map) {
+      if (e.used >= before) continue;
+      this.onEvict(e.v);
+      this.map.delete(k);
+    }
+  }
+
+  clear(): void {
+    for (const e of this.map.values()) this.onEvict(e.v);
+    this.map.clear();
+  }
+
+  get size(): number {
+    return this.map.size;
+  }
+}
+
+/** MA80: masks unused for this many pipeline calls are released (see `RecentCache`). */
+export const MASK_KEEP_CALLS = 4;
+
 const IDENTITY: Geometry = {
   rotate: 0,
   flipH: false,
@@ -203,19 +265,32 @@ export class PhotoPipeline {
   private readonly fx: Effects;
   private split: { id: string; color: SkImage; alpha: SkImage; owned: boolean } | null = null;
   private geo: { key: string; color: SkImage; alpha: SkImage } | null = null;
-  /** Finished masks (keyed by mask + geometry + source, so a slider drag keeps hitting them). */
-  private readonly masks = new KeyedCache<SkImage>(12, (img) => disposeNow([img]));
+  /**
+   * Finished masks (keyed by mask + geometry + source, so a slider drag keeps hitting them); cap 12
+   * like the web, and released once `MASK_KEEP_CALLS` calls have not used them (MA80).
+   */
+  private readonly masks = new RecentCache<SkImage>(12, MASK_KEEP_CALLS, (img) => disposeNow([img]));
   /**
    * Materialised detail inputs, keyed by everything upstream of the detail layer: a drag on an
-   * upstream slider makes a new key per tick, so on the GPU (a full-preview texture each, about
-   * 36 MB at 8 MP) the cap is 2 (the current input and the previous one), not the web's 6.
+   * upstream slider makes a new key per tick (a full-preview texture each, about 32 MB at 8 MP).
+   * MA60 capped it at 2 on the GPU; MA80: with three detail layers (noise reduction + clarity +
+   * dehaze) a cap of 2 missed on every render, re-baking all three inputs each time. Now 4 on the
+   * GPU (6 off it, the web's), and an input is released once `MASK_KEEP_CALLS` calls have not used
+   * it (the dead keys of an upstream drag go a few ticks later).
    */
-  private readonly detail: KeyedCache<SkImage>;
+  private readonly detail: RecentCache<SkImage>;
   /** Render scopes whose results may still be drawn; released by `Rendered.release` or `dispose`. */
   private readonly scopes = new Set<Scope>();
+  /** MA80: pipeline calls (renders, readbacks) so far, and the ones still running. */
+  private calls = 0;
+  private readonly inFlight = new Set<number>();
   /** Counts mask computes (tests read it to prove the cache). */
   get maskComputes(): number {
     return this.masks.computes;
+  }
+  /** Counts detail-input bakes (MA80 tests: three detail layers must not re-bake per render). */
+  get detailComputes(): number {
+    return this.detail.computes;
   }
 
   /**
@@ -234,7 +309,10 @@ export class PhotoPipeline {
     } = {},
   ) {
     this.fx = effectsFor(api);
-    this.detail = new KeyedCache<SkImage>(opts.gpu ? 2 : 6, (img) => disposeNow([img]));
+    // Three detail layers need three inputs at once; the GPU keeps one spare (about 32 MB each).
+    this.detail = new RecentCache<SkImage>(opts.gpu ? 4 : 6, MASK_KEEP_CALLS, (img) =>
+      disposeNow([img]),
+    );
   }
 
   /** Releases every GPU object the pipeline still owns (the editor unmounted). */
@@ -260,6 +338,22 @@ export class PhotoPipeline {
   invalidateMasks(): void {
     this.masks.clear();
     this.detail.clear();
+  }
+
+  /**
+   * MA80: release the caches nothing is computing with right now (the app went to the background).
+   * What the picture on screen draws stays alive natively (Skia ref-counts it); the next render
+   * rebuilds what it needs. Masks a running render looked up are kept.
+   */
+  trimCaches(): void {
+    this.masks.sweep(Infinity, this.oldestInFlight());
+    this.detail.sweep(Infinity, this.oldestInFlight());
+  }
+
+  private oldestInFlight(): number {
+    let min = Infinity;
+    for (const c of this.inFlight) min = Math.min(min, c);
+    return min;
   }
 
   private surface(w: number, h: number): SkSurface {
@@ -500,10 +594,11 @@ export class PhotoPipeline {
     geometry: Geometry,
     sourceId: string,
     image: SkImage,
+    call = this.calls,
   ): SkImage | null {
     if (!mask || mask.components.length === 0) return null;
     const key = maskCacheKey(mask, geometry, sourceId);
-    return this.masks.get(key, () => this.computeMask(mask, image));
+    return this.masks.get(key, () => this.computeMask(mask, image), call);
   }
 
   /** Run a detail layer over the materialised `input` (straight colour). */
@@ -636,11 +731,20 @@ export class PhotoPipeline {
       scope.release();
       this.scopes.delete(scope);
     };
+    this.calls += 1;
+    const call = this.calls;
+    this.inFlight.add(call);
     try {
-      return { ...(await this.renderBody(scope, source, doc, opts)), release };
+      return { ...(await this.renderBody(scope, source, doc, opts, call)), release };
     } catch (e) {
       release();
       throw e;
+    } finally {
+      this.inFlight.delete(call);
+      // MA80: masks of earlier geometries (a crop / perspective drag) and detail inputs of earlier
+      // upstream values go once unused for a while.
+      this.masks.sweep(this.calls, this.oldestInFlight());
+      this.detail.sweep(this.calls, this.oldestInFlight());
     }
   }
 
@@ -649,6 +753,7 @@ export class PhotoPipeline {
     source: PipelineSource,
     doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>,
     opts: RenderOptions,
+    call: number,
   ): Promise<Omit<Rendered, 'release'>> {
     const geometry = doc.geometry ?? IDENTITY;
     const g = this.geometry(source, geometry);
@@ -660,7 +765,10 @@ export class PhotoPipeline {
       : adjustmentLayers(doc.layers).filter((l) => l.enabled && l.opacity > 0);
     const maskOf = new Map<AdjustmentLayer, SkImage | null>();
     for (const l of layers)
-      maskOf.set(l, this.maskImage(resolveLayerMask(doc, l), geometry, source.id, g.color));
+      maskOf.set(
+        l,
+        this.maskImage(resolveLayerMask(doc, l), geometry, source.id, g.color, call),
+      );
 
     let cur: SkShader = exact(scope, g.color);
     let curImage: SkImage | null = g.color;
@@ -694,7 +802,8 @@ export class PhotoPipeline {
       // The detail cache owns the input; a render that is still on screen holds a reference to it
       // through its shader, so an eviction must not free it while drawn: the scope retains it
       // (Skia ref-counts the texture; `dispose()` drops one wrapper reference, see lifetime.ts).
-      const input: SkImage = curImage ?? this.detail.get(chainKey, () => this.bake(shaderIn, w, h));
+      const input: SkImage =
+        curImage ?? this.detail.get(chainKey, () => this.bake(shaderIn, w, h), call);
       cur = await this.runDetail(scope, plan, input, layer, maskOf.get(layer) ?? null);
       chainKey += `|${JSON.stringify(layer)}`;
       curImage = null;
@@ -704,7 +813,7 @@ export class PhotoPipeline {
     if (opts.maskView && opts.maskView !== 'off' && opts.viewLayerId) {
       const layer = doc.layers.find((l) => l.id === opts.viewLayerId);
       const m = layer
-        ? this.maskImage(resolveLayerMask(doc, layer), geometry, source.id, g.color)
+        ? this.maskImage(resolveLayerMask(doc, layer), geometry, source.id, g.color, call)
         : null;
       if (m)
         cur = this.run(

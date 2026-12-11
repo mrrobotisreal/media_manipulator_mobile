@@ -1390,7 +1390,7 @@
       "projects": "Tu plan permite hasta {{limit}} proyectos de Aperture. Elimina uno en la web para empezar otro.",
       "pixels": "Esta foto supera los {{mp}} MP, el máximo que abre Aperture.",
       "unsupported": "Aperture no puede abrir este tipo de archivo.",
-      "contentLayers": "Este proyecto tiene capas de texto. Ábrelo en la web para editarlo."
+      "contentLayers": "Este proyecto tiene capas de texto o de forma. Ábrelo en la web para editarlo."
     },
     "tools": {
       "none": "Sin herramienta",

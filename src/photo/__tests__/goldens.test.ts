@@ -24,6 +24,7 @@ const INPUT_TO_DOC: Record<string, string> = {
   'defaults.json': 'defaults.json',
   'clamp.json': 'clamped.json',
   'text-layers.json': 'text-layers.json',
+  'shape-layers.json': 'shape-layers.json',
 };
 
 const decode = (buf: Buffer) => PNG.sync.read(buf);
@@ -31,8 +32,8 @@ const decode = (buf: Buffer) => PNG.sync.read(buf);
 describe('PhotoDoc fixtures (shared contract with the web Zod model and the Go sanitizer)', () => {
   it('copies every shared fixture', () => {
     expect(docFixtures().length).toBeGreaterThanOrEqual(16);
-    // MM221 added invalid-content-kind and invalid-kind-and-type.
-    expect(invalidFixtures()).toHaveLength(6);
+    // MM221 added invalid-content-kind and invalid-kind-and-type; MM222 invalid-shape-points.
+    expect(invalidFixtures()).toHaveLength(7);
     expect(inputFixtures()).toEqual(Object.keys(INPUT_TO_DOC).sort());
   });
 

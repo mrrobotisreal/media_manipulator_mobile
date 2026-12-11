@@ -322,6 +322,66 @@ export const TEXT_GOLDEN_DOCS: Record<string, () => Record<string, unknown>> = {
   }),
 };
 
+/**
+ * MM222 shape raster goldens (`shape_*`): every shape kind, fill (solid, gradient), stroke style
+ * (solid, dash, dot), arrow heads, a rotated box, a blend and a mask, and a shape under text. No
+ * shaping needed (geometry is computed from params). Tolerance class `text`, like the text goldens.
+ */
+const S = (box: Record<string, number>, params: Record<string, unknown>, extra: Record<string, unknown> = {}) => ({ kind: 'shape', id: 'shp', box, params, ...extra });
+export const SHAPE_GOLDEN_DOCS: Record<string, () => Record<string, unknown>> = {
+  shape_rect_rounded_gradient: () => ({
+    layers: [
+      S(
+        { x: 0.5, y: 0.5, w: 0.7, h: 0.55, rotate: 0 },
+        {
+          shape: 'rect',
+          radius: 0.2,
+          fill: { color: '#ff8800', alpha: 0.9, gradient: { color: '#2040ff', alpha: 0.4, from: { x: 0, y: 0 }, to: { x: 1, y: 1 } } },
+          stroke: { color: '#ffffff', alpha: 1, width: 0.012, dash: 'solid' },
+        },
+      ),
+    ],
+  }),
+  shape_ellipse_dashed: () => ({
+    layers: [S({ x: 0.45, y: 0.55, w: 0.6, h: 0.7, rotate: 0 }, { shape: 'ellipse', fill: { color: '#30d0a0', alpha: 0.5 }, stroke: { color: '#101010', alpha: 0.9, width: 0.015, dash: 'dash' } })],
+  }),
+  shape_line_arrows: () => ({
+    layers: [
+      S({ x: 0.5, y: 0.5, w: 0.8, h: 0.5, rotate: 0 }, { shape: 'line', points: [{ x: 0, y: 1 }, { x: 1, y: 0 }], arrow: 'both', stroke: { color: '#ff2050', alpha: 0.85, width: 0.02, dash: 'solid' } }),
+      S({ x: 0.3, y: 0.3, w: 0.4, h: 0.2, rotate: 0 }, { shape: 'line', arrow: 'end', stroke: { color: '#ffffff', alpha: 1, width: 0.008, dash: 'dash' } }, { id: 'shp2' }),
+    ],
+  }),
+  shape_polygon_dotted: () => ({
+    layers: [
+      S(
+        { x: 0.5, y: 0.5, w: 0.6, h: 0.75, rotate: 0 },
+        {
+          shape: 'polygon',
+          points: [{ x: 0.5, y: 0 }, { x: 0.62, y: 0.38 }, { x: 1, y: 0.38 }, { x: 0.7, y: 0.62 }, { x: 0.8, y: 1 }, { x: 0.5, y: 0.76 }, { x: 0.2, y: 1 }, { x: 0.3, y: 0.62 }, { x: 0, y: 0.38 }, { x: 0.38, y: 0.38 }],
+          fill: { color: '#ffd020', alpha: 1 },
+          stroke: { color: '#402000', alpha: 1, width: 0.018, dash: 'dot' },
+        },
+      ),
+    ],
+  }),
+  shape_rotated_blend_mask: () => ({
+    layers: [
+      S(
+        { x: 0.55, y: 0.45, w: 0.6, h: 0.35, rotate: 32 },
+        { shape: 'rect', fill: { color: '#c03050', alpha: 1 }, stroke: null },
+        { blend: 'multiply', opacity: 0.8, mask: { components: [{ kind: 'gradient', from: { x: 0.2, y: 0.5 }, to: { x: 0.8, y: 0.5 }, feather: 0.2 }] } },
+      ),
+      S({ x: 0.4, y: 0.6, w: 0.35, h: 0.35, rotate: -15 }, { shape: 'ellipse', fill: { color: '#40c0ff', alpha: 0.7 }, stroke: null }, { id: 'shp2', blend: 'screen' }),
+    ],
+  }),
+  shape_text_overlap: () => ({
+    layers: [
+      S({ x: 0.5, y: 0.5, w: 0.86, h: 0.36, rotate: 0 }, { shape: 'rect', radius: 0.5, fill: { color: '#000000', alpha: 0.55 }, stroke: { color: '#ffcc00', alpha: 1, width: 0.006, dash: 'solid' } }),
+      T({ x: 0.5, y: 0.5, w: 0.8, h: 0.3, rotate: 0 }, { text: 'SALE', family: 'Bebas Neue', size: 0.22, fill: { color: '#ffcc00' } }, { id: 'txt' }),
+    ],
+  }),
+};
+
 export function buildFullDoc(body: Record<string, unknown>, source = { width: 256, height: 192 }): PhotoDoc {
   const r = parsePhotoDoc({ version: 1, source, ...body });
   if (!r.ok) throw new Error(r.error);

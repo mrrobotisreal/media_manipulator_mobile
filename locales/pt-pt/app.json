@@ -1390,7 +1390,7 @@
       "projects": "O seu plano permite até {{limit}} projetos do Aperture. Elimine um na web para começar outro.",
       "pixels": "Esta fotografia tem mais de {{mp}} MP, o máximo que o Aperture abre.",
       "unsupported": "O Aperture não consegue abrir este tipo de ficheiro.",
-      "contentLayers": "Este projeto tem camadas de texto. Abra-o na web para o editar."
+      "contentLayers": "Este projeto tem camadas de texto ou de forma. Abra-o na web para o editar."
     },
     "tools": {
       "none": "Nenhuma ferramenta",
