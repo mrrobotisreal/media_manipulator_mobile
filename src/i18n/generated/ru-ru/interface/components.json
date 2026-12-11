@@ -45,7 +45,7 @@
       "appleSuccess": "Вход через Apple выполнен успешно."
     },
     "contextual": {
-      "signupTitle": "Вы использовали свои {{limit}} бесплатных конвертаций сегодня",
+      "signupTitle": "Вы использовали все {{limit}} бесплатных задач на сегодня",
       "signupBody": "Бесплатный аккаунт увеличивает дневной лимит, сохраняет историю конвертаций и проекты Darkroom.",
       "premiumTitle": "Вы достигли сегодняшнего лимита в {{limit}}",
       "premiumBody": "Premium увеличивает дневной лимит, открывает экспорт в 4K и приоритетную обработку, а также убирает рекламу.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/мес",
       "premiumUpgrade": "Перейти на Premium",
       "comparePlans": "Сравнить все тарифы",
-      "opsPerDay": "{{count}} операций в день",
-      "opsPerDayUnlimited": "Операции без ограничений в день",
+      "opsPerDay": "{{count}} обычных задач в день",
+      "opsPerDayUnlimited": "Обычные задачи без ограничений в день",
       "maxFileSize": "Файлы до {{size}}",
       "maxVideoLength": "Видео до {{duration}}",
       "maxOutput": "Вывод до {{height}}p",
@@ -164,15 +164,12 @@
     "learnMore": "Ознакомьтесь с полной Политикой конфиденциальности"
   },
   "quotaMeter": {
-    "label": "Сегодня",
+    "opsLabel": "Задачи",
     "aiLabel": "ИИ",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "Осталось {{remaining}} из {{limit}} на сегодня",
     "atLimit": "Достигнут дневной лимит",
     "unlimited": "У этого аккаунта нет дневного лимита",
-    "resets": "Обновится {{when}}",
-    "moreCta": "Получить больше"
+    "resets": "Обновится {{when}}"
   },
   "accountMenu": {
     "signIn": "Войти",
@@ -197,6 +194,13 @@
     "nudgeBodyFree": "Бесплатный аккаунт дает увеличенный дневной лимит и сохраняет вашу историю.",
     "nudgeBodyPremium": "Premium добавляет экспорт в 4K, приоритетную обработку и убирает рекламу.",
     "nudgeAction": "Узнать, что вы получите"
+  },
+  "uploadLimits": {
+    "audioLength": "Аудио до {{duration}}",
+    "mediaLength": "Видео и аудио до {{duration}}",
+    "guestDeleted": "Файлы удаляются через {{period}}",
+    "noAccount": "Аккаунт не нужен",
+    "accountKept": "Файлы хранятся столько, сколько вы выбрали в разделе «Аккаунт»"
   },
   "consentBanner": {
     "label": "Настройки файлов cookie и аналитики",
@@ -274,13 +278,14 @@
     "audioAdded": "Аудио добавлено",
     "processingAudio": "Обрабатываем аудио…",
     "captionsReady": "Субтитры готовы",
-    "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "binUpdateFailed": "Не удалось обновить медиатеку",
+    "assetDeleteFailed": "Не удалось удалить этот медиафайл",
+    "deriveNothingAdded": "Ничего не добавлено в медиатеку. Попробуйте ещё раз чуть позже."
   },
   "resultPanel": {
-    "ariaLabel": "Result",
-    "download": "Download",
-    "downloadFailed": "Download failed. Try again.",
+    "ariaLabel": "Результат",
+    "download": "Скачать",
+    "downloadFailed": "Не удалось скачать. Попробуйте еще раз.",
     "downloadStatus": {
       "preparing": "Готовим скачивание…",
       "started": "Скачивание началось — проверьте загрузки браузера.",
@@ -290,144 +295,167 @@
       "retry": "Повторить",
       "noRecharge": "Повторное скачивание не запускает задачу заново и ничего не списывает."
     },
-    "compare": "Compare",
-    "original": "Original",
-    "result": "Result",
-    "runAnother": "Run another",
-    "size": "Size",
-    "keepsUntil": "Keeps until",
-    "loading": "Loading preview…",
-    "loadFailed": "Could not load the result.",
-    "retry": "Try again",
+    "compare": "Сравнить",
+    "original": "Оригинал",
+    "result": "Результат",
+    "runAnother": "Обработать еще файл",
+    "size": "Размер",
+    "sizeSummary": {
+      "sizes": "С {{before}} до {{after}}",
+      "smaller": "С {{before}} до {{after}}, на {{percent}} меньше",
+      "larger": "С {{before}} до {{after}}, больше оригинала",
+      "lowerQuality": "Чтобы получить файл поменьше, попробуйте качество пониже.",
+      "target": "Цель {{target}}, результат {{after}}"
+    },
+    "keepsUntil": "Хранится до",
+    "loading": "Загрузка предпросмотра…",
+    "loadFailed": "Не удалось загрузить результат.",
+    "retry": "Попробовать еще раз",
     "kind": {
-      "image": "Image",
-      "gif": "Animated GIF",
-      "video": "Video",
-      "audio": "Audio",
-      "transcript": "Transcript",
-      "captions": "Captions",
-      "pdf": "PDF document",
-      "archive": "Archive",
-      "hls": "HLS package",
-      "dash": "DASH package",
-      "metadata": "Metadata",
-      "unknown": "File",
+      "image": "Изображение",
+      "gif": "Анимированный GIF",
+      "video": "Видео",
+      "audio": "Аудио",
+      "transcript": "Транскрипт",
+      "captions": "Субтитры",
+      "pdf": "PDF-документ",
+      "archive": "Архив",
+      "hls": "HLS-пакет",
+      "dash": "DASH-пакет",
+      "metadata": "Метаданные",
+      "unknown": "Файл",
       "summary": "Сводка"
     },
     "image": {
-      "zoom": "Zoom",
-      "fit": "Fit",
-      "transparencyGrid": "Transparency grid",
-      "dimensions": "Dimensions",
-      "originalAlt": "Original image {{fileName}}",
-      "resultAlt": "Result image {{fileName}}"
+      "zoom": "Масштаб",
+      "fit": "Вписать",
+      "transparencyGrid": "Сетка прозрачности",
+      "dimensions": "Размеры",
+      "originalAlt": "Исходное изображение {{fileName}}",
+      "resultAlt": "Результат: изображение {{fileName}}"
     },
     "gif": {
-      "alt": "Animated GIF {{fileName}}"
+      "alt": "Анимированный GIF {{fileName}}"
     },
     "audio": {
-      "waveform": "Audio waveform"
+      "waveform": "Звуковая волна"
     },
     "unknown": {
-      "body": "This result has no in-browser preview yet. Download it to open it.",
-      "type": "Type",
-      "size": "Size"
+      "body": "Для этого результата пока нет предпросмотра в браузере. Скачайте его, чтобы открыть.",
+      "type": "Тип",
+      "size": "Размер"
     },
     "transcript": {
-      "search": "Search transcript",
-      "searchPlaceholder": "Search…",
-      "matchCount": "{{current}} of {{total}}",
-      "noMatches": "No matches",
-      "prevMatch": "Previous match",
-      "nextMatch": "Next match",
-      "copyAll": "Copy all",
-      "copied": "Copied",
-      "format": "Format",
-      "rawPreview": "Raw text",
-      "seekTo": "Jump to {{time}}",
-      "showMore": "Show more ({{count}} left)",
-      "details": "Language, audio description and AI review"
+      "search": "Поиск по транскрипту",
+      "searchPlaceholder": "Поиск…",
+      "matchCount": "{{current}} из {{total}}",
+      "noMatches": "Совпадений нет",
+      "prevMatch": "Предыдущее совпадение",
+      "nextMatch": "Следующее совпадение",
+      "copyAll": "Скопировать все",
+      "copied": "Скопировано",
+      "format": "Формат",
+      "rawPreview": "Исходный текст",
+      "seekTo": "Перейти к {{time}}",
+      "showMore": "Показать еще (осталось {{count}})",
+      "details": "Язык, аудиоописание и проверка ИИ"
     },
     "captions": {
-      "cues": "Cues",
-      "sourceCues": "Source cues",
-      "skipped": "Skipped blocks",
-      "countMismatch": "The source has {{source}} cues but the translation has {{translated}}. Extra rows are shown against an empty cell.",
-      "source": "Source",
-      "translated": "Translated",
-      "timingDiffers": "timing differs",
-      "empty": "(none)"
+      "cues": "Реплики",
+      "sourceCues": "Исходные реплики",
+      "skipped": "Пропущенные блоки",
+      "countMismatch": "В исходнике реплик: {{source}}, а в переводе: {{translated}}. Лишние строки показаны напротив пустой ячейки.",
+      "source": "Исходник",
+      "translated": "Перевод",
+      "timingDiffers": "тайминг отличается",
+      "empty": "(нет)"
     },
     "compareModes": {
-      "label": "Compare view",
-      "slider": "Comparison position",
+      "label": "Режим сравнения",
+      "slider": "Положение разделителя",
       "sliderValue": "{{before}} {{beforePct}}%, {{after}} {{afterPct}}%",
-      "wipe": "Wipe",
-      "side_by_side": "Side by side",
-      "toggle": "Toggle",
+      "wipe": "Шторка",
+      "side_by_side": "Рядом",
+      "toggle": "Переключение",
       "ab": "A/B",
       "a": "A",
       "b": "B",
-      "transport": "Playback controls",
-      "play": "Play",
-      "pause": "Pause",
-      "seek": "Seek",
-      "rate": "Speed",
-      "mute": "Mute",
-      "unmute": "Unmute result sound",
-      "prevFrame": "Previous frame",
-      "nextFrame": "Next frame",
-      "fpsValue": "{{fps}} fps",
-      "fpsTarget": "{{fps}} fps (target)",
-      "largeNotice": "Preview is capped at the container width; very large videos may play slowly.",
-      "videoOriginal": "Original video",
-      "videoResult": "Result video",
-      "audibleLabel": "Audible side",
-      "audioOriginal": "Original audio",
-      "audioResult": "Result audio",
-      "otherPeaks": "Other side waveform",
+      "transport": "Управление воспроизведением",
+      "play": "Воспроизвести",
+      "pause": "Пауза",
+      "seek": "Позиция воспроизведения",
+      "rate": "Скорость",
+      "mute": "Выключить звук",
+      "unmute": "Включить звук результата",
+      "prevFrame": "Предыдущий кадр",
+      "nextFrame": "Следующий кадр",
+      "fpsValue": "{{fps}} кадр/с",
+      "fpsTarget": "{{fps}} кадр/с (цель)",
+      "largeNotice": "Предпросмотр ограничен шириной контейнера; очень большие видео могут воспроизводиться медленно.",
+      "videoOriginal": "Исходное видео",
+      "videoResult": "Видео-результат",
+      "audibleLabel": "Слышимая сторона",
+      "audioOriginal": "Исходное аудио",
+      "audioResult": "Аудио-результат",
+      "otherPeaks": "Волна другой стороны",
       "time": "{{current}} / {{total}}"
     },
     "archive": {
-      "summary_one": "{{count}} file",
-      "summary_other": "{{count}} files",
-      "truncated": "The archive is cut short; showing what could be read.",
-      "search": "Search files",
-      "view": "View",
-      "gallery": "Gallery",
-      "list": "List",
-      "noMatches": "No files match.",
-      "play": "Play {{name}}",
-      "open": "Open",
-      "downloadEntry": "Download {{name}}",
-      "lightbox": "Image preview",
-      "previous": "Previous",
-      "next": "Next",
-      "tooLarge": "Too large to preview in the browser.",
-      "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "summary_one": "{{count}} файл",
+      "summary_few": "{{count}} файла",
+      "summary_many": "{{count}} файлов",
+      "summary_other": "{{count}} файла",
+      "truncated": "Архив обрывается; показано то, что удалось прочитать.",
+      "search": "Поиск файлов",
+      "view": "Вид",
+      "gallery": "Галерея",
+      "list": "Список",
+      "noMatches": "Подходящих файлов нет.",
+      "play": "Воспроизвести {{name}}",
+      "open": "Открыть",
+      "downloadEntry": "Скачать {{name}}",
+      "lightbox": "Просмотр изображения",
+      "previous": "Назад",
+      "next": "Далее",
+      "tooLarge": "Слишком большой для предпросмотра в браузере.",
+      "unreadable": "Этот архив не удалось прочитать в браузере.",
+      "noSingleEntry": "Отдельные файлы нельзя скачать с сервера, поэтому скачайте весь архив.",
+      "stemsSummary_one": "{{count}} стем",
+      "stemsSummary_few": "{{count}} стема",
+      "stemsSummary_many": "{{count}} стемов",
+      "stemsSummary_other": "{{count}} стема",
+      "stemNames": {
+        "vocals": "Вокал",
+        "instrumental": "Инструментал",
+        "drums": "Ударные",
+        "bass": "Бас",
+        "guitar": "Гитара",
+        "piano": "Фортепиано",
+        "other": "Прочее"
+      },
+      "stemsNote": "Каждый стем можно прослушать здесь до скачивания. «Скачать» сохраняет весь ZIP; кнопка в строке сохраняет только этот стем."
     },
     "pdf": {
-      "title": "PDF preview",
-      "openInNewTab": "Open in new tab",
-      "fallback": "Your browser cannot show this PDF inline."
+      "title": "Предпросмотр PDF",
+      "openInNewTab": "Открыть в новой вкладке",
+      "fallback": "Ваш браузер не может показать этот PDF прямо на странице."
     },
     "stream": {
-      "rung": "Quality",
-      "auto": "Auto",
-      "rungLabel": "{{height}}p, {{bitrate}} kbps",
-      "unsupported": "This stream cannot be played in the browser, so here is its report.",
-      "loading": "Preparing the stream",
-      "av1": "This browser cannot decode AV1."
+      "rung": "Качество",
+      "auto": "Авто",
+      "rungLabel": "{{height}}p, {{bitrate}} кбит/с",
+      "unsupported": "Этот поток нельзя воспроизвести в браузере, поэтому вот его отчет.",
+      "loading": "Подготовка потока",
+      "av1": "Этот браузер не умеет декодировать AV1."
     },
     "restore": {
-      "picker": "Model",
-      "original": "Original",
-      "modelOption": "{{name}}, {{duration}}s, {{size}}",
-      "failedTitle": "Models that failed",
+      "picker": "Модель",
+      "original": "Оригинал",
+      "modelOption": "{{name}}, {{duration}} с, {{size}}",
+      "failedTitle": "Модели с ошибкой",
       "failedItem": "{{name}}: {{error}}",
-      "loading": "Loading the restored clips",
-      "download": "Download all results"
+      "loading": "Загрузка восстановленных клипов",
+      "download": "Скачать все результаты"
     },
     "summary": {
       "loading": "Загрузка сводки",
@@ -544,7 +572,7 @@
       "refresh": "Обновить мой тариф",
       "confirmedPro": {
         "title": "Добро пожаловать в Pro",
-        "body": "Платёж прошёл, ваш тариф теперь Pro: самые высокие дневные лимиты и самая большая квота Motion, пока редактор Motion постепенно запускается."
+        "body": "Платёж прошёл, ваш тариф теперь Pro: самые высокие дневные лимиты и самая большая дневная квота Motion. Motion, редактор SVG-анимации, работает в бета-версии и открыт для всех; дневное число экспортов для каждого тарифа указано в таблице на странице цен."
       }
     },
     "offer": {
@@ -629,8 +657,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium принимает файлы до {{value}}.",
-      "ops": "Premium позволяет {{value}} конвертаций в день.",
-      "opsUnlimited": "В Premium нет дневного лимита конвертаций.",
+      "ops": "Premium позволяет {{value}} обычных задач в день.",
+      "opsUnlimited": "В Premium нет дневного лимита обычных задач.",
       "aiOps": "Premium позволяет {{value}} ИИ-задач в день.",
       "aiOpsUnlimited": "В Premium нет дневного лимита ИИ-задач.",
       "exports": "Premium позволяет {{value}} экспортов в день.",
@@ -646,8 +674,8 @@
     "noHigherPlan": "Ни один тариф не повышает этот лимит. Уменьшите значение, чтобы продолжить.",
     "proNote": "При переходе сегодня списывается пропорциональная разница; дата продления остаётся прежней.",
     "proChange": {
-      "ops": "Pro позволяет {{value}} конвертаций в день.",
-      "opsUnlimited": "В Pro нет дневного лимита конвертаций.",
+      "ops": "Pro позволяет {{value}} обычных задач в день.",
+      "opsUnlimited": "В Pro нет дневного лимита обычных задач.",
       "aiOps": "Pro позволяет {{value}} ИИ-задач в день.",
       "aiOpsUnlimited": "В Pro нет дневного лимита ИИ-задач.",
       "exports": "Pro позволяет {{value}} экспортов в день.",
@@ -686,8 +714,8 @@
   "quotaChip": {
     "title": "Тарифы Premium",
     "ops": {
-      "remaining": "Осталось {{remaining}} из {{limit}} конвертаций на сегодня",
-      "empty": "Все {{limit}} конвертаций на сегодня использованы"
+      "remaining": "Осталось {{remaining}} из {{limit}} обычных задач на сегодня",
+      "empty": "Все {{limit}} обычных задач на сегодня использованы"
     },
     "ai_ops": {
       "remaining": "Осталось {{remaining}} из {{limit}} ИИ-задач на сегодня",
@@ -735,6 +763,7 @@
   "status": {
     "title": "Статус сервиса",
     "intro": "Текущее состояние сервиса Media Manipulator. Обновляется каждые 10 секунд.",
+    "noScript": "Эта страница проверяет сервис из вашего браузера, поэтому ей нужен JavaScript. Включите JavaScript, чтобы увидеть текущее состояние.",
     "operational": "Работает",
     "degraded": "Сбои",
     "down": "Недоступен",
@@ -792,8 +821,8 @@
     "title": "Тарифы вкратце",
     "current": "Ваш тариф",
     "free": "Бесплатно",
-    "ops": "{{value}} операций в день",
-    "opsUnlimited": "Неограниченно операций в день",
+    "ops": "{{value}} обычных задач в день",
+    "opsUnlimited": "Неограниченно обычных задач в день",
     "aiOps": "{{value}} ИИ-задач в день",
     "aiOpsUnlimited": "Неограниченно ИИ-задач в день",
     "fileSize": "Файлы до {{value}}",
@@ -801,5 +830,183 @@
   },
   "mediGuideButton": {
     "label": "Спросить {{brand}}, гида Media Manipulator"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Как вам работается с Media Manipulator?",
+      "announce": "Необязательно: оцените Media Manipulator",
+      "notNow": "Не сейчас",
+      "more": "Другие варианты",
+      "neverAsk": "Больше не спрашивать",
+      "starLabels": {
+        "1": "1 звезда: плохо",
+        "2": "2 звезды: так себе",
+        "3": "3 звезды: хорошо",
+        "4": "4 звезды: отлично",
+        "5": "5 звезд: превосходно"
+      },
+      "ratingWords": {
+        "1": "Плохо",
+        "2": "Так себе",
+        "3": "Хорошо",
+        "4": "Отлично",
+        "5": "Превосходно"
+      }
+    },
+    "composer": {
+      "ratingLabel": "Ваша оценка",
+      "promptHigh": "Что вы с его помощью сделали? Ваш отзыв прочитают другие.",
+      "promptLow": "Что нам исправить?",
+      "placeholderTool": "С помощью «{{tool}}» я…",
+      "placeholder": "С помощью Media Manipulator я…",
+      "placeholderLowTool": "Что пошло не так с инструментом «{{tool}}»?",
+      "placeholderLow": "Что пошло не так?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "От {{min}} до {{max}} символов. Или оставьте поле пустым, чтобы опубликовать только оценку.",
+      "helpLead": "Нужна помощь с файлом прямо сейчас?",
+      "helpLink": "Написать в поддержку",
+      "usedLabel": "Инструмент:",
+      "removeTool": "Оценить сайт целиком",
+      "siteWide": "Отзыв о сайте целиком",
+      "restoreTool": "Упомянуть «{{tool}}»",
+      "showNameAs": "Показывать имя как",
+      "anonymous": "Анонимно",
+      "roleLabel": "Род занятий (необязательно)",
+      "rolePlaceholder": "Например, свадебный видеограф",
+      "consent": "Media Manipulator может показывать этот отзыв на своем сайте",
+      "privateNote": "Закрытый отзыв: его видит только команда Media Manipulator",
+      "post": "Опубликовать отзыв",
+      "posting": "Публикация…",
+      "cancel": "Отмена",
+      "postedState": "Опубликован",
+      "posted": "Спасибо, ваш отзыв получен. Одобренные отзывы могут появиться на сайте.",
+      "postedPrivate": "Спасибо, ваше сообщение получено. Его видит только команда Media Manipulator.",
+      "edit": "Изменить",
+      "errors": {
+        "network": "Не удалось опубликовать отзыв. Проверьте подключение и попробуйте снова.",
+        "tooShort": "Напишите не меньше {{min}} символов или очистите поле, чтобы опубликовать только оценку.",
+        "tooLong": "Сократите отзыв до {{max}} символов.",
+        "roleTooLong": "Сократите род занятий до {{max}} символов.",
+        "noRating": "Сначала поставьте оценку.",
+        "usage": "Сначала выполните хотя бы одну задачу любым инструментом, чтобы в отзыве было видно, чем вы пользовались.",
+        "verify": "Подтвердите адрес электронной почты на вкладке «Профиль», а затем опубликуйте отзыв.",
+        "rateLimited": "Вы несколько раз сохраняли отзыв за короткое время. Попробуйте снова через час.",
+        "signIn": "Ваш сеанс завершился. Войдите снова и опубликуйте отзыв.",
+        "failed": "Не удалось опубликовать отзыв. Попробуйте еще раз чуть позже."
+      }
+    },
+    "status": {
+      "pending": "Ожидает проверки",
+      "approved": "Опубликован",
+      "featured": "Опубликован и показан на главной странице",
+      "rejected": "Не опубликован: {{reason}}",
+      "private": "Закрытый отзыв: его видит только команда Media Manipulator",
+      "resubmit": "Изменить и отправить снова",
+      "reasons": {
+        "spam": "спам",
+        "personal_info": "содержит личные данные",
+        "off_topic": "не по теме",
+        "abusive": "оскорбительные выражения",
+        "duplicate": "повторный отзыв",
+        "other": "не соответствует правилам для отзывов"
+      }
+    },
+    "marquee": {
+      "heading": "Отзывы тех, кто им пользуется",
+      "pause": "Остановить прокрутку отзывов",
+      "play": "Возобновить прокрутку отзывов"
+    },
+    "card": {
+      "stars": "{{rating}} из 5 звезд",
+      "anonymous": "Анонимно",
+      "used": "Инструмент:",
+      "language": "Язык отзыва: {{language}}"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "Как вам результат?",
+      "good": "Хороший результат",
+      "bad": "Плохой результат",
+      "thanksUp": "Спасибо, рады, что все получилось.",
+      "addNote": "Добавить комментарий",
+      "whatWrong": "Что пошло не так? (выберите любые варианты)",
+      "noteLabel": "Что-нибудь еще? Это видит только команда Media Manipulator.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "Email (необязательно, если хотите получить ответ)",
+      "send": "Отправить",
+      "sending": "Отправка…",
+      "skip": "Пропустить",
+      "sent": "Спасибо, это сразу попадет к команде.",
+      "saveFailed": "Не удалось сохранить. Попробуйте еще раз чуть позже.",
+      "tooLong": "Не больше {{max}} символов.",
+      "emailInvalid": "Проверьте адрес электронной почты или оставьте поле пустым."
+    },
+    "failed": {
+      "tellUs": "Расскажите, что случилось",
+      "whatHappened": "Что случилось? (выберите любые варианты)"
+    },
+    "reasons": {
+      "quality": "Качество хуже ожидаемого",
+      "not_expected": "Не то, что ожидалось",
+      "too_slow": "Слишком медленно",
+      "wrong_settings": "Не тот формат или настройки",
+      "other": "Другое",
+      "artifacts": "Видны артефакты или плохие края",
+      "audio_artifacts": "Звучит роботизированно или «плавает»",
+      "inaccurate_text": "Ошибки в словах или таймингах",
+      "export_mismatch": "Экспорт не совпадает с предпросмотром",
+      "failed_on_file": "Не сработало с моим файлом",
+      "too_long": "Заняло слишком много времени",
+      "unhelpful_error": "Сообщение об ошибке не помогло"
+    },
+    "general": {
+      "link": "Предложения и замечания",
+      "title": "Предложения и замечания",
+      "description": "Идея, проблема или что-то еще. Ваше сообщение прочитает только команда Media Manipulator.",
+      "kindLabel": "Тип сообщения",
+      "kinds": {
+        "idea": "Идея",
+        "problem": "Проблема",
+        "other": "Другое"
+      },
+      "textLabel": "Ваше сообщение",
+      "textHint": "Не меньше {{min}} символов.",
+      "sentFrom": "Отправлено со страницы: {{path}}",
+      "send": "Отправить",
+      "sending": "Отправка…",
+      "sentTitle": "Спасибо, это сразу попадет к команде.",
+      "sentBody": "Если вы указали email, мы ответим на него.",
+      "done": "Готово",
+      "tooShort": "Напишите не меньше {{min}} символов.",
+      "failed": "Не удалось отправить. Попробуйте еще раз чуть позже.",
+      "rateLimited": "За этот час вы отправили уже много сообщений. Попробуйте чуть позже.",
+      "honeypot": "Оставьте это поле пустым"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "Приложение Media Manipulator для Android скоро выйдет",
+    "noteBody": "Те же инструменты и тот же аккаунт — в вашем телефоне. Оставьте адрес электронной почты, и мы пришлём вам одно письмо, когда оно выйдет. Приложение для iPhone появится позже.",
+    "footerLine": "Приложение Media Manipulator для Android скоро выйдет.",
+    "notifyMe": "Сообщить мне",
+    "emailLabel": "Адрес электронной почты",
+    "platformsLegend": "Сообщите, когда оно выйдет для",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Нажимая «Отправить», вы соглашаетесь, что мы пришлём вам одно письмо, когда приложение выйдет для каждого отмеченного телефона, а затем удалим ваш адрес.",
+    "privacyLink": "См. Политику конфиденциальности",
+    "send": "Отправить",
+    "sending": "Отправка…",
+    "honeypot": "Оставьте это поле пустым",
+    "invalidEmail": "Введите адрес электронной почты, например name@example.com.",
+    "invalidPlatforms": "Отметьте хотя бы один телефон.",
+    "sentTitle": "Проверьте почту, чтобы подтвердить",
+    "sentBody": "Мы отправили ссылку на {{email}}. Ваш адрес попадёт в список, только когда вы её нажмёте; если нет, мы удалим его через 7 дней.",
+    "error": "Не удалось отправить. Проверьте адрес электронной почты и попробуйте ещё раз.",
+    "tryLater": "Сейчас мы не можем вас добавить. Попробуйте позже.",
+    "linkConfirmed": "Вы в списке. Мы пришлём вам одно письмо, когда приложение выйдет для вашего телефона.",
+    "linkExpired": "Срок действия этой ссылки для подтверждения истёк. Отправьте форму ещё раз, чтобы получить новую.",
+    "linkRemoved": "Ваш адрес удалён из списка. Мы не будем писать вам о приложении.",
+    "linkUnknown": "Эта ссылка не соответствует ни одному адресу в списке. Возможно, он уже удалён."
   }
 }

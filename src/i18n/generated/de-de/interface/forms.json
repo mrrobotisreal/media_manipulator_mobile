@@ -10,6 +10,14 @@
     "languagePlaceholder": "z. B. en, es, ja (leer lassen für automatische Erkennung)",
     "languageHint": "BCP-47-Kurzcode. Leer lassen, damit whisper die gesprochene Sprache automatisch erkennt.",
     "languageTooltip": "BCP-47-Kurzcode (z. B. en, es, ja, de, fr). Leer lassen, damit whisper die gesprochene Sprache automatisch erkennt. Ein korrekter Hinweis kann die Genauigkeit des Transkripts bei kurzen Clips verbessern.",
+    "speakersLabel": "Sprecher kennzeichnen",
+    "speakersHint": "Benennt jede Zeile mit Speaker 1, Speaker 2 und so weiter, in der Reihenfolge, in der die Stimmen zuerst sprechen, in jedem Format.",
+    "speakerCountLabel": "Anzahl der Sprecher",
+    "speakerCountAuto": "Automatisch",
+    "speakerCountHint": "Legen Sie sie fest, wenn Sie wissen, wie viele Personen sprechen; „Automatisch“ ermittelt sie aus der Aufnahme.",
+    "wordTimingsLabel": "Wortzeiten (JSON)",
+    "wordTimingsHint": "Fügt jedem Segment der JSON-Datei jedes Wort mit seiner Start- und Endzeit hinzu.",
+    "wordTimingsSpeakersHint": "Jedes Wort nennt auch seinen Sprecher.",
     "transcribing": "Wird transkribiert …",
     "submit": "Datei transkribieren",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>Hintergrundgeräusche entfernen</strong> — DeepFilterNet-Rauschunterdrückung ohne die Politur-Kette.",
       "tooltipIsolateVocals": "<strong>Gesang isolieren</strong> — Demucs-htdemucs-Gesangsspur (standardmäßig im selben Format wie Ihre Datei).",
       "tooltipRemoveVocals": "<strong>Gesang entfernen / Karaoke</strong> — Demucs-Instrumentalspur.",
+      "tooltipSplitStems": "<strong>In Stems aufteilen</strong> — ein Demucs-Lauf liefert alle Stems in einer ZIP: 2 (Gesang, Instrumental) oder 4 (Gesang, Drums, Bass, Sonstiges).",
       "intro": "KI-Audio-Tools laufen als GPU-Aufträge und können länger dauern als eine einfache Konvertierung.",
       "operationLabel": "Operation",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "Stimme säubern",
         "remove_background_noise": "Hintergrundgeräusche entfernen",
         "isolate_vocals": "Gesang isolieren",
-        "remove_vocals": "Gesang entfernen / Karaoke"
+        "remove_vocals": "Gesang entfernen / Karaoke",
+        "split_stems": "In Stems aufteilen"
       },
       "aiActiveNote": "Bitrate, Equalizer und andere Standard-Audiooptionen werden übersprungen, wenn eine KI-Operation ausgewählt ist.",
       "presetLocked": "Voreinstellung für dieses Tool"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · etwa {{size}}",
       "help": "Die Größen sind Schätzungen. Eine MP3 bleibt MP3; eine verlustfreie Datei (WAV, FLAC, AIFF) kommt als FLAC zurück.",
       "helpNoEstimate": "Eine MP3 bleibt MP3; eine verlustfreie Datei (WAV, FLAC, AIFF) kommt als FLAC zurück. Wählen Sie FLAC oder WAV für verlustfreie Qualität.",
-      "wavHint": "Die WAV-Datei wird etwa {{size}} groß. Das ist ein sehr großer Download; FLAC ist verlustfrei und etwa halb so groß."
+      "wavHint": "Die WAV-Datei wird etwa {{size}} groß. Das ist ein sehr großer Download; FLAC ist verlustfrei und etwa halb so groß.",
+      "helpStems": "Jeder Stem in der ZIP verwendet dieses Format."
+    },
+    "vocalModes": {
+      "label": "Was behalten",
+      "modes": {
+        "remove": {
+          "label": "Gesang entfernen",
+          "description": "Die Musik ohne Sänger behalten, für Karaoke und Begleitspuren."
+        },
+        "isolate": {
+          "label": "Gesang isolieren",
+          "description": "Nur den Gesang behalten, ohne die Band."
+        },
+        "split": {
+          "label": "In Stems aufteilen",
+          "description": "Jeden Teil des Songs als eigene Datei, in einer ZIP."
+        }
+      },
+      "countLabel": "Anzahl der Stems",
+      "countOption": "{{count}}",
+      "holds": "{{count}} Dateien: {{stems}}.",
+      "stemNames": {
+        "vocals": "Gesang",
+        "instrumental": "Instrumental",
+        "drums": "Drums",
+        "bass": "Bass",
+        "guitar": "Gitarre",
+        "piano": "Klavier",
+        "other": "Sonstiges"
+      },
+      "twoNote": "Gesang ist der Gesang; Instrumental ist alles andere, dieselbe Datei, die „Gesang entfernen“ liefert.",
+      "estimateNote": "Drums, Bass und die übrigen Stems sind die Schätzung des Modells für jeden Teil, nicht die Originalspuren aus dem Studio: Rechnen Sie mit etwas Übersprechen. Sonstiges ist alles, was übrig bleibt: Keys, Synths, Streicher und Effekte.",
+      "sixNote": "Sechs Stems fügen Gitarre und Klavier hinzu. Die Gitarre ist brauchbar; das Klavier ist der schwächste Stem, mit dem meisten Übersprechen und den meisten Artefakten.",
+      "oneJob": "Ein KI-Auftrag, egal wie viele Stems."
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "KI-Bild-Tools",
       "tooltipIntro": "Pro Auftrag läuft eine KI-Operation auf unserem lokalen GPU-Server. Die standardmäßige ImageMagick-Pipeline wird für diesen Auftrag übersprungen.",
       "tooltipFacePrivacy": "<strong>Gesichter unkenntlich machen</strong> — erkennt und verdeckt Gesichter (weichzeichnen, pixeln oder schwarz überdecken).",
-      "tooltipRemoveBackground": "<strong>Hintergrund entfernen</strong> — erzeugt ein transparentes PNG mittels rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Hintergrund entfernen</strong> — stellt das Motiv mit rembg + BiRefNet/ISNet/U2Net frei, als transparentes PNG oder WebP oder als JPG auf Weiß oder Schwarz.",
       "tooltipAiUpscale": "<strong>KI-Hochskalierung</strong> — Real-ESRGAN ncnn Vulkan 2x oder 4x.",
       "tooltipRedactText": "<strong>Text / personenbezogene Daten schwärzen</strong> — OCR-basierte Schwärzung.",
       "tooltipRemoveObject": "<strong>Objekt entfernen</strong> — zeichnen Sie Rechtecke über unerwünschte Objekte; LaMa-Inpainting rekonstruiert den dahinterliegenden Bereich.",
@@ -149,7 +193,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Die Ausgabe ist immer PNG, damit die Transparenz erhalten bleibt."
+        "formatNote": "PNG und WebP behalten den Hintergrund transparent. JPG hat keine Transparenz, wählen Sie dafür unter dem Format Weiß oder Schwarz.",
+        "jpgWarning": "JPG hat keine Transparenz: Der entfernte Hintergrund wird zu der Farbe, die Sie hier wählen.",
+        "fillLabel": "Hintergrundfarbe für JPG",
+        "fill": {
+          "white": "Weiß",
+          "black": "Schwarz"
+        }
       },
       "upscale": {
         "scaleLabel": "Skalierung",
@@ -191,6 +241,7 @@
         "ocrNote": "Die OCR-Schwärzung erfolgt nach bestem Ermessen. Bitte prüfen Sie das Ergebnis, bevor Sie es weitergeben."
       },
       "aiActiveNote": "Format, Filter und andere Standard-Bildoptionen werden übersprungen, wenn eine KI-Operation ausgewählt ist.",
+      "aiActiveNoteCutout": "Filter, Tönung, Textüberlagerung und andere Standard-Bildoptionen werden beim Entfernen des Hintergrunds übersprungen; nur das Format gilt, bei WebP und JPG mit seiner Qualität.",
       "operationLocked": "Voreinstellung für dieses Tool"
     },
     "textOverlay": {

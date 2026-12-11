@@ -6,6 +6,7 @@
     "outputFormat": "Format de sortie :",
     "language": "Langue : {{language}}",
     "duration": "Durée : {{duration}}",
+    "speakers": "Locuteurs : {{total}}",
     "noAudioStream": "Aucun flux audio",
     "noSpeech": "Aucune parole reconnaissable",
     "nothingToTranscribe": "Rien à transcrire",
@@ -80,7 +81,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Déposez votre {{hint}} ici",
-    "selectHint": "ou cliquez pour le choisir sur votre ordinateur. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.",
+    "selectHint": "ou cliquez pour le choisir sur votre ordinateur",
     "selectFile": "Choisir un fichier",
     "removeFile": "Retirer le fichier",
     "uploadingPercent": "Envoi {{percent}} %",
@@ -110,7 +111,7 @@
       "audio": "audio",
       "pdf": "PDF"
     },
-    "selectHint": "ou cliquez pour le choisir sur votre ordinateur. Les fichiers sont conservés 24 heures pour les visiteurs ; avec un compte gratuit, vous choisissez entre 24 heures et 2 ans.",
+    "selectHint": "ou cliquez pour le choisir sur votre ordinateur",
     "selectFile": "Choisir un fichier",
     "removeFile": "Retirer le fichier",
     "uploadingPercent": "Envoi {{percent}} %",
@@ -527,7 +528,8 @@
       "generativeBadge": "génératif : pas une preuve",
       "originalCaption": "Original (préparé) · {{w}}×{{h}}",
       "failed": "Ce modèle a échoué",
-      "compareOriginal": "Original"
+      "compareOriginal": "Original",
+      "compareDescription": "L'image d'origine à côté du résultat de ce modèle."
     }
   },
   "audioWaveformPanel": {
@@ -1466,6 +1468,8 @@
       "recent": "Vos projets",
       "signInFormat": "Connectez-vous pour modifier ce format.",
       "decodeFailed": "Cette photo n'a pas pu être ouverte.",
+      "psdNote": "Les fichiers Photoshop (PSD, PSB) s'ouvrent en une seule image aplatie. Les calques, le texte et les effets sont fusionnés tels que Photoshop les a enregistrés la dernière fois.",
+      "psdNoComposite": "Ce fichier Photoshop a été enregistré sans aperçu aplati. Ouvrez-le dans Photoshop, activez « Maximiser la compatibilité », enregistrez-le, puis réessayez.",
       "fromFailed": "Le résultat n'a pas pu être chargé.",
       "replace": {
         "title": "Remplacer la photo enregistrée dans ce navigateur ?",
@@ -1544,7 +1548,8 @@
       "redEye": "Yeux rouges",
       "detail": "Détail",
       "presets": "Préréglages",
-      "history": "Historique"
+      "history": "Historique",
+      "text": "Texte"
     },
     "slider": {
       "reset": "Réinitialiser",
@@ -1718,7 +1723,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminosité",
-        "color": "Couleur"
+        "color": "Couleur",
+        "multiply": "Produit",
+        "screen": "Superposition",
+        "overlay": "Incrustation"
       },
       "duplicate": "Dupliquer",
       "delete": "Supprimer",
@@ -1734,7 +1742,7 @@
         "levels": "Niveaux",
         "curves": "Courbes",
         "whiteBalance": "Balance des blancs",
-        "vibranceSaturation": "Vibrance / saturation",
+        "vibranceSaturation": "Vivacité / saturation",
         "hsl": "Couleur (TSL)",
         "colorBalance": "Balance des couleurs",
         "blackWhite": "Noir et blanc",
@@ -2085,7 +2093,27 @@
         "maskGesture": "Réglage du masque",
         "geometryGesture": "Réglage de la géométrie",
         "layerGesture": "Réglage du calque",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Ajouter du texte",
+        "editText": "Modifier le texte",
+        "moveText": "Déplacer le texte",
+        "resizeText": "Redimensionner le texte",
+        "rotateText": "Faire pivoter le texte",
+        "lockText": "Verrouiller le texte",
+        "unlockText": "Déverrouiller le texte",
+        "alignText": "Aligner le texte",
+        "textColor": "Couleur du texte",
+        "background": "Fond du texte",
+        "bold": "Gras",
+        "font": "Police",
+        "fontSize": "Taille de police",
+        "letterSpacing": "Espacement des lettres",
+        "lineHeight": "Interligne",
+        "outline": "Contour",
+        "shadow": "Ombre",
+        "uppercase": "Tout en majuscules",
+        "wrap": "Retour à la ligne",
+        "textGesture": "Réglage du texte"
       }
     },
     "shortcuts": {
@@ -2162,6 +2190,239 @@
         "premium": "Les exports de plus de {{mp}} MP sont inclus avec Premium.",
         "pro": "Les exports de plus de {{mp}} MP sont inclus avec Pro."
       }
+    },
+    "compose": {
+      "modeLabel": "Mode d'édition",
+      "mode": {
+        "develop": "Développement",
+        "compose": "Composition"
+      },
+      "toolsLabel": "Outils de composition",
+      "tool": {
+        "move": "Déplacer et transformer",
+        "text": "Texte : cliquez sur la photo pour placer du texte"
+      },
+      "addText": "Ajouter du texte",
+      "defaultText": "Votre texte",
+      "placeholder": "Saisissez votre texte",
+      "noSelection": "Sélectionnez un calque de texte sur la photo ou dans Calques, ou ajoutez-en un.",
+      "loadingFonts": "Chargement des polices…",
+      "limit": "Calques de texte : {{used}} sur {{limit}}",
+      "limitReached_one": "Votre formule permet {{count}} calque de texte par photo.",
+      "limitReached_many": "Votre formule permet {{count}} calques de texte par photo.",
+      "limitReached_other": "Votre formule permet {{count}} calques de texte par photo.",
+      "text": "Texte",
+      "font": "Police",
+      "bold": "Gras",
+      "uppercase": "Tout en majuscules",
+      "size": "Taille",
+      "lineHeight": "Interligne",
+      "letterSpacing": "Espacement des lettres",
+      "align": "Alignement",
+      "alignOption": {
+        "left": "À gauche",
+        "center": "Centré",
+        "right": "À droite"
+      },
+      "vAlign": "Alignement vertical",
+      "vAlignOption": {
+        "top": "En haut",
+        "middle": "Au milieu",
+        "bottom": "En bas"
+      },
+      "wrap": "Retour à la ligne",
+      "wrapOption": {
+        "box": "Dans le cadre",
+        "none": "Aucun"
+      },
+      "style": "Apparence",
+      "fill": "Couleur",
+      "opacity": "Opacité",
+      "outline": "Contour",
+      "outlineColor": "Couleur du contour",
+      "outlineWidth": "Épaisseur du contour",
+      "shadow": "Ombre",
+      "shadowColor": "Couleur de l'ombre",
+      "shadowX": "Décalage horizontal de l'ombre",
+      "shadowY": "Décalage vertical de l'ombre",
+      "shadowBlur": "Douceur de l'ombre",
+      "background": "Fond du texte",
+      "backgroundColor": "Couleur du fond",
+      "padding": "Marge intérieure",
+      "radius": "Arrondi des coins",
+      "backgroundMode": "Forme du fond",
+      "backgroundModeOption": {
+        "block": "Un seul bloc",
+        "line": "Par ligne"
+      },
+      "box": "Emplacement",
+      "rotate": "Angle",
+      "boxWidth": "Largeur du cadre",
+      "lock": "Verrouiller sur la photo",
+      "unlock": "Déverrouiller",
+      "scaleHandle": "Redimensionner",
+      "rotateHandle": "Faire pivoter",
+      "kindText": "Calque de texte",
+      "kindAdjustment": "Calque de réglage",
+      "layerText": "Texte",
+      "layerNamed": "Texte : {{text}}",
+      "batchNote": "Les calques de texte sont appliqués tels quels : chaque photo reçoit les mêmes polices et les mêmes retours à la ligne.",
+      "param": {
+        "text": "Texte",
+        "family": "Police",
+        "weight": "Graisse",
+        "size": "Taille",
+        "lineHeight": "Interligne",
+        "letterSpacing": "Espacement des lettres",
+        "align": "Alignement",
+        "vAlign": "Alignement vertical",
+        "wrap": "Retour à la ligne",
+        "fill": "Couleur",
+        "outline": "Contour",
+        "shadow": "Ombre",
+        "background": "Fond du texte",
+        "uppercase": "Tout en majuscules",
+        "box": "Emplacement",
+        "opacity": "Opacité",
+        "blend": "Mode de fusion",
+        "enabled": "Affiché"
+      }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Compresser selon",
+    "modes": {
+      "quality": "Qualité",
+      "target": "Taille cible"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "E-mail"
+    },
+    "video": {
+      "label": "Ne pas dépasser",
+      "chipsLabel": "Limites de taille des endroits où l’on envoie souvent des vidéos",
+      "empty": "Saisissez une taille ou choisissez où va la vidéo.",
+      "hint": "Le résultat fera {{target}} ou moins. Nous choisissons le débit et, si la taille l’exige, la résolution.",
+      "alreadyUnder": "Ce fichier fait {{size}}, déjà sous {{target}}. Il n’y a rien à compresser : envoyez-le tel quel ou choisissez une taille plus petite.",
+      "tooSmall": "Cette vidéo ne peut pas descendre aussi bas. Le minimum possible est d’environ {{size}}, ou coupez d’abord la vidéo.",
+      "useSmallest": "Utiliser {{size}}",
+      "note": "Deux passes sur la vidéo : la première la mesure, la seconde répartit la taille choisie. Comptez environ deux fois plus de temps qu’une compression par qualité."
+    },
+    "image": {
+      "label": "Ne pas dépasser",
+      "chipsLabel": "Limites de taille courantes pour les images",
+      "empty": "Saisissez une taille en Ko ou choisissez-en une. Laissez vide pour utiliser la valeur de qualité.",
+      "hint": "Le résultat fera {{target}} ou moins. Nous essayons d’abord des qualités, puis réduisons les dimensions si cela ne suffit pas.",
+      "alreadyUnder": "Cette image fait {{size}}, déjà sous {{target}}. Il n’y a rien à compresser : choisissez une taille plus petite.",
+      "formatOnly": "Une taille cible fonctionne avec JPG ou WebP. Le PNG est sans perte : choisissez JPG ou WebP en sortie pour viser une taille.",
+      "qualityByTarget": "Fixée par la taille cible."
+    }
+  },
+  "recorder": {
+    "localNote": "L’enregistrement se fait dans ce navigateur. Rien n’est envoyé, sauf si vous transmettez le fichier terminé à un autre outil.",
+    "modeLabel": "Que voulez-vous enregistrer ?",
+    "modes": {
+      "screen": "Écran",
+      "camera": "Caméra",
+      "audio": "Micro"
+    },
+    "modeHint": {
+      "screen": "Votre navigateur vous demandera quel écran, quelle fenêtre ou quel onglet partager. Arrêtez l’enregistrement ici ou depuis la barre « Arrêter le partage » du navigateur.",
+      "camera": "Votre navigateur vous demandera l’accès à la caméra et, si l’option ci-dessous est activée, au micro.",
+      "audio": "Votre navigateur vous demandera l’accès au micro."
+    },
+    "noScreen": "L’enregistrement d’écran n’est pas proposé ici, car ce navigateur ne permet pas aux pages web de capturer l’écran. La plupart des navigateurs mobiles ne le permettent pas ; utilisez un ordinateur avec Chrome, Edge, Firefox ou Safari.",
+    "options": {
+      "microphone": "Enregistrer aussi le micro",
+      "systemSound": "Enregistrer le son de l’onglet partagé",
+      "systemSoundHint": "Cochez « Partager aussi l’audio de l’onglet » (ou l’audio du système sous Windows et ChromeOS) dans la fenêtre de partage du navigateur.",
+      "systemSoundUnavailable": "Ce navigateur ne peut pas enregistrer le son d’un onglet ou de l’ordinateur avec l’écran ; seul le micro peut être ajouté. Chrome et Edge en sont capables."
+    },
+    "record": "Enregistrer",
+    "limit": "Jusqu’à {{minutes}} minutes par enregistrement.",
+    "stop": "Arrêter",
+    "discard": "Supprimer",
+    "level": "Niveau du micro",
+    "finishing": "Préparation du fichier…",
+    "countdown": "Il reste {{time}} avant que l’enregistrement ne s’arrête à la durée maximale.",
+    "tryAgain": "Réessayer",
+    "refused": {
+      "screen": "Le partage d’écran n’a pas été autorisé",
+      "camera": "Impossible d’utiliser la caméra",
+      "microphone": "Impossible d’utiliser le micro"
+    },
+    "help": {
+      "denied": {
+        "screen": "Vous avez fermé ou annulé la fenêtre de partage. Cliquez de nouveau sur « Enregistrer », choisissez un écran, une fenêtre ou un onglet, puis cliquez sur « Partager ».",
+        "camera": {
+          "chromium": "L’accès à la caméra est bloqué pour ce site. Cliquez sur l’icône de caméra ou de réglages à gauche de la barre d’adresse, mettez Caméra sur « Autoriser », puis réessayez.",
+          "firefox": "L’accès à la caméra est bloqué pour ce site. Cliquez sur l’icône de caméra barrée dans la barre d’adresse, retirez le blocage, puis réessayez.",
+          "safari": "L’accès à la caméra est bloqué pour ce site. Dans Safari, ouvrez « Réglages pour ce site web » (menu Safari), mettez Caméra sur « Autoriser », puis réessayez.",
+          "other": "L’accès à la caméra est bloqué pour ce site. Autorisez la caméra pour ce site dans les réglages des sites de votre navigateur, puis réessayez."
+        },
+        "microphone": {
+          "chromium": "L’accès au micro est bloqué pour ce site. Cliquez sur l’icône de réglages à gauche de la barre d’adresse, mettez Micro sur « Autoriser », puis réessayez.",
+          "firefox": "L’accès au micro est bloqué pour ce site. Cliquez sur l’icône de micro barré dans la barre d’adresse, retirez le blocage, puis réessayez.",
+          "safari": "L’accès au micro est bloqué pour ce site. Dans Safari, ouvrez « Réglages pour ce site web » (menu Safari), mettez Micro sur « Autoriser », puis réessayez.",
+          "other": "L’accès au micro est bloqué pour ce site. Autorisez le micro pour ce site dans les réglages des sites de votre navigateur, puis réessayez."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS ne laisse pas votre navigateur enregistrer l’écran. Ouvrez Réglages Système > Confidentialité et sécurité > Enregistrement de l’écran et audio du système, activez votre navigateur, puis quittez-le et rouvrez-le.",
+          "camera": "macOS ne laisse pas votre navigateur utiliser la caméra. Ouvrez Réglages Système > Confidentialité et sécurité > Caméra, activez votre navigateur, puis rechargez cette page.",
+          "microphone": "macOS ne laisse pas votre navigateur utiliser le micro. Ouvrez Réglages Système > Confidentialité et sécurité > Microphone, activez votre navigateur, puis rechargez cette page."
+        },
+        "windows": {
+          "camera": "Windows ne laisse pas les applications utiliser la caméra. Ouvrez Paramètres > Confidentialité et sécurité > Caméra, autorisez l’accès aux applications de bureau, puis rechargez cette page.",
+          "microphone": "Windows ne laisse pas les applications utiliser le micro. Ouvrez Paramètres > Confidentialité et sécurité > Microphone, autorisez l’accès aux applications de bureau, puis rechargez cette page."
+        },
+        "other": "Votre système a bloqué la demande. Vérifiez dans les réglages de confidentialité du système que votre navigateur peut enregistrer l’écran, la caméra ou le micro, puis rechargez cette page."
+      },
+      "hostBlocked": "Cette page est affichée dans un autre site qui n’autorise pas l’enregistrement ici. Ouvrez Media Manipulator dans son propre onglet pour enregistrer.",
+      "notFound": {
+        "camera": "Aucune caméra trouvée. Branchez-en une ou vérifiez qu’elle est allumée, puis réessayez.",
+        "microphone": "Aucun micro trouvé. Branchez-en un ou vérifiez qu’il est allumé, puis réessayez."
+      },
+      "busy": "Le périphérique est utilisé par une autre application ou n’a pas pu démarrer. Fermez l’autre application (un appel vidéo, par exemple), puis réessayez.",
+      "unsupported": "Ce navigateur ne peut pas enregistrer. Utilisez une version récente de Chrome, Edge, Firefox ou Safari.",
+      "failed": "L’enregistrement n’a pas pu démarrer. Réessayez ; si le problème persiste, rechargez la page."
+    },
+    "recovered": {
+      "body": "Un enregistrement d’environ {{time}} a été interrompu à la fermeture de la page. Il est toujours dans ce navigateur.",
+      "keep": "Le garder",
+      "discard": "Le supprimer"
+    },
+    "result": {
+      "player": "Lecture de l’enregistrement",
+      "file": "Fichier",
+      "length": "Durée",
+      "size": "Taille",
+      "notSeekable": "Les repères de navigation n’ont pas pu être ajoutés à ce fichier, donc l’avance rapide peut ne pas fonctionner dans tous les lecteurs. Il se lit depuis le début et les outils ci-dessous l’acceptent.",
+      "download": "Télécharger",
+      "again": "Enregistrer à nouveau",
+      "sendTitle": "L’envoyer vers un autre outil",
+      "sendHint": "L’outil s’ouvre avec cet enregistrement déjà sélectionné. C’est seulement à ce moment qu’il est envoyé, avec les limites habituelles de cet outil.",
+      "send": {
+        "darkroom": "Modifier dans Darkroom",
+        "trim": "Couper",
+        "compress": "Compresser",
+        "transcribe": "Transcrire"
+      },
+      "sendFailed": "Ce navigateur n’a pas transmis le fichier. Téléchargez-le et ouvrez-le dans l’outil."
+    },
+    "fileName": {
+      "screen": "Enregistrement d’écran",
+      "camera": "Enregistrement caméra",
+      "audio": "Enregistrement audio"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Enregistrer l’écran",
+        "camera": "Enregistrer la caméra"
+      },
+      "description": "L’enregistrement est ajouté aux médias de ce projet quand vous l’arrêtez."
     }
   }
 }

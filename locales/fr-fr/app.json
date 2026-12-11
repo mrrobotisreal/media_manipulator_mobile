@@ -516,6 +516,9 @@
         "needDetection": "Cherchez d'abord les visages pour choisir lesquels masquer.",
         "pickSome": "Touchez au moins un visage à masquer."
       },
+      "background": {
+        "pngNote": "La sortie est toujours en PNG afin de préserver la transparence."
+      },
       "rects": {
         "hint": "Faites glisser sur l'objet à supprimer. Ajoutez d'autres cadres pour d'autres objets.",
         "needOne": "Dessinez au moins un cadre sur l'objet",

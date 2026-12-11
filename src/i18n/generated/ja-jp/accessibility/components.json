@@ -34,11 +34,12 @@
     "nextPage": "次のページ"
   },
   "quotaMeter": {
-    "gauge": "1日の操作回数：{{used}} / {{limit}}使用済み",
-    "gaugeUnlimited": "1日の操作回数に上限はありません",
-    "aiGauge": "{{label}} {{used}} / {{limit}}：1日のAIジョブ使用数",
+    "gauge": "{{label}} {{used}} / {{limit}}：本日の通常ジョブ使用数",
+    "gaugeUnlimited": "{{label}} ∞：通常ジョブの1日の上限はありません",
+    "aiGauge": "{{label}} {{used}} / {{limit}}：本日のAIジョブ使用数",
     "openUpgrade": "1日の利用枠を増やす方法を見る",
-    "openAccount": "アカウントを開く"
+    "openAccount": "アカウントを開く",
+    "loading": "1日の利用枠を読み込み中"
   },
   "accountMenu": {
     "open": "アカウントメニュー"

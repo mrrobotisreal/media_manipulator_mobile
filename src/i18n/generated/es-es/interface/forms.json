@@ -10,6 +10,14 @@
     "languagePlaceholder": "p. ej. en, es, ja (déjalo en blanco para detectar automáticamente)",
     "languageHint": "Código corto BCP-47. Déjalo en blanco para que whisper detecte automáticamente el idioma hablado.",
     "languageTooltip": "Código corto BCP-47 (p. ej. en, es, ja, de, fr). Déjalo en blanco para que whisper detecte automáticamente el idioma hablado. Indicar la pista correcta puede mejorar la precisión de la transcripción en clips cortos.",
+    "speakersLabel": "Etiquetar hablantes",
+    "speakersHint": "Nombra cada línea Speaker 1, Speaker 2 y así sucesivamente, en el orden en que las voces hablan por primera vez, en todos los formatos.",
+    "speakerCountLabel": "Número de hablantes",
+    "speakerCountAuto": "Automático",
+    "speakerCountHint": "Indícalo cuando sepas cuántas personas hablan; en automático se calcula a partir de la grabación.",
+    "wordTimingsLabel": "Tiempos por palabra (JSON)",
+    "wordTimingsHint": "Añade cada palabra con su tiempo de inicio y de fin a cada segmento del archivo JSON.",
+    "wordTimingsSpeakersHint": "Cada palabra también indica su hablante.",
     "transcribing": "Transcribiendo...",
     "submit": "Transcribir archivo",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>Eliminar ruido de fondo</strong>: reducción de ruido con DeepFilterNet sin la cadena de pulido.",
       "tooltipIsolateVocals": "<strong>Aislar voces</strong>: pista vocal con Demucs htdemucs (por defecto, en el mismo formato que tu archivo).",
       "tooltipRemoveVocals": "<strong>Eliminar voces / Karaoke</strong>: pista instrumental con Demucs.",
+      "tooltipSplitStems": "<strong>Separar en pistas</strong>: una sola pasada de Demucs devuelve todas las pistas en un ZIP: 2 (voz, instrumental) o 4 (voz, batería, bajo, otros).",
       "intro": "Las herramientas de audio con IA se ejecutan como tareas de GPU y pueden tardar más que una conversión básica.",
       "operationLabel": "Operación",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "Limpiar voz",
         "remove_background_noise": "Eliminar ruido de fondo",
         "isolate_vocals": "Aislar voces",
-        "remove_vocals": "Eliminar voces / Karaoke"
+        "remove_vocals": "Eliminar voces / Karaoke",
+        "split_stems": "Separar en pistas"
       },
       "aiActiveNote": "La tasa de bits, el ecualizador y otras opciones de audio estándar se omiten cuando se selecciona una operación de IA.",
       "presetLocked": "Preestablecido para esta herramienta"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · unos {{size}}",
       "help": "Los tamaños son estimaciones. Un MP3 sigue siendo MP3; un archivo sin pérdida (WAV, FLAC, AIFF) vuelve como FLAC.",
       "helpNoEstimate": "Un MP3 sigue siendo MP3; un archivo sin pérdida (WAV, FLAC, AIFF) vuelve como FLAC. Elige FLAC o WAV para conservar la calidad sin pérdida.",
-      "wavHint": "El WAV ocupará unos {{size}}. Es una descarga muy grande; FLAC es sin pérdida y pesa aproximadamente la mitad."
+      "wavHint": "El WAV ocupará unos {{size}}. Es una descarga muy grande; FLAC es sin pérdida y pesa aproximadamente la mitad.",
+      "helpStems": "Todas las pistas del ZIP usan este formato."
+    },
+    "vocalModes": {
+      "label": "Qué conservar",
+      "modes": {
+        "remove": {
+          "label": "Quitar voz",
+          "description": "Conserva la música sin el cantante, para karaoke y pistas de acompañamiento."
+        },
+        "isolate": {
+          "label": "Aislar voz",
+          "description": "Conserva solo el canto, sin la banda."
+        },
+        "split": {
+          "label": "Separar en pistas",
+          "description": "Cada parte de la canción en su propio archivo, en un ZIP."
+        }
+      },
+      "countLabel": "Número de pistas",
+      "countOption": "{{count}}",
+      "holds": "{{count}} archivos: {{stems}}.",
+      "stemNames": {
+        "vocals": "voz",
+        "instrumental": "instrumental",
+        "drums": "batería",
+        "bass": "bajo",
+        "guitar": "guitarra",
+        "piano": "piano",
+        "other": "otros"
+      },
+      "twoNote": "Voz es el canto; instrumental es todo lo demás, el mismo archivo que da Quitar voz.",
+      "estimateNote": "La batería, el bajo y las demás pistas son la estimación del modelo para cada parte, no las pistas originales del estudio: espera algo de sangrado entre ellas. Otros es lo que queda: teclados, sintetizadores, cuerdas y efectos.",
+      "sixNote": "Seis pistas añaden guitarra y piano. La guitarra es aprovechable; el piano es la pista más débil, con más sangrado y artefactos.",
+      "oneJob": "Un trabajo de IA, sea cual sea el número de pistas."
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "Herramientas de imagen con IA",
       "tooltipIntro": "Se ejecuta una operación de IA por tarea, en nuestro servidor GPU local. El flujo estándar de ImageMagick se omite para esa tarea.",
       "tooltipFacePrivacy": "<strong>Privacidad facial</strong>: detecta y oculta rostros (desenfoque, pixelado o caja negra).",
-      "tooltipRemoveBackground": "<strong>Eliminar fondo</strong>: genera un PNG transparente mediante rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Eliminar fondo</strong>: recorta el sujeto mediante rembg + BiRefNet/ISNet/U2Net, como PNG o WebP transparente, o como JPG sobre blanco o negro.",
       "tooltipAiUpscale": "<strong>Escalado con IA</strong>: Real-ESRGAN ncnn Vulkan 2x o 4x.",
       "tooltipRedactText": "<strong>Ocultar texto / datos personales</strong>: ocultación basada en OCR.",
       "tooltipRemoveObject": "<strong>Eliminar objeto</strong>: dibuja rectángulos sobre los objetos no deseados; el inpainting de LaMa reconstruye el área que ocultan.",
@@ -149,7 +193,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Segmentación Humana"
         },
-        "pngNote": "La salida siempre es PNG para conservar la transparencia."
+        "formatNote": "PNG y WebP mantienen el fondo transparente. JPG no tiene transparencia, así que para él elige blanco o negro debajo del formato.",
+        "jpgWarning": "JPG no tiene transparencia: el fondo eliminado pasa a ser el color que elijas aquí.",
+        "fillLabel": "Color de fondo para JPG",
+        "fill": {
+          "white": "Blanco",
+          "black": "Negro"
+        }
       },
       "upscale": {
         "scaleLabel": "Escala",
@@ -191,6 +241,7 @@
         "ocrNote": "La ocultación por OCR es un proceso de mejor esfuerzo. Revisa el resultado antes de compartirlo."
       },
       "aiActiveNote": "El formato, los filtros y otras opciones de imagen estándar se omiten cuando se selecciona una operación de IA.",
+      "aiActiveNoteCutout": "Los filtros, el tinte, el texto superpuesto y otras opciones de imagen estándar se omiten al quitar el fondo; solo se aplica el formato, con su calidad en WebP y JPG.",
       "operationLocked": "Preestablecido para esta herramienta"
     },
     "textOverlay": {

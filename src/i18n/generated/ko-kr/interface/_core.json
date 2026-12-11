@@ -115,8 +115,19 @@
     "operatedBy": "운영: CreaTV Ltd. · 미국 콜로라도",
     "changelog": "변경 내역",
     "status": "서비스 상태",
+    "faq": "자주 묻는 질문",
     "licenses": "오픈소스 라이선스",
-    "deleteAccount": "계정 삭제"
+    "deleteAccount": "계정 삭제",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "편집기",
+    "descriptor": {
+      "studio": "동영상 편집기",
+      "photo": "사진 편집기",
+      "vector": "SVG 애니메이터",
+      "assistant": "AI 코파일럿"
+    }
   },
   "languageSelector": {
     "label": "언어",
@@ -127,12 +138,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "신규",
-      "body": "멀티트랙 타임라인에서 동영상과 오디오를 편집하고, 레이어를 쌓고, 믹싱한 뒤 MP4, MOV, WebM, MKV로 내보내세요. Premiere Pro 스타일의 편집기를 브라우저에서 바로 사용할 수 있어요.",
+      "body": "멀티트랙 타임라인에서 동영상과 오디오를 편집하고, 레이어를 쌓고, 믹싱한 뒤 내보내세요. 모두 브라우저에서 바로 할 수 있어요.",
       "cta": "Darkroom 사용해 보기"
     },
     "hero": {
       "title": "무료 온라인 미디어 변환, 편집, 전사 및 메타데이터 도구",
       "subtitle": "이미지, 동영상, 오디오 파일을 브라우저에서 바로 변환, 압축, 편집, 전사, 요약하고 메타데이터를 확인하고 정리하세요.",
+      "rotateTemplate": "{{media}} 파일을 브라우저에서 바로 변환, 압축, 편집, 전사, 요약하고 메타데이터를 확인하고 정리하세요.",
+      "rotateWords": [
+        "이미지",
+        "동영상",
+        "오디오"
+      ],
       "popularLabel": "인기 도구",
       "allTools": "모든 도구",
       "removeExif": "EXIF 제거",
@@ -158,9 +175,13 @@
       "transcodeOptions": "트랜스코딩 옵션",
       "conversionOptions": "변환 옵션",
       "documentScanOptions": "문서 스캔 옵션",
+      "extractAudioOptions": "오디오 추출 옵션",
+      "compressOptions": "압축 옵션",
       "convert": "변환",
       "transcribe": "전사",
       "transcode": "트랜스코딩",
+      "extractAudio": "오디오 추출",
+      "compress": "압축",
       "scanDocument": "PDF / Word로 스캔 (AI)"
     },
     "history": {
@@ -220,7 +241,7 @@
     },
     "localAi": {
       "title": "로컬 AI 도구 포함",
-      "body": "얼굴 흐림 처리, 배경 제거, AI 업스케일, OCR 기반 텍스트/개인정보 가리기, 음성 정리, 보컬 분리, 노래방용 보컬 제거가 모두 저희 자체 GPU 서버에서 실행돼요. 제3자 AI 제공업체는 여러분의 파일을 볼 수 없어요."
+      "body": "얼굴 흐림 처리, 배경 제거, AI 업스케일, OCR 기반 텍스트/개인정보 가리기, 음성 정리, 보컬 분리, 노래방용 보컬 제거가 모두 저희 자체 GPU 서버에서 실행되므로, 이 도구들에 맡긴 파일을 제3자 AI 제공업체가 볼 수 없어요."
     },
     "notSure": {
       "title": "어디서부터 시작할지 모르겠나요?",

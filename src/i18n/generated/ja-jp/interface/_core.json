@@ -115,8 +115,19 @@
     "operatedBy": "運営：CreaTV Ltd. · 米国コロラド州",
     "changelog": "更新履歴",
     "status": "稼働状況",
+    "faq": "よくある質問",
     "licenses": "オープンソースライセンス",
-    "deleteAccount": "アカウントを削除"
+    "deleteAccount": "アカウントを削除",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "エディター",
+    "descriptor": {
+      "studio": "動画エディター",
+      "photo": "フォトエディター",
+      "vector": "SVGアニメーター",
+      "assistant": "AIコパイロット"
+    }
   },
   "languageSelector": {
     "label": "言語",
@@ -127,12 +138,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "新登場",
-      "body": "マルチトラックのタイムラインで動画と音声を編集・重ね合わせ・ミックスし、MP4・MOV・WebM・MKVで書き出せます。Premiere Pro風のエディターがブラウザでそのまま使えます。",
+      "body": "マルチトラックのタイムラインで動画と音声を編集・重ね合わせ・ミックスし、そのまま書き出せます。すべてブラウザの中で完結します。",
       "cta": "Darkroomを試す"
     },
     "hero": {
       "title": "無料オンラインのメディア変換・編集・文字起こし・メタデータツール",
       "subtitle": "画像・動画・音声ファイルの変換、圧縮、編集、文字起こし、要約、メタデータの確認、クリーンアップをブラウザから直接行えます。",
+      "rotateTemplate": "{{media}}ファイルの変換、圧縮、編集、文字起こし、要約、メタデータの確認、クリーンアップをブラウザから直接行えます。",
+      "rotateWords": [
+        "画像",
+        "動画",
+        "音声"
+      ],
       "popularLabel": "人気のツール",
       "allTools": "すべてのツール",
       "removeExif": "EXIFを削除",
@@ -158,9 +175,13 @@
       "transcodeOptions": "トランスコードオプション",
       "conversionOptions": "変換オプション",
       "documentScanOptions": "文書スキャンオプション",
+      "extractAudioOptions": "音声抽出オプション",
+      "compressOptions": "圧縮オプション",
       "convert": "変換する",
       "transcribe": "文字起こしする",
       "transcode": "トランスコードする",
+      "extractAudio": "音声を抽出",
+      "compress": "圧縮する",
       "scanDocument": "PDF / Wordにスキャン（AI）"
     },
     "history": {
@@ -220,7 +241,7 @@
     },
     "localAi": {
       "title": "ローカルAIツールを搭載",
-      "body": "顔のぼかし、背景の除去、AIアップスケール、OCRによるテキスト／個人情報のマスキング、音声クリーンアップ、ボーカル分離、カラオケ用ボーカル除去は、すべて当社自身のGPUサーバーで実行されます。第三者のAIプロバイダーがファイルを見ることはありません。"
+      "body": "顔のぼかし、背景の除去、AIアップスケール、OCRによるテキスト／個人情報のマスキング、音声クリーンアップ、ボーカル分離、カラオケ用ボーカル除去は、すべて当社自身のGPUサーバーで実行されるため、これらのツールに渡したファイルを第三者のAIプロバイダーが見ることはありません。"
     },
     "notSure": {
       "title": "どこから始めればいいか迷っていますか？",

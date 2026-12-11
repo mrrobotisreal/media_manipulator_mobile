@@ -19,20 +19,27 @@ describe('QuotaMeter', () => {
     await view(<QuotaMeter used={60} limit={100} />);
     expect(screen.getByTestId('quota-meter-premium')).toBeTruthy();
     expect(screen.getByText('60 / 100')).toBeTruthy();
-    expect(screen.getByLabelText('60 / 100 daily operations used')).toBeTruthy();
-    expect(screen.getByText('Today')).toBeTruthy();
+    expect(screen.getByLabelText('Jobs 60 / 100 everyday jobs used today')).toBeTruthy();
+    expect(screen.getByText('Jobs')).toBeTruthy();
   });
 
   it('labels the AI meter', async () => {
     await view(<QuotaMeter metric="ai_ops" used={1} limit={10} />);
     expect(screen.getByText('AI')).toBeTruthy();
     expect(screen.getByText('1 / 10')).toBeTruthy();
+    expect(screen.getByLabelText('AI 1 / 10 AI jobs used today')).toBeTruthy();
   });
 
   it('unlimited shows the infinity sign and no fill tone', async () => {
     await view(<QuotaMeter used={0} limit={-1} />);
     expect(screen.getByText('∞')).toBeTruthy();
     expect(screen.getByTestId('quota-meter-muted')).toBeTruthy();
+    expect(screen.getByLabelText('Jobs ∞: no daily limit on everyday jobs')).toBeTruthy();
+  });
+
+  it('unlimited AI names the AI allowance', async () => {
+    await view(<QuotaMeter metric="ai_ops" used={0} limit={-1} />);
+    expect(screen.getByLabelText('Unlimited AI jobs a day')).toBeTruthy();
   });
 
   it('pending shows a dash skeleton', async () => {

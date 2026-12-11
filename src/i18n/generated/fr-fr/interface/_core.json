@@ -118,8 +118,19 @@
     "operatedBy": "Exploité par CreaTV Ltd. · Colorado, États-Unis",
     "changelog": "Journal des modifications",
     "status": "État du service",
+    "faq": "Questions fréquentes",
     "licenses": "Licences open source",
-    "deleteAccount": "Supprimer le compte"
+    "deleteAccount": "Supprimer le compte",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "Éditeurs",
+    "descriptor": {
+      "studio": "Éditeur vidéo",
+      "photo": "Éditeur photo",
+      "vector": "Animateur SVG",
+      "assistant": "Copilote IA"
+    }
   },
   "languageSelector": {
     "label": "Langue",
@@ -130,12 +141,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "Nouveau",
-      "body": "Montez, superposez et mixez vidéo et audio sur une timeline multipiste, puis exportez en MP4, MOV, WebM ou MKV : un éditeur façon Premiere Pro, directement dans votre navigateur.",
+      "body": "Montez, superposez et mixez vidéo et audio sur une timeline multipiste, puis exportez, directement dans votre navigateur.",
       "cta": "Essayer Darkroom"
     },
     "hero": {
       "title": "Convertisseur, éditeur, transcripteur et inspecteur de métadonnées en ligne gratuit",
       "subtitle": "Convertissez, compressez, éditez, transcrivez, résumez, inspectez les métadonnées et nettoyez vos fichiers image, vidéo et audio directement depuis votre navigateur.",
+      "rotateTemplate": "Convertissez, compressez, éditez, transcrivez, résumez, inspectez les métadonnées et nettoyez vos fichiers {{media}} directement depuis votre navigateur.",
+      "rotateWords": [
+        "image",
+        "vidéo",
+        "audio"
+      ],
       "popularLabel": "Outils populaires",
       "allTools": "Tous les outils",
       "removeExif": "Supprimer les EXIF",
@@ -161,9 +178,13 @@
       "transcodeOptions": "Options de transcodage",
       "conversionOptions": "Options de conversion",
       "documentScanOptions": "Options de numérisation",
+      "extractAudioOptions": "Options d'extraction audio",
+      "compressOptions": "Options de compression",
       "convert": "Convertir",
       "transcribe": "Transcrire",
       "transcode": "Transcoder",
+      "extractAudio": "Extraire l'audio",
+      "compress": "Compresser",
       "scanDocument": "Numériser en PDF / Word (IA)"
     },
     "history": {
@@ -223,7 +244,7 @@
     },
     "localAi": {
       "title": "Avec des outils IA locaux",
-      "body": "Floutage des visages, suppression de l'arrière-plan, agrandissement IA, caviardage de texte et de données personnelles par OCR, nettoyage de la voix, isolation des voix et suppression des voix pour le karaoké : tout s'exécute sur notre propre serveur GPU. Aucun fournisseur d'IA tiers ne voit vos fichiers."
+      "body": "Floutage des visages, suppression de l'arrière-plan, agrandissement IA, caviardage de texte et de données personnelles par OCR, nettoyage de la voix, isolation des voix et suppression des voix pour le karaoké : tout s'exécute sur notre propre serveur GPU, si bien qu'aucun fournisseur d'IA tiers ne voit les fichiers que vous leur confiez."
     },
     "notSure": {
       "title": "Vous ne savez pas par où commencer ?",

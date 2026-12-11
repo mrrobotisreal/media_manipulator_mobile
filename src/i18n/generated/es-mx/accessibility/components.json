@@ -34,11 +34,12 @@
     "nextPage": "Página siguiente"
   },
   "quotaMeter": {
-    "gauge": "{{used}} / {{limit}} operaciones diarias utilizadas",
-    "gaugeUnlimited": "Sin límite diario de operaciones",
-    "aiGauge": "{{label}} {{used}} / {{limit}} trabajos de IA diarios utilizados",
+    "gauge": "{{label}} {{used}} / {{limit}} trabajos estándar usados hoy",
+    "gaugeUnlimited": "{{label}} ∞: sin límite diario de trabajos estándar",
+    "aiGauge": "{{label}} {{used}} / {{limit}} trabajos de IA usados hoy",
     "openUpgrade": "Descubre cómo conseguir un límite diario más alto",
-    "openAccount": "Abrir tu cuenta"
+    "openAccount": "Abrir tu cuenta",
+    "loading": "Cargando tu límite diario"
   },
   "accountMenu": {
     "open": "Menú de la cuenta"

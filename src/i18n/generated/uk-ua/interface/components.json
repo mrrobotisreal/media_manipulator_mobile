@@ -45,7 +45,7 @@
       "appleSuccess": "Вхід через Apple виконано успішно."
     },
     "contextual": {
-      "signupTitle": "Ви використали свої {{limit}} безкоштовних конвертацій сьогодні",
+      "signupTitle": "Ви використали всі {{limit}} безкоштовних завдань на сьогодні",
       "signupBody": "Безкоштовний акаунт збільшує денний ліміт, зберігає історію конвертацій і проєкти Darkroom.",
       "premiumTitle": "Ви досягли сьогоднішнього ліміту в {{limit}}",
       "premiumBody": "Premium збільшує денний ліміт, відкриває експорт у 4K і пріоритетну обробку, а також прибирає рекламу.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/міс",
       "premiumUpgrade": "Перейти на Premium",
       "comparePlans": "Порівняти всі тарифи",
-      "opsPerDay": "{{count}} операцій на день",
-      "opsPerDayUnlimited": "Операції без обмежень на день",
+      "opsPerDay": "{{count}} звичайних завдань на день",
+      "opsPerDayUnlimited": "Звичайні завдання без обмежень на день",
       "maxFileSize": "Файли до {{size}}",
       "maxVideoLength": "Відео до {{duration}}",
       "maxOutput": "Вивід до {{height}}p",
@@ -164,15 +164,12 @@
     "learnMore": "Ознайомтеся з повною Політикою конфіденційності"
   },
   "quotaMeter": {
-    "label": "Сьогодні",
+    "opsLabel": "Завдання",
     "aiLabel": "ШІ",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "Залишилося {{remaining}} із {{limit}} на сьогодні",
     "atLimit": "Досягнуто денний ліміт",
     "unlimited": "Для цього акаунта немає денного ліміту",
-    "resets": "Оновиться {{when}}",
-    "moreCta": "Отримати більше"
+    "resets": "Оновиться {{when}}"
   },
   "accountMenu": {
     "signIn": "Увійти",
@@ -197,6 +194,13 @@
     "nudgeBodyFree": "Безкоштовний акаунт дає більший денний ліміт і зберігає вашу історію.",
     "nudgeBodyPremium": "Premium додає експорт у 4K, пріоритетну обробку та прибирає рекламу.",
     "nudgeAction": "Дізнатися, що ви отримаєте"
+  },
+  "uploadLimits": {
+    "audioLength": "Аудіо до {{duration}}",
+    "mediaLength": "Відео та аудіо до {{duration}}",
+    "guestDeleted": "Файли видаляються через {{period}}",
+    "noAccount": "Обліковий запис не потрібен",
+    "accountKept": "Файли зберігаються стільки, скільки ви обрали в розділі «Акаунт»"
   },
   "consentBanner": {
     "label": "Налаштування файлів cookie та аналітики",
@@ -274,13 +278,14 @@
     "audioAdded": "Аудіо додано",
     "processingAudio": "Обробляємо аудіо…",
     "captionsReady": "Субтитри готові",
-    "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "binUpdateFailed": "Не вдалося оновити медіатеку",
+    "assetDeleteFailed": "Не вдалося видалити цей медіафайл",
+    "deriveNothingAdded": "До медіатеки нічого не додано. Спробуйте ще раз трохи згодом."
   },
   "resultPanel": {
-    "ariaLabel": "Result",
-    "download": "Download",
-    "downloadFailed": "Download failed. Try again.",
+    "ariaLabel": "Результат",
+    "download": "Завантажити",
+    "downloadFailed": "Не вдалося завантажити. Спробуйте ще раз.",
     "downloadStatus": {
       "preparing": "Готуємо завантаження…",
       "started": "Завантаження почалося — перевірте завантаження браузера.",
@@ -290,144 +295,167 @@
       "retry": "Спробувати ще раз",
       "noRecharge": "Повторне завантаження не запускає завдання знову й нічого не списує."
     },
-    "compare": "Compare",
-    "original": "Original",
-    "result": "Result",
-    "runAnother": "Run another",
-    "size": "Size",
-    "keepsUntil": "Keeps until",
-    "loading": "Loading preview…",
-    "loadFailed": "Could not load the result.",
-    "retry": "Try again",
+    "compare": "Порівняти",
+    "original": "Оригінал",
+    "result": "Результат",
+    "runAnother": "Обробити ще файл",
+    "size": "Розмір",
+    "sizeSummary": {
+      "sizes": "З {{before}} до {{after}}",
+      "smaller": "З {{before}} до {{after}}, на {{percent}} менше",
+      "larger": "З {{before}} до {{after}}, більше за оригінал",
+      "lowerQuality": "Щоб отримати менший файл, спробуйте нижчу якість.",
+      "target": "Ціль {{target}}, результат {{after}}"
+    },
+    "keepsUntil": "Зберігається до",
+    "loading": "Завантаження попереднього перегляду…",
+    "loadFailed": "Не вдалося завантажити результат.",
+    "retry": "Спробувати ще раз",
     "kind": {
-      "image": "Image",
-      "gif": "Animated GIF",
-      "video": "Video",
-      "audio": "Audio",
-      "transcript": "Transcript",
-      "captions": "Captions",
-      "pdf": "PDF document",
-      "archive": "Archive",
-      "hls": "HLS package",
-      "dash": "DASH package",
-      "metadata": "Metadata",
-      "unknown": "File",
+      "image": "Зображення",
+      "gif": "Анімований GIF",
+      "video": "Відео",
+      "audio": "Аудіо",
+      "transcript": "Транскрипт",
+      "captions": "Субтитри",
+      "pdf": "PDF-документ",
+      "archive": "Архів",
+      "hls": "HLS-пакет",
+      "dash": "DASH-пакет",
+      "metadata": "Метадані",
+      "unknown": "Файл",
       "summary": "Зведення"
     },
     "image": {
-      "zoom": "Zoom",
-      "fit": "Fit",
-      "transparencyGrid": "Transparency grid",
-      "dimensions": "Dimensions",
-      "originalAlt": "Original image {{fileName}}",
-      "resultAlt": "Result image {{fileName}}"
+      "zoom": "Масштаб",
+      "fit": "Вписати",
+      "transparencyGrid": "Сітка прозорості",
+      "dimensions": "Розміри",
+      "originalAlt": "Оригінальне зображення {{fileName}}",
+      "resultAlt": "Результат: зображення {{fileName}}"
     },
     "gif": {
-      "alt": "Animated GIF {{fileName}}"
+      "alt": "Анімований GIF {{fileName}}"
     },
     "audio": {
-      "waveform": "Audio waveform"
+      "waveform": "Звукова хвиля"
     },
     "unknown": {
-      "body": "This result has no in-browser preview yet. Download it to open it.",
-      "type": "Type",
-      "size": "Size"
+      "body": "Для цього результату поки немає попереднього перегляду в браузері. Завантажте його, щоб відкрити.",
+      "type": "Тип",
+      "size": "Розмір"
     },
     "transcript": {
-      "search": "Search transcript",
-      "searchPlaceholder": "Search…",
-      "matchCount": "{{current}} of {{total}}",
-      "noMatches": "No matches",
-      "prevMatch": "Previous match",
-      "nextMatch": "Next match",
-      "copyAll": "Copy all",
-      "copied": "Copied",
-      "format": "Format",
-      "rawPreview": "Raw text",
-      "seekTo": "Jump to {{time}}",
-      "showMore": "Show more ({{count}} left)",
-      "details": "Language, audio description and AI review"
+      "search": "Пошук у транскрипті",
+      "searchPlaceholder": "Пошук…",
+      "matchCount": "{{current}} з {{total}}",
+      "noMatches": "Збігів немає",
+      "prevMatch": "Попередній збіг",
+      "nextMatch": "Наступний збіг",
+      "copyAll": "Скопіювати все",
+      "copied": "Скопійовано",
+      "format": "Формат",
+      "rawPreview": "Вихідний текст",
+      "seekTo": "Перейти до {{time}}",
+      "showMore": "Показати ще (залишилося {{count}})",
+      "details": "Мова, аудіоопис і перевірка ШІ"
     },
     "captions": {
-      "cues": "Cues",
-      "sourceCues": "Source cues",
-      "skipped": "Skipped blocks",
-      "countMismatch": "The source has {{source}} cues but the translation has {{translated}}. Extra rows are shown against an empty cell.",
-      "source": "Source",
-      "translated": "Translated",
-      "timingDiffers": "timing differs",
-      "empty": "(none)"
+      "cues": "Репліки",
+      "sourceCues": "Вихідні репліки",
+      "skipped": "Пропущені блоки",
+      "countMismatch": "У вихідному файлі реплік: {{source}}, а в перекладі: {{translated}}. Зайві рядки показано навпроти порожньої клітинки.",
+      "source": "Оригінал",
+      "translated": "Переклад",
+      "timingDiffers": "таймінг відрізняється",
+      "empty": "(немає)"
     },
     "compareModes": {
-      "label": "Compare view",
-      "slider": "Comparison position",
+      "label": "Режим порівняння",
+      "slider": "Положення роздільника",
       "sliderValue": "{{before}} {{beforePct}}%, {{after}} {{afterPct}}%",
-      "wipe": "Wipe",
-      "side_by_side": "Side by side",
-      "toggle": "Toggle",
+      "wipe": "Шторка",
+      "side_by_side": "Поруч",
+      "toggle": "Перемикання",
       "ab": "A/B",
       "a": "A",
       "b": "B",
-      "transport": "Playback controls",
-      "play": "Play",
-      "pause": "Pause",
-      "seek": "Seek",
-      "rate": "Speed",
-      "mute": "Mute",
-      "unmute": "Unmute result sound",
-      "prevFrame": "Previous frame",
-      "nextFrame": "Next frame",
-      "fpsValue": "{{fps}} fps",
-      "fpsTarget": "{{fps}} fps (target)",
-      "largeNotice": "Preview is capped at the container width; very large videos may play slowly.",
-      "videoOriginal": "Original video",
-      "videoResult": "Result video",
-      "audibleLabel": "Audible side",
-      "audioOriginal": "Original audio",
-      "audioResult": "Result audio",
-      "otherPeaks": "Other side waveform",
+      "transport": "Керування відтворенням",
+      "play": "Відтворити",
+      "pause": "Пауза",
+      "seek": "Позиція відтворення",
+      "rate": "Швидкість",
+      "mute": "Вимкнути звук",
+      "unmute": "Увімкнути звук результату",
+      "prevFrame": "Попередній кадр",
+      "nextFrame": "Наступний кадр",
+      "fpsValue": "{{fps}} кадр/с",
+      "fpsTarget": "{{fps}} кадр/с (ціль)",
+      "largeNotice": "Попередній перегляд обмежено шириною контейнера; дуже великі відео можуть відтворюватися повільно.",
+      "videoOriginal": "Оригінальне відео",
+      "videoResult": "Відео-результат",
+      "audibleLabel": "Чутна сторона",
+      "audioOriginal": "Оригінальне аудіо",
+      "audioResult": "Аудіо-результат",
+      "otherPeaks": "Хвиля іншої сторони",
       "time": "{{current}} / {{total}}"
     },
     "archive": {
-      "summary_one": "{{count}} file",
-      "summary_other": "{{count}} files",
-      "truncated": "The archive is cut short; showing what could be read.",
-      "search": "Search files",
-      "view": "View",
-      "gallery": "Gallery",
-      "list": "List",
-      "noMatches": "No files match.",
-      "play": "Play {{name}}",
-      "open": "Open",
-      "downloadEntry": "Download {{name}}",
-      "lightbox": "Image preview",
-      "previous": "Previous",
-      "next": "Next",
-      "tooLarge": "Too large to preview in the browser.",
-      "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "summary_one": "{{count}} файл",
+      "summary_few": "{{count}} файли",
+      "summary_many": "{{count}} файлів",
+      "summary_other": "{{count}} файлу",
+      "truncated": "Архів обривається; показано те, що вдалося прочитати.",
+      "search": "Пошук файлів",
+      "view": "Вигляд",
+      "gallery": "Галерея",
+      "list": "Список",
+      "noMatches": "Відповідних файлів немає.",
+      "play": "Відтворити {{name}}",
+      "open": "Відкрити",
+      "downloadEntry": "Завантажити {{name}}",
+      "lightbox": "Перегляд зображення",
+      "previous": "Назад",
+      "next": "Далі",
+      "tooLarge": "Завеликий для попереднього перегляду в браузері.",
+      "unreadable": "Цей архів не вдалося прочитати в браузері.",
+      "noSingleEntry": "Окремі файли не можна завантажити із сервера, тож завантажте весь архів.",
+      "stemsSummary_one": "{{count}} стем",
+      "stemsSummary_few": "{{count}} стеми",
+      "stemsSummary_many": "{{count}} стемів",
+      "stemsSummary_other": "{{count}} стема",
+      "stemNames": {
+        "vocals": "Вокал",
+        "instrumental": "Інструментал",
+        "drums": "Ударні",
+        "bass": "Бас",
+        "guitar": "Гітара",
+        "piano": "Фортепіано",
+        "other": "Інше"
+      },
+      "stemsNote": "Кожен стем можна прослухати тут до завантаження. «Завантажити» зберігає весь ZIP; кнопка в рядку зберігає лише цей стем."
     },
     "pdf": {
-      "title": "PDF preview",
-      "openInNewTab": "Open in new tab",
-      "fallback": "Your browser cannot show this PDF inline."
+      "title": "Попередній перегляд PDF",
+      "openInNewTab": "Відкрити в новій вкладці",
+      "fallback": "Ваш браузер не може показати цей PDF просто на сторінці."
     },
     "stream": {
-      "rung": "Quality",
-      "auto": "Auto",
-      "rungLabel": "{{height}}p, {{bitrate}} kbps",
-      "unsupported": "This stream cannot be played in the browser, so here is its report.",
-      "loading": "Preparing the stream",
-      "av1": "This browser cannot decode AV1."
+      "rung": "Якість",
+      "auto": "Авто",
+      "rungLabel": "{{height}}p, {{bitrate}} кбіт/с",
+      "unsupported": "Цей потік не можна відтворити в браузері, тож ось його звіт.",
+      "loading": "Підготовка потоку",
+      "av1": "Цей браузер не вміє декодувати AV1."
     },
     "restore": {
-      "picker": "Model",
-      "original": "Original",
-      "modelOption": "{{name}}, {{duration}}s, {{size}}",
-      "failedTitle": "Models that failed",
+      "picker": "Модель",
+      "original": "Оригінал",
+      "modelOption": "{{name}}, {{duration}} с, {{size}}",
+      "failedTitle": "Моделі з помилкою",
       "failedItem": "{{name}}: {{error}}",
-      "loading": "Loading the restored clips",
-      "download": "Download all results"
+      "loading": "Завантаження відновлених кліпів",
+      "download": "Завантажити всі результати"
     },
     "summary": {
       "loading": "Завантаження зведення",
@@ -544,7 +572,7 @@
       "refresh": "Оновити мій тариф",
       "confirmedPro": {
         "title": "Вітаємо в Pro",
-        "body": "Платіж пройшов, ваш тариф тепер Pro: найвищі денні ліміти та найбільша квота Motion, поки редактор Motion поступово запускається."
+        "body": "Платіж пройшов, ваш тариф тепер Pro: найвищі денні ліміти та найбільша денна квота Motion. Motion, редактор SVG-анімації, працює в бета-версії й відкритий для всіх; денну кількість експортів для кожного тарифу наведено в таблиці на сторінці цін."
       }
     },
     "offer": {
@@ -629,8 +657,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium приймає файли до {{value}}.",
-      "ops": "Premium дозволяє {{value}} конвертацій на день.",
-      "opsUnlimited": "У Premium немає денного ліміту конвертацій.",
+      "ops": "Premium дозволяє {{value}} звичайних завдань на день.",
+      "opsUnlimited": "У Premium немає денного ліміту звичайних завдань.",
       "aiOps": "Premium дозволяє {{value}} ШІ-завдань на день.",
       "aiOpsUnlimited": "У Premium немає денного ліміту ШІ-завдань.",
       "exports": "Premium дозволяє {{value}} експортів на день.",
@@ -646,8 +674,8 @@
     "noHigherPlan": "Жоден тариф не підвищує цей ліміт. Зменште значення, щоб продовжити.",
     "proNote": "Під час переходу сьогодні списується пропорційна різниця; дата поновлення залишається тією самою.",
     "proChange": {
-      "ops": "Pro дозволяє {{value}} конвертацій на день.",
-      "opsUnlimited": "У Pro немає денного ліміту конвертацій.",
+      "ops": "Pro дозволяє {{value}} звичайних завдань на день.",
+      "opsUnlimited": "У Pro немає денного ліміту звичайних завдань.",
       "aiOps": "Pro дозволяє {{value}} ШІ-завдань на день.",
       "aiOpsUnlimited": "У Pro немає денного ліміту ШІ-завдань.",
       "exports": "Pro дозволяє {{value}} експортів на день.",
@@ -686,8 +714,8 @@
   "quotaChip": {
     "title": "Тарифи Premium",
     "ops": {
-      "remaining": "Залишилося {{remaining}} із {{limit}} конвертацій на сьогодні",
-      "empty": "Усі {{limit}} конвертацій на сьогодні використано"
+      "remaining": "Залишилося {{remaining}} із {{limit}} звичайних завдань на сьогодні",
+      "empty": "Усі {{limit}} звичайних завдань на сьогодні використано"
     },
     "ai_ops": {
       "remaining": "Залишилося {{remaining}} із {{limit}} ШІ-завдань на сьогодні",
@@ -735,6 +763,7 @@
   "status": {
     "title": "Стан сервісу",
     "intro": "Поточний стан сервісу Media Manipulator. Оновлюється кожні 10 секунд.",
+    "noScript": "Ця сторінка перевіряє сервіс із вашого браузера, тому їй потрібен JavaScript. Увімкніть JavaScript, щоб побачити поточний стан.",
     "operational": "Працює",
     "degraded": "Збої",
     "down": "Недоступний",
@@ -792,8 +821,8 @@
     "title": "Тарифи коротко",
     "current": "Ваш тариф",
     "free": "Безкоштовно",
-    "ops": "{{value}} операцій на день",
-    "opsUnlimited": "Необмежено операцій на день",
+    "ops": "{{value}} звичайних завдань на день",
+    "opsUnlimited": "Необмежено звичайних завдань на день",
     "aiOps": "{{value}} ШІ-завдань на день",
     "aiOpsUnlimited": "Необмежено ШІ-завдань на день",
     "fileSize": "Файли до {{value}}",
@@ -801,5 +830,183 @@
   },
   "mediGuideButton": {
     "label": "Запитати {{brand}}, гіда Media Manipulator"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Як вам працюється з Media Manipulator?",
+      "announce": "Необов’язково: оцініть Media Manipulator",
+      "notNow": "Не зараз",
+      "more": "Інші варіанти",
+      "neverAsk": "Більше не питати",
+      "starLabels": {
+        "1": "1 зірка: погано",
+        "2": "2 зірки: задовільно",
+        "3": "3 зірки: добре",
+        "4": "4 зірки: дуже добре",
+        "5": "5 зірок: чудово"
+      },
+      "ratingWords": {
+        "1": "Погано",
+        "2": "Задовільно",
+        "3": "Добре",
+        "4": "Дуже добре",
+        "5": "Чудово"
+      }
+    },
+    "composer": {
+      "ratingLabel": "Ваша оцінка",
+      "promptHigh": "Що ви з ним створили? Ваш відгук прочитають інші.",
+      "promptLow": "Що нам варто виправити?",
+      "placeholderTool": "За допомогою {{tool}} я…",
+      "placeholder": "За допомогою Media Manipulator я…",
+      "placeholderLowTool": "Що пішло не так з інструментом {{tool}}?",
+      "placeholderLow": "Що пішло не так?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "Від {{min}} до {{max}} символів. Або залиште поле порожнім, щоб опублікувати лише оцінку.",
+      "helpLead": "Потрібна допомога з файлом просто зараз?",
+      "helpLink": "Звернутися до підтримки",
+      "usedLabel": "Інструмент:",
+      "removeTool": "Оцінити весь сайт",
+      "siteWide": "Відгук про весь сайт",
+      "restoreTool": "Згадати {{tool}}",
+      "showNameAs": "Показувати моє ім’я як",
+      "anonymous": "Анонімно",
+      "roleLabel": "Рід занять (необов’язково)",
+      "rolePlaceholder": "Наприклад, весільний відеограф",
+      "consent": "Media Manipulator може показувати цей відгук на своєму сайті",
+      "privateNote": "Приватне повідомлення: його бачить лише команда Media Manipulator",
+      "post": "Опублікувати відгук",
+      "posting": "Публікуємо…",
+      "cancel": "Скасувати",
+      "postedState": "Опубліковано",
+      "posted": "Дякуємо, ваш відгук отримано. Схвалені відгуки можуть з’явитися на сайті.",
+      "postedPrivate": "Дякуємо, ваше повідомлення отримано. Його бачить лише команда Media Manipulator.",
+      "edit": "Редагувати",
+      "errors": {
+        "network": "Не вдалося опублікувати відгук. Перевірте з’єднання і спробуйте ще раз.",
+        "tooShort": "Напишіть щонайменше {{min}} символів або очистьте поле, щоб опублікувати лише оцінку.",
+        "tooLong": "Скоротіть відгук до {{max}} символів.",
+        "roleTooLong": "Скоротіть рід занять до {{max}} символів.",
+        "noRating": "Спершу поставте оцінку.",
+        "usage": "Спершу завершіть хоча б одне завдання будь-яким інструментом, щоб у відгуку було видно, чим ви скористалися.",
+        "verify": "Підтвердьте адресу електронної пошти на вкладці «Профіль», а потім опублікуйте відгук.",
+        "rateLimited": "Ви зберігали відгук надто часто за короткий час. Спробуйте ще раз за годину.",
+        "signIn": "Ваш сеанс завершився. Увійдіть знову, а потім опублікуйте відгук.",
+        "failed": "Не вдалося опублікувати відгук. Спробуйте ще раз за мить."
+      }
+    },
+    "status": {
+      "pending": "Очікує на схвалення",
+      "approved": "Опубліковано",
+      "featured": "Опубліковано й показано на головній сторінці",
+      "rejected": "Не опубліковано: {{reason}}",
+      "private": "Приватне повідомлення: його бачить лише команда Media Manipulator",
+      "resubmit": "Відредагувати й надіслати знову",
+      "reasons": {
+        "spam": "спам",
+        "personal_info": "містить особисту інформацію",
+        "off_topic": "не стосується теми",
+        "abusive": "образливі висловлювання",
+        "duplicate": "дублікат",
+        "other": "не відповідає правилам для відгуків"
+      }
+    },
+    "marquee": {
+      "heading": "Від тих, хто ним користується",
+      "pause": "Призупинити відгуки",
+      "play": "Відтворити відгуки"
+    },
+    "card": {
+      "stars": "{{rating}} з 5 зірок",
+      "anonymous": "Анонімно",
+      "used": "Інструмент",
+      "language": "Мова відгуку: {{language}}"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "Як вам результат?",
+      "good": "Гарний результат",
+      "bad": "Поганий результат",
+      "thanksUp": "Дякуємо, радіємо, що все вийшло.",
+      "addNote": "Додати коментар",
+      "whatWrong": "Що пішло не так? (оберіть будь-що)",
+      "noteLabel": "Щось іще? Це бачить лише команда Media Manipulator.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "Електронна пошта (необов’язково, якщо хочете отримати відповідь)",
+      "send": "Надіслати",
+      "sending": "Надсилаємо…",
+      "skip": "Пропустити",
+      "sent": "Дякуємо, це надійде прямо до команди.",
+      "saveFailed": "Не вдалося зберегти. Спробуйте ще раз за мить.",
+      "tooLong": "Не більше {{max}} символів.",
+      "emailInvalid": "Перевірте адресу електронної пошти або залиште поле порожнім."
+    },
+    "failed": {
+      "tellUs": "Розкажіть, що сталося",
+      "whatHappened": "Що сталося? (оберіть будь-що)"
+    },
+    "reasons": {
+      "quality": "Якість гірша, ніж очікувалося",
+      "not_expected": "Не те, що очікувалося",
+      "too_slow": "Надто повільно",
+      "wrong_settings": "Неправильний формат або налаштування",
+      "other": "Інше",
+      "artifacts": "Помітні артефакти або нечіткі краї",
+      "audio_artifacts": "Звук роботизований або тремтить",
+      "inaccurate_text": "Неправильні слова або таймінг",
+      "export_mismatch": "Експорт не збігається з попереднім переглядом",
+      "failed_on_file": "Не спрацювало з моїм файлом",
+      "too_long": "Це тривало надто довго",
+      "unhelpful_error": "Повідомлення про помилку не допомогло"
+    },
+    "general": {
+      "link": "Пропозиції та зауваження",
+      "title": "Пропозиції та зауваження",
+      "description": "Ідея, проблема чи щось інше. Це читає лише команда Media Manipulator.",
+      "kindLabel": "Тип звернення",
+      "kinds": {
+        "idea": "Ідея",
+        "problem": "Проблема",
+        "other": "Інше"
+      },
+      "textLabel": "Ваше повідомлення",
+      "textHint": "Щонайменше {{min}} символів.",
+      "sentFrom": "Надіслано зі сторінки: {{path}}",
+      "send": "Надіслати",
+      "sending": "Надсилаємо…",
+      "sentTitle": "Дякуємо, це надійде прямо до команди.",
+      "sentBody": "Якщо ви залишили адресу електронної пошти, ми відповімо на неї.",
+      "done": "Готово",
+      "tooShort": "Напишіть щонайменше {{min}} символів.",
+      "failed": "Не вдалося надіслати. Спробуйте ще раз за мить.",
+      "rateLimited": "Забагато повідомлень за одну годину. Спробуйте трохи пізніше.",
+      "honeypot": "Залиште це поле порожнім"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "Застосунок Media Manipulator для Android уже скоро",
+    "noteBody": "Ті самі інструменти й той самий акаунт — у вашому телефоні. Залиште адресу електронної пошти, і ми надішлемо вам один лист, коли він вийде. Застосунок для iPhone з’явиться пізніше.",
+    "footerLine": "Застосунок Media Manipulator для Android уже скоро.",
+    "notifyMe": "Повідомити мене",
+    "emailLabel": "Адреса електронної пошти",
+    "platformsLegend": "Повідомте, коли він вийде для",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Натискаючи «Надіслати», ви погоджуєтеся, що ми надішлемо вам один лист, коли застосунок вийде для кожного телефона, який ви позначили, а потім видалимо вашу адресу.",
+    "privacyLink": "Див. Політику конфіденційності",
+    "send": "Надіслати",
+    "sending": "Надсилаємо…",
+    "honeypot": "Залиште це поле порожнім",
+    "invalidEmail": "Введіть адресу електронної пошти, наприклад name@example.com.",
+    "invalidPlatforms": "Позначте хоча б один телефон.",
+    "sentTitle": "Перевірте пошту, щоб підтвердити",
+    "sentBody": "Ми надіслали посилання на {{email}}. Ваша адреса потрапить до списку лише після того, як ви його натиснете; якщо ні, ми видалимо її через 7 днів.",
+    "error": "Не вдалося надіслати. Перевірте адресу електронної пошти й спробуйте ще раз.",
+    "tryLater": "Зараз ми не можемо вас додати. Спробуйте пізніше.",
+    "linkConfirmed": "Ви в списку. Ми надішлемо вам один лист, коли застосунок вийде для вашого телефона.",
+    "linkExpired": "Термін дії цього посилання для підтвердження минув. Надішліть форму ще раз, щоб отримати нове.",
+    "linkRemoved": "Вашу адресу вилучено зі списку. Ми не надсилатимемо вам листів про застосунок.",
+    "linkUnknown": "Це посилання не відповідає жодній адресі в списку. Можливо, її вже вилучено."
   }
 }

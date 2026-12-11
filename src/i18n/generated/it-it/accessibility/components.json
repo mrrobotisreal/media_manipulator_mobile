@@ -34,11 +34,12 @@
     "nextPage": "Pagina successiva"
   },
   "quotaMeter": {
-    "gauge": "{{used}} / {{limit}} operazioni giornaliere usate",
-    "gaugeUnlimited": "Nessun limite giornaliero di operazioni",
-    "aiGauge": "{{label}} {{used}} / {{limit}} lavori IA giornalieri usati",
+    "gauge": "{{label}} {{used}} / {{limit}} lavori standard usati oggi",
+    "gaugeUnlimited": "{{label}} ∞: nessun limite giornaliero di lavori standard",
+    "aiGauge": "{{label}} {{used}} / {{limit}} lavori IA usati oggi",
     "openUpgrade": "Scopri come ottenere una quota giornaliera più ampia",
-    "openAccount": "Apri il tuo account"
+    "openAccount": "Apri il tuo account",
+    "loading": "Caricamento della tua quota giornaliera"
   },
   "accountMenu": {
     "open": "Menu account"

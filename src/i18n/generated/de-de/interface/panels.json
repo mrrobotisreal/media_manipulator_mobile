@@ -6,6 +6,7 @@
     "outputFormat": "Ausgabeformat:",
     "language": "Sprache: {{language}}",
     "duration": "Dauer: {{duration}}",
+    "speakers": "Sprecher: {{total}}",
     "noAudioStream": "Kein Audiostream",
     "noSpeech": "Keine erkennbare Sprache",
     "nothingToTranscribe": "Nichts zu transkribieren",
@@ -80,7 +81,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Legen Sie Ihre {{hint}}-Datei hier ab",
-    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.",
+    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen",
     "selectFile": "Datei auswählen",
     "removeFile": "Datei entfernen",
     "uploadingPercent": "Wird hochgeladen {{percent}}%",
@@ -110,7 +111,7 @@
       "audio": "Audio",
       "pdf": "PDF"
     },
-    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen. Dateien werden für Gäste 24 Stunden aufbewahrt; mit einem kostenlosen Konto wählen Sie 24 Stunden bis 2 Jahre.",
+    "selectHint": "oder klicken Sie, um eine Datei von Ihrem Computer auszuwählen",
     "selectFile": "Datei auswählen",
     "removeFile": "Datei entfernen",
     "uploadingPercent": "Wird hochgeladen {{percent}}%",
@@ -527,7 +528,8 @@
       "generativeBadge": "generativ — kein Beweismittel",
       "originalCaption": "Original (vorbereitet) · {{w}}×{{h}}",
       "failed": "Dieses Modell ist fehlgeschlagen",
-      "compareOriginal": "Original"
+      "compareOriginal": "Original",
+      "compareDescription": "Das Originalbild neben dem Ergebnis dieses Modells."
     }
   },
   "audioWaveformPanel": {
@@ -1466,6 +1468,8 @@
       "recent": "Ihre Projekte",
       "signInFormat": "Melden Sie sich an, um dieses Format zu bearbeiten.",
       "decodeFailed": "Dieses Foto konnte nicht geöffnet werden.",
+      "psdNote": "Photoshop-Dateien (PSD, PSB) werden als ein zusammengefügtes Bild geöffnet. Ebenen, Text und Effekte werden so zusammengeführt, wie Photoshop sie zuletzt gespeichert hat.",
+      "psdNoComposite": "Diese Photoshop-Datei wurde ohne zusammengefügte Vorschau gespeichert. Öffnen Sie sie in Photoshop, aktivieren Sie „Kompatibilität maximieren“, speichern Sie und versuchen Sie es erneut.",
       "fromFailed": "Das Ergebnis konnte nicht geladen werden.",
       "replace": {
         "title": "In diesem Browser gespeichertes Foto ersetzen?",
@@ -1544,7 +1548,8 @@
       "redEye": "Rote Augen",
       "detail": "Detail",
       "presets": "Voreinstellungen",
-      "history": "Verlauf"
+      "history": "Verlauf",
+      "text": "Text"
     },
     "slider": {
       "reset": "Zurücksetzen",
@@ -1718,7 +1723,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminanz",
-        "color": "Farbe"
+        "color": "Farbe",
+        "multiply": "Multiplizieren",
+        "screen": "Negativ multiplizieren",
+        "overlay": "Ineinanderkopieren"
       },
       "duplicate": "Duplizieren",
       "delete": "Löschen",
@@ -2083,7 +2091,27 @@
         "maskGesture": "Maskeneinstellung",
         "geometryGesture": "Geometrieeinstellung",
         "layerGesture": "Ebeneneinstellung",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Text hinzufügen",
+        "editText": "Text bearbeiten",
+        "moveText": "Text verschieben",
+        "resizeText": "Textgröße ändern",
+        "rotateText": "Text drehen",
+        "lockText": "Text fixieren",
+        "unlockText": "Text lösen",
+        "alignText": "Text ausrichten",
+        "textColor": "Textfarbe",
+        "background": "Hintergrundfeld",
+        "bold": "Fett",
+        "font": "Schriftart",
+        "fontSize": "Schriftgröße",
+        "letterSpacing": "Zeichenabstand",
+        "lineHeight": "Zeilenabstand",
+        "outline": "Kontur",
+        "shadow": "Schatten",
+        "uppercase": "Großbuchstaben",
+        "wrap": "Zeilenumbruch",
+        "textGesture": "Texteinstellung"
       }
     },
     "shortcuts": {
@@ -2154,6 +2182,238 @@
         "premium": "Exporte über {{mp}} MP sind im Premium-Tarif enthalten.",
         "pro": "Exporte über {{mp}} MP sind im Pro-Tarif enthalten."
       }
+    },
+    "compose": {
+      "modeLabel": "Bearbeitungsmodus",
+      "mode": {
+        "develop": "Entwickeln",
+        "compose": "Gestalten"
+      },
+      "toolsLabel": "Gestaltungswerkzeuge",
+      "tool": {
+        "move": "Verschieben und transformieren",
+        "text": "Text: Klicken Sie ins Foto, um Text zu platzieren"
+      },
+      "addText": "Text hinzufügen",
+      "defaultText": "Ihr Text",
+      "placeholder": "Text eingeben",
+      "noSelection": "Wählen Sie eine Textebene im Foto oder unter „Ebenen“ aus oder fügen Sie eine hinzu.",
+      "loadingFonts": "Schriften werden geladen…",
+      "limit": "Textebenen: {{used}} von {{limit}}",
+      "limitReached_one": "Ihr Tarif erlaubt {{count}} Textebene pro Foto.",
+      "limitReached_other": "Ihr Tarif erlaubt {{count}} Textebenen pro Foto.",
+      "text": "Text",
+      "font": "Schriftart",
+      "bold": "Fett",
+      "uppercase": "Großbuchstaben",
+      "size": "Größe",
+      "lineHeight": "Zeilenabstand",
+      "letterSpacing": "Zeichenabstand",
+      "align": "Ausrichtung",
+      "alignOption": {
+        "left": "Links",
+        "center": "Zentriert",
+        "right": "Rechts"
+      },
+      "vAlign": "Vertikal",
+      "vAlignOption": {
+        "top": "Oben",
+        "middle": "Mitte",
+        "bottom": "Unten"
+      },
+      "wrap": "Umbruch",
+      "wrapOption": {
+        "box": "Im Rahmen",
+        "none": "Kein Umbruch"
+      },
+      "style": "Stil",
+      "fill": "Farbe",
+      "opacity": "Deckkraft",
+      "outline": "Kontur",
+      "outlineColor": "Konturfarbe",
+      "outlineWidth": "Konturstärke",
+      "shadow": "Schatten",
+      "shadowColor": "Schattenfarbe",
+      "shadowX": "Schatten waagerecht",
+      "shadowY": "Schatten senkrecht",
+      "shadowBlur": "Schattenweichheit",
+      "background": "Hintergrundfeld",
+      "backgroundColor": "Feldfarbe",
+      "padding": "Innenabstand",
+      "radius": "Eckenrundung",
+      "backgroundMode": "Feldform",
+      "backgroundModeOption": {
+        "block": "Ein Feld",
+        "line": "Pro Zeile"
+      },
+      "box": "Position",
+      "rotate": "Drehung",
+      "boxWidth": "Rahmenbreite",
+      "lock": "Im Foto fixieren",
+      "unlock": "Lösen",
+      "scaleHandle": "Größe ändern",
+      "rotateHandle": "Drehen",
+      "kindText": "Textebene",
+      "kindAdjustment": "Einstellungsebene",
+      "layerText": "Text",
+      "layerNamed": "Text: {{text}}",
+      "batchNote": "Textebenen werden unverändert übernommen: Jedes Foto erhält dieselben Schriften und Zeilenumbrüche.",
+      "param": {
+        "text": "Text",
+        "family": "Schriftart",
+        "weight": "Schriftstärke",
+        "size": "Größe",
+        "lineHeight": "Zeilenabstand",
+        "letterSpacing": "Zeichenabstand",
+        "align": "Ausrichtung",
+        "vAlign": "Vertikale Ausrichtung",
+        "wrap": "Umbruch",
+        "fill": "Farbe",
+        "outline": "Kontur",
+        "shadow": "Schatten",
+        "background": "Hintergrundfeld",
+        "uppercase": "Großbuchstaben",
+        "box": "Position",
+        "opacity": "Deckkraft",
+        "blend": "Füllmethode",
+        "enabled": "Sichtbar"
+      }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Komprimieren nach",
+    "modes": {
+      "quality": "Qualität",
+      "target": "Zielgröße"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "E-Mail"
+    },
+    "video": {
+      "label": "Datei höchstens so groß machen",
+      "chipsLabel": "Größenlimits gängiger Orte, an die man Videos schickt",
+      "empty": "Geben Sie eine Größe ein oder wählen Sie, wohin das Video geht.",
+      "hint": "Das Ergebnis ist {{target}} oder kleiner. Wir wählen die Bitrate und, wenn die Größe es verlangt, die Auflösung.",
+      "alreadyUnder": "Diese Datei hat {{size}} und liegt schon unter {{target}}. Es gibt nichts zu komprimieren; senden Sie sie so, wie sie ist, oder wählen Sie eine kleinere Größe.",
+      "tooSmall": "So klein lässt sich dieses Video nicht machen. Das Kleinstmögliche sind etwa {{size}}, oder kürzen Sie das Video zuerst.",
+      "useSmallest": "{{size}} verwenden",
+      "note": "Zwei Durchgänge über das Video: Der erste misst es, der zweite verteilt die eingestellte Größe. Das dauert etwa doppelt so lange wie Komprimieren nach Qualität."
+    },
+    "image": {
+      "label": "Bild höchstens so groß machen",
+      "chipsLabel": "Gängige Größenlimits für Bilder",
+      "empty": "Geben Sie eine Größe in KB ein oder wählen Sie eine. Leer lassen, um den Qualitätswert zu verwenden.",
+      "hint": "Das Ergebnis ist {{target}} oder kleiner. Wir probieren zuerst Qualitätsstufen und verkleinern dann die Abmessungen, falls das nicht reicht.",
+      "alreadyUnder": "Dieses Bild hat {{size}} und liegt schon unter {{target}}. Es gibt nichts zu komprimieren; wählen Sie eine kleinere Größe.",
+      "formatOnly": "Eine Zielgröße funktioniert mit JPG oder WebP. PNG ist verlustfrei; wählen Sie also JPG oder WebP als Ausgabe, um eine Größe anzusteuern.",
+      "qualityByTarget": "Wird durch die Zielgröße bestimmt."
+    }
+  },
+  "recorder": {
+    "localNote": "Die Aufnahme entsteht in diesem Browser. Hochgeladen wird nichts, bis Sie die fertige Datei an ein anderes Tool senden.",
+    "modeLabel": "Was aufnehmen",
+    "modes": {
+      "screen": "Bildschirm",
+      "camera": "Kamera",
+      "audio": "Mikrofon"
+    },
+    "modeHint": {
+      "screen": "Ihr Browser fragt, welchen Bildschirm, welches Fenster oder welchen Tab Sie teilen möchten. Beenden können Sie hier oder über die Leiste „Freigabe beenden“ des Browsers.",
+      "camera": "Ihr Browser fragt nach der Kamera und, wenn der Schalter unten an ist, nach dem Mikrofon.",
+      "audio": "Ihr Browser fragt nach dem Mikrofon."
+    },
+    "noScreen": "Bildschirmaufnahme wird hier nicht angeboten, weil dieser Browser Webseiten den Bildschirm nicht aufnehmen lässt. Die meisten Handy-Browser können das nicht; nutzen Sie einen Computer mit Chrome, Edge, Firefox oder Safari.",
+    "options": {
+      "microphone": "Auch das Mikrofon aufnehmen",
+      "systemSound": "Ton des geteilten Tabs aufnehmen",
+      "systemSoundHint": "Setzen Sie im Freigabedialog des Browsers das Häkchen bei „Tab-Audio ebenfalls teilen“ (oder Systemaudio unter Windows und ChromeOS).",
+      "systemSoundUnavailable": "Dieser Browser kann den Ton eines Tabs oder des Computers nicht mit dem Bildschirm aufnehmen; nur das Mikrofon lässt sich hinzufügen. Chrome und Edge können es."
+    },
+    "record": "Aufnehmen",
+    "limit": "Bis zu {{minutes}} Minuten pro Aufnahme.",
+    "stop": "Stopp",
+    "discard": "Verwerfen",
+    "level": "Mikrofonpegel",
+    "finishing": "Datei wird vorbereitet…",
+    "countdown": "Noch {{time}}, dann endet die Aufnahme am Zeitlimit.",
+    "tryAgain": "Erneut versuchen",
+    "refused": {
+      "screen": "Die Bildschirmfreigabe wurde nicht erlaubt",
+      "camera": "Die Kamera konnte nicht verwendet werden",
+      "microphone": "Das Mikrofon konnte nicht verwendet werden"
+    },
+    "help": {
+      "denied": {
+        "screen": "Sie haben den Freigabedialog geschlossen oder abgebrochen. Drücken Sie erneut auf „Aufnehmen“, wählen Sie einen Bildschirm, ein Fenster oder einen Tab und drücken Sie „Teilen“.",
+        "camera": {
+          "chromium": "Der Kamerazugriff ist für diese Website blockiert. Klicken Sie links in der Adressleiste auf das Kamera- oder Einstellungssymbol, stellen Sie Kamera auf „Zulassen“ und versuchen Sie es erneut.",
+          "firefox": "Der Kamerazugriff ist für diese Website blockiert. Klicken Sie in der Adressleiste auf das durchgestrichene Kamerasymbol, heben Sie die Sperre auf und versuchen Sie es erneut.",
+          "safari": "Der Kamerazugriff ist für diese Website blockiert. Öffnen Sie in Safari „Einstellungen für diese Website“ (Menü Safari), stellen Sie Kamera auf „Erlauben“ und versuchen Sie es erneut.",
+          "other": "Der Kamerazugriff ist für diese Website blockiert. Erlauben Sie die Kamera für diese Website in den Website-Einstellungen Ihres Browsers und versuchen Sie es erneut."
+        },
+        "microphone": {
+          "chromium": "Der Mikrofonzugriff ist für diese Website blockiert. Klicken Sie links in der Adressleiste auf das Einstellungssymbol, stellen Sie Mikrofon auf „Zulassen“ und versuchen Sie es erneut.",
+          "firefox": "Der Mikrofonzugriff ist für diese Website blockiert. Klicken Sie in der Adressleiste auf das durchgestrichene Mikrofonsymbol, heben Sie die Sperre auf und versuchen Sie es erneut.",
+          "safari": "Der Mikrofonzugriff ist für diese Website blockiert. Öffnen Sie in Safari „Einstellungen für diese Website“ (Menü Safari), stellen Sie Mikrofon auf „Erlauben“ und versuchen Sie es erneut.",
+          "other": "Der Mikrofonzugriff ist für diese Website blockiert. Erlauben Sie das Mikrofon für diese Website in den Website-Einstellungen Ihres Browsers und versuchen Sie es erneut."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS lässt Ihren Browser den Bildschirm nicht aufnehmen. Öffnen Sie Systemeinstellungen > Datenschutz & Sicherheit > Bildschirm- & Systemaudioaufnahme, schalten Sie Ihren Browser ein, beenden Sie ihn und öffnen Sie ihn erneut.",
+          "camera": "macOS lässt Ihren Browser die Kamera nicht verwenden. Öffnen Sie Systemeinstellungen > Datenschutz & Sicherheit > Kamera, schalten Sie Ihren Browser ein und laden Sie diese Seite neu.",
+          "microphone": "macOS lässt Ihren Browser das Mikrofon nicht verwenden. Öffnen Sie Systemeinstellungen > Datenschutz & Sicherheit > Mikrofon, schalten Sie Ihren Browser ein und laden Sie diese Seite neu."
+        },
+        "windows": {
+          "camera": "Windows lässt Apps die Kamera nicht verwenden. Öffnen Sie Einstellungen > Datenschutz und Sicherheit > Kamera, erlauben Sie Desktop-Apps den Zugriff und laden Sie diese Seite neu.",
+          "microphone": "Windows lässt Apps das Mikrofon nicht verwenden. Öffnen Sie Einstellungen > Datenschutz und Sicherheit > Mikrofon, erlauben Sie Desktop-Apps den Zugriff und laden Sie diese Seite neu."
+        },
+        "other": "Ihr System hat die Anfrage blockiert. Prüfen Sie in den Datenschutzeinstellungen des Systems, ob Ihr Browser Bildschirm, Kamera oder Mikrofon aufnehmen darf, und laden Sie diese Seite neu."
+      },
+      "hostBlocked": "Diese Seite wird in einer anderen Website angezeigt, die hier keine Aufnahme erlaubt. Öffnen Sie Media Manipulator in einem eigenen Tab, um aufzunehmen.",
+      "notFound": {
+        "camera": "Keine Kamera gefunden. Schließen Sie eine an oder prüfen Sie, ob sie eingeschaltet ist, und versuchen Sie es erneut.",
+        "microphone": "Kein Mikrofon gefunden. Schließen Sie eines an oder prüfen Sie, ob es eingeschaltet ist, und versuchen Sie es erneut."
+      },
+      "busy": "Das Gerät wird von einer anderen App verwendet oder konnte nicht starten. Schließen Sie die andere App (etwa einen Videoanruf) und versuchen Sie es erneut.",
+      "unsupported": "Dieser Browser kann nicht aufnehmen. Verwenden Sie eine aktuelle Version von Chrome, Edge, Firefox oder Safari.",
+      "failed": "Die Aufnahme konnte nicht starten. Versuchen Sie es erneut; schlägt es weiter fehl, laden Sie die Seite neu."
+    },
+    "recovered": {
+      "body": "Eine Aufnahme von etwa {{time}} wurde unterbrochen, als die Seite geschlossen wurde. Sie liegt noch in diesem Browser.",
+      "keep": "Behalten",
+      "discard": "Verwerfen"
+    },
+    "result": {
+      "player": "Wiedergabe der Aufnahme",
+      "file": "Datei",
+      "length": "Länge",
+      "size": "Größe",
+      "notSeekable": "Diese Datei konnte keine Sprungmarken erhalten, daher funktioniert Vorspulen nicht in jedem Player. Sie spielt von Anfang an, und die Tools unten nehmen sie an.",
+      "download": "Herunterladen",
+      "again": "Neu aufnehmen",
+      "sendTitle": "Weitergeben",
+      "sendHint": "Das Tool öffnet sich mit dieser Aufnahme bereits ausgewählt. Hochgeladen wird sie erst dann, mit den üblichen Grenzen dieses Tools.",
+      "send": {
+        "darkroom": "In Darkroom bearbeiten",
+        "trim": "Kürzen",
+        "compress": "Komprimieren",
+        "transcribe": "Transkribieren"
+      },
+      "sendFailed": "Dieser Browser hat die Datei nicht übergeben. Laden Sie sie stattdessen herunter und öffnen Sie sie im Tool."
+    },
+    "fileName": {
+      "screen": "Bildschirmaufnahme",
+      "camera": "Kameraaufnahme",
+      "audio": "Audioaufnahme"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Bildschirm aufnehmen",
+        "camera": "Kamera aufnehmen"
+      },
+      "description": "Wenn Sie stoppen, wird die Aufnahme zu den Medien dieses Projekts hinzugefügt."
     }
   }
 }

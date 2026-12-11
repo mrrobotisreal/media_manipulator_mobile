@@ -107,6 +107,9 @@ export function toSaveRequest(
     audio: doc.audio,
     // v3: no marker UI on the phone yet; echo loaded markers so a save never drops them.
     markers: doc.markers,
+    // MM198: echoed so a phone save keeps it; the API drops an absent fingerprint, and a phone
+    // edit that moves clips must leave it stale for the web's transcript panel, not erase it.
+    transcriptFingerprint: doc.transcriptFingerprint,
     expectedRevision: expectedRevision ?? undefined,
   };
 }

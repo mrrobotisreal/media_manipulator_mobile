@@ -134,4 +134,15 @@ describe('check-i18n', () => {
     writeFileSync(join(root, 'app/a.tsx'), '// i18n-keys: tabs.tools, tabs.ghost\n');
     expect(run().out).toContain('"tabs.ghost"');
   });
+
+  it("resolves a web copy's bare keys in interface (the web's default namespace)", () => {
+    mkdirSync(join(root, 'src/photo'), { recursive: true });
+    writeFileSync(
+      join(root, 'src/photo/copied.ts'),
+      "// DO NOT EDIT. Copied from media-manipulator-ui lib/photo/copied.ts by scripts/sync-photo-fixtures.mjs\nt('x.y'); t('x.nope');",
+    );
+    const r = run();
+    expect(r.out).toContain('src/photo/copied.ts: key "x.nope" not in en-US interface');
+    expect(r.out).not.toContain('"x.y"');
+  });
 });

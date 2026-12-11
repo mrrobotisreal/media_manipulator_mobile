@@ -118,8 +118,19 @@
     "operatedBy": "Operado pela CreaTV Ltd. · Colorado, EUA",
     "changelog": "Novidades",
     "status": "Status",
+    "faq": "Perguntas frequentes",
     "licenses": "Licenças de código aberto",
-    "deleteAccount": "Excluir conta"
+    "deleteAccount": "Excluir conta",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "Editores",
+    "descriptor": {
+      "studio": "Editor de vídeo",
+      "photo": "Editor de fotos",
+      "vector": "Animador SVG",
+      "assistant": "Copiloto de IA"
+    }
   },
   "languageSelector": {
     "label": "Idioma",
@@ -130,12 +141,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "Novo",
-      "body": "Edite, sobreponha e mixe vídeo e áudio em uma linha do tempo multitrilha e exporte em MP4, MOV, WebM ou MKV: um editor no estilo Premiere Pro, direto no seu navegador.",
+      "body": "Edite, sobreponha e mixe vídeo e áudio em uma linha do tempo multitrilha e depois exporte, direto no seu navegador.",
       "cta": "Experimentar o Darkroom"
     },
     "hero": {
       "title": "Conversor, Editor, Transcritor e Ferramenta de Metadados de Mídia Online e Grátis",
       "subtitle": "Converta, compacte, edite, transcreva, resuma, inspecione metadados e limpe arquivos de imagem, vídeo e áudio direto do seu navegador.",
+      "rotateTemplate": "Converta, compacte, edite, transcreva, resuma, inspecione metadados e limpe arquivos de {{media}} direto do seu navegador.",
+      "rotateWords": [
+        "imagem",
+        "vídeo",
+        "áudio"
+      ],
       "popularLabel": "Ferramentas populares",
       "allTools": "Todas as ferramentas",
       "removeExif": "Remover EXIF",
@@ -161,9 +178,13 @@
       "transcodeOptions": "Opções de transcodificação",
       "conversionOptions": "Opções de conversão",
       "documentScanOptions": "Opções de digitalização de documento",
+      "extractAudioOptions": "Opções de extração de áudio",
+      "compressOptions": "Opções de compactação",
       "convert": "Converter",
       "transcribe": "Transcrever",
       "transcode": "Transcodificar",
+      "extractAudio": "Extrair áudio",
+      "compress": "Compactar",
       "scanDocument": "Digitalizar para PDF / Word (IA)"
     },
     "history": {
@@ -223,7 +244,7 @@
     },
     "localAi": {
       "title": "Inclui ferramentas de IA locais",
-      "body": "Desfoque de rostos, remoção de fundo, upscale com IA, censura de texto/dados pessoais por OCR, limpeza de voz, isolamento de vocais e remoção de vocais para karaokê rodam no nosso próprio servidor com GPU. Nenhum provedor de IA terceirizado vê seus arquivos."
+      "body": "Desfoque de rostos, remoção de fundo, upscale com IA, censura de texto/dados pessoais por OCR, limpeza de voz, isolamento de vocais e remoção de vocais para karaokê rodam no nosso próprio servidor com GPU, então nenhum provedor de IA terceirizado vê os arquivos que você entrega a elas."
     },
     "notSure": {
       "title": "Não sabe por onde começar?",

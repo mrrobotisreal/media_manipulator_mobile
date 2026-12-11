@@ -6,6 +6,7 @@
     "outputFormat": "Output format:",
     "language": "Language: {{language}}",
     "duration": "Duration: {{duration}}",
+    "speakers": "Speakers: {{total}}",
     "noAudioStream": "No audio stream",
     "noSpeech": "No recognizable speech",
     "nothingToTranscribe": "Nothing to transcribe",
@@ -80,7 +81,7 @@
   },
   "specializedToolShell": {
     "dropHere": "Drop your {{hint}} here",
-    "selectHint": "or click to select from your computer. Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years.",
+    "selectHint": "or click to select from your computer",
     "selectFile": "Select file",
     "removeFile": "Remove file",
     "uploadingPercent": "Uploading {{percent}}%",
@@ -110,7 +111,7 @@
       "audio": "audio",
       "pdf": "PDF"
     },
-    "selectHint": "or click to select from your computer. Files are kept 24 hours for guests; with a free account you choose 24 hours to 2 years.",
+    "selectHint": "or click to select from your computer",
     "selectFile": "Select file",
     "removeFile": "Remove file",
     "uploadingPercent": "Uploading {{percent}}%",
@@ -527,7 +528,8 @@
       "generativeBadge": "generative — not evidence",
       "originalCaption": "Original (prepared) · {{w}}×{{h}}",
       "failed": "This model failed",
-      "compareOriginal": "Original"
+      "compareOriginal": "Original",
+      "compareDescription": "The original image beside this model's result."
     }
   },
   "audioWaveformPanel": {
@@ -1466,6 +1468,8 @@
       "recent": "Your projects",
       "signInFormat": "Sign in to edit this format.",
       "decodeFailed": "This photo could not be opened.",
+      "psdNote": "Photoshop files (PSD, PSB) open as one flattened picture. Layers, text and effects are merged as Photoshop last saved them.",
+      "psdNoComposite": "This Photoshop file was saved without a flattened preview. Open it in Photoshop, turn on Maximize Compatibility, save, and try again.",
       "fromFailed": "The result could not be loaded.",
       "replace": {
         "title": "Replace the photo saved in this browser?",
@@ -1544,7 +1548,8 @@
       "redEye": "Red-eye",
       "detail": "Detail",
       "presets": "Presets",
-      "history": "History"
+      "history": "History",
+      "text": "Text"
     },
     "slider": {
       "reset": "Reset",
@@ -1718,7 +1723,10 @@
       "blendMode": {
         "normal": "Normal",
         "luminosity": "Luminosity",
-        "color": "Color"
+        "color": "Color",
+        "multiply": "Multiply",
+        "screen": "Screen",
+        "overlay": "Overlay"
       },
       "duplicate": "Duplicate",
       "delete": "Delete",
@@ -2083,7 +2091,27 @@
         "maskGesture": "Mask setting",
         "geometryGesture": "Geometry setting",
         "layerGesture": "Layer setting",
-        "medi": "{{brand}}: {{summary}}"
+        "medi": "{{brand}}: {{summary}}",
+        "addText": "Add text",
+        "editText": "Edit text",
+        "moveText": "Move text",
+        "resizeText": "Resize text",
+        "rotateText": "Rotate text",
+        "lockText": "Lock text",
+        "unlockText": "Unlock text",
+        "alignText": "Align text",
+        "textColor": "Text color",
+        "background": "Background box",
+        "bold": "Bold",
+        "font": "Font",
+        "fontSize": "Font size",
+        "letterSpacing": "Letter spacing",
+        "lineHeight": "Line spacing",
+        "outline": "Outline",
+        "shadow": "Shadow",
+        "uppercase": "All caps",
+        "wrap": "Wrap",
+        "textGesture": "Text setting"
       }
     },
     "shortcuts": {
@@ -2154,6 +2182,238 @@
         "premium": "Exports above {{mp}} MP are included with Premium.",
         "pro": "Exports above {{mp}} MP are included with Pro."
       }
+    },
+    "compose": {
+      "modeLabel": "Editing mode",
+      "mode": {
+        "develop": "Develop",
+        "compose": "Compose"
+      },
+      "toolsLabel": "Compose tools",
+      "tool": {
+        "move": "Move and transform",
+        "text": "Text: click the photo to place text"
+      },
+      "addText": "Add text",
+      "defaultText": "Your text",
+      "placeholder": "Type your text",
+      "noSelection": "Select a text layer on the photo or in Layers, or add one.",
+      "loadingFonts": "Loading fonts…",
+      "limit": "Text layers: {{used}} of {{limit}}",
+      "limitReached_one": "Your plan allows {{count}} text layer per photo.",
+      "limitReached_other": "Your plan allows {{count}} text layers per photo.",
+      "text": "Text",
+      "font": "Font",
+      "bold": "Bold",
+      "uppercase": "All caps",
+      "size": "Size",
+      "lineHeight": "Line spacing",
+      "letterSpacing": "Letter spacing",
+      "align": "Align",
+      "alignOption": {
+        "left": "Left",
+        "center": "Center",
+        "right": "Right"
+      },
+      "vAlign": "Vertical",
+      "vAlignOption": {
+        "top": "Top",
+        "middle": "Middle",
+        "bottom": "Bottom"
+      },
+      "wrap": "Wrap",
+      "wrapOption": {
+        "box": "In the box",
+        "none": "No wrap"
+      },
+      "style": "Style",
+      "fill": "Color",
+      "opacity": "Opacity",
+      "outline": "Outline",
+      "outlineColor": "Outline color",
+      "outlineWidth": "Outline width",
+      "shadow": "Shadow",
+      "shadowColor": "Shadow color",
+      "shadowX": "Shadow across",
+      "shadowY": "Shadow down",
+      "shadowBlur": "Shadow softness",
+      "background": "Background box",
+      "backgroundColor": "Box color",
+      "padding": "Padding",
+      "radius": "Corner rounding",
+      "backgroundMode": "Box shape",
+      "backgroundModeOption": {
+        "block": "One box",
+        "line": "Per line"
+      },
+      "box": "Position",
+      "rotate": "Rotation",
+      "boxWidth": "Box width",
+      "lock": "Lock on the photo",
+      "unlock": "Unlock",
+      "scaleHandle": "Resize",
+      "rotateHandle": "Rotate",
+      "kindText": "Text layer",
+      "kindAdjustment": "Adjustment layer",
+      "layerText": "Text",
+      "layerNamed": "Text: {{text}}",
+      "batchNote": "Text layers are applied as they are: every photo gets the same fonts and line breaks.",
+      "param": {
+        "text": "Text",
+        "family": "Font",
+        "weight": "Weight",
+        "size": "Size",
+        "lineHeight": "Line spacing",
+        "letterSpacing": "Letter spacing",
+        "align": "Align",
+        "vAlign": "Vertical align",
+        "wrap": "Wrap",
+        "fill": "Color",
+        "outline": "Outline",
+        "shadow": "Shadow",
+        "background": "Background box",
+        "uppercase": "All caps",
+        "box": "Position",
+        "opacity": "Opacity",
+        "blend": "Blend",
+        "enabled": "Visible"
+      }
+    }
+  },
+  "compressTarget": {
+    "modeLabel": "Compress by",
+    "modes": {
+      "quality": "Quality",
+      "target": "Target size"
+    },
+    "chip": "{{name}} · {{size}}",
+    "presetNames": {
+      "email": "Email"
+    },
+    "video": {
+      "label": "Make the file no larger than",
+      "chipsLabel": "Size limits of common places to send video",
+      "empty": "Type a size, or pick where the video is going.",
+      "hint": "The result will be {{target}} or smaller. We pick the bitrate, and the resolution if the size needs it.",
+      "alreadyUnder": "This file is {{size}}, already under {{target}}. There is nothing to compress; send it as it is, or pick a smaller size.",
+      "tooSmall": "This video cannot get that small. The smallest possible is about {{size}}, or trim the video first.",
+      "useSmallest": "Use {{size}}",
+      "note": "Two passes over the video: the first measures it, the second spends the size you set. It takes about twice as long as compressing by quality."
+    },
+    "image": {
+      "label": "Make the image no larger than",
+      "chipsLabel": "Common image size limits",
+      "empty": "Type a size in KB, or pick one. Leave it empty to use the quality number.",
+      "hint": "The result will be {{target}} or smaller. We try qualities first, then shrink the dimensions if that is not enough.",
+      "alreadyUnder": "This image is {{size}}, already under {{target}}. There is nothing to compress; pick a smaller size.",
+      "formatOnly": "A target size works with JPG or WebP. PNG is lossless, so pick JPG or WebP as the output to aim at a size.",
+      "qualityByTarget": "Set by the target size."
+    }
+  },
+  "recorder": {
+    "localNote": "Recording happens in this browser. Nothing is uploaded unless you send the finished file to another tool.",
+    "modeLabel": "What to record",
+    "modes": {
+      "screen": "Screen",
+      "camera": "Camera",
+      "audio": "Microphone"
+    },
+    "modeHint": {
+      "screen": "Your browser will ask which screen, window or tab to share. Stop from here or from the browser's own Stop sharing bar.",
+      "camera": "Your browser will ask to use the camera and, if it is on below, the microphone.",
+      "audio": "Your browser will ask to use the microphone."
+    },
+    "noScreen": "Screen recording is not offered here because this browser does not let web pages capture the screen. Most phone browsers do not; use a computer with Chrome, Edge, Firefox or Safari.",
+    "options": {
+      "microphone": "Record the microphone too",
+      "systemSound": "Record the shared tab's sound",
+      "systemSoundHint": "Tick \"Also share tab audio\" (or system audio on Windows and ChromeOS) in the browser's share dialog.",
+      "systemSoundUnavailable": "This browser cannot record a tab's or the computer's sound with the screen; only the microphone can be added. Chrome and Edge can."
+    },
+    "record": "Record",
+    "limit": "Up to {{minutes}} minutes per recording.",
+    "stop": "Stop",
+    "discard": "Discard",
+    "level": "Microphone level",
+    "finishing": "Preparing the file…",
+    "countdown": "{{time}} left before the recording stops at the time limit.",
+    "tryAgain": "Try again",
+    "refused": {
+      "screen": "Screen sharing was not allowed",
+      "camera": "The camera could not be used",
+      "microphone": "The microphone could not be used"
+    },
+    "help": {
+      "denied": {
+        "screen": "You closed or cancelled the share dialog. Press Record again and choose a screen, window or tab, then press Share.",
+        "camera": {
+          "chromium": "Camera access is blocked for this site. Click the camera or settings icon at the left of the address bar, set Camera to Allow, then try again.",
+          "firefox": "Camera access is blocked for this site. Click the camera icon with a line through it in the address bar, remove the block, then try again.",
+          "safari": "Camera access is blocked for this site. In Safari, open Settings for This Website (Safari menu), set Camera to Allow, then try again.",
+          "other": "Camera access is blocked for this site. Allow the camera for this site in your browser's site settings, then try again."
+        },
+        "microphone": {
+          "chromium": "Microphone access is blocked for this site. Click the settings icon at the left of the address bar, set Microphone to Allow, then try again.",
+          "firefox": "Microphone access is blocked for this site. Click the microphone icon with a line through it in the address bar, remove the block, then try again.",
+          "safari": "Microphone access is blocked for this site. In Safari, open Settings for This Website (Safari menu), set Microphone to Allow, then try again.",
+          "other": "Microphone access is blocked for this site. Allow the microphone for this site in your browser's site settings, then try again."
+        }
+      },
+      "osBlocked": {
+        "mac": {
+          "screen": "macOS is not letting your browser record the screen. Open System Settings, Privacy & Security, Screen & System Audio Recording, turn your browser on, then quit and reopen the browser.",
+          "camera": "macOS is not letting your browser use the camera. Open System Settings, Privacy & Security, Camera, turn your browser on, then reload this page.",
+          "microphone": "macOS is not letting your browser use the microphone. Open System Settings, Privacy & Security, Microphone, turn your browser on, then reload this page."
+        },
+        "windows": {
+          "camera": "Windows is not letting apps use the camera. Open Settings, Privacy & security, Camera, turn on camera access for desktop apps, then reload this page.",
+          "microphone": "Windows is not letting apps use the microphone. Open Settings, Privacy & security, Microphone, turn on microphone access for desktop apps, then reload this page."
+        },
+        "other": "Your system blocked the request. Check that your browser is allowed to record the screen, camera or microphone in the system's privacy settings, then reload this page."
+      },
+      "hostBlocked": "This page is shown inside another site that has not allowed recording here. Open Media Manipulator in its own tab to record.",
+      "notFound": {
+        "camera": "No camera was found. Connect one, or check that it is turned on, then try again.",
+        "microphone": "No microphone was found. Connect one, or check that it is turned on, then try again."
+      },
+      "busy": "The device is in use by another app or could not start. Close the other app (a video call, for example), then try again.",
+      "unsupported": "This browser cannot record. Use a recent version of Chrome, Edge, Firefox or Safari.",
+      "failed": "The recording could not start. Try again; if it keeps failing, reload the page."
+    },
+    "recovered": {
+      "body": "A recording of about {{time}} was interrupted when the page closed. It is still in this browser.",
+      "keep": "Keep it",
+      "discard": "Discard it"
+    },
+    "result": {
+      "player": "Recording playback",
+      "file": "File",
+      "length": "Length",
+      "size": "Size",
+      "notSeekable": "This file could not be given seek points, so jumping ahead may not work in every player. It plays from the start and the tools below accept it.",
+      "download": "Download",
+      "again": "Record again",
+      "sendTitle": "Send it on",
+      "sendHint": "The tool opens with this recording already chosen. It is uploaded only then, under that tool's usual limits.",
+      "send": {
+        "darkroom": "Edit in Darkroom",
+        "trim": "Trim",
+        "compress": "Compress",
+        "transcribe": "Transcribe"
+      },
+      "sendFailed": "This browser would not hand the file over. Download it instead and open it in the tool."
+    },
+    "fileName": {
+      "screen": "Screen recording",
+      "camera": "Camera recording",
+      "audio": "Audio recording"
+    },
+    "darkroom": {
+      "title": {
+        "screen": "Record your screen",
+        "camera": "Record your camera"
+      },
+      "description": "The recording is added to this project's media when you stop."
     }
   }
 }

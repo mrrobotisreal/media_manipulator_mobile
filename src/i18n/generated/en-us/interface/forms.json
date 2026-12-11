@@ -10,6 +10,14 @@
     "languagePlaceholder": "e.g. en, es, ja (leave blank to auto-detect)",
     "languageHint": "BCP-47 short code. Leave blank to let whisper auto-detect the spoken language.",
     "languageTooltip": "BCP-47 short code (e.g. en, es, ja, de, fr). Leave blank to let whisper auto-detect the spoken language. Providing the correct hint can improve transcript accuracy for short clips.",
+    "speakersLabel": "Label speakers",
+    "speakersHint": "Names each line Speaker 1, Speaker 2 and so on, in the order the voices first speak, in every format.",
+    "speakerCountLabel": "Number of speakers",
+    "speakerCountAuto": "Automatic",
+    "speakerCountHint": "Set it when you know how many people talk; automatic works it out from the recording.",
+    "wordTimingsLabel": "Word timings (JSON)",
+    "wordTimingsHint": "Adds every word with its start and end time to each segment of the JSON file.",
+    "wordTimingsSpeakersHint": "Each word also names its speaker.",
     "transcribing": "Transcribing...",
     "submit": "Transcribe File",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>Remove Background Noise</strong> — DeepFilterNet denoise without the polish chain.",
       "tooltipIsolateVocals": "<strong>Isolate Vocals</strong> — Demucs htdemucs vocal stem (same format as your file by default).",
       "tooltipRemoveVocals": "<strong>Remove Vocals / Karaoke</strong> — Demucs instrumental stem.",
+      "tooltipSplitStems": "<strong>Split into stems</strong> — one Demucs run returns every stem in a ZIP: 2 (vocals, instrumental) or 4 (vocals, drums, bass, other).",
       "intro": "AI audio tools run as GPU jobs and may take longer than basic conversion.",
       "operationLabel": "Operation",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "Clean Voice",
         "remove_background_noise": "Remove Background Noise",
         "isolate_vocals": "Isolate Vocals",
-        "remove_vocals": "Remove Vocals / Karaoke"
+        "remove_vocals": "Remove Vocals / Karaoke",
+        "split_stems": "Split into stems"
       },
       "aiActiveNote": "Bitrate, EQ, and other standard audio options are skipped when an AI operation is selected.",
       "presetLocked": "Preset for this tool"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · about {{size}}",
       "help": "Sizes are estimates. An MP3 stays MP3; a lossless file (WAV, FLAC, AIFF) comes back as FLAC.",
       "helpNoEstimate": "An MP3 stays MP3; a lossless file (WAV, FLAC, AIFF) comes back as FLAC. Pick FLAC or WAV for lossless.",
-      "wavHint": "WAV will be about {{size}}. That is a very large download; FLAC is lossless and about half the size."
+      "wavHint": "WAV will be about {{size}}. That is a very large download; FLAC is lossless and about half the size.",
+      "helpStems": "Every stem in the ZIP uses this format."
+    },
+    "vocalModes": {
+      "label": "What to keep",
+      "modes": {
+        "remove": {
+          "label": "Remove vocals",
+          "description": "Keep the music without the singer, for karaoke and backing tracks."
+        },
+        "isolate": {
+          "label": "Isolate vocals",
+          "description": "Keep only the singing, without the band."
+        },
+        "split": {
+          "label": "Split into stems",
+          "description": "Get every part of the song as its own file, in one ZIP."
+        }
+      },
+      "countLabel": "Number of stems",
+      "countOption": "{{count}}",
+      "holds": "{{count}} files: {{stems}}.",
+      "stemNames": {
+        "vocals": "vocals",
+        "instrumental": "instrumental",
+        "drums": "drums",
+        "bass": "bass",
+        "guitar": "guitar",
+        "piano": "piano",
+        "other": "other"
+      },
+      "twoNote": "Vocals is the singing; instrumental is everything else, the same file Remove vocals gives you.",
+      "estimateNote": "Drums, bass and the others are the model's estimate of each part, not the studio's original tracks: expect some bleed between them. Other is whatever is left: keys, synths, strings and effects.",
+      "sixNote": "Six stems adds guitar and piano. Guitar is usable; piano is the weakest stem, with the most bleed and artifacts.",
+      "oneJob": "One AI job, whatever the number of stems."
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "AI Image Tools",
       "tooltipIntro": "One AI operation runs per job, on our local GPU server. The standard ImageMagick pipeline is skipped for that job.",
       "tooltipFacePrivacy": "<strong>Face Privacy</strong> — detect and obscure faces (blur, pixelate, or black box).",
-      "tooltipRemoveBackground": "<strong>Remove Background</strong> — outputs a transparent PNG via rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Remove Background</strong> — cuts out the subject with rembg + BiRefNet/ISNet/U2Net, as a transparent PNG or WebP, or a JPG on white or black.",
       "tooltipAiUpscale": "<strong>AI Upscale</strong> — Real-ESRGAN ncnn Vulkan 2x or 4x.",
       "tooltipRedactText": "<strong>Redact Text / PII</strong> — OCR-based redaction.",
       "tooltipRemoveObject": "<strong>Remove Object</strong> — draw rectangles over unwanted objects; LaMa inpainting reconstructs the area behind them.",
@@ -149,7 +193,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "Output is always PNG so transparency is preserved."
+        "formatNote": "PNG and WebP keep the background transparent. JPG has no transparency, so pick white or black for it under the format.",
+        "jpgWarning": "JPG has no transparency: the removed background becomes the colour you pick here.",
+        "fillLabel": "Background colour for JPG",
+        "fill": {
+          "white": "White",
+          "black": "Black"
+        }
       },
       "upscale": {
         "scaleLabel": "Scale",
@@ -191,6 +241,7 @@
         "ocrNote": "OCR redaction is best effort. Please review output before sharing."
       },
       "aiActiveNote": "Format, filters, and other standard image options are skipped when an AI operation is selected.",
+      "aiActiveNoteCutout": "Filters, tint, text overlay and the other standard image options are skipped for the background remover; only the format applies, with its quality for WebP and JPG.",
       "operationLocked": "Preset for this tool"
     },
     "textOverlay": {

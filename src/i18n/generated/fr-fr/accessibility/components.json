@@ -34,11 +34,12 @@
     "nextPage": "Page suivante"
   },
   "quotaMeter": {
-    "gauge": "{{used}} / {{limit}} opérations quotidiennes utilisées",
-    "gaugeUnlimited": "Aucune limite d'opérations quotidiennes",
-    "aiGauge": "{{label}} {{used}} / {{limit}} tâches IA quotidiennes utilisées",
+    "gauge": "{{label}} {{used}} / {{limit}} tâches standard utilisées aujourd'hui",
+    "gaugeUnlimited": "{{label}} ∞ : aucune limite quotidienne de tâches standard",
+    "aiGauge": "{{label}} {{used}} / {{limit}} tâches IA utilisées aujourd'hui",
     "openUpgrade": "Découvrir comment obtenir un quota quotidien plus élevé",
-    "openAccount": "Ouvrir votre compte"
+    "openAccount": "Ouvrir votre compte",
+    "loading": "Chargement de votre quota quotidien"
   },
   "accountMenu": {
     "open": "Menu du compte"

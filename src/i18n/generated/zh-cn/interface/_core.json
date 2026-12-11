@@ -115,8 +115,19 @@
     "operatedBy": "由CreaTV Ltd.运营 · 美国科罗拉多州",
     "changelog": "更新日志",
     "status": "服务状态",
+    "faq": "常见问题",
     "licenses": "开源许可证",
-    "deleteAccount": "删除账户"
+    "deleteAccount": "删除账户",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "编辑器",
+    "descriptor": {
+      "studio": "视频编辑器",
+      "photo": "照片编辑器",
+      "vector": "SVG动画工具",
+      "assistant": "AI助手"
+    }
   },
   "languageSelector": {
     "label": "语言",
@@ -127,12 +138,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "新",
-      "body": "在多轨时间线上编辑、叠加和混合视频与音频，然后导出MP4、MOV、WebM 或 MKV——一款Premiere Pro风格的编辑器，直接在浏览器中运行。",
+      "body": "在多轨时间线上编辑、叠加和混合视频与音频，然后导出，全部直接在浏览器中完成。",
       "cta": "试用Darkroom"
     },
     "hero": {
       "title": "免费在线媒体转换、编辑、转录与元数据工具",
       "subtitle": "直接在浏览器中转换、压缩、编辑、转录、摘要图片、视频和音频文件，查看元数据并清理文件。",
+      "rotateTemplate": "直接在浏览器中转换、压缩、编辑、转录、摘要{{media}}文件，查看元数据并清理文件。",
+      "rotateWords": [
+        "图片",
+        "视频",
+        "音频"
+      ],
       "popularLabel": "热门工具",
       "allTools": "全部工具",
       "removeExif": "移除EXIF",
@@ -158,9 +175,13 @@
       "transcodeOptions": "转码选项",
       "conversionOptions": "转换选项",
       "documentScanOptions": "文档扫描选项",
+      "extractAudioOptions": "音频提取选项",
+      "compressOptions": "压缩选项",
       "convert": "转换",
       "transcribe": "转录",
       "transcode": "转码",
+      "extractAudio": "提取音频",
+      "compress": "压缩",
       "scanDocument": "扫描为PDF/Word（AI）"
     },
     "history": {
@@ -220,7 +241,7 @@
     },
     "localAi": {
       "title": "内置本地AI工具",
-      "body": "人脸模糊、背景移除、AI超分辨率、基于OCR的文本/个人信息涂抹、人声清理、人声分离和卡拉OK人声消除，全部在我们自己的GPU服务器上运行。没有任何第三方AI服务商会看到你的文件。"
+      "body": "人脸模糊、背景移除、AI超分辨率、基于OCR的文本/个人信息涂抹、人声清理、人声分离和卡拉OK人声消除，全部在我们自己的GPU服务器上运行，因此没有任何第三方AI服务商会看到你交给这些工具的文件。"
     },
     "notSure": {
       "title": "不知道从哪里开始？",

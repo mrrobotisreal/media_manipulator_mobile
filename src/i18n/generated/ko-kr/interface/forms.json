@@ -10,6 +10,14 @@
     "languagePlaceholder": "예: en, es, ja (비워 두면 자동 감지)",
     "languageHint": "BCP-47 짧은 코드입니다. 비워 두면 whisper가 음성 언어를 자동으로 감지합니다.",
     "languageTooltip": "BCP-47 짧은 코드입니다(예: en, es, ja, de, fr). 비워 두면 whisper가 음성 언어를 자동으로 감지합니다. 정확한 힌트를 제공하면 짧은 클립의 전사 정확도가 높아질 수 있습니다.",
+    "speakersLabel": "화자 라벨 붙이기",
+    "speakersHint": "목소리가 처음 말한 순서대로 각 줄에 Speaker 1, Speaker 2 같은 이름을 붙여요. 모든 형식에서 같아요.",
+    "speakerCountLabel": "화자 수",
+    "speakerCountAuto": "자동",
+    "speakerCountHint": "말하는 사람 수를 알면 지정하세요. 자동으로 두면 녹음에서 판단해요.",
+    "wordTimingsLabel": "단어별 타이밍 (JSON)",
+    "wordTimingsHint": "JSON 파일의 각 구간에 모든 단어를 시작·종료 시간과 함께 추가해요.",
+    "wordTimingsSpeakersHint": "각 단어에는 화자도 표시돼요.",
     "transcribing": "전사 중...",
     "submit": "파일 전사",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>배경 소음 제거</strong> — 마무리 체인 없이 DeepFilterNet 노이즈 제거만 적용.",
       "tooltipIsolateVocals": "<strong>보컬 분리</strong> — Demucs htdemucs 보컬 스템(기본값은 원본 파일과 같은 형식).",
       "tooltipRemoveVocals": "<strong>보컬 제거 / 노래방</strong> — Demucs 반주 스템.",
+      "tooltipSplitStems": "<strong>스템으로 분리</strong> — Demucs를 한 번 실행해 모든 스템을 ZIP으로 돌려줘요. 2(보컬, 반주) 또는 4(보컬, 드럼, 베이스, 그 외).",
       "intro": "AI 오디오 도구는 GPU 작업으로 실행되므로 기본 변환보다 오래 걸릴 수 있어요.",
       "operationLabel": "작업",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "음성 정리",
         "remove_background_noise": "배경 소음 제거",
         "isolate_vocals": "보컬 분리",
-        "remove_vocals": "보컬 제거 / 노래방"
+        "remove_vocals": "보컬 제거 / 노래방",
+        "split_stems": "스템으로 분리"
       },
       "aiActiveNote": "AI 작업을 선택하면 비트레이트, EQ 등 표준 오디오 옵션은 건너뜁니다.",
       "presetLocked": "이 도구의 프리셋"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · 약 {{size}}",
       "help": "크기는 추정치입니다. MP3는 MP3로 유지되고, 무손실 파일(WAV, FLAC, AIFF)은 FLAC으로 돌아옵니다.",
       "helpNoEstimate": "MP3는 MP3로 유지되고, 무손실 파일(WAV, FLAC, AIFF)은 FLAC으로 돌아옵니다. 무손실로 받으려면 FLAC 또는 WAV를 선택하세요.",
-      "wavHint": "WAV는 약 {{size}}입니다. 매우 큰 다운로드이며, FLAC은 무손실이면서 크기가 약 절반입니다."
+      "wavHint": "WAV는 약 {{size}}입니다. 매우 큰 다운로드이며, FLAC은 무손실이면서 크기가 약 절반입니다.",
+      "helpStems": "ZIP 안의 모든 스템이 이 형식으로 저장돼요."
+    },
+    "vocalModes": {
+      "label": "남길 것",
+      "modes": {
+        "remove": {
+          "label": "보컬 제거",
+          "description": "가수 없이 반주만 남겨요. 노래방과 반주 트랙용이에요."
+        },
+        "isolate": {
+          "label": "보컬 분리",
+          "description": "밴드 없이 노랫소리만 남겨요."
+        },
+        "split": {
+          "label": "스템으로 분리",
+          "description": "노래의 각 파트를 별도 파일로, ZIP 하나에 담아요."
+        }
+      },
+      "countLabel": "스템 수",
+      "countOption": "{{count}}",
+      "holds": "파일 {{count}}개: {{stems}}.",
+      "stemNames": {
+        "vocals": "보컬",
+        "instrumental": "반주",
+        "drums": "드럼",
+        "bass": "베이스",
+        "guitar": "기타(악기)",
+        "piano": "피아노",
+        "other": "그 외"
+      },
+      "twoNote": "보컬은 노랫소리이고, 반주는 나머지 전부로, 보컬 제거가 주는 것과 같은 파일이에요.",
+      "estimateNote": "드럼, 베이스와 나머지 스템은 각 파트를 모델이 추정한 결과이지 스튜디오 원본 트랙이 아니에요. 스템끼리 소리가 조금 섞일 수 있어요. 그 외에는 건반, 신스, 현악기, 이펙트 등 남은 모든 소리가 들어가요.",
+      "sixNote": "스템 6개는 기타(악기)와 피아노를 더해요. 기타는 쓸 만하고, 피아노는 소리 섞임과 잡음이 가장 많은 가장 약한 스템이에요.",
+      "oneJob": "스템 수와 관계없이 AI 작업은 한 번이에요."
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "AI 이미지 도구",
       "tooltipIntro": "작업당 하나의 AI 작업이 저희 로컬 GPU 서버에서 실행됩니다. 해당 작업에서는 표준 ImageMagick 파이프라인을 건너뜁니다.",
       "tooltipFacePrivacy": "<strong>얼굴 보호</strong> — 얼굴을 감지해 가립니다(흐림, 픽셀화 또는 검은 상자).",
-      "tooltipRemoveBackground": "<strong>배경 제거</strong> — rembg + BiRefNet/ISNet/U2Net으로 투명 PNG를 출력합니다.",
+      "tooltipRemoveBackground": "<strong>배경 제거</strong> — rembg + BiRefNet/ISNet/U2Net으로 피사체를 잘라 내 투명 PNG나 WebP, 또는 흰색이나 검은색 배경의 JPG로 출력합니다.",
       "tooltipAiUpscale": "<strong>AI 업스케일</strong> — Real-ESRGAN ncnn Vulkan 2배 또는 4배.",
       "tooltipRedactText": "<strong>텍스트 / 개인정보 가리기</strong> — OCR 기반 가리기.",
       "tooltipRemoveObject": "<strong>개체 제거</strong> — 원하지 않는 개체 위에 사각형을 그리면 LaMa 인페인팅이 그 뒤의 영역을 다시 채웁니다.",
@@ -148,7 +192,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "투명도를 유지하기 위해 출력은 항상 PNG입니다."
+        "formatNote": "PNG와 WebP는 배경을 투명하게 유지합니다. JPG에는 투명도가 없으니 형식 아래에서 흰색이나 검은색을 고르세요.",
+        "jpgWarning": "JPG에는 투명도가 없습니다. 지운 배경은 여기서 고른 색이 됩니다.",
+        "fillLabel": "JPG 배경색",
+        "fill": {
+          "white": "흰색",
+          "black": "검은색"
+        }
       },
       "upscale": {
         "scaleLabel": "배율",
@@ -189,6 +239,7 @@
         "ocrNote": "OCR 가리기는 최선을 다하지만 완벽하지 않을 수 있습니다. 공유하기 전에 출력물을 확인해 주세요."
       },
       "aiActiveNote": "AI 작업을 선택하면 형식, 필터 등 표준 이미지 옵션은 건너뜁니다.",
+      "aiActiveNoteCutout": "배경 제거에서는 필터, 색조, 텍스트 오버레이 등 표준 이미지 옵션은 건너뜁니다. 형식만 적용되며, WebP와 JPG에는 품질도 적용됩니다.",
       "operationLocked": "이 도구의 프리셋"
     },
     "textOverlay": {

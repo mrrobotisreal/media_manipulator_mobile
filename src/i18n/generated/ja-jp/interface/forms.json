@@ -10,6 +10,14 @@
     "languagePlaceholder": "例：en、es、ja（空欄で自動検出）",
     "languageHint": "BCP-47の短い言語コードです。空欄にするとwhisperが話されている言語を自動検出します。",
     "languageTooltip": "BCP-47の短い言語コード（例：en、es、ja、de、fr）です。空欄にするとwhisperが話されている言語を自動検出します。正しいヒントを指定すると、短いクリップの文字起こし精度が向上することがあります。",
+    "speakersLabel": "話者ラベルを付ける",
+    "speakersHint": "各行に、声が初めて話した順で Speaker 1、Speaker 2 などの名前を付けます。どの形式でも同じです。",
+    "speakerCountLabel": "話者の数",
+    "speakerCountAuto": "自動",
+    "speakerCountHint": "話す人数がわかっている場合に設定します。自動にすると録音から判断します。",
+    "wordTimingsLabel": "単語のタイミング（JSON）",
+    "wordTimingsHint": "JSONファイルの各セグメントに、すべての単語を開始・終了時刻付きで追加します。",
+    "wordTimingsSpeakersHint": "各単語には話者も付きます。",
     "transcribing": "文字起こし中...",
     "submit": "ファイルを文字起こし",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>背景ノイズを除去</strong> — 仕上げチェーンなしのDeepFilterNetノイズ除去。",
       "tooltipIsolateVocals": "<strong>ボーカルを分離</strong> — Demucs htdemucsのボーカルステム（デフォルトでは元のファイルと同じ形式）。",
       "tooltipRemoveVocals": "<strong>ボーカルを除去／カラオケ</strong> — Demucsのインストゥルメンタルステム。",
+      "tooltipSplitStems": "<strong>ステムに分割</strong> — Demucsを一回実行するだけで、すべてのステムをZIPで返します：2（ボーカル、インストゥルメンタル）または4（ボーカル、ドラム、ベース、その他）。",
       "intro": "AI音声ツールはGPUジョブとして実行されるため、基本的な変換より時間がかかることがあります。",
       "operationLabel": "処理",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "音声クリーンアップ",
         "remove_background_noise": "背景ノイズを除去",
         "isolate_vocals": "ボーカルを分離",
-        "remove_vocals": "ボーカルを除去／カラオケ"
+        "remove_vocals": "ボーカルを除去／カラオケ",
+        "split_stems": "ステムに分割"
       },
       "aiActiveNote": "AI処理を選択すると、ビットレート、EQ、その他の標準音声オプションはスキップされます。",
       "presetLocked": "このツールのプリセット"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · 約{{size}}",
       "help": "サイズは目安です。MP3はMP3のまま、ロスレスファイル（WAV、FLAC、AIFF）はFLACで返されます。",
       "helpNoEstimate": "MP3はMP3のまま、ロスレスファイル（WAV、FLAC、AIFF）はFLACで返されます。ロスレスにするにはFLACまたはWAVを選んでください。",
-      "wavHint": "WAVは約{{size}}になります。非常に大きなダウンロードです。FLACはロスレスで、サイズは約半分です。"
+      "wavHint": "WAVは約{{size}}になります。非常に大きなダウンロードです。FLACはロスレスで、サイズは約半分です。",
+      "helpStems": "ZIP内のすべてのステムがこの形式になります。"
+    },
+    "vocalModes": {
+      "label": "残すもの",
+      "modes": {
+        "remove": {
+          "label": "ボーカルを除去",
+          "description": "歌い手を除いた演奏を残します。カラオケやバッキングトラックに。"
+        },
+        "isolate": {
+          "label": "ボーカルを分離",
+          "description": "バンドを除いて、歌声だけを残します。"
+        },
+        "split": {
+          "label": "ステムに分割",
+          "description": "曲の各パートを別々のファイルにして、一つのZIPにまとめます。"
+        }
+      },
+      "countLabel": "ステムの数",
+      "countOption": "{{count}}",
+      "holds": "{{count}}個のファイル：{{stems}}。",
+      "stemNames": {
+        "vocals": "ボーカル",
+        "instrumental": "インストゥルメンタル",
+        "drums": "ドラム",
+        "bass": "ベース",
+        "guitar": "ギター",
+        "piano": "ピアノ",
+        "other": "その他"
+      },
+      "twoNote": "ボーカルは歌声、インストゥルメンタルはそれ以外のすべてで、「ボーカルを除去」と同じファイルです。",
+      "estimateNote": "ドラム、ベース、その他のステムは、各パートをモデルが推定したもので、スタジオの元のトラックではありません。ステム同士に多少のかぶりがあります。「その他」には、キーボード、シンセ、ストリングス、エフェクトなど残りのすべてが入ります。",
+      "sixNote": "六ステムではギターとピアノが加わります。ギターは十分使えます。ピアノは最も弱いステムで、かぶりやアーティファクトが最も多くなります。",
+      "oneJob": "ステムの数にかかわらず、AIジョブは一回です。"
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "AI画像ツール",
       "tooltipIntro": "1つのジョブにつき1つのAI処理が、当社のローカルGPUサーバーで実行されます。そのジョブでは標準のImageMagickパイプラインはスキップされます。",
       "tooltipFacePrivacy": "<strong>顔のプライバシー</strong> — 顔を検出して隠します（ぼかし、モザイク、黒塗り）。",
-      "tooltipRemoveBackground": "<strong>背景を除去</strong> — rembg + BiRefNet/ISNet/U2Netで透過PNGを出力します。",
+      "tooltipRemoveBackground": "<strong>背景を除去</strong> — rembg + BiRefNet/ISNet/U2Netで被写体を切り抜き、透過のPNGかWebP、または白か黒の背景のJPGで出力します。",
       "tooltipAiUpscale": "<strong>AIアップスケール</strong> — Real-ESRGAN ncnn Vulkanによる2倍または4倍。",
       "tooltipRedactText": "<strong>テキスト／個人情報をマスキング</strong> — OCRベースのマスキング。",
       "tooltipRemoveObject": "<strong>オブジェクトを除去</strong> — 不要なオブジェクトの上に長方形を描くと、LaMaインペインティングがその背後の領域を再構成します。",
@@ -148,7 +192,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "透明度を保持するため、出力は常にPNGです。"
+        "formatNote": "PNGとWebPは背景を透過のまま保ちます。JPGには透過がないため、形式の下で白か黒を選んでください。",
+        "jpgWarning": "JPGには透過がありません。消去した背景は、ここで選んだ色になります。",
+        "fillLabel": "JPGの背景色",
+        "fill": {
+          "white": "白",
+          "black": "黒"
+        }
       },
       "upscale": {
         "scaleLabel": "倍率",
@@ -189,6 +239,7 @@
         "ocrNote": "OCRによるマスキングはベストエフォートです。共有する前に出力をご確認ください。"
       },
       "aiActiveNote": "AI処理を選択すると、形式、フィルター、その他の標準画像オプションはスキップされます。",
+      "aiActiveNoteCutout": "背景削除では、フィルター、色調、テキストオーバーレイなどの標準画像オプションはスキップされます。適用されるのは形式のみで、WebPとJPGでは品質も使われます。",
       "operationLocked": "このツールのプリセット"
     },
     "textOverlay": {

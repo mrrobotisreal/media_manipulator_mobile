@@ -537,6 +537,11 @@ export const studioProjectSchema = z.object({
   /** v3: timeline markers (≤500, sorted by t). */
   markers: z.array(studioMarkerSchema).max(500).optional(),
   /**
+   * MM198: the timing the captions were made against (lib/studio/transcriptFingerprint.ts).
+   * The transcript panel only cuts while it still matches the tracks; absent = trusted.
+   */
+  transcriptFingerprint: z.string().max(16).optional(),
+  /**
    * Part 07: server-incremented optimistic-concurrency counter. Not part of
    * the editable document (the store keeps it outside undo history). Optional
    * because a CreaTV backend that doesn't echo it falls back to legacy
@@ -618,6 +623,8 @@ export const studioSaveProjectRequestSchema = z.object({
   audio: studioAudioConfigSchema.optional(),
   // EDL v3 project-level fields.
   markers: z.array(studioMarkerSchema).max(500).optional(),
+  /** MM198: the timing the captions were made against (absent = trusted). */
+  transcriptFingerprint: z.string().max(16).optional(),
   /**
    * Part 07: the revision this save is based on. When set, a stale value gets
    * a 409 (conflict dialog); when omitted the save is legacy last-write-wins

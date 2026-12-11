@@ -34,11 +34,12 @@
     "nextPage": "अगला पेज"
   },
   "quotaMeter": {
-    "gauge": "{{used}} / {{limit}} दैनिक ऑपरेशन इस्तेमाल हुए",
-    "gaugeUnlimited": "दैनिक ऑपरेशन की कोई सीमा नहीं",
-    "aiGauge": "{{label}} {{used}} / {{limit}} दैनिक AI जॉब इस्तेमाल हुए",
+    "gauge": "{{label}} {{used}} / {{limit}}: आज इस्तेमाल हुए सामान्य जॉब",
+    "gaugeUnlimited": "{{label}} ∞: सामान्य जॉब की कोई दैनिक सीमा नहीं",
+    "aiGauge": "{{label}} {{used}} / {{limit}}: आज इस्तेमाल हुए AI जॉब",
     "openUpgrade": "देखें कि बड़ा दैनिक कोटा कैसे पाएँ",
-    "openAccount": "अपना अकाउंट खोलें"
+    "openAccount": "अपना अकाउंट खोलें",
+    "loading": "आपका दैनिक कोटा लोड हो रहा है"
   },
   "accountMenu": {
     "open": "अकाउंट मेनू"

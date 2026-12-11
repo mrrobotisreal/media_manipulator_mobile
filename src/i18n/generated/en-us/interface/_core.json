@@ -118,8 +118,19 @@
     "operatedBy": "Operated by CreaTV Ltd. · Colorado, USA",
     "changelog": "Changelog",
     "status": "Status",
+    "faq": "FAQ",
     "licenses": "Open-source licences",
-    "deleteAccount": "Delete account"
+    "deleteAccount": "Delete account",
+    "jobsCompleted": "{{value}} jobs completed"
+  },
+  "editors": {
+    "label": "Editors",
+    "descriptor": {
+      "studio": "Video editor",
+      "photo": "Photo editor",
+      "vector": "SVG animator",
+      "assistant": "AI copilot"
+    }
   },
   "languageSelector": {
     "label": "Language",
@@ -130,12 +141,18 @@
     "contentStudioCta": {
       "title": "Darkroom",
       "badge": "New",
-      "body": "Edit, layer, and mix video & audio on a multi-track timeline, then export MP4, MOV, WebM or MKV — a Premiere Pro–style editor, right in your browser.",
+      "body": "Edit, layer and mix video and audio on a multi-track timeline, then export, right in your browser.",
       "cta": "Try Darkroom"
     },
     "hero": {
       "title": "Free Online Media Converter, Editor, Transcriber & Metadata Tool",
       "subtitle": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up image, video, and audio files directly from your browser.",
+      "rotateTemplate": "Convert, compress, edit, transcribe, summarize, inspect metadata, and clean up {{media}} files directly from your browser.",
+      "rotateWords": [
+        "image",
+        "video",
+        "audio"
+      ],
       "popularLabel": "Popular tools",
       "allTools": "All tools",
       "removeExif": "Remove EXIF",
@@ -161,9 +178,13 @@
       "transcodeOptions": "Transcode Options",
       "conversionOptions": "Conversion Options",
       "documentScanOptions": "Document Scan Options",
+      "extractAudioOptions": "Extract Audio Options",
+      "compressOptions": "Compression Options",
       "convert": "Convert",
       "transcribe": "Transcribe",
       "transcode": "Transcode",
+      "extractAudio": "Extract audio",
+      "compress": "Compress",
       "scanDocument": "Scan to PDF / Word (AI)"
     },
     "history": {
@@ -223,7 +244,7 @@
     },
     "localAi": {
       "title": "Includes local AI tools",
-      "body": "Face blur, background removal, AI upscale, OCR-based text/PII redaction, voice cleanup, vocal isolation, and karaoke vocal removal all run on our own GPU server. No third-party AI providers see your files."
+      "body": "Face blur, background removal, AI upscale, OCR-based text/PII redaction, voice cleanup, vocal isolation, and karaoke vocal removal all run on our own GPU server, so no third-party AI provider sees the files you give them."
     },
     "notSure": {
       "title": "Not sure where to begin?",

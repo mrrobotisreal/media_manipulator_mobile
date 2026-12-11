@@ -15,6 +15,9 @@ export function quotaTone(used: number, limit: number): QuotaTone {
   return 'data';
 }
 
+/** The pending skeleton's placeholder for each number (same width as a short count). */
+const DASH = '—';
+
 const TONE_COLOR: Record<QuotaTone, string> = {
   data: colors.data,
   premium: colors.premium,
@@ -31,33 +34,34 @@ export interface QuotaMeterProps {
   pending?: boolean;
 }
 
-/** Daily allowance readout (mono numerals) over a 2 pt bar. The bar fills from the start edge. */
+/**
+ * Daily allowance readout (mono numerals) over a 2 pt bar. The bar fills from the start edge.
+ * Web MM177: the legend names the allowance ("Jobs" / "AI"), the count is a plain "used / limit",
+ * and each screen-reader name starts with the visible text ("Jobs 60 / 100 …").
+ */
 export function QuotaMeter({ metric = 'ops', used, limit, pending }: QuotaMeterProps) {
   const { t } = useTranslation();
-  const label = t(
-    metric === 'ai_ops' ? 'interface:quotaMeter.aiLabel' : 'interface:quotaMeter.label',
-  );
+  const ai = metric === 'ai_ops';
+  const label = t(ai ? 'interface:quotaMeter.aiLabel' : 'interface:quotaMeter.opsLabel');
   const unlimited = !pending && limit <= 0;
   const tone = pending ? 'muted' : quotaTone(used, limit);
   const ratio = pending || unlimited ? 0 : Math.min(1, used / limit);
   const readout = pending
-    ? t('interface:quotaMeter.readout', {
-        used: t('interface:quotaMeter.empty'),
-        limit: t('interface:quotaMeter.empty'),
-      })
+    ? `${DASH} / ${DASH}`
     : unlimited
       ? '∞'
-      : t('interface:quotaMeter.readout', {
-          used: formatNumber(used),
-          limit: formatNumber(limit),
-        });
+      : `${formatNumber(used)} / ${formatNumber(limit)}`;
   const a11y = pending
     ? label
     : unlimited
-      ? t('accessibility:quotaMeter.gaugeUnlimited')
-      : metric === 'ai_ops'
-        ? t('accessibility:quotaMeter.aiGauge', { label, used, limit })
-        : t('accessibility:quotaMeter.gauge', { used, limit });
+      ? ai
+        ? t('interface:planSummary.aiOpsUnlimited')
+        : t('accessibility:quotaMeter.gaugeUnlimited', { label })
+      : t(ai ? 'accessibility:quotaMeter.aiGauge' : 'accessibility:quotaMeter.gauge', {
+          label,
+          used,
+          limit,
+        });
   return (
     <View
       accessible

@@ -34,11 +34,12 @@
     "nextPage": "الصفحة التالية"
   },
   "quotaMeter": {
-    "gauge": "تم استخدام {{used}} من {{limit}} عملية يومية",
-    "gaugeUnlimited": "لا يوجد حد يومي للعمليات",
-    "aiGauge": "{{label}} {{used}} / {{limit}}: مهام الذكاء الاصطناعي اليومية المستخدمة",
+    "gauge": "{{label}} {{used}} / {{limit}}: المهام العادية المستخدمة اليوم",
+    "gaugeUnlimited": "{{label}} ∞: لا يوجد حد يومي للمهام العادية",
+    "aiGauge": "{{label}} {{used}} / {{limit}}: مهام الذكاء الاصطناعي المستخدمة اليوم",
     "openUpgrade": "تعرّف على كيفية الحصول على حصة يومية أكبر",
-    "openAccount": "فتح حسابك"
+    "openAccount": "فتح حسابك",
+    "loading": "جارٍ تحميل حصتك اليومية"
   },
   "accountMenu": {
     "open": "قائمة الحساب"

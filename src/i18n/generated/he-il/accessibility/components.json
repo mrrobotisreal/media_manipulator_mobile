@@ -34,11 +34,12 @@
     "nextPage": "העמוד הבא"
   },
   "quotaMeter": {
-    "gauge": "נוצלו {{used}} מתוך {{limit}} פעולות יומיות",
-    "gaugeUnlimited": "אין מגבלת פעולות יומית",
-    "aiGauge": "{{label}} {{used}} / {{limit}}: משימות AI יומיות שנוצלו",
+    "gauge": "{{label}} {{used}} / {{limit}}: משימות רגילות שנוצלו היום",
+    "gaugeUnlimited": "{{label}} ∞: אין מגבלה יומית על משימות רגילות",
+    "aiGauge": "{{label}} {{used}} / {{limit}}: משימות AI שנוצלו היום",
     "openUpgrade": "כך תוכלו לקבל מכסה יומית גדולה יותר",
-    "openAccount": "פתיחת החשבון שלך"
+    "openAccount": "פתיחת החשבון שלך",
+    "loading": "טוען את המכסה היומית שלכם"
   },
   "accountMenu": {
     "open": "תפריט החשבון"

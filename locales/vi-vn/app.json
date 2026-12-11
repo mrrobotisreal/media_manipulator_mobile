@@ -508,6 +508,9 @@
         "needDetection": "Hãy tìm khuôn mặt trước để chọn khuôn mặt cần che.",
         "pickSome": "Chạm vào ít nhất một khuôn mặt để che."
       },
+      "background": {
+        "pngNote": "Đầu ra luôn là PNG để giữ độ trong suốt."
+      },
       "rects": {
         "hint": "Kéo qua đối tượng cần xóa. Thêm khung nếu có nhiều đối tượng.",
         "needOne": "Vẽ ít nhất một khung quanh đối tượng",

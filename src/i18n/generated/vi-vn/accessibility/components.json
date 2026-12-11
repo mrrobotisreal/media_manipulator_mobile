@@ -34,11 +34,12 @@
     "nextPage": "Trang sau"
   },
   "quotaMeter": {
-    "gauge": "Đã dùng {{used}} / {{limit}} thao tác trong ngày",
-    "gaugeUnlimited": "Không giới hạn thao tác trong ngày",
-    "aiGauge": "{{label}} {{used}} / {{limit}} tác vụ AI trong ngày đã dùng",
+    "gauge": "{{label}} {{used}} / {{limit}}: tác vụ thường đã dùng hôm nay",
+    "gaugeUnlimited": "{{label}} ∞: không giới hạn tác vụ thường hằng ngày",
+    "aiGauge": "{{label}} {{used}} / {{limit}}: tác vụ AI đã dùng hôm nay",
     "openUpgrade": "Xem cách tăng hạn mức hằng ngày",
-    "openAccount": "Mở tài khoản của bạn"
+    "openAccount": "Mở tài khoản của bạn",
+    "loading": "Đang tải hạn mức hằng ngày của bạn"
   },
   "accountMenu": {
     "open": "Menu tài khoản"

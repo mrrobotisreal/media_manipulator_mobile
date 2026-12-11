@@ -10,6 +10,14 @@
     "languagePlaceholder": "ex.: en, es, ja (deixe em branco para detectar automaticamente)",
     "languageHint": "Código curto BCP-47. Deixe em branco para o whisper detectar automaticamente o idioma falado.",
     "languageTooltip": "Código curto BCP-47 (ex.: en, es, ja, de, fr). Deixe em branco para o whisper detectar automaticamente o idioma falado. Informar a dica correta pode melhorar a precisão da transcrição em clipes curtos.",
+    "speakersLabel": "Identificar quem fala",
+    "speakersHint": "Nomeia cada linha como Speaker 1, Speaker 2 e assim por diante, na ordem em que as vozes falam pela primeira vez, em todos os formatos.",
+    "speakerCountLabel": "Número de pessoas falando",
+    "speakerCountAuto": "Automático",
+    "speakerCountHint": "Defina quando souber quantas pessoas falam; no automático, o número é calculado a partir da gravação.",
+    "wordTimingsLabel": "Marcações por palavra (JSON)",
+    "wordTimingsHint": "Adiciona cada palavra, com seu início e fim, a cada segmento do arquivo JSON.",
+    "wordTimingsSpeakersHint": "Cada palavra também indica quem a falou.",
     "transcribing": "Transcrevendo...",
     "submit": "Transcrever arquivo",
     "format": {
@@ -47,6 +55,7 @@
       "tooltipRemoveNoise": "<strong>Remover ruído de fundo</strong>: redução de ruído DeepFilterNet sem a cadeia de acabamento.",
       "tooltipIsolateVocals": "<strong>Isolar vocais</strong>: faixa vocal do Demucs htdemucs (por padrão, no mesmo formato do seu arquivo).",
       "tooltipRemoveVocals": "<strong>Remover vocais / Karaokê</strong>: faixa instrumental do Demucs.",
+      "tooltipSplitStems": "<strong>Separar em stems</strong>: uma única execução do Demucs devolve todos os stems em um ZIP: 2 (vocais, instrumental) ou 4 (vocais, bateria, baixo, outros).",
       "intro": "As ferramentas de IA para áudio rodam como trabalhos na GPU e podem demorar mais do que a conversão básica.",
       "operationLabel": "Operação",
       "operations": {
@@ -54,7 +63,8 @@
         "clean_voice": "Limpar voz",
         "remove_background_noise": "Remover ruído de fundo",
         "isolate_vocals": "Isolar vocais",
-        "remove_vocals": "Remover vocais / Karaokê"
+        "remove_vocals": "Remover vocais / Karaokê",
+        "split_stems": "Separar em stems"
       },
       "aiActiveNote": "Taxa de bits, equalização e outras opções padrão de áudio são ignoradas quando uma operação de IA está selecionada.",
       "presetLocked": "Predefinição desta ferramenta"
@@ -71,7 +81,41 @@
       "withEstimate": "{{label}} · cerca de {{size}}",
       "help": "Os tamanhos são estimativas. Um MP3 continua MP3; um arquivo sem perdas (WAV, FLAC, AIFF) volta como FLAC.",
       "helpNoEstimate": "Um MP3 continua MP3; um arquivo sem perdas (WAV, FLAC, AIFF) volta como FLAC. Escolha FLAC ou WAV para manter sem perdas.",
-      "wavHint": "O WAV terá cerca de {{size}}. É um download muito grande; o FLAC é sem perdas e tem cerca da metade do tamanho."
+      "wavHint": "O WAV terá cerca de {{size}}. É um download muito grande; o FLAC é sem perdas e tem cerca da metade do tamanho.",
+      "helpStems": "Todos os stems do ZIP usam este formato."
+    },
+    "vocalModes": {
+      "label": "O que manter",
+      "modes": {
+        "remove": {
+          "label": "Remover vocais",
+          "description": "Mantenha a música sem o cantor, para karaokê e bases."
+        },
+        "isolate": {
+          "label": "Isolar vocais",
+          "description": "Mantenha só o canto, sem a banda."
+        },
+        "split": {
+          "label": "Separar em stems",
+          "description": "Cada parte da música em um arquivo próprio, em um único ZIP."
+        }
+      },
+      "countLabel": "Número de stems",
+      "countOption": "{{count}}",
+      "holds": "{{count}} arquivos: {{stems}}.",
+      "stemNames": {
+        "vocals": "vocais",
+        "instrumental": "instrumental",
+        "drums": "bateria",
+        "bass": "baixo",
+        "guitar": "guitarra",
+        "piano": "piano",
+        "other": "outros"
+      },
+      "twoNote": "Vocais é o canto; instrumental é todo o resto, o mesmo arquivo que Remover vocais entrega.",
+      "estimateNote": "Bateria, baixo e os demais stems são a estimativa do modelo para cada parte, não as faixas originais do estúdio: espere algum vazamento entre eles. Outros é o que sobra: teclados, sintetizadores, cordas e efeitos.",
+      "sixNote": "Seis stems acrescentam guitarra e piano. A guitarra é aproveitável; o piano é o stem mais fraco, com mais vazamento e artefatos.",
+      "oneJob": "Uma tarefa de IA, seja qual for o número de stems."
     }
   },
   "videoForm": {
@@ -96,7 +140,7 @@
       "title": "Ferramentas de IA para imagem",
       "tooltipIntro": "Uma operação de IA roda por trabalho, no nosso servidor local com GPU. O pipeline padrão do ImageMagick é ignorado nesse trabalho.",
       "tooltipFacePrivacy": "<strong>Privacidade de rostos</strong>: detecta e oculta rostos (desfoque, pixelização ou tarja preta).",
-      "tooltipRemoveBackground": "<strong>Remover fundo</strong>: gera um PNG transparente via rembg + BiRefNet/ISNet/U2Net.",
+      "tooltipRemoveBackground": "<strong>Remover fundo</strong>: recorta o sujeito via rembg + BiRefNet/ISNet/U2Net, como PNG ou WebP transparente, ou como JPG sobre branco ou preto.",
       "tooltipAiUpscale": "<strong>Upscale com IA</strong>: Real-ESRGAN ncnn Vulkan em 2x ou 4x.",
       "tooltipRedactText": "<strong>Censurar texto / dados pessoais</strong>: censura baseada em OCR.",
       "tooltipRemoveObject": "<strong>Remover objeto</strong>: desenhe retângulos sobre objetos indesejados; o inpainting LaMa reconstrói a área atrás deles.",
@@ -149,7 +193,13 @@
           "u2netp": "U2Net Lite",
           "u2net_human_seg": "U2Net Human Segmentation"
         },
-        "pngNote": "A saída é sempre PNG para preservar a transparência."
+        "formatNote": "PNG e WebP mantêm o fundo transparente. O JPG não tem transparência, então escolha branco ou preto para ele abaixo do formato.",
+        "jpgWarning": "O JPG não tem transparência: o fundo removido vira a cor que você escolher aqui.",
+        "fillLabel": "Cor de fundo do JPG",
+        "fill": {
+          "white": "Branco",
+          "black": "Preto"
+        }
       },
       "upscale": {
         "scaleLabel": "Escala",
@@ -191,6 +241,7 @@
         "ocrNote": "A censura por OCR é feita com o melhor esforço possível. Revise a saída antes de compartilhar."
       },
       "aiActiveNote": "Formato, filtros e outras opções padrão de imagem são ignorados quando uma operação de IA está selecionada.",
+      "aiActiveNoteCutout": "Filtros, tonalidade, texto sobreposto e outras opções padrão de imagem são ignorados na remoção de fundo; só o formato se aplica, com sua qualidade para WebP e JPG.",
       "operationLocked": "Predefinição desta ferramenta"
     },
     "textOverlay": {
@@ -624,7 +675,7 @@
       "roomSize": "Tamanho da sala",
       "roomRange": "0% a 100%",
       "wetDry": "Mistura wet/dry",
-      "dryWet": "Dry ← → Wet"
+      "dryWet": "Seco ← → Molhado"
     },
     "delay": {
       "title": "Delay e eco",

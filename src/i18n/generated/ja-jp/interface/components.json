@@ -45,7 +45,7 @@
       "appleSuccess": "Appleでサインインしました。"
     },
     "contextual": {
-      "signupTitle": "本日の無料変換枠{{limit}}回を使い切りました",
+      "signupTitle": "本日の無料ジョブ枠{{limit}}回を使い切りました",
       "signupBody": "無料アカウントなら1日の利用枠が増え、変換履歴が保持され、Darkroomプロジェクトを保存できます。",
       "premiumTitle": "本日の上限{{limit}}回に達しました",
       "premiumBody": "Premiumなら1日の利用枠が増え、4Kエクスポートと優先処理が使え、広告が表示されなくなります。",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/月",
       "premiumUpgrade": "Premiumにアップグレード",
       "comparePlans": "すべてのプランを比較",
-      "opsPerDay": "1日{{count}}回の操作",
-      "opsPerDayUnlimited": "1日の操作回数無制限",
+      "opsPerDay": "1日{{count}}回の通常ジョブ",
+      "opsPerDayUnlimited": "1日の通常ジョブ回数無制限",
       "maxFileSize": "ファイルは最大{{size}}まで",
       "maxVideoLength": "動画は最長{{duration}}まで",
       "maxOutput": "出力は最大{{height}}pまで",
@@ -158,15 +158,12 @@
     "learnMore": "プライバシーポリシーの全文を読む"
   },
   "quotaMeter": {
-    "label": "今日",
+    "opsLabel": "ジョブ",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "本日残り{{remaining}} / {{limit}}",
     "atLimit": "1日の上限に達しました",
     "unlimited": "このアカウントに1日の上限はありません",
-    "resets": "{{when}}にリセット",
-    "moreCta": "もっと増やす"
+    "resets": "{{when}}にリセット"
   },
   "accountMenu": {
     "signIn": "サインイン",
@@ -191,6 +188,13 @@
     "nudgeBodyFree": "無料アカウントなら1日の利用枠が増え、履歴が保持されます。",
     "nudgeBodyPremium": "Premiumなら4Kエクスポート、優先処理、広告なしが加わります。",
     "nudgeAction": "特典を見る"
+  },
+  "uploadLimits": {
+    "audioLength": "音声は最長{{duration}}まで",
+    "mediaLength": "動画・音声は最長{{duration}}まで",
+    "guestDeleted": "ファイルは{{period}}後に削除",
+    "noAccount": "アカウント不要",
+    "accountKept": "ファイルは「アカウント」で選んだ期間保存"
   },
   "consentBanner": {
     "label": "Cookieと分析の選択",
@@ -269,7 +273,8 @@
     "processingAudio": "音声を処理中…",
     "captionsReady": "字幕の準備ができました",
     "binUpdateFailed": "メディアビンを更新できませんでした",
-    "assetDeleteFailed": "そのメディアを削除できませんでした"
+    "assetDeleteFailed": "そのメディアを削除できませんでした",
+    "deriveNothingAdded": "メディアビンには何も追加されていません。少し時間をおいてもう一度お試しください。"
   },
   "resultPanel": {
     "ariaLabel": "結果",
@@ -289,6 +294,13 @@
     "result": "結果",
     "runAnother": "もう1件実行",
     "size": "サイズ",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}（{{percent}}縮小）",
+      "larger": "{{before}} → {{after}}（元のファイルより大きくなりました）",
+      "lowerQuality": "ファイルを小さくするには、品質を下げてお試しください。",
+      "target": "目標 {{target}}、結果 {{after}}"
+    },
     "keepsUntil": "保存期限",
     "loading": "プレビューを読み込み中…",
     "loadFailed": "結果を読み込めませんでした。",
@@ -398,7 +410,18 @@
       "next": "次へ",
       "tooLarge": "大きすぎてブラウザでプレビューできません。",
       "unreadable": "このアーカイブはブラウザで読み取れませんでした。",
-      "noSingleEntry": "個別のファイルはサーバーからダウンロードできないため、アーカイブ全体をダウンロードしてください。"
+      "noSingleEntry": "個別のファイルはサーバーからダウンロードできないため、アーカイブ全体をダウンロードしてください。",
+      "stemsSummary_other": "{{count}}個のステム",
+      "stemNames": {
+        "vocals": "ボーカル",
+        "instrumental": "インストゥルメンタル",
+        "drums": "ドラム",
+        "bass": "ベース",
+        "guitar": "ギター",
+        "piano": "ピアノ",
+        "other": "その他"
+      },
+      "stemsNote": "各ステムはダウンロード前にここで再生できます。「ダウンロード」はZIP全体を保存し、各行のボタンはそのステムだけを保存します。"
     },
     "pdf": {
       "title": "PDFプレビュー",
@@ -537,7 +560,7 @@
       "refresh": "プランを更新",
       "confirmedPro": {
         "title": "Proへようこそ",
-        "body": "お支払いが完了し、プランはProになりました。最高水準の1日の上限と、Motionエディターの展開に伴う最大のMotion利用枠をご利用いただけます。"
+        "body": "お支払いが完了し、プランはProになりました。最高水準の1日の上限と、最大の1日あたりのMotion利用枠をご利用いただけます。SVGアニメーションエディターのMotionはベータ版で、どなたでもご利用いただけます。各プランの1日あたりのエクスポート数は料金ページの表に掲載しています。"
       }
     },
     "offer": {
@@ -622,8 +645,8 @@
     },
     "premiumChange": {
       "fileSize": "Premiumなら最大{{value}}のファイルを受け付けます。",
-      "ops": "Premiumなら1日{{value}}回の変換ができます。",
-      "opsUnlimited": "Premiumには1日の変換回数の上限がありません。",
+      "ops": "Premiumなら1日{{value}}回の通常ジョブができます。",
+      "opsUnlimited": "Premiumには通常ジョブの1日の上限がありません。",
       "aiOps": "Premiumなら1日{{value}}回のAIジョブができます。",
       "aiOpsUnlimited": "PremiumにはAIジョブの1日の上限がありません。",
       "exports": "Premiumなら1日{{value}}回のエクスポートができます。",
@@ -639,8 +662,8 @@
     "noHigherPlan": "この上限をさらに引き上げるプランはありません。続行するには設定値を下げてください。",
     "proNote": "アップグレードすると日割りの差額が本日請求されます。更新日は変わりません。",
     "proChange": {
-      "ops": "Proなら1日{{value}}回の変換ができます。",
-      "opsUnlimited": "Proには1日の変換回数の上限がありません。",
+      "ops": "Proなら1日{{value}}回の通常ジョブができます。",
+      "opsUnlimited": "Proには通常ジョブの1日の上限がありません。",
       "aiOps": "Proなら1日{{value}}回のAIジョブができます。",
       "aiOpsUnlimited": "ProにはAIジョブの1日の上限がありません。",
       "exports": "Proなら1日{{value}}回のエクスポートができます。",
@@ -679,8 +702,8 @@
   "quotaChip": {
     "title": "Premiumプランを見る",
     "ops": {
-      "remaining": "本日の変換は残り{{remaining}} / {{limit}}回",
-      "empty": "本日の変換{{limit}}回をすべて使用しました"
+      "remaining": "本日の通常ジョブは残り{{remaining}} / {{limit}}回",
+      "empty": "本日の通常ジョブ{{limit}}回をすべて使用しました"
     },
     "ai_ops": {
       "remaining": "本日のAIジョブは残り{{remaining}} / {{limit}}回",
@@ -728,6 +751,7 @@
   "status": {
     "title": "サービス稼働状況",
     "intro": "Media Manipulatorサービスのライブ稼働状況です。10秒ごとに更新されます。",
+    "noScript": "このページはお使いのブラウザーからサービスを確認するため、JavaScriptが必要です。ライブの稼働状況を見るにはJavaScriptを有効にしてください。",
     "operational": "正常稼働中",
     "degraded": "一部障害",
     "down": "停止中",
@@ -785,8 +809,8 @@
     "title": "プラン概要",
     "current": "現在のプラン",
     "free": "無料",
-    "ops": "1日{{value}}回の操作",
-    "opsUnlimited": "1日の操作回数無制限",
+    "ops": "1日{{value}}回の通常ジョブ",
+    "opsUnlimited": "1日の通常ジョブ回数無制限",
     "aiOps": "1日{{value}}回のAIジョブ",
     "aiOpsUnlimited": "1日のAIジョブ数無制限",
     "fileSize": "ファイルは最大{{value}}まで",
@@ -794,5 +818,183 @@
   },
   "mediGuideButton": {
     "label": "Media Manipulator のガイド {{brand}} に質問する"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Media Manipulatorの使い心地はいかがですか？",
+      "announce": "任意：Media Manipulatorを評価する",
+      "notNow": "今はしない",
+      "more": "その他のオプション",
+      "neverAsk": "今後表示しない",
+      "starLabels": {
+        "1": "星1つ：よくない",
+        "2": "星2つ：いまいち",
+        "3": "星3つ：良い",
+        "4": "星4つ：とても良い",
+        "5": "星5つ：最高"
+      },
+      "ratingWords": {
+        "1": "よくない",
+        "2": "いまいち",
+        "3": "良い",
+        "4": "とても良い",
+        "5": "最高"
+      }
+    },
+    "composer": {
+      "ratingLabel": "あなたの評価",
+      "promptHigh": "何を作りましたか？このレビューはほかの方にも公開されます。",
+      "promptLow": "どこを改善すべきでしょうか？",
+      "placeholderTool": "{{tool}}を使って…",
+      "placeholder": "Media Manipulatorを使って…",
+      "placeholderLowTool": "{{tool}}で何がうまくいきませんでしたか？",
+      "placeholderLow": "何がうまくいきませんでしたか？",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "{{min}}〜{{max}}文字で入力してください。空欄のままにすると、星の評価のみを投稿します。",
+      "helpLead": "今すぐファイルについてサポートが必要ですか？",
+      "helpLink": "サポートに問い合わせる",
+      "usedLabel": "使用ツール：",
+      "removeTool": "サイト全体のレビューにする",
+      "siteWide": "サイト全体のレビュー",
+      "restoreTool": "{{tool}}について書く",
+      "showNameAs": "名前の表示方法",
+      "anonymous": "匿名",
+      "roleLabel": "肩書き（任意）",
+      "rolePlaceholder": "例：ウェディング映像クリエイター",
+      "consent": "Media ManipulatorのWebサイトにこのレビューを掲載することに同意します",
+      "privateNote": "非公開のフィードバック：Media Manipulatorチームのみが閲覧します",
+      "post": "レビューを投稿",
+      "posting": "投稿中…",
+      "cancel": "キャンセル",
+      "postedState": "投稿済み",
+      "posted": "ありがとうございます。レビューを受け付けました。承認されたレビューはサイトに掲載されることがあります。",
+      "postedPrivate": "ありがとうございます。フィードバックを受け付けました。閲覧するのはMedia Manipulatorチームのみです。",
+      "edit": "編集",
+      "errors": {
+        "network": "レビューを投稿できませんでした。接続を確認して、もう一度お試しください。",
+        "tooShort": "{{min}}文字以上入力してください。星の評価のみを投稿する場合は、テキストを消去してください。",
+        "tooLong": "レビューを{{max}}文字以内にしてください。",
+        "roleTooLong": "肩書きを{{max}}文字以内にしてください。",
+        "noRating": "先に星の数を選んでください。",
+        "usage": "レビューに使用ツールを表示するため、先にいずれかのツールでジョブを1件完了してください。",
+        "verify": "「プロフィール」タブでメールアドレスを確認してから、レビューを投稿してください。",
+        "rateLimited": "短時間に何度も保存されました。1時間後にもう一度お試しください。",
+        "signIn": "セッションの有効期限が切れました。もう一度サインインしてから、レビューを投稿してください。",
+        "failed": "レビューを投稿できませんでした。しばらくしてからもう一度お試しください。"
+      }
+    },
+    "status": {
+      "pending": "承認待ち",
+      "approved": "公開中",
+      "featured": "公開中・ホームページに掲載中",
+      "rejected": "掲載されませんでした：{{reason}}",
+      "private": "非公開のフィードバック：Media Manipulatorチームのみが閲覧します",
+      "resubmit": "編集して再送信",
+      "reasons": {
+        "spam": "スパム",
+        "personal_info": "個人情報が含まれている",
+        "off_topic": "内容が無関係",
+        "abusive": "不適切な表現",
+        "duplicate": "重複投稿",
+        "other": "レビューのルールに沿っていない"
+      }
+    },
+    "marquee": {
+      "heading": "ご利用中の皆さまの声",
+      "pause": "レビューを一時停止",
+      "play": "レビューを再生"
+    },
+    "card": {
+      "stars": "5つ星中{{rating}}",
+      "anonymous": "匿名",
+      "used": "使用ツール",
+      "language": "{{language}}で投稿"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "仕上がりはいかがでしたか？",
+      "good": "良い結果",
+      "bad": "悪い結果",
+      "thanksUp": "ありがとうございます。お役に立ててうれしいです。",
+      "addNote": "コメントを追加",
+      "whatWrong": "何が問題でしたか？（複数選択可）",
+      "noteLabel": "ほかに何かありますか？閲覧するのはMedia Manipulatorチームのみです。",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "メールアドレス（任意、返信をご希望の場合）",
+      "send": "フィードバックを送信",
+      "sending": "送信中…",
+      "skip": "スキップ",
+      "sent": "ありがとうございます。チームに直接届きます。",
+      "saveFailed": "保存できませんでした。しばらくしてからもう一度お試しください。",
+      "tooLong": "{{max}}文字以内で入力してください。",
+      "emailInvalid": "メールアドレスを確認するか、空欄のままにしてください。"
+    },
+    "failed": {
+      "tellUs": "何が起きたか教えてください",
+      "whatHappened": "何が起きましたか？（複数選択可）"
+    },
+    "reasons": {
+      "quality": "品質が期待より低い",
+      "not_expected": "期待した結果と違う",
+      "too_slow": "遅すぎる",
+      "wrong_settings": "形式や設定が違う",
+      "other": "その他",
+      "artifacts": "ノイズや輪郭の乱れが目立つ",
+      "audio_artifacts": "機械的な音や揺れた音になる",
+      "inaccurate_text": "文字やタイミングが間違っている",
+      "export_mismatch": "エクスポートがプレビューと違う",
+      "failed_on_file": "自分のファイルで失敗した",
+      "too_long": "時間がかかりすぎた",
+      "unhelpful_error": "エラーメッセージが役に立たなかった"
+    },
+    "general": {
+      "link": "フィードバックを送信",
+      "title": "フィードバックを送信",
+      "description": "アイデア、問題、そのほか何でもどうぞ。閲覧するのはMedia Manipulatorチームのみです。",
+      "kindLabel": "フィードバックの種類",
+      "kinds": {
+        "idea": "アイデア",
+        "problem": "問題",
+        "other": "その他"
+      },
+      "textLabel": "フィードバック内容",
+      "textHint": "{{min}}文字以上。",
+      "sentFrom": "送信元：{{path}}",
+      "send": "フィードバックを送信",
+      "sending": "送信中…",
+      "sentTitle": "ありがとうございます。チームに直接届きます。",
+      "sentBody": "メールアドレスをご入力いただいた場合は、そちらに返信します。",
+      "done": "完了",
+      "tooShort": "{{min}}文字以上入力してください。",
+      "failed": "送信できませんでした。しばらくしてからもう一度お試しください。",
+      "rateLimited": "1時間に送信できるフィードバックの数を超えました。少し時間をおいてからもう一度お試しください。",
+      "honeypot": "この欄は空欄のままにしてください"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "Media Manipulator の Android アプリが近日登場",
+    "noteBody": "同じツールと同じアカウントを、スマートフォンで。メールアドレスを登録すると、リリース時にメールを 1 通だけお送りします。iPhone アプリはその後に登場予定です。",
+    "footerLine": "Media Manipulator の Android アプリが近日登場します。",
+    "notifyMe": "お知らせを受け取る",
+    "emailLabel": "メールアドレス",
+    "platformsLegend": "リリースを知らせてほしい端末",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "「送信」を押すと、チェックした端末ごとにアプリのリリース時にメールを 1 通だけお送りし、その後メールアドレスを削除することに同意したことになります。",
+    "privacyLink": "プライバシーポリシーを見る",
+    "send": "送信",
+    "sending": "送信中…",
+    "honeypot": "この欄は空欄のままにしてください",
+    "invalidEmail": "name@example.com のようなメールアドレスを入力してください。",
+    "invalidPlatforms": "少なくとも 1 つの端末にチェックを入れてください。",
+    "sentTitle": "受信トレイを確認して登録を完了してください",
+    "sentBody": "{{email}} にリンクを送信しました。リンクを押した時点でリストに登録されます。押さなかった場合、アドレスは 7 日後に削除されます。",
+    "error": "送信できませんでした。メールアドレスを確認して、もう一度お試しください。",
+    "tryLater": "現在登録を受け付けられません。しばらくしてからもう一度お試しください。",
+    "linkConfirmed": "リストに登録されました。お使いの端末向けにアプリがリリースされたら、メールを 1 通お送りします。",
+    "linkExpired": "この確認リンクは有効期限が切れています。フォームをもう一度送信すると、新しいリンクが届きます。",
+    "linkRemoved": "メールアドレスをリストから削除しました。アプリに関するメールはお送りしません。",
+    "linkUnknown": "このリンクに一致するアドレスはリストにありません。すでに削除されている可能性があります。"
   }
 }

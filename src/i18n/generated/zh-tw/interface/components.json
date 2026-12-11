@@ -45,7 +45,7 @@
       "appleSuccess": "已成功使用 Apple 登入。"
     },
     "contextual": {
-      "signupTitle": "你今天的 {{limit}} 次免費轉換已用完",
+      "signupTitle": "你今天的 {{limit}} 個免費工作已用完",
       "signupBody": "免費帳號可提高你的每日額度、保留轉換記錄，並儲存 Darkroom 專案。",
       "premiumTitle": "你已達到今天 {{limit}} 次的上限",
       "premiumBody": "Premium 可提高你的每日額度、解鎖 4K 匯出與優先處理，並移除廣告。",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/月",
       "premiumUpgrade": "升級至 Premium",
       "comparePlans": "比較所有方案",
-      "opsPerDay": "每天 {{count}} 次操作",
-      "opsPerDayUnlimited": "每天無限次操作",
+      "opsPerDay": "每天 {{count}} 個一般工作",
+      "opsPerDayUnlimited": "每天無限次一般工作",
       "maxFileSize": "檔案最大 {{size}}",
       "maxVideoLength": "影片最長 {{duration}}",
       "maxOutput": "輸出最高 {{height}}p",
@@ -158,15 +158,12 @@
     "learnMore": "閱讀完整的隱私權政策"
   },
   "quotaMeter": {
-    "label": "今天",
+    "opsLabel": "工作",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "今天還剩 {{remaining}} / {{limit}} 次",
     "atLimit": "已達每日上限",
     "unlimited": "此帳號沒有每日上限",
-    "resets": "{{when}}重設",
-    "moreCta": "取得更多"
+    "resets": "{{when}}重設"
   },
   "accountMenu": {
     "signIn": "登入",
@@ -191,6 +188,13 @@
     "nudgeBodyFree": "免費帳號可提供更高的每日額度，並保留你的記錄。",
     "nudgeBodyPremium": "Premium 另外提供 4K 匯出、優先處理與無廣告體驗。",
     "nudgeAction": "看看你能獲得什麼"
+  },
+  "uploadLimits": {
+    "audioLength": "音訊最長 {{duration}}",
+    "mediaLength": "影片和音訊最長 {{duration}}",
+    "guestDeleted": "檔案在 {{period}}後刪除",
+    "noAccount": "不需要帳號",
+    "accountKept": "檔案依你在「帳號」中選擇的時間保留"
   },
   "consentBanner": {
     "label": "Cookie 與分析選項",
@@ -269,7 +273,8 @@
     "processingAudio": "正在處理音訊…",
     "captionsReady": "字幕已就緒",
     "binUpdateFailed": "無法更新媒體庫",
-    "assetDeleteFailed": "無法刪除該媒體"
+    "assetDeleteFailed": "無法刪除該媒體",
+    "deriveNothingAdded": "媒體庫中未新增任何內容。請稍後再試。"
   },
   "resultPanel": {
     "ariaLabel": "結果",
@@ -289,6 +294,13 @@
     "result": "結果",
     "runAnother": "再執行一次",
     "size": "大小",
+    "sizeSummary": {
+      "sizes": "{{before}} → {{after}}",
+      "smaller": "{{before}} → {{after}}，縮小 {{percent}}",
+      "larger": "{{before}} → {{after}}，比原始檔案更大",
+      "lowerQuality": "想要更小的檔案，可以試試較低的品質。",
+      "target": "目標 {{target}}，結果 {{after}}"
+    },
     "keepsUntil": "保留至",
     "loading": "正在載入預覽…",
     "loadFailed": "無法載入結果。",
@@ -398,7 +410,18 @@
       "next": "下一個",
       "tooLarge": "檔案太大，無法在瀏覽器中預覽。",
       "unreadable": "無法在瀏覽器中讀取這個壓縮檔。",
-      "noSingleEntry": "無法從伺服器下載單一檔案，請下載整個壓縮檔。"
+      "noSingleEntry": "無法從伺服器下載單一檔案，請下載整個壓縮檔。",
+      "stemsSummary_other": "{{count}} 條分軌",
+      "stemNames": {
+        "vocals": "人聲",
+        "instrumental": "伴奏",
+        "drums": "鼓",
+        "bass": "貝斯",
+        "guitar": "吉他",
+        "piano": "鋼琴",
+        "other": "其他"
+      },
+      "stemsNote": "每條分軌都能在下載前於此試聽。「下載」會儲存整個 ZIP；每一列的按鈕只會儲存該分軌。"
     },
     "pdf": {
       "title": "PDF 預覽",
@@ -537,7 +560,7 @@
       "refresh": "重新整理我的方案",
       "confirmedPro": {
         "title": "歡迎加入 Pro",
-        "body": "你的付款已成功，你的方案現在是 Pro：最高的每日限額，以及隨著 Motion 編輯器推出而提供的最大 Motion 額度。"
+        "body": "你的付款已成功，你的方案現在是 Pro：最高的每日限額，以及最大的每日 Motion 額度。SVG 動畫編輯器 Motion 目前為測試版，開放給所有人使用；每個方案每天的匯出次數列在價格頁面的表格中。"
       }
     },
     "offer": {
@@ -622,8 +645,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium 接受最大 {{value}} 的檔案。",
-      "ops": "Premium 每天允許 {{value}} 次轉換。",
-      "opsUnlimited": "Premium 沒有每日轉換上限。",
+      "ops": "Premium 每天允許 {{value}} 個一般工作。",
+      "opsUnlimited": "Premium 沒有每日一般工作上限。",
       "aiOps": "Premium 每天允許 {{value}} 個 AI 工作。",
       "aiOpsUnlimited": "Premium 沒有每日 AI 工作上限。",
       "exports": "Premium 每天允許 {{value}} 次匯出。",
@@ -639,8 +662,8 @@
     "noHigherPlan": "沒有任何方案能進一步提高這個限額。請調低設定以繼續。",
     "proNote": "升級時今天會收取按比例計算的差額；你的續訂日期維持不變。",
     "proChange": {
-      "ops": "Pro 每天允許 {{value}} 次轉換。",
-      "opsUnlimited": "Pro 沒有每日轉換上限。",
+      "ops": "Pro 每天允許 {{value}} 個一般工作。",
+      "opsUnlimited": "Pro 沒有每日一般工作上限。",
       "aiOps": "Pro 每天允許 {{value}} 個 AI 工作。",
       "aiOpsUnlimited": "Pro 沒有每日 AI 工作上限。",
       "exports": "Pro 每天允許 {{value}} 次匯出。",
@@ -679,8 +702,8 @@
   "quotaChip": {
     "title": "查看 Premium 方案",
     "ops": {
-      "remaining": "今天還剩 {{remaining}} / {{limit}} 次轉換",
-      "empty": "今天的 {{limit}} 次轉換已全部用完"
+      "remaining": "今天還剩 {{remaining}} / {{limit}} 個一般工作",
+      "empty": "今天的 {{limit}} 個一般工作已全部用完"
     },
     "ai_ops": {
       "remaining": "今天還剩 {{remaining}} / {{limit}} 個 AI 工作",
@@ -728,6 +751,7 @@
   "status": {
     "title": "服務狀態",
     "intro": "Media Manipulator 服務的即時狀態。每 10 秒更新一次。",
+    "noScript": "此頁面會從你的瀏覽器檢查服務狀態，因此需要 JavaScript。請啟用 JavaScript 以查看即時狀態。",
     "operational": "正常運作",
     "degraded": "效能下降",
     "down": "停止服務",
@@ -785,8 +809,8 @@
     "title": "方案一覽",
     "current": "你的方案",
     "free": "免費",
-    "ops": "每天 {{value}} 次操作",
-    "opsUnlimited": "每天無限次操作",
+    "ops": "每天 {{value}} 個一般工作",
+    "opsUnlimited": "每天無限次一般工作",
     "aiOps": "每天 {{value}} 個 AI 工作",
     "aiOpsUnlimited": "每天無限個 AI 工作",
     "fileSize": "檔案最大 {{value}}",
@@ -794,5 +818,183 @@
   },
   "mediGuideButton": {
     "label": "詢問 Media Manipulator 嚮導 {{brand}}"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Media Manipulator 用起來如何？",
+      "announce": "選填：為 Media Manipulator 評分",
+      "notNow": "暫時不要",
+      "more": "更多選項",
+      "neverAsk": "不要再詢問",
+      "starLabels": {
+        "1": "1 顆星：很差",
+        "2": "2 顆星：普通",
+        "3": "3 顆星：不錯",
+        "4": "4 顆星：很好",
+        "5": "5 顆星：非常好"
+      },
+      "ratingWords": {
+        "1": "很差",
+        "2": "普通",
+        "3": "不錯",
+        "4": "很好",
+        "5": "非常好"
+      }
+    },
+    "composer": {
+      "ratingLabel": "你的評分",
+      "promptHigh": "你用它做了什麼？其他人會看到這段文字。",
+      "promptLow": "我們該改進什麼？",
+      "placeholderTool": "我用{{tool}}來…",
+      "placeholder": "我用 Media Manipulator 來…",
+      "placeholderLowTool": "{{tool}}出了什麼問題？",
+      "placeholderLow": "出了什麼問題？",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "{{min}} 到 {{max}} 個字元，或留白只送出星等。",
+      "helpLead": "現在就需要處理檔案的協助嗎？",
+      "helpLink": "聯絡客服",
+      "usedLabel": "使用工具：",
+      "removeTool": "改為評價整個網站",
+      "siteWide": "正在評價整個網站",
+      "restoreTool": "提及{{tool}}",
+      "showNameAs": "名稱顯示方式",
+      "anonymous": "匿名",
+      "roleLabel": "職稱（選填）",
+      "rolePlaceholder": "例如：婚禮攝影師",
+      "consent": "同意 Media Manipulator 在網站上顯示這則評價",
+      "privateNote": "私人意見回饋：只有 Media Manipulator 團隊看得到",
+      "post": "發表評價",
+      "posting": "發表中…",
+      "cancel": "取消",
+      "postedState": "已發表",
+      "posted": "謝謝，我們已收到你的評價。通過審核的評價可能會出現在網站上。",
+      "postedPrivate": "謝謝，我們已收到你的意見回饋。只有 Media Manipulator 團隊看得到。",
+      "edit": "編輯",
+      "errors": {
+        "network": "無法發表你的評價。請檢查網路連線後再試一次。",
+        "tooShort": "請至少寫 {{min}} 個字元，或清除文字只送出星等。",
+        "tooLong": "請將評價縮短為 {{max}} 個字元以內。",
+        "roleTooLong": "請將職稱縮短為 {{max}} 個字元以內。",
+        "noRating": "請先選擇星等。",
+        "usage": "請先用任一工具完成一項工作，你的評價才能註明使用了什麼。",
+        "verify": "請先在「個人資料」分頁驗證你的電子郵件地址，再發表評價。",
+        "rateLimited": "你在短時間內儲存了好幾次。請一小時後再試。",
+        "signIn": "你的工作階段已結束。請重新登入後再發表評價。",
+        "failed": "無法發表你的評價。請稍後再試一次。"
+      }
+    },
+    "status": {
+      "pending": "等待審核",
+      "approved": "已發表",
+      "featured": "已發表，並精選於首頁",
+      "rejected": "未發表：{{reason}}",
+      "private": "私人意見回饋：只有 Media Manipulator 團隊看得到",
+      "resubmit": "編輯後重新送出",
+      "reasons": {
+        "spam": "垃圾內容",
+        "personal_info": "內含個人資料",
+        "off_topic": "與主題無關",
+        "abusive": "含有不當言語",
+        "duplicate": "重複的評價",
+        "other": "不符合評價規範"
+      }
+    },
+    "marquee": {
+      "heading": "來自實際使用者的評價",
+      "pause": "暫停評價輪播",
+      "play": "播放評價輪播"
+    },
+    "card": {
+      "stars": "{{rating}} 顆星（滿分 5 顆星）",
+      "anonymous": "匿名",
+      "used": "使用工具",
+      "language": "以{{language}}撰寫"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "這次的結果如何？",
+      "good": "結果很好",
+      "bad": "結果不好",
+      "thanksUp": "謝謝，很高興順利完成。",
+      "addNote": "補充說明",
+      "whatWrong": "出了什麼問題？（可複選）",
+      "noteLabel": "還有其他想說的嗎？只有 Media Manipulator 團隊看得到。",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "電子郵件（選填，如果你希望收到回覆）",
+      "send": "送出意見回饋",
+      "sending": "傳送中…",
+      "skip": "略過",
+      "sent": "謝謝，這會直接送到團隊手上。",
+      "saveFailed": "沒有儲存成功。請稍後再試一次。",
+      "tooLong": "請控制在 {{max}} 個字元以內。",
+      "emailInvalid": "請檢查電子郵件地址，或留白。"
+    },
+    "failed": {
+      "tellUs": "告訴我們發生了什麼事",
+      "whatHappened": "發生了什麼事？（可複選）"
+    },
+    "reasons": {
+      "quality": "品質比預期差",
+      "not_expected": "跟預期的不一樣",
+      "too_slow": "太慢了",
+      "wrong_settings": "格式或設定錯誤",
+      "other": "其他",
+      "artifacts": "有明顯瑕疵或邊緣不自然",
+      "audio_artifacts": "聲音像機器人或忽高忽低",
+      "inaccurate_text": "文字或時間點有誤",
+      "export_mismatch": "匯出結果與預覽不符",
+      "failed_on_file": "處理我的檔案時失敗",
+      "too_long": "花了太久時間",
+      "unhelpful_error": "錯誤訊息沒有幫助"
+    },
+    "general": {
+      "link": "提供意見回饋",
+      "title": "提供意見回饋",
+      "description": "想法、問題或其他任何事都可以。只有 Media Manipulator 團隊會閱讀。",
+      "kindLabel": "意見類型",
+      "kinds": {
+        "idea": "想法",
+        "problem": "問題",
+        "other": "其他"
+      },
+      "textLabel": "你的意見",
+      "textHint": "至少 {{min}} 個字元。",
+      "sentFrom": "傳送自：{{path}}",
+      "send": "送出意見回饋",
+      "sending": "傳送中…",
+      "sentTitle": "謝謝，這會直接送到團隊手上。",
+      "sentBody": "如果你留了電子郵件，我們會回覆到那裡。",
+      "done": "完成",
+      "tooShort": "請至少寫 {{min}} 個字元。",
+      "failed": "沒有傳送成功。請稍後再試一次。",
+      "rateLimited": "一小時內的意見回饋有點多了。請稍後再試。",
+      "honeypot": "此欄位請留白"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "Media Manipulator Android 應用程式即將推出",
+    "noteBody": "同樣的工具、同一個帳號，裝進你的手機。留下你的電子郵件地址，應用程式推出時我們會寄一封信通知你。iPhone 應用程式稍後推出。",
+    "footerLine": "Media Manipulator Android 應用程式即將推出。",
+    "notifyMe": "通知我",
+    "emailLabel": "電子郵件地址",
+    "platformsLegend": "推出時通知我的裝置",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "按下「送出」即表示你同意：應用程式在你勾選的每種手機上推出時，我們寄一封信給你，之後刪除你的地址。",
+    "privacyLink": "查看隱私權政策",
+    "send": "送出",
+    "sending": "傳送中…",
+    "honeypot": "此欄位請留白",
+    "invalidEmail": "請輸入電子郵件地址，例如 name@example.com。",
+    "invalidPlatforms": "請至少勾選一種手機。",
+    "sentTitle": "請到收件匣確認",
+    "sentBody": "我們已寄送連結到 {{email}}。你按下連結後，地址才會加入名單；否則我們會在 7 天後刪除它。",
+    "error": "傳送失敗。請檢查你的電子郵件地址後再試一次。",
+    "tryLater": "目前無法為你登記，請稍後再試。",
+    "linkConfirmed": "你已加入名單。應用程式在你的手機上推出時，我們會寄一封信給你。",
+    "linkExpired": "此確認連結已過期。請重新送出表單以取得新連結。",
+    "linkRemoved": "你的地址已從名單中移除。我們不會再就此應用程式寄信給你。",
+    "linkUnknown": "此連結與名單中的任何地址都不相符，該地址可能已被移除。"
   }
 }

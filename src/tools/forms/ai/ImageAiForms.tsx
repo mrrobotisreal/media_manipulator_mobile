@@ -60,9 +60,8 @@ export function RemoveBackgroundForm({ value, onChange }: ToolFormProps<RemoveBa
   const { t } = useTranslation();
   return (
     <View className="gap-3">
-      <Text className="text-sm text-muted-fg">
-        {t('interface:imageForm.ai.background.pngNote')}
-      </Text>
+      {/* The app always asks for PNG (buildRemoveBackgroundOptions); the web's MM218 format picker is not on the phone. */}
+      <Text className="text-sm text-muted-fg">{t('tools.ai.background.pngNote')}</Text>
       <FieldLabel>{t('interface:imageForm.ai.background.modelLabel')}</FieldLabel>
       <Chips
         options={BACKGROUND_MODELS.map((m) => ({

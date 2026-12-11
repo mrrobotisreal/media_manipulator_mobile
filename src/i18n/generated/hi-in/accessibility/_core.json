@@ -2,6 +2,7 @@
   "topNav": {
     "homeLink": "Media Manipulator होम",
     "openMenu": "मेनू खोलें",
+    "menuDescription": "मुख्य पेज, एडिटर और आपके अकाउंट के लिंक।",
     "github": "GitHub पर देखें",
     "winapps": "WinApps",
     "creatv": "CreaTV",

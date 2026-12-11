@@ -16,7 +16,7 @@
     },
     "fields": {
       "fullName": "Vollständiger Name",
-      "fullNamePlaceholder": "John Doe",
+      "fullNamePlaceholder": "Max Mustermann",
       "email": "E-Mail",
       "emailPlaceholder": "john@example.com",
       "password": "Passwort",
@@ -45,7 +45,7 @@
       "appleSuccess": "Erfolgreich mit Apple angemeldet."
     },
     "contextual": {
-      "signupTitle": "Sie haben Ihre {{limit}} kostenlosen Konvertierungen für heute aufgebraucht",
+      "signupTitle": "Sie haben alle {{limit}} kostenlosen Aufträge für heute verbraucht",
       "signupBody": "Ein kostenloses Konto erhöht Ihr Tageskontingent, speichert Ihren Konvertierungsverlauf und sichert Darkroom-Projekte.",
       "premiumTitle": "Sie haben das heutige Limit von {{limit}} erreicht",
       "premiumBody": "Premium erhöht Ihr Tageskontingent, schaltet 4K-Exporte und vorrangige Verarbeitung frei und entfernt Werbung.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/Monat",
       "premiumUpgrade": "Auf Premium upgraden",
       "comparePlans": "Alle Tarife vergleichen",
-      "opsPerDay": "{{count}} Vorgänge pro Tag",
-      "opsPerDayUnlimited": "Unbegrenzte Vorgänge pro Tag",
+      "opsPerDay": "{{count}} Standardaufträge pro Tag",
+      "opsPerDayUnlimited": "Unbegrenzte Standardaufträge pro Tag",
       "maxFileSize": "Dateien bis zu {{size}}",
       "maxVideoLength": "Videos bis zu {{duration}}",
       "maxOutput": "Ausgabe bis zu {{height}}p",
@@ -147,7 +147,7 @@
   },
   "alternativeAdBanner": {
     "placeholder": "{{network}}-Anzeigenplatzhalter – {{position}}",
-    "placeholderFormat": "Format: {{format}} | Slot: {{slot}}",
+    "placeholderFormat": "Format: {{format}} | Platz: {{slot}}",
     "placeholderProduction": "{{network}}-Anzeigen werden hier in der Produktion angezeigt"
   },
   "toolFlowDiagram": {
@@ -160,15 +160,12 @@
     "learnMore": "Vollständige Datenschutzerklärung lesen"
   },
   "quotaMeter": {
-    "label": "Heute",
+    "opsLabel": "Aufträge",
     "aiLabel": "KI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} von {{limit}} heute übrig",
     "atLimit": "Tageslimit erreicht",
     "unlimited": "Kein Tageslimit für dieses Konto",
-    "resets": "Wird {{when}} zurückgesetzt",
-    "moreCta": "Mehr erhalten"
+    "resets": "Wird {{when}} zurückgesetzt"
   },
   "accountMenu": {
     "signIn": "Anmelden",
@@ -193,6 +190,13 @@
     "nudgeBodyFree": "Ein kostenloses Konto gibt Ihnen ein größeres Tageskontingent und speichert Ihren Verlauf.",
     "nudgeBodyPremium": "Premium bietet 4K-Exporte, vorrangige Verarbeitung und keine Werbung.",
     "nudgeAction": "Sehen Sie, was Sie bekommen"
+  },
+  "uploadLimits": {
+    "audioLength": "Audiodateien bis zu {{duration}}",
+    "mediaLength": "Video- und Audiodateien bis zu {{duration}}",
+    "guestDeleted": "Dateien werden nach {{period}} gelöscht",
+    "noAccount": "Kein Konto nötig",
+    "accountKept": "Dateien werden so lange aufbewahrt, wie Sie es unter „Konto“ gewählt haben"
   },
   "consentBanner": {
     "label": "Cookie- und Analyseeinstellungen",
@@ -270,13 +274,14 @@
     "audioAdded": "Audio hinzugefügt",
     "processingAudio": "Audio wird verarbeitet …",
     "captionsReady": "Untertitel bereit",
-    "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "binUpdateFailed": "Der Medienbereich konnte nicht aktualisiert werden",
+    "assetDeleteFailed": "Diese Medien konnten nicht gelöscht werden",
+    "deriveNothingAdded": "Dem Medienbereich wurde nichts hinzugefügt. Versuchen Sie es gleich noch einmal."
   },
   "resultPanel": {
-    "ariaLabel": "Result",
-    "download": "Download",
-    "downloadFailed": "Download failed. Try again.",
+    "ariaLabel": "Ergebnis",
+    "download": "Herunterladen",
+    "downloadFailed": "Download fehlgeschlagen. Versuchen Sie es erneut.",
     "downloadStatus": {
       "preparing": "Download wird vorbereitet…",
       "started": "Dein Download hat begonnen – sieh in den Downloads deines Browsers nach.",
@@ -286,144 +291,163 @@
       "retry": "Erneut versuchen",
       "noRecharge": "Erneutes Herunterladen führt den Auftrag nicht noch einmal aus und kostet nichts."
     },
-    "compare": "Compare",
+    "compare": "Vergleichen",
     "original": "Original",
-    "result": "Result",
-    "runAnother": "Run another",
-    "size": "Size",
-    "keepsUntil": "Keeps until",
-    "loading": "Loading preview…",
-    "loadFailed": "Could not load the result.",
-    "retry": "Try again",
+    "result": "Ergebnis",
+    "runAnother": "Weitere Datei verarbeiten",
+    "size": "Größe",
+    "sizeSummary": {
+      "sizes": "{{before}} auf {{after}}",
+      "smaller": "{{before}} auf {{after}}, {{percent}} kleiner",
+      "larger": "{{before}} auf {{after}}, größer als das Original",
+      "lowerQuality": "Wähle eine niedrigere Qualität, um eine kleinere Datei zu bekommen.",
+      "target": "Ziel {{target}}, Ergebnis {{after}}"
+    },
+    "keepsUntil": "Aufbewahrt bis",
+    "loading": "Vorschau wird geladen…",
+    "loadFailed": "Das Ergebnis konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
     "kind": {
-      "image": "Image",
-      "gif": "Animated GIF",
+      "image": "Bild",
+      "gif": "Animiertes GIF",
       "video": "Video",
       "audio": "Audio",
-      "transcript": "Transcript",
-      "captions": "Captions",
-      "pdf": "PDF document",
-      "archive": "Archive",
-      "hls": "HLS package",
-      "dash": "DASH package",
-      "metadata": "Metadata",
-      "unknown": "File",
+      "transcript": "Transkript",
+      "captions": "Untertitel",
+      "pdf": "PDF-Dokument",
+      "archive": "Archiv",
+      "hls": "HLS-Paket",
+      "dash": "DASH-Paket",
+      "metadata": "Metadaten",
+      "unknown": "Datei",
       "summary": "Zusammenfassung"
     },
     "image": {
       "zoom": "Zoom",
-      "fit": "Fit",
-      "transparencyGrid": "Transparency grid",
-      "dimensions": "Dimensions",
-      "originalAlt": "Original image {{fileName}}",
-      "resultAlt": "Result image {{fileName}}"
+      "fit": "Einpassen",
+      "transparencyGrid": "Transparenzraster",
+      "dimensions": "Abmessungen",
+      "originalAlt": "Originalbild {{fileName}}",
+      "resultAlt": "Ergebnisbild {{fileName}}"
     },
     "gif": {
-      "alt": "Animated GIF {{fileName}}"
+      "alt": "Animiertes GIF {{fileName}}"
     },
     "audio": {
-      "waveform": "Audio waveform"
+      "waveform": "Audio-Wellenform"
     },
     "unknown": {
-      "body": "This result has no in-browser preview yet. Download it to open it.",
-      "type": "Type",
-      "size": "Size"
+      "body": "Für dieses Ergebnis gibt es noch keine Vorschau im Browser. Laden Sie es herunter, um es zu öffnen.",
+      "type": "Typ",
+      "size": "Größe"
     },
     "transcript": {
-      "search": "Search transcript",
-      "searchPlaceholder": "Search…",
-      "matchCount": "{{current}} of {{total}}",
-      "noMatches": "No matches",
-      "prevMatch": "Previous match",
-      "nextMatch": "Next match",
-      "copyAll": "Copy all",
-      "copied": "Copied",
+      "search": "Transkript durchsuchen",
+      "searchPlaceholder": "Suchen…",
+      "matchCount": "{{current}} von {{total}}",
+      "noMatches": "Keine Treffer",
+      "prevMatch": "Vorheriger Treffer",
+      "nextMatch": "Nächster Treffer",
+      "copyAll": "Alles kopieren",
+      "copied": "Kopiert",
       "format": "Format",
-      "rawPreview": "Raw text",
-      "seekTo": "Jump to {{time}}",
-      "showMore": "Show more ({{count}} left)",
-      "details": "Language, audio description and AI review"
+      "rawPreview": "Rohtext",
+      "seekTo": "Zu {{time}} springen",
+      "showMore": "Mehr anzeigen (noch {{count}})",
+      "details": "Sprache, Audiobeschreibung und KI-Prüfung"
     },
     "captions": {
-      "cues": "Cues",
-      "sourceCues": "Source cues",
-      "skipped": "Skipped blocks",
-      "countMismatch": "The source has {{source}} cues but the translation has {{translated}}. Extra rows are shown against an empty cell.",
-      "source": "Source",
-      "translated": "Translated",
-      "timingDiffers": "timing differs",
-      "empty": "(none)"
+      "cues": "Einträge",
+      "sourceCues": "Quelleinträge",
+      "skipped": "Übersprungene Blöcke",
+      "countMismatch": "Die Quelle hat {{source}} Einträge, die Übersetzung aber {{translated}}. Zusätzliche Zeilen stehen neben einer leeren Zelle.",
+      "source": "Quelle",
+      "translated": "Übersetzt",
+      "timingDiffers": "abweichendes Timing",
+      "empty": "(keine)"
     },
     "compareModes": {
-      "label": "Compare view",
-      "slider": "Comparison position",
+      "label": "Vergleichsansicht",
+      "slider": "Vergleichsposition",
       "sliderValue": "{{before}} {{beforePct}}%, {{after}} {{afterPct}}%",
-      "wipe": "Wipe",
-      "side_by_side": "Side by side",
-      "toggle": "Toggle",
+      "wipe": "Wischen",
+      "side_by_side": "Nebeneinander",
+      "toggle": "Umschalten",
       "ab": "A/B",
       "a": "A",
       "b": "B",
-      "transport": "Playback controls",
-      "play": "Play",
+      "transport": "Wiedergabesteuerung",
+      "play": "Abspielen",
       "pause": "Pause",
-      "seek": "Seek",
-      "rate": "Speed",
-      "mute": "Mute",
-      "unmute": "Unmute result sound",
-      "prevFrame": "Previous frame",
-      "nextFrame": "Next frame",
+      "seek": "Wiedergabeposition",
+      "rate": "Geschwindigkeit",
+      "mute": "Stummschalten",
+      "unmute": "Ton des Ergebnisses einschalten",
+      "prevFrame": "Vorheriges Bild",
+      "nextFrame": "Nächstes Bild",
       "fpsValue": "{{fps}} fps",
-      "fpsTarget": "{{fps}} fps (target)",
-      "largeNotice": "Preview is capped at the container width; very large videos may play slowly.",
-      "videoOriginal": "Original video",
-      "videoResult": "Result video",
-      "audibleLabel": "Audible side",
-      "audioOriginal": "Original audio",
-      "audioResult": "Result audio",
-      "otherPeaks": "Other side waveform",
+      "fpsTarget": "{{fps}} fps (Ziel)",
+      "largeNotice": "Die Vorschau ist auf die Breite des Containers begrenzt; sehr große Videos laufen eventuell langsam.",
+      "videoOriginal": "Originalvideo",
+      "videoResult": "Ergebnisvideo",
+      "audibleLabel": "Hörbare Seite",
+      "audioOriginal": "Originalaudio",
+      "audioResult": "Ergebnisaudio",
+      "otherPeaks": "Wellenform der anderen Seite",
       "time": "{{current}} / {{total}}"
     },
     "archive": {
-      "summary_one": "{{count}} file",
-      "summary_other": "{{count}} files",
-      "truncated": "The archive is cut short; showing what could be read.",
-      "search": "Search files",
-      "view": "View",
-      "gallery": "Gallery",
-      "list": "List",
-      "noMatches": "No files match.",
-      "play": "Play {{name}}",
-      "open": "Open",
-      "downloadEntry": "Download {{name}}",
-      "lightbox": "Image preview",
-      "previous": "Previous",
-      "next": "Next",
-      "tooLarge": "Too large to preview in the browser.",
-      "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "summary_one": "{{count}} Datei",
+      "summary_other": "{{count}} Dateien",
+      "truncated": "Das Archiv ist unvollständig; angezeigt wird, was gelesen werden konnte.",
+      "search": "Dateien durchsuchen",
+      "view": "Ansicht",
+      "gallery": "Galerie",
+      "list": "Liste",
+      "noMatches": "Keine passenden Dateien.",
+      "play": "{{name}} abspielen",
+      "open": "Öffnen",
+      "downloadEntry": "{{name}} herunterladen",
+      "lightbox": "Bildvorschau",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "tooLarge": "Zu groß für eine Vorschau im Browser.",
+      "unreadable": "Dieses Archiv konnte im Browser nicht gelesen werden.",
+      "noSingleEntry": "Einzelne Dateien lassen sich nicht vom Server herunterladen; laden Sie das ganze Archiv herunter.",
+      "stemsSummary_one": "{{count}} Stem",
+      "stemsSummary_other": "{{count}} Stems",
+      "stemNames": {
+        "vocals": "Gesang",
+        "instrumental": "Instrumental",
+        "drums": "Schlagzeug",
+        "bass": "Bass",
+        "guitar": "Gitarre",
+        "piano": "Klavier",
+        "other": "Sonstiges"
+      },
+      "stemsNote": "Jeder Stem lässt sich hier vor dem Download abspielen. „Herunterladen“ speichert die ganze ZIP; die Schaltfläche in einer Zeile speichert nur diesen Stem."
     },
     "pdf": {
-      "title": "PDF preview",
-      "openInNewTab": "Open in new tab",
-      "fallback": "Your browser cannot show this PDF inline."
+      "title": "PDF-Vorschau",
+      "openInNewTab": "In neuem Tab öffnen",
+      "fallback": "Ihr Browser kann dieses PDF nicht direkt anzeigen."
     },
     "stream": {
-      "rung": "Quality",
-      "auto": "Auto",
+      "rung": "Qualität",
+      "auto": "Automatisch",
       "rungLabel": "{{height}}p, {{bitrate}} kbps",
-      "unsupported": "This stream cannot be played in the browser, so here is its report.",
-      "loading": "Preparing the stream",
-      "av1": "This browser cannot decode AV1."
+      "unsupported": "Dieser Stream lässt sich im Browser nicht abspielen, daher sehen Sie hier seinen Bericht.",
+      "loading": "Stream wird vorbereitet",
+      "av1": "Dieser Browser kann AV1 nicht dekodieren."
     },
     "restore": {
-      "picker": "Model",
+      "picker": "Modell",
       "original": "Original",
-      "modelOption": "{{name}}, {{duration}}s, {{size}}",
-      "failedTitle": "Models that failed",
+      "modelOption": "{{name}}, {{duration}} s, {{size}}",
+      "failedTitle": "Fehlgeschlagene Modelle",
       "failedItem": "{{name}}: {{error}}",
-      "loading": "Loading the restored clips",
-      "download": "Download all results"
+      "loading": "Die restaurierten Clips werden geladen",
+      "download": "Alle Ergebnisse herunterladen"
     },
     "summary": {
       "loading": "Zusammenfassung wird geladen",
@@ -540,7 +564,7 @@
       "refresh": "Meinen Tarif aktualisieren",
       "confirmedPro": {
         "title": "Willkommen bei Pro",
-        "body": "Deine Zahlung war erfolgreich und dein Tarif ist jetzt Pro: die höchsten Tageslimits und das größte Motion-Kontingent, sobald der Motion-Editor ausgerollt wird."
+        "body": "Deine Zahlung war erfolgreich und dein Tarif ist jetzt Pro: die höchsten Tageslimits und das größte tägliche Motion-Kontingent. Motion, der SVG-Animationseditor, ist in der Beta und für alle offen; wie viele Exporte jeder Tarif pro Tag enthält, steht in der Tabelle auf der Preisseite."
       }
     },
     "offer": {
@@ -625,8 +649,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium akzeptiert Dateien bis {{value}}.",
-      "ops": "Premium erlaubt {{value}} Konvertierungen pro Tag.",
-      "opsUnlimited": "Premium hat kein tägliches Konvertierungslimit.",
+      "ops": "Premium erlaubt {{value}} Standardaufträge pro Tag.",
+      "opsUnlimited": "Premium hat kein tägliches Limit für Standardaufträge.",
       "aiOps": "Premium erlaubt {{value}} KI-Aufträge pro Tag.",
       "aiOpsUnlimited": "Premium hat kein tägliches Limit für KI-Aufträge.",
       "exports": "Premium erlaubt {{value}} Exporte pro Tag.",
@@ -642,8 +666,8 @@
     "noHigherPlan": "Kein Tarif erhöht dieses Limit weiter. Verringere die Einstellung, um fortzufahren.",
     "proNote": "Beim Upgrade wird heute die anteilige Differenz abgebucht; dein Verlängerungsdatum bleibt gleich.",
     "proChange": {
-      "ops": "Pro erlaubt {{value}} Konvertierungen pro Tag.",
-      "opsUnlimited": "Pro hat kein tägliches Konvertierungslimit.",
+      "ops": "Pro erlaubt {{value}} Standardaufträge pro Tag.",
+      "opsUnlimited": "Pro hat kein tägliches Limit für Standardaufträge.",
       "aiOps": "Pro erlaubt {{value}} KI-Aufträge pro Tag.",
       "aiOpsUnlimited": "Pro hat kein tägliches Limit für KI-Aufträge.",
       "exports": "Pro erlaubt {{value}} Exporte pro Tag.",
@@ -682,8 +706,8 @@
   "quotaChip": {
     "title": "Premium-Tarife ansehen",
     "ops": {
-      "remaining": "Noch {{remaining}} von {{limit}} Konvertierungen heute",
-      "empty": "Alle {{limit}} Konvertierungen heute verbraucht"
+      "remaining": "Noch {{remaining}} von {{limit}} Standardaufträgen heute",
+      "empty": "Alle {{limit}} Standardaufträge heute verbraucht"
     },
     "ai_ops": {
       "remaining": "Noch {{remaining}} von {{limit}} KI-Aufträgen heute",
@@ -731,6 +755,7 @@
   "status": {
     "title": "Dienststatus",
     "intro": "Aktueller Status des Dienstes Media Manipulator. Aktualisiert sich alle 10 Sekunden.",
+    "noScript": "Diese Seite prüft den Dienst von Ihrem Browser aus und braucht dafür JavaScript. Aktivieren Sie JavaScript, um den aktuellen Status zu sehen.",
     "operational": "In Betrieb",
     "degraded": "Eingeschränkt",
     "down": "Nicht erreichbar",
@@ -788,8 +813,8 @@
     "title": "Tarife im Überblick",
     "current": "Dein Tarif",
     "free": "Kostenlos",
-    "ops": "{{value}} Operationen pro Tag",
-    "opsUnlimited": "Unbegrenzte Operationen pro Tag",
+    "ops": "{{value}} Standardaufträge pro Tag",
+    "opsUnlimited": "Unbegrenzte Standardaufträge pro Tag",
     "aiOps": "{{value}} KI-Aufträge pro Tag",
     "aiOpsUnlimited": "Unbegrenzte KI-Aufträge pro Tag",
     "fileSize": "Dateien bis {{value}}",
@@ -797,5 +822,183 @@
   },
   "mediGuideButton": {
     "label": "{{brand}} fragen, den Guide von Media Manipulator"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Wie zufrieden sind Sie mit Media Manipulator?",
+      "announce": "Optional: Media Manipulator bewerten",
+      "notNow": "Nicht jetzt",
+      "more": "Weitere Optionen",
+      "neverAsk": "Nicht mehr fragen",
+      "starLabels": {
+        "1": "1 Stern: Schlecht",
+        "2": "2 Sterne: Mäßig",
+        "3": "3 Sterne: Gut",
+        "4": "4 Sterne: Sehr gut",
+        "5": "5 Sterne: Hervorragend"
+      },
+      "ratingWords": {
+        "1": "Schlecht",
+        "2": "Mäßig",
+        "3": "Gut",
+        "4": "Sehr gut",
+        "5": "Hervorragend"
+      }
+    },
+    "composer": {
+      "ratingLabel": "Ihre Bewertung",
+      "promptHigh": "Was haben Sie damit erstellt? Andere werden das lesen.",
+      "promptLow": "Was sollten wir verbessern?",
+      "placeholderTool": "Mit {{tool}} habe ich …",
+      "placeholder": "Mit Media Manipulator habe ich …",
+      "placeholderLowTool": "Was ist bei {{tool}} schiefgelaufen?",
+      "placeholderLow": "Was ist schiefgelaufen?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "{{min}} bis {{max}} Zeichen, oder lassen Sie das Feld leer, um nur Ihre Sterne abzugeben.",
+      "helpLead": "Brauchen Sie gerade Hilfe mit einer Datei?",
+      "helpLink": "Support kontaktieren",
+      "usedLabel": "Genutzt:",
+      "removeTool": "Stattdessen die ganze Website bewerten",
+      "siteWide": "Sie bewerten die ganze Website",
+      "restoreTool": "{{tool}} erwähnen",
+      "showNameAs": "Meinen Namen anzeigen als",
+      "anonymous": "Anonym",
+      "roleLabel": "Tätigkeit (optional)",
+      "rolePlaceholder": "z. B. Hochzeitsvideograf",
+      "consent": "Media Manipulator darf diese Rezension auf seiner Website zeigen",
+      "privateNote": "Privates Feedback: Nur das Team von Media Manipulator sieht es",
+      "post": "Rezension absenden",
+      "posting": "Wird gesendet …",
+      "cancel": "Abbrechen",
+      "postedState": "Gesendet",
+      "posted": "Danke, Ihre Rezension ist eingegangen. Freigegebene Rezensionen können auf der Website erscheinen.",
+      "postedPrivate": "Danke, Ihr Feedback ist eingegangen. Nur das Team von Media Manipulator sieht es.",
+      "edit": "Bearbeiten",
+      "errors": {
+        "network": "Ihre Rezension konnte nicht gesendet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "tooShort": "Schreiben Sie mindestens {{min}} Zeichen, oder leeren Sie das Textfeld, um nur Ihre Sterne abzugeben.",
+        "tooLong": "Kürzen Sie Ihre Rezension auf höchstens {{max}} Zeichen.",
+        "roleTooLong": "Kürzen Sie die Tätigkeit auf höchstens {{max}} Zeichen.",
+        "noRating": "Wählen Sie zuerst eine Sternebewertung.",
+        "usage": "Schließen Sie zuerst einen Auftrag mit einem beliebigen Werkzeug ab, damit Ihre Rezension zeigen kann, was Sie genutzt haben.",
+        "verify": "Bestätigen Sie Ihre E-Mail-Adresse im Tab „Profil“ und senden Sie Ihre Rezension dann ab.",
+        "rateLimited": "Sie haben in kurzer Zeit mehrmals gespeichert. Versuchen Sie es in einer Stunde erneut.",
+        "signIn": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an und senden Sie Ihre Rezension dann ab.",
+        "failed": "Ihre Rezension konnte nicht gesendet werden. Versuchen Sie es gleich noch einmal."
+      }
+    },
+    "status": {
+      "pending": "Wartet auf Freigabe",
+      "approved": "Veröffentlicht",
+      "featured": "Veröffentlicht und auf der Startseite hervorgehoben",
+      "rejected": "Nicht veröffentlicht: {{reason}}",
+      "private": "Privates Feedback: Nur das Team von Media Manipulator sieht es",
+      "resubmit": "Bearbeiten und erneut einreichen",
+      "reasons": {
+        "spam": "Spam",
+        "personal_info": "enthält persönliche Daten",
+        "off_topic": "nicht zum Thema",
+        "abusive": "beleidigende Sprache",
+        "duplicate": "Duplikat",
+        "other": "entspricht nicht den Regeln für Rezensionen"
+      }
+    },
+    "marquee": {
+      "heading": "Von Menschen, die es nutzen",
+      "pause": "Rezensionen anhalten",
+      "play": "Rezensionen abspielen"
+    },
+    "card": {
+      "stars": "{{rating}} von 5 Sternen",
+      "anonymous": "Anonym",
+      "used": "Genutzt",
+      "language": "Verfasst auf {{language}}"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "Wie ist das Ergebnis geworden?",
+      "good": "Gutes Ergebnis",
+      "bad": "Schlechtes Ergebnis",
+      "thanksUp": "Danke, schön, dass es geklappt hat.",
+      "addNote": "Notiz hinzufügen",
+      "whatWrong": "Was ist schiefgelaufen? (Mehrfachauswahl möglich)",
+      "noteLabel": "Sonst noch etwas? Nur das Team von Media Manipulator sieht dies.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "E-Mail (optional, falls Sie eine Antwort möchten)",
+      "send": "Feedback senden",
+      "sending": "Wird gesendet …",
+      "skip": "Überspringen",
+      "sent": "Danke, das geht direkt an das Team.",
+      "saveFailed": "Das wurde nicht gespeichert. Versuchen Sie es gleich noch einmal.",
+      "tooLong": "Bitte bleiben Sie unter {{max}} Zeichen.",
+      "emailInvalid": "Prüfen Sie die E-Mail-Adresse, oder lassen Sie das Feld leer."
+    },
+    "failed": {
+      "tellUs": "Sagen Sie uns, was passiert ist",
+      "whatHappened": "Was ist passiert? (Mehrfachauswahl möglich)"
+    },
+    "reasons": {
+      "quality": "Qualität schlechter als erwartet",
+      "not_expected": "Nicht wie erwartet",
+      "too_slow": "Zu langsam",
+      "wrong_settings": "Falsches Format oder falsche Einstellungen",
+      "other": "Sonstiges",
+      "artifacts": "Sichtbare Artefakte oder unsaubere Kanten",
+      "audio_artifacts": "Klingt roboterhaft oder leiernd",
+      "inaccurate_text": "Wörter oder Timing stimmen nicht",
+      "export_mismatch": "Export entspricht nicht der Vorschau",
+      "failed_on_file": "Bei meiner Datei fehlgeschlagen",
+      "too_long": "Hat zu lange gedauert",
+      "unhelpful_error": "Die Fehlermeldung hat nicht geholfen"
+    },
+    "general": {
+      "link": "Feedback senden",
+      "title": "Feedback senden",
+      "description": "Eine Idee, ein Problem oder etwas anderes. Nur das Team von Media Manipulator liest es.",
+      "kindLabel": "Art des Feedbacks",
+      "kinds": {
+        "idea": "Idee",
+        "problem": "Problem",
+        "other": "Sonstiges"
+      },
+      "textLabel": "Ihr Feedback",
+      "textHint": "Mindestens {{min}} Zeichen.",
+      "sentFrom": "Gesendet von: {{path}}",
+      "send": "Feedback senden",
+      "sending": "Wird gesendet …",
+      "sentTitle": "Danke, das geht direkt an das Team.",
+      "sentBody": "Wenn Sie eine E-Mail-Adresse angegeben haben, antworten wir Ihnen dorthin.",
+      "done": "Fertig",
+      "tooShort": "Schreiben Sie mindestens {{min}} Zeichen.",
+      "failed": "Das wurde nicht gesendet. Versuchen Sie es gleich noch einmal.",
+      "rateLimited": "Das ist viel Feedback für eine Stunde. Versuchen Sie es etwas später erneut.",
+      "honeypot": "Lassen Sie dieses Feld leer"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "Die Media Manipulator App für Android kommt",
+    "noteBody": "Dieselben Tools und dasselbe Konto, auf Ihrem Smartphone. Hinterlassen Sie Ihre E-Mail-Adresse, und wir schicken Ihnen eine E-Mail, sobald sie erscheint. Eine iPhone-App folgt später.",
+    "footerLine": "Die Media Manipulator App für Android kommt.",
+    "notifyMe": "Benachrichtigen",
+    "emailLabel": "E-Mail-Adresse",
+    "platformsLegend": "Sagen Sie mir Bescheid, wenn sie erscheint für",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Mit „Senden“ stimmen Sie zu, dass wir Ihnen eine E-Mail schicken, sobald die App für jedes angekreuzte Smartphone erscheint, und Ihre Adresse danach löschen.",
+    "privacyLink": "Siehe Datenschutzerklärung",
+    "send": "Senden",
+    "sending": "Wird gesendet …",
+    "honeypot": "Lassen Sie dieses Feld leer",
+    "invalidEmail": "Geben Sie eine E-Mail-Adresse ein, z. B. name@example.com.",
+    "invalidPlatforms": "Kreuzen Sie mindestens ein Smartphone an.",
+    "sentTitle": "Bestätigen Sie die Adresse in Ihrem Posteingang",
+    "sentBody": "Wir haben einen Link an {{email}} geschickt. Ihre Adresse kommt erst auf die Liste, wenn Sie ihn anklicken; sonst löschen wir sie nach 7 Tagen.",
+    "error": "Das hat nicht geklappt. Prüfen Sie Ihre E-Mail-Adresse und versuchen Sie es erneut.",
+    "tryLater": "Wir können Sie gerade nicht eintragen. Bitte versuchen Sie es später noch einmal.",
+    "linkConfirmed": "Sie stehen auf der Liste. Wir schicken Ihnen eine E-Mail, sobald die App für Ihr Smartphone erscheint.",
+    "linkExpired": "Dieser Bestätigungslink ist abgelaufen. Senden Sie das Formular erneut, um einen neuen zu erhalten.",
+    "linkRemoved": "Ihre Adresse steht nicht mehr auf der Liste. Wir schreiben Ihnen nicht wegen der App.",
+    "linkUnknown": "Dieser Link passt zu keiner Adresse auf der Liste. Vielleicht wurde sie schon entfernt."
   }
 }

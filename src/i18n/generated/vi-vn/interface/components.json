@@ -45,7 +45,7 @@
       "appleSuccess": "Đăng nhập bằng Apple thành công."
     },
     "contextual": {
-      "signupTitle": "Bạn đã dùng hết {{limit}} lượt chuyển đổi miễn phí hôm nay",
+      "signupTitle": "Bạn đã dùng hết {{limit}} tác vụ miễn phí hôm nay",
       "signupBody": "Tài khoản miễn phí nâng hạn mức hằng ngày, giữ lịch sử chuyển đổi và lưu dự án Darkroom của bạn.",
       "premiumTitle": "Bạn đã chạm giới hạn {{limit}} của hôm nay",
       "premiumBody": "Premium nâng hạn mức hằng ngày, mở khóa xuất 4K và xử lý ưu tiên, đồng thời loại bỏ quảng cáo.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/tháng",
       "premiumUpgrade": "Nâng cấp lên Premium",
       "comparePlans": "So sánh tất cả các gói",
-      "opsPerDay": "{{count}} thao tác mỗi ngày",
-      "opsPerDayUnlimited": "Không giới hạn thao tác mỗi ngày",
+      "opsPerDay": "{{count}} tác vụ thường mỗi ngày",
+      "opsPerDayUnlimited": "Không giới hạn tác vụ thường mỗi ngày",
       "maxFileSize": "Tệp tối đa {{size}}",
       "maxVideoLength": "Video dài tối đa {{duration}}",
       "maxOutput": "Đầu ra tối đa {{height}}p",
@@ -158,15 +158,12 @@
     "learnMore": "Đọc toàn bộ Chính sách quyền riêng tư"
   },
   "quotaMeter": {
-    "label": "Hôm nay",
+    "opsLabel": "Tác vụ",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "Còn {{remaining}} trên {{limit}} hôm nay",
     "atLimit": "Đã đạt giới hạn trong ngày",
     "unlimited": "Tài khoản này không có giới hạn trong ngày",
-    "resets": "Đặt lại {{when}}",
-    "moreCta": "Nhận thêm"
+    "resets": "Đặt lại {{when}}"
   },
   "accountMenu": {
     "signIn": "Đăng nhập",
@@ -191,6 +188,13 @@
     "nudgeBodyFree": "Tài khoản miễn phí cho bạn hạn mức hằng ngày lớn hơn và giữ lịch sử của bạn.",
     "nudgeBodyPremium": "Premium thêm xuất 4K, xử lý ưu tiên và không quảng cáo.",
     "nudgeAction": "Xem bạn nhận được gì"
+  },
+  "uploadLimits": {
+    "audioLength": "Âm thanh dài tối đa {{duration}}",
+    "mediaLength": "Video và âm thanh dài tối đa {{duration}}",
+    "guestDeleted": "Tệp bị xóa sau {{period}}",
+    "noAccount": "Không cần tài khoản",
+    "accountKept": "Tệp được lưu trong thời gian bạn chọn ở Tài khoản"
   },
   "consentBanner": {
     "label": "Lựa chọn về cookie và phân tích",
@@ -269,7 +273,8 @@
     "processingAudio": "Đang xử lý âm thanh…",
     "captionsReady": "Phụ đề đã sẵn sàng",
     "binUpdateFailed": "Không cập nhật được khay phương tiện",
-    "assetDeleteFailed": "Không xóa được phương tiện đó"
+    "assetDeleteFailed": "Không xóa được phương tiện đó",
+    "deriveNothingAdded": "Chưa có gì được thêm vào khay phương tiện. Hãy thử lại sau giây lát."
   },
   "resultPanel": {
     "ariaLabel": "Kết quả",
@@ -289,6 +294,13 @@
     "result": "Kết quả",
     "runAnother": "Chạy lần khác",
     "size": "Kích thước",
+    "sizeSummary": {
+      "sizes": "Từ {{before}} thành {{after}}",
+      "smaller": "Từ {{before}} xuống {{after}}, nhỏ hơn {{percent}}",
+      "larger": "Từ {{before}} lên {{after}}, lớn hơn bản gốc",
+      "lowerQuality": "Hãy thử chất lượng thấp hơn để có tệp nhỏ hơn.",
+      "target": "Mục tiêu {{target}}, kết quả {{after}}"
+    },
     "keepsUntil": "Lưu đến",
     "loading": "Đang tải bản xem trước…",
     "loadFailed": "Không tải được kết quả.",
@@ -398,7 +410,18 @@
       "next": "Sau",
       "tooLarge": "Quá lớn để xem trước trong trình duyệt.",
       "unreadable": "Không đọc được tệp nén này trong trình duyệt.",
-      "noSingleEntry": "Không thể tải từng tệp riêng lẻ từ máy chủ, hãy tải xuống toàn bộ tệp nén."
+      "noSingleEntry": "Không thể tải từng tệp riêng lẻ từ máy chủ, hãy tải xuống toàn bộ tệp nén.",
+      "stemsSummary_other": "{{count}} stem",
+      "stemNames": {
+        "vocals": "Giọng hát",
+        "instrumental": "Nhạc nền",
+        "drums": "Trống",
+        "bass": "Bass",
+        "guitar": "Guitar",
+        "piano": "Piano",
+        "other": "Khác"
+      },
+      "stemsNote": "Có thể nghe từng stem tại đây trước khi tải xuống. Tải xuống lưu toàn bộ ZIP; nút ở mỗi hàng chỉ lưu stem đó."
     },
     "pdf": {
       "title": "Xem trước PDF",
@@ -537,7 +560,7 @@
       "refresh": "Làm mới gói của tôi",
       "confirmedPro": {
         "title": "Chào mừng đến với Pro",
-        "body": "Thanh toán của bạn đã thành công và gói của bạn hiện là Pro: giới hạn hằng ngày cao nhất, và hạn mức Motion lớn nhất khi trình biên tập Motion ra mắt."
+        "body": "Thanh toán của bạn đã thành công và gói của bạn hiện là Pro: giới hạn hằng ngày cao nhất và hạn mức Motion hằng ngày lớn nhất. Motion, trình biên tập hoạt ảnh SVG, đang ở giai đoạn beta và mở cho mọi người; số lượt xuất mỗi ngày của từng gói có trong bảng trên trang giá."
       }
     },
     "offer": {
@@ -622,8 +645,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium chấp nhận tệp tối đa {{value}}.",
-      "ops": "Premium cho phép {{value}} lượt chuyển đổi mỗi ngày.",
-      "opsUnlimited": "Premium không giới hạn lượt chuyển đổi hằng ngày.",
+      "ops": "Premium cho phép {{value}} tác vụ thường mỗi ngày.",
+      "opsUnlimited": "Premium không giới hạn tác vụ thường hằng ngày.",
       "aiOps": "Premium cho phép {{value}} tác vụ AI mỗi ngày.",
       "aiOpsUnlimited": "Premium không giới hạn tác vụ AI hằng ngày.",
       "exports": "Premium cho phép {{value}} lượt xuất mỗi ngày.",
@@ -639,8 +662,8 @@
     "noHigherPlan": "Không có gói nào nâng giới hạn này cao hơn. Hãy hạ cài đặt xuống để tiếp tục.",
     "proNote": "Nâng cấp sẽ tính phần chênh lệch theo tỷ lệ ngay hôm nay; ngày gia hạn của bạn không đổi.",
     "proChange": {
-      "ops": "Pro cho phép {{value}} lượt chuyển đổi mỗi ngày.",
-      "opsUnlimited": "Pro không giới hạn lượt chuyển đổi hằng ngày.",
+      "ops": "Pro cho phép {{value}} tác vụ thường mỗi ngày.",
+      "opsUnlimited": "Pro không giới hạn tác vụ thường hằng ngày.",
       "aiOps": "Pro cho phép {{value}} tác vụ AI mỗi ngày.",
       "aiOpsUnlimited": "Pro không giới hạn tác vụ AI hằng ngày.",
       "exports": "Pro cho phép {{value}} lượt xuất mỗi ngày.",
@@ -679,8 +702,8 @@
   "quotaChip": {
     "title": "Xem các gói Premium",
     "ops": {
-      "remaining": "Còn {{remaining}} trên {{limit}} lượt chuyển đổi hôm nay",
-      "empty": "Đã dùng hết {{limit}} lượt chuyển đổi hôm nay"
+      "remaining": "Còn {{remaining}} trên {{limit}} tác vụ thường hôm nay",
+      "empty": "Đã dùng hết {{limit}} tác vụ thường hôm nay"
     },
     "ai_ops": {
       "remaining": "Còn {{remaining}} trên {{limit}} tác vụ AI hôm nay",
@@ -728,6 +751,7 @@
   "status": {
     "title": "Trạng thái dịch vụ",
     "intro": "Trạng thái trực tiếp của dịch vụ Media Manipulator. Cập nhật mỗi 10 giây.",
+    "noScript": "Trang này kiểm tra dịch vụ từ trình duyệt của bạn nên cần JavaScript. Hãy bật JavaScript để xem trạng thái trực tiếp.",
     "operational": "Hoạt động bình thường",
     "degraded": "Suy giảm",
     "down": "Ngừng hoạt động",
@@ -785,8 +809,8 @@
     "title": "Tổng quan các gói",
     "current": "Gói của bạn",
     "free": "Miễn phí",
-    "ops": "{{value}} thao tác mỗi ngày",
-    "opsUnlimited": "Không giới hạn thao tác mỗi ngày",
+    "ops": "{{value}} tác vụ thường mỗi ngày",
+    "opsUnlimited": "Không giới hạn tác vụ thường mỗi ngày",
     "aiOps": "{{value}} tác vụ AI mỗi ngày",
     "aiOpsUnlimited": "Không giới hạn tác vụ AI mỗi ngày",
     "fileSize": "Tệp tối đa {{value}}",
@@ -794,5 +818,183 @@
   },
   "mediGuideButton": {
     "label": "Hỏi {{brand}}, hướng dẫn viên của Media Manipulator"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "Bạn thấy Media Manipulator thế nào?",
+      "announce": "Tùy chọn: chấm điểm Media Manipulator",
+      "notNow": "Để sau",
+      "more": "Tùy chọn khác",
+      "neverAsk": "Đừng hỏi lại",
+      "starLabels": {
+        "1": "1 sao: Kém",
+        "2": "2 sao: Tạm được",
+        "3": "3 sao: Tốt",
+        "4": "4 sao: Rất tốt",
+        "5": "5 sao: Xuất sắc"
+      },
+      "ratingWords": {
+        "1": "Kém",
+        "2": "Tạm được",
+        "3": "Tốt",
+        "4": "Rất tốt",
+        "5": "Xuất sắc"
+      }
+    },
+    "composer": {
+      "ratingLabel": "Số sao của bạn",
+      "promptHigh": "Bạn đã làm gì với nó? Người khác sẽ đọc phần này.",
+      "promptLow": "Chúng tôi nên sửa gì?",
+      "placeholderTool": "Tôi đã dùng {{tool}} để…",
+      "placeholder": "Tôi đã dùng Media Manipulator để…",
+      "placeholderLowTool": "{{tool}} gặp vấn đề gì?",
+      "placeholderLow": "Đã có vấn đề gì?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "Từ {{min}} đến {{max}} ký tự, hoặc để trống để chỉ gửi số sao.",
+      "helpLead": "Cần trợ giúp với một tệp ngay bây giờ?",
+      "helpLink": "Liên hệ hỗ trợ",
+      "usedLabel": "Đã dùng:",
+      "removeTool": "Đánh giá toàn bộ trang web",
+      "siteWide": "Đang đánh giá toàn bộ trang web",
+      "restoreTool": "Nhắc đến {{tool}}",
+      "showNameAs": "Hiển thị tên tôi là",
+      "anonymous": "Ẩn danh",
+      "roleLabel": "Vai trò (không bắt buộc)",
+      "rolePlaceholder": "VD: Quay phim đám cưới",
+      "consent": "Media Manipulator có thể hiển thị đánh giá này trên trang web của mình",
+      "privateNote": "Góp ý riêng: chỉ đội ngũ Media Manipulator xem được",
+      "post": "Đăng đánh giá",
+      "posting": "Đang đăng…",
+      "cancel": "Hủy",
+      "postedState": "Đã đăng",
+      "posted": "Cảm ơn bạn, đánh giá của bạn đã được gửi. Đánh giá được duyệt có thể xuất hiện trên trang web.",
+      "postedPrivate": "Cảm ơn bạn, góp ý của bạn đã được gửi. Chỉ đội ngũ Media Manipulator xem được.",
+      "edit": "Chỉnh sửa",
+      "errors": {
+        "network": "Không đăng được đánh giá của bạn. Hãy kiểm tra kết nối và thử lại.",
+        "tooShort": "Hãy viết ít nhất {{min}} ký tự, hoặc xóa hết văn bản để chỉ gửi số sao.",
+        "tooLong": "Hãy rút gọn đánh giá xuống tối đa {{max}} ký tự.",
+        "roleTooLong": "Hãy rút gọn vai trò xuống tối đa {{max}} ký tự.",
+        "noRating": "Hãy chọn số sao trước.",
+        "usage": "Hãy hoàn tất một tác vụ với bất kỳ công cụ nào trước, để đánh giá của bạn ghi được bạn đã dùng gì.",
+        "verify": "Hãy xác minh địa chỉ email trong tab Hồ sơ, rồi đăng đánh giá.",
+        "rateLimited": "Bạn đã lưu nhiều lần trong thời gian ngắn. Hãy thử lại sau một giờ.",
+        "signIn": "Phiên của bạn đã kết thúc. Hãy đăng nhập lại, rồi đăng đánh giá.",
+        "failed": "Không đăng được đánh giá của bạn. Hãy thử lại sau giây lát."
+      }
+    },
+    "status": {
+      "pending": "Đang chờ duyệt",
+      "approved": "Đã đăng",
+      "featured": "Đã đăng và được nổi bật trên trang chủ",
+      "rejected": "Không được đăng: {{reason}}",
+      "private": "Góp ý riêng: chỉ đội ngũ Media Manipulator xem được",
+      "resubmit": "Chỉnh sửa và gửi lại",
+      "reasons": {
+        "spam": "thư rác",
+        "personal_info": "có chứa thông tin cá nhân",
+        "off_topic": "lạc đề",
+        "abusive": "ngôn từ xúc phạm",
+        "duplicate": "trùng lặp",
+        "other": "không đáp ứng quy định về đánh giá"
+      }
+    },
+    "marquee": {
+      "heading": "Từ những người đang dùng",
+      "pause": "Tạm dừng các đánh giá",
+      "play": "Phát các đánh giá"
+    },
+    "card": {
+      "stars": "{{rating}} trên 5 sao",
+      "anonymous": "Ẩn danh",
+      "used": "Đã dùng",
+      "language": "Viết bằng {{language}}"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "Kết quả thế nào?",
+      "good": "Kết quả tốt",
+      "bad": "Kết quả chưa tốt",
+      "thanksUp": "Cảm ơn bạn, rất vui vì nó hiệu quả.",
+      "addNote": "Thêm ghi chú",
+      "whatWrong": "Đã có vấn đề gì? (chọn bất kỳ)",
+      "noteLabel": "Còn gì khác không? Chỉ đội ngũ Media Manipulator xem được.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "Email (không bắt buộc, nếu bạn muốn được trả lời)",
+      "send": "Gửi góp ý",
+      "sending": "Đang gửi…",
+      "skip": "Bỏ qua",
+      "sent": "Cảm ơn bạn, góp ý này được gửi thẳng đến đội ngũ.",
+      "saveFailed": "Chưa lưu được. Hãy thử lại sau giây lát.",
+      "tooLong": "Hãy viết dưới {{max}} ký tự.",
+      "emailInvalid": "Hãy kiểm tra địa chỉ email, hoặc để trống."
+    },
+    "failed": {
+      "tellUs": "Cho chúng tôi biết chuyện gì đã xảy ra",
+      "whatHappened": "Chuyện gì đã xảy ra? (chọn bất kỳ)"
+    },
+    "reasons": {
+      "quality": "Chất lượng kém hơn mong đợi",
+      "not_expected": "Không như mong đợi",
+      "too_slow": "Quá chậm",
+      "wrong_settings": "Sai định dạng hoặc cài đặt",
+      "other": "Khác",
+      "artifacts": "Có lỗi hiển thị hoặc viền xấu",
+      "audio_artifacts": "Âm thanh như robot hoặc bị rè",
+      "inaccurate_text": "Sai từ hoặc sai thời gian",
+      "export_mismatch": "Bản xuất khác với bản xem trước",
+      "failed_on_file": "Tệp của tôi bị lỗi khi xử lý",
+      "too_long": "Mất quá nhiều thời gian",
+      "unhelpful_error": "Thông báo lỗi không giúp được gì"
+    },
+    "general": {
+      "link": "Gửi góp ý",
+      "title": "Gửi góp ý",
+      "description": "Một ý tưởng, một vấn đề, hay bất cứ điều gì khác. Chỉ đội ngũ Media Manipulator đọc được.",
+      "kindLabel": "Loại góp ý",
+      "kinds": {
+        "idea": "Ý tưởng",
+        "problem": "Vấn đề",
+        "other": "Khác"
+      },
+      "textLabel": "Góp ý của bạn",
+      "textHint": "Ít nhất {{min}} ký tự.",
+      "sentFrom": "Gửi từ: {{path}}",
+      "send": "Gửi góp ý",
+      "sending": "Đang gửi…",
+      "sentTitle": "Cảm ơn bạn, góp ý này được gửi thẳng đến đội ngũ.",
+      "sentBody": "Nếu bạn để lại email, chúng tôi sẽ trả lời qua đó.",
+      "done": "Xong",
+      "tooShort": "Hãy viết ít nhất {{min}} ký tự.",
+      "failed": "Chưa gửi được. Hãy thử lại sau giây lát.",
+      "rateLimited": "Bạn đã gửi khá nhiều góp ý trong một giờ. Hãy thử lại sau một lúc.",
+      "honeypot": "Để trống trường này"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "Ứng dụng Media Manipulator cho Android sắp ra mắt",
+    "noteBody": "Vẫn những công cụ ấy, vẫn tài khoản ấy, ngay trên điện thoại của bạn. Để lại địa chỉ email và chúng tôi sẽ gửi cho bạn một email khi ứng dụng ra mắt. Ứng dụng cho iPhone sẽ có sau.",
+    "footerLine": "Ứng dụng Media Manipulator cho Android sắp ra mắt.",
+    "notifyMe": "Báo cho tôi",
+    "emailLabel": "Địa chỉ email",
+    "platformsLegend": "Báo cho tôi khi có bản cho",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "Khi nhấn Gửi, bạn đồng ý để chúng tôi gửi cho bạn một email khi ứng dụng ra mắt cho từng điện thoại bạn đã chọn, sau đó xóa địa chỉ của bạn.",
+    "privacyLink": "Xem Chính sách quyền riêng tư",
+    "send": "Gửi",
+    "sending": "Đang gửi…",
+    "honeypot": "Để trống trường này",
+    "invalidEmail": "Nhập địa chỉ email, ví dụ name@example.com.",
+    "invalidPlatforms": "Chọn ít nhất một điện thoại.",
+    "sentTitle": "Kiểm tra hộp thư để xác nhận",
+    "sentBody": "Chúng tôi đã gửi một liên kết đến {{email}}. Địa chỉ của bạn chỉ vào danh sách khi bạn nhấn vào liên kết đó; nếu không, chúng tôi sẽ xóa nó sau 7 ngày.",
+    "error": "Không gửi được. Hãy kiểm tra địa chỉ email rồi thử lại.",
+    "tryLater": "Hiện chúng tôi chưa thể thêm bạn. Vui lòng thử lại sau.",
+    "linkConfirmed": "Bạn đã có tên trong danh sách. Chúng tôi sẽ gửi cho bạn một email khi ứng dụng ra mắt cho điện thoại của bạn.",
+    "linkExpired": "Liên kết xác nhận này đã hết hạn. Hãy gửi lại biểu mẫu để nhận liên kết mới.",
+    "linkRemoved": "Địa chỉ của bạn đã được xóa khỏi danh sách. Chúng tôi sẽ không gửi email cho bạn về ứng dụng.",
+    "linkUnknown": "Liên kết này không khớp với địa chỉ nào trong danh sách. Có thể địa chỉ đó đã bị xóa."
   }
 }

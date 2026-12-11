@@ -45,7 +45,7 @@
       "appleSuccess": "Signed in with Apple"
     },
     "contextual": {
-      "signupTitle": "You've used your {{limit}} free conversions today",
+      "signupTitle": "You've used all {{limit}} of today's free jobs",
       "signupBody": "A free account raises your daily allowance, keeps your conversion history, and saves Darkroom projects.",
       "premiumTitle": "You've hit today's limit of {{limit}}",
       "premiumBody": "Premium raises your daily allowance, unlocks 4K exports and priority processing, and removes ads.",
@@ -57,8 +57,8 @@
       "premiumPrice": "{{price}}/mo",
       "premiumUpgrade": "Upgrade to Premium",
       "comparePlans": "Compare all plans",
-      "opsPerDay": "{{count}} operations a day",
-      "opsPerDayUnlimited": "Unlimited operations a day",
+      "opsPerDay": "{{count}} everyday jobs a day",
+      "opsPerDayUnlimited": "Unlimited everyday jobs a day",
       "maxFileSize": "Files up to {{size}}",
       "maxVideoLength": "Videos up to {{duration}}",
       "maxOutput": "Output up to {{height}}p",
@@ -160,15 +160,12 @@
     "learnMore": "Read the full Privacy Policy"
   },
   "quotaMeter": {
-    "label": "Today",
+    "opsLabel": "Jobs",
     "aiLabel": "AI",
-    "readout": "{{used}} / {{limit}}",
-    "empty": "—",
     "remaining": "{{remaining}} of {{limit}} left today",
     "atLimit": "Daily limit reached",
     "unlimited": "No daily limit on this account",
-    "resets": "Resets {{when}}",
-    "moreCta": "Get more"
+    "resets": "Resets {{when}}"
   },
   "accountMenu": {
     "signIn": "Sign in",
@@ -193,6 +190,13 @@
     "nudgeBodyFree": "A free account gives you a bigger daily allowance and keeps your history.",
     "nudgeBodyPremium": "Premium adds 4K exports, priority processing and no ads.",
     "nudgeAction": "See what you get"
+  },
+  "uploadLimits": {
+    "audioLength": "Audio up to {{duration}}",
+    "mediaLength": "Video and audio up to {{duration}}",
+    "guestDeleted": "Files deleted after {{period}}",
+    "noAccount": "No account needed",
+    "accountKept": "Files kept for the time you chose in Account"
   },
   "consentBanner": {
     "label": "Cookie and analytics choices",
@@ -271,7 +275,8 @@
     "processingAudio": "Processing audio…",
     "captionsReady": "Captions ready",
     "binUpdateFailed": "Couldn't update the media bin",
-    "assetDeleteFailed": "Couldn't delete that media"
+    "assetDeleteFailed": "Couldn't delete that media",
+    "deriveNothingAdded": "Nothing was added to the media bin. Try again in a moment."
   },
   "resultPanel": {
     "ariaLabel": "Result",
@@ -291,6 +296,13 @@
     "result": "Result",
     "runAnother": "Run another",
     "size": "Size",
+    "sizeSummary": {
+      "sizes": "{{before}} to {{after}}",
+      "smaller": "{{before}} to {{after}}, {{percent}} smaller",
+      "larger": "{{before}} to {{after}}, larger than the original",
+      "lowerQuality": "Try a lower quality setting for a smaller file.",
+      "target": "Target {{target}}, result {{after}}"
+    },
     "keepsUntil": "Keeps until",
     "loading": "Loading preview…",
     "loadFailed": "Could not load the result.",
@@ -401,7 +413,19 @@
       "next": "Next",
       "tooLarge": "Too large to preview in the browser.",
       "unreadable": "This archive could not be read in the browser.",
-      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive."
+      "noSingleEntry": "Single files cannot be downloaded from the server, so download the whole archive.",
+      "stemsSummary_one": "{{count}} stem",
+      "stemsSummary_other": "{{count}} stems",
+      "stemNames": {
+        "vocals": "Vocals",
+        "instrumental": "Instrumental",
+        "drums": "Drums",
+        "bass": "Bass",
+        "guitar": "Guitar",
+        "piano": "Piano",
+        "other": "Other"
+      },
+      "stemsNote": "Each stem plays here before you download. Download saves the whole ZIP; the button on a row saves that stem alone."
     },
     "pdf": {
       "title": "PDF preview",
@@ -540,7 +564,7 @@
       "refresh": "Refresh my plan",
       "confirmedPro": {
         "title": "Welcome to Pro",
-        "body": "Your payment went through and your plan is now Pro: the highest daily limits, and the largest Motion allowance as the Motion editor rolls out."
+        "body": "Your payment went through and your plan is now Pro: the highest daily limits and the largest daily Motion allowance. Motion, the SVG animation editor, is in beta and open to everyone; each plan's daily exports are in the table on the pricing page."
       }
     },
     "offer": {
@@ -625,8 +649,8 @@
     },
     "premiumChange": {
       "fileSize": "Premium accepts files up to {{value}}.",
-      "ops": "Premium allows {{value}} conversions a day.",
-      "opsUnlimited": "Premium has no daily conversion limit.",
+      "ops": "Premium allows {{value}} everyday jobs a day.",
+      "opsUnlimited": "Premium has no daily limit on everyday jobs.",
       "aiOps": "Premium allows {{value}} AI jobs a day.",
       "aiOpsUnlimited": "Premium has no daily AI job limit.",
       "exports": "Premium allows {{value}} exports a day.",
@@ -642,8 +666,8 @@
     "noHigherPlan": "No plan raises this limit further. Lower the setting to continue.",
     "proNote": "Upgrading charges the prorated difference today; your renewal date stays the same.",
     "proChange": {
-      "ops": "Pro allows {{value}} conversions a day.",
-      "opsUnlimited": "Pro has no daily conversion limit.",
+      "ops": "Pro allows {{value}} everyday jobs a day.",
+      "opsUnlimited": "Pro has no daily limit on everyday jobs.",
       "aiOps": "Pro allows {{value}} AI jobs a day.",
       "aiOpsUnlimited": "Pro has no daily AI job limit.",
       "exports": "Pro allows {{value}} exports a day.",
@@ -682,8 +706,8 @@
   "quotaChip": {
     "title": "See Premium plans",
     "ops": {
-      "remaining": "{{remaining}} of {{limit}} conversions left today",
-      "empty": "All {{limit}} conversions used today"
+      "remaining": "{{remaining}} of {{limit}} everyday jobs left today",
+      "empty": "All {{limit}} everyday jobs used today"
     },
     "ai_ops": {
       "remaining": "{{remaining}} of {{limit}} AI jobs left today",
@@ -731,6 +755,7 @@
   "status": {
     "title": "Service status",
     "intro": "Live status of the Media Manipulator service. Updates every 10 seconds.",
+    "noScript": "This page checks the service from your browser, so it needs JavaScript. Turn JavaScript on to see the live status.",
     "operational": "Operational",
     "degraded": "Degraded",
     "down": "Down",
@@ -788,8 +813,8 @@
     "title": "Plans at a glance",
     "current": "Your plan",
     "free": "Free",
-    "ops": "{{value}} operations a day",
-    "opsUnlimited": "Unlimited operations a day",
+    "ops": "{{value}} everyday jobs a day",
+    "opsUnlimited": "Unlimited everyday jobs a day",
     "aiOps": "{{value}} AI jobs a day",
     "aiOpsUnlimited": "Unlimited AI jobs a day",
     "fileSize": "Files up to {{value}}",
@@ -797,5 +822,183 @@
   },
   "mediGuideButton": {
     "label": "Ask {{brand}}, the Media Manipulator guide"
+  },
+  "reviews": {
+    "prompt": {
+      "question": "How's Media Manipulator working for you?",
+      "announce": "Optional: rate Media Manipulator",
+      "notNow": "Not now",
+      "more": "More options",
+      "neverAsk": "Don't ask again",
+      "starLabels": {
+        "1": "1 star: Poor",
+        "2": "2 stars: Fair",
+        "3": "3 stars: Good",
+        "4": "4 stars: Great",
+        "5": "5 stars: Excellent"
+      },
+      "ratingWords": {
+        "1": "Poor",
+        "2": "Fair",
+        "3": "Good",
+        "4": "Great",
+        "5": "Excellent"
+      }
+    },
+    "composer": {
+      "ratingLabel": "Your rating",
+      "promptHigh": "What did you make with it? Others will read this.",
+      "promptLow": "What should we fix?",
+      "placeholderTool": "I used {{tool}} to…",
+      "placeholder": "I used Media Manipulator to…",
+      "placeholderLowTool": "What went wrong with {{tool}}?",
+      "placeholderLow": "What went wrong?",
+      "counter": "{{n}} / {{max}}",
+      "lengthHint": "{{min}} to {{max}} characters, or leave it empty to post only your stars.",
+      "helpLead": "Need help with a file right now?",
+      "helpLink": "Contact support",
+      "usedLabel": "Used:",
+      "removeTool": "Review the whole site instead",
+      "siteWide": "Reviewing the whole site",
+      "restoreTool": "Mention {{tool}}",
+      "showNameAs": "Show my name as",
+      "anonymous": "Anonymous",
+      "roleLabel": "Role (optional)",
+      "rolePlaceholder": "e.g. Wedding videographer",
+      "consent": "Media Manipulator may show this review on its website",
+      "privateNote": "Private feedback: only the Media Manipulator team sees this",
+      "post": "Post review",
+      "posting": "Posting…",
+      "cancel": "Cancel",
+      "postedState": "Posted",
+      "posted": "Thanks, your review is in. Approved reviews can appear on the site.",
+      "postedPrivate": "Thanks, your feedback is in. Only the Media Manipulator team sees it.",
+      "edit": "Edit",
+      "errors": {
+        "network": "Couldn't post your review. Check your connection and try again.",
+        "tooShort": "Write at least {{min}} characters, or clear the text to post only your stars.",
+        "tooLong": "Shorten your review to {{max}} characters or fewer.",
+        "roleTooLong": "Shorten the role to {{max}} characters or fewer.",
+        "noRating": "Choose a star rating first.",
+        "usage": "Finish one job with any tool first, so your review can say what you used.",
+        "verify": "Verify your email address on your Profile tab, then post your review.",
+        "rateLimited": "You've saved several times in a short while. Try again in an hour.",
+        "signIn": "Your session ended. Sign in again, then post your review.",
+        "failed": "Couldn't post your review. Try again in a moment."
+      }
+    },
+    "status": {
+      "pending": "Waiting for approval",
+      "approved": "Published",
+      "featured": "Published and featured on the homepage",
+      "rejected": "Not published: {{reason}}",
+      "private": "Private feedback: only the Media Manipulator team sees this",
+      "resubmit": "Edit and resubmit",
+      "reasons": {
+        "spam": "spam",
+        "personal_info": "it shares personal information",
+        "off_topic": "off-topic",
+        "abusive": "abusive language",
+        "duplicate": "a duplicate",
+        "other": "it doesn't meet the review rules"
+      }
+    },
+    "marquee": {
+      "heading": "From people who use it",
+      "pause": "Pause the reviews",
+      "play": "Play the reviews"
+    },
+    "card": {
+      "stars": "{{rating}} out of 5 stars",
+      "anonymous": "Anonymous",
+      "used": "Used",
+      "language": "Written in {{language}}"
+    }
+  },
+  "feedback": {
+    "line": {
+      "question": "How did this turn out?",
+      "good": "Good result",
+      "bad": "Bad result",
+      "thanksUp": "Thanks, glad it worked.",
+      "addNote": "Add a note",
+      "whatWrong": "What went wrong? (pick any)",
+      "noteLabel": "Anything else? Only the Media Manipulator team sees this.",
+      "counter": "{{n}} / {{max}}",
+      "emailLabel": "Email (optional, if you'd like a reply)",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "skip": "Skip",
+      "sent": "Thanks, this goes straight to the team.",
+      "saveFailed": "That didn't save. Try again in a moment.",
+      "tooLong": "Keep it under {{max}} characters.",
+      "emailInvalid": "Check the email address, or leave it empty."
+    },
+    "failed": {
+      "tellUs": "Tell us what happened",
+      "whatHappened": "What happened? (pick any)"
+    },
+    "reasons": {
+      "quality": "Quality worse than expected",
+      "not_expected": "Not what I expected",
+      "too_slow": "Too slow",
+      "wrong_settings": "Wrong format or settings",
+      "other": "Other",
+      "artifacts": "Visible artifacts or bad edges",
+      "audio_artifacts": "Sounds robotic or warbly",
+      "inaccurate_text": "Words or timing are wrong",
+      "export_mismatch": "Export doesn't match the preview",
+      "failed_on_file": "It failed on my file",
+      "too_long": "It took too long",
+      "unhelpful_error": "The error message didn't help"
+    },
+    "general": {
+      "link": "Send feedback",
+      "title": "Send feedback",
+      "description": "An idea, a problem, anything else. Only the Media Manipulator team reads it.",
+      "kindLabel": "Kind of feedback",
+      "kinds": {
+        "idea": "Idea",
+        "problem": "Problem",
+        "other": "Other"
+      },
+      "textLabel": "Your feedback",
+      "textHint": "At least {{min}} characters.",
+      "sentFrom": "Sent from: {{path}}",
+      "send": "Send feedback",
+      "sending": "Sending…",
+      "sentTitle": "Thanks, this goes straight to the team.",
+      "sentBody": "If you left an email, we'll reply there.",
+      "done": "Done",
+      "tooShort": "Write at least {{min}} characters.",
+      "failed": "That didn't send. Try again in a moment.",
+      "rateLimited": "That's a lot of feedback for one hour. Try again a little later.",
+      "honeypot": "Leave this field empty"
+    }
+  },
+  "appWaitlist": {
+    "noteTitle": "The Media Manipulator app for Android is coming",
+    "noteBody": "The same tools and the same account, on your phone. Leave your email address and we will send you one email when it is out. An iPhone app comes later.",
+    "footerLine": "The Media Manipulator app for Android is coming.",
+    "notifyMe": "Notify me",
+    "emailLabel": "Email address",
+    "platformsLegend": "Tell me when it is out for",
+    "android": "Android",
+    "iphone": "iPhone",
+    "consent": "By pressing Send you agree that we email you once when the app is out for each phone you ticked, then delete your address.",
+    "privacyLink": "See the Privacy Policy",
+    "send": "Send",
+    "sending": "Sending…",
+    "honeypot": "Leave this field empty",
+    "invalidEmail": "Enter an email address, like name@example.com.",
+    "invalidPlatforms": "Tick at least one phone.",
+    "sentTitle": "Check your inbox to confirm",
+    "sentBody": "We sent a link to {{email}}. Your address goes on the list only when you press it; if you do not, we delete it after 7 days.",
+    "error": "That did not go through. Check your email address and try again.",
+    "tryLater": "We cannot add you right now. Please try again later.",
+    "linkConfirmed": "You are on the list. We will send you one email when the app is out for your phone.",
+    "linkExpired": "That confirmation link has expired. Send the form again to get a new one.",
+    "linkRemoved": "Your address is off the list. We will not email you about the app.",
+    "linkUnknown": "That link does not match an address on the list. It may already have been removed."
   }
 }

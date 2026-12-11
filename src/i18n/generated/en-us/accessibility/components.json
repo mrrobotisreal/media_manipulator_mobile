@@ -34,11 +34,12 @@
     "nextPage": "Next page"
   },
   "quotaMeter": {
-    "gauge": "{{used}} / {{limit}} daily operations used",
-    "gaugeUnlimited": "No daily operation limit",
-    "aiGauge": "{{label}} {{used}} / {{limit}} daily AI jobs used",
+    "gauge": "{{label}} {{used}} / {{limit}} everyday jobs used today",
+    "gaugeUnlimited": "{{label}} ∞: no daily limit on everyday jobs",
+    "aiGauge": "{{label}} {{used}} / {{limit}} AI jobs used today",
     "openUpgrade": "See how to get a bigger daily allowance",
-    "openAccount": "Open your account"
+    "openAccount": "Open your account",
+    "loading": "Loading your allowance"
   },
   "accountMenu": {
     "open": "Account menu"
