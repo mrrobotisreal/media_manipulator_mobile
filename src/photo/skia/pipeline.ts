@@ -11,9 +11,13 @@
  *
  * Passes:
  * - geometry: one resample of the source (cached by geometry + source); identity = the source;
- * - masks: per distinct mask (cache key = mask + geometry + source, the web's `maskCacheKey`): fold
- *   the components into an offscreen surface, one runtime shader per component, then the feather
- *   (separable Gaussian, the same taps as `blurMask`) and a lazy invert/opacity finish shader;
+ * - masks: per distinct mask (cache key = mask + geometry + source + version, the web's
+ *   `maskCacheKey`): fold the components into an offscreen surface, one runtime shader per
+ *   component, then the feather (separable Gaussian, the same taps as `blurMask`) and a lazy
+ *   invert/opacity finish shader. A version 2 document (MM143) stores masks in source space: the
+ *   gradient, radial and brush/subject passes sample at each pixel's geometry source point and the
+ *   feather σ is measured on the source long side, so a mask stays on the picture through rotate,
+ *   straighten, flip, perspective and crop;
  * - runs of per-pixel layers are composed into ONE shader chain (MA50's `chainShaders`, each layer
  *   given its mask shader);
  * - a detail layer materialises its input (a raster) and runs its multi-pass chain.
@@ -37,7 +41,13 @@
  * until a GC that nothing triggers (measured on the S25: +32 MB per dehaze render, ~1 GB per burst).
  */
 import type { SkImage, SkShader, SkSurface } from 'react-native-skia';
-import { dehazeLight, featherSigma, resolveLayerMask } from '../colorMath';
+import {
+  dehazeLight,
+  featherSigma,
+  maskSpacePlan,
+  resolveLayerMask,
+  type GeometryPlan,
+} from '../colorMath';
 import {
   adjustmentLayers,
   type AdjustmentLayer,
@@ -80,6 +90,10 @@ const UNPREMUL = 3;
 const BLEND_SRC = 1;
 
 export type MaskView = 'off' | 'overlay' | 'alpha';
+
+/** What a render reads: `version` 2 (MM143) puts masks in source space; absent = version 1. */
+export type RenderDoc = Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'> &
+  Partial<Pick<PhotoDoc, 'version'>>;
 
 /** The dehaze default when the dark-channel grid cannot be read back (the web's fallback). */
 export const DEHAZE_LIGHT_FALLBACK = 0.05;
@@ -269,7 +283,9 @@ export class PhotoPipeline {
    * Finished masks (keyed by mask + geometry + source, so a slider drag keeps hitting them); cap 12
    * like the web, and released once `MASK_KEEP_CALLS` calls have not used them (MA80).
    */
-  private readonly masks = new RecentCache<SkImage>(12, MASK_KEEP_CALLS, (img) => disposeNow([img]));
+  private readonly masks = new RecentCache<SkImage>(12, MASK_KEEP_CALLS, (img) =>
+    disposeNow([img]),
+  );
   /**
    * Materialised detail inputs, keyed by everything upstream of the detail layer: a drag on an
    * upstream slider makes a new key per tick (a full-preview texture each, about 32 MB at 8 MP).
@@ -417,10 +433,18 @@ export class PhotoPipeline {
       const img = exact(tmp, source.image);
       color =
         source.split?.color ??
-        this.bake(this.run(tmp, 'split', () => SPLIT_SKSL, { uOut: 0 }, [img]), w, h);
+        this.bake(
+          this.run(tmp, 'split', () => SPLIT_SKSL, { uOut: 0 }, [img]),
+          w,
+          h,
+        );
       alpha =
         source.split?.alpha ??
-        this.bake(this.run(tmp, 'split', () => SPLIT_SKSL, { uOut: 1 }, [img]), w, h);
+        this.bake(
+          this.run(tmp, 'split', () => SPLIT_SKSL, { uOut: 1 }, [img]),
+          w,
+          h,
+        );
     } finally {
       tmp.release();
     }
@@ -455,8 +479,16 @@ export class PhotoPipeline {
     try {
       const kids = [exact(tmp, s.color), exact(tmp, s.alpha)];
       const g5 = (c: number) => ({ ...base, uG5: [pk.g5[0], pk.g5[1], c, 0] });
-      color = this.bake(this.run(tmp, 'geo', () => GEOMETRY_SKSL, g5(0), kids), w, h);
-      alpha = this.bake(this.run(tmp, 'geo', () => GEOMETRY_SKSL, g5(1), kids), w, h);
+      color = this.bake(
+        this.run(tmp, 'geo', () => GEOMETRY_SKSL, g5(0), kids),
+        w,
+        h,
+      );
+      alpha = this.bake(
+        this.run(tmp, 'geo', () => GEOMETRY_SKSL, g5(1), kids),
+        w,
+        h,
+      );
     } finally {
       tmp.release();
     }
@@ -464,29 +496,42 @@ export class PhotoPipeline {
     return this.geo;
   }
 
-  /** Fold → feather → (lazy) invert/opacity. Returns the finished mask as a shader. */
-  private computeMask(mask: Mask, image: SkImage): SkImage {
+  /**
+   * Fold → feather → (lazy) invert/opacity. Returns the finished mask raster at the output size.
+   * `space` (MM143, a version 2 document): the geometry plan its source-space components are
+   * sampled through (the web's `computeMask(mask, image, space)`).
+   */
+  private computeMask(mask: Mask, image: SkImage, space: GeometryPlan | null): SkImage {
     // The fold / feather intermediates and every shader die with this call; only the finished
     // mask is cached.
     const tmp = new Scope();
     try {
-      return this.computeMaskIn(mask, image, tmp);
+      return this.computeMaskIn(mask, image, space, tmp);
     } finally {
       tmp.release();
     }
   }
 
-  private computeMaskIn(mask: Mask, image: SkImage, tmp: Scope): SkImage {
+  private computeMaskIn(
+    mask: Mask,
+    image: SkImage,
+    space: GeometryPlan | null,
+    tmp: Scope,
+  ): SkImage {
     const w = image.width();
     const h = image.height();
     const src = exact(tmp, image);
+    const geo = space ? packGeometry(space) : null;
     let prev: SkImage | null = null;
     for (const c of mask.components) {
-      const pass = this.componentPass(tmp, c, prev, src, w, h);
+      const pass = this.componentPass(tmp, c, prev, src, w, h, geo);
       if (pass) prev = tmp.own(pass);
     }
     if (!prev) prev = tmp.own(this.bake(this.color(tmp, 'black'), w, h));
-    const sigma = featherSigma(mask.feather, w, h);
+    // σ on the mask space's long side: the source for a version 2 mask (as renderMaskCPU).
+    const sigma = space
+      ? featherSigma(mask.feather, space.w0, space.h0)
+      : featherSigma(mask.feather, w, h);
     let m = prev;
     if (sigma >= 1e-3 && this.opts.feather === 'skia') {
       const s = tmp.own(this.surface(w, h));
@@ -551,6 +596,7 @@ export class PhotoPipeline {
     src: SkShader,
     w: number,
     h: number,
+    geo: ReturnType<typeof packGeometry> | null,
   ): SkImage | null {
     const packed = packMaskComponent(c);
     let alpha: SkImage | null = null;
@@ -582,23 +628,34 @@ export class PhotoPipeline {
         uM1: packed.m1,
         uLab: lab,
         uAlphaSize: alpha ? [alpha.width(), alpha.height()] : [1, 1],
+        // MM143: source-space sampling through the geometry plan (version 2 documents).
+        uSpace: geo ? 1 : 0,
+        ...(geo
+          ? { uG0: geo.g0, uG1: geo.g1, uG2: geo.g2, uG3: geo.g3, uG4: geo.g4, uG5: geo.g5 }
+          : {}),
       },
       [src, prev ? exact(tmp, prev) : black, alpha ? exact(tmp, alpha) : black],
     );
     return this.bake(shader, w, h);
   }
 
-  /** The finished mask raster of a mask on this image (cached), or null for an empty mask. */
+  /**
+   * The finished mask raster of a mask on this image (cached), or null for an empty mask. `space`:
+   * the plan a version 2 document's masks are sampled through (`maskSpacePlan`), null for version
+   * 1 or an identity geometry; `version` keys the cache like the web's `maskCacheKey`.
+   */
   maskImage(
     mask: Mask | null,
     geometry: Geometry,
     sourceId: string,
     image: SkImage,
     call = this.calls,
+    space: GeometryPlan | null = null,
+    version = 1,
   ): SkImage | null {
     if (!mask || mask.components.length === 0) return null;
-    const key = maskCacheKey(mask, geometry, sourceId);
-    return this.masks.get(key, () => this.computeMask(mask, image), call);
+    const key = maskCacheKey(mask, geometry, sourceId, version);
+    return this.masks.get(key, () => this.computeMask(mask, image, space), call);
   }
 
   /** Run a detail layer over the materialised `input` (straight colour). */
@@ -722,7 +779,7 @@ export class PhotoPipeline {
   /** The whole document as one premultiplied shader at the geometry-corrected size. */
   async render(
     source: PipelineSource,
-    doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>,
+    doc: RenderDoc,
     opts: RenderOptions = {},
   ): Promise<Rendered> {
     const scope = new Scope();
@@ -751,7 +808,7 @@ export class PhotoPipeline {
   private async renderBody(
     scope: Scope,
     source: PipelineSource,
-    doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>,
+    doc: RenderDoc,
     opts: RenderOptions,
     call: number,
   ): Promise<Omit<Rendered, 'release'>> {
@@ -759,6 +816,15 @@ export class PhotoPipeline {
     const g = this.geometry(source, geometry);
     const w = g.color.width();
     const h = g.color.height();
+    // MM143: a version 2 document's masks live in source space, sampled through the geometry plan
+    // of the preview source (the web's `maskSpacePlan(doc, texW, texH)`); null = the output frame.
+    const sourceImage = this.splitSource(source).color;
+    const space = maskSpacePlan(
+      { version: doc.version, geometry },
+      sourceImage.width(),
+      sourceImage.height(),
+    );
+    const version = doc.version ?? 1;
     // Adjustment layers only: the phone refuses docs with text layers (MM221 decision 2).
     const layers = opts.before
       ? []
@@ -767,7 +833,15 @@ export class PhotoPipeline {
     for (const l of layers)
       maskOf.set(
         l,
-        this.maskImage(resolveLayerMask(doc, l), geometry, source.id, g.color, call),
+        this.maskImage(
+          resolveLayerMask(doc, l),
+          geometry,
+          source.id,
+          g.color,
+          call,
+          space,
+          version,
+        ),
       );
 
     let cur: SkShader = exact(scope, g.color);
@@ -813,7 +887,15 @@ export class PhotoPipeline {
     if (opts.maskView && opts.maskView !== 'off' && opts.viewLayerId) {
       const layer = doc.layers.find((l) => l.id === opts.viewLayerId);
       const m = layer
-        ? this.maskImage(resolveLayerMask(doc, layer), geometry, source.id, g.color, call)
+        ? this.maskImage(
+            resolveLayerMask(doc, layer),
+            geometry,
+            source.id,
+            g.color,
+            call,
+            space,
+            version,
+          )
         : null;
       if (m)
         cur = this.run(
@@ -831,7 +913,7 @@ export class PhotoPipeline {
   /** Render to an RGBA8 raster (unpremultiplied) at `width`×`height` (default: output size). */
   async readPixels(
     source: PipelineSource,
-    doc: Pick<PhotoDoc, 'layers' | 'geometry' | 'masks'>,
+    doc: RenderDoc,
     opts: RenderOptions & { width?: number; height?: number } = {},
   ): Promise<{ pixels: Uint8Array; width: number; height: number } | null> {
     const r = await this.render(source, doc, opts);

@@ -54,7 +54,14 @@ const BOUND = 2 + 6 + 4;
 const SHADER_BOUND = 16;
 
 const textures = (c: Counts) => c.surfaces + c.images + c.pictures;
-const ZERO: Counts = { surfaces: 0, images: 0, pictures: 0, shaders: 0, paints: 0, imageFilters: 0 };
+const ZERO: Counts = {
+  surfaces: 0,
+  images: 0,
+  pictures: 0,
+  shaders: 0,
+  paints: 0,
+  imageFilters: 0,
+};
 
 /** The fixture source is made on the uncounted API; its images' shaders are counted all the same. */
 function source(c: ReturnType<typeof countingApi>) {
@@ -135,9 +142,52 @@ describe('GPU object lifetimes (Skia 3)', () => {
     expect(Math.max(...live.map(textures))).toBeLessThanOrEqual(BOUND + 4 + 1);
     expect(Math.max(...live.map((x) => x.shaders))).toBeLessThanOrEqual(SHADER_BOUND + 8);
     expect(Math.max(...live.map((x) => x.paints + x.imageFilters))).toBe(0);
-    expect(c.total()).toBeLessThanOrEqual(
-      textures(live[9]!) + live[9]!.shaders,
-    );
+    expect(c.total()).toBeLessThanOrEqual(textures(live[9]!) + live[9]!.shaders);
+    pipe.dispose();
+    expect(c.live()).toEqual(ZERO);
+  });
+
+  it('MA82: a version 2 (source-space) mask under a straighten drag and a slider drag stays bounded', async () => {
+    const c = countingApi(base);
+    const pipe = new PhotoPipeline(c.api, undefined, { feather: 'skia' });
+    const src = source(c);
+    const v2 = (rotate: number, ev: number): PhotoDoc => {
+      const r = parsePhotoDoc({
+        ...newPhotoDoc(256, 256),
+        version: 2,
+        geometry: { rotate, crop: { x: 0.05, y: 0.05, width: 0.9, height: 0.9 } },
+        layers: [
+          {
+            id: 'm',
+            type: 'exposure',
+            params: { ev, offset: 0, gamma: 1 },
+            mask: {
+              components: [
+                { kind: 'radial', mode: 'add', center: { x: 0.4, y: 0.4 }, rx: 0.3, ry: 0.2 },
+                { kind: 'gradient', mode: 'subtract', from: { x: 0, y: 0.8 }, to: { x: 0, y: 1 } },
+              ],
+              feather: 20,
+            },
+          },
+        ],
+      });
+      if (!r.ok) throw new Error(r.error);
+      return r.doc;
+    };
+    const live: Counts[] = [];
+    let shown: { release: () => void } | null = null;
+    // A straighten drag (a new geometry, so a new mask key, every tick) then a slider drag.
+    for (let i = 0; i < 24; i += 1) {
+      const r = await pipe.render(src, i < 12 ? v2(i * 0.5, 0.5) : v2(5.5, i / 10));
+      shown?.release();
+      shown = r;
+      live.push(c.live());
+    }
+    expect(pipe.maskComputes).toBeGreaterThanOrEqual(12);
+    expect(Math.max(...live.map(textures))).toBeLessThanOrEqual(BOUND + 4 + 1);
+    expect(Math.max(...live.map((x) => x.shaders))).toBeLessThanOrEqual(SHADER_BOUND);
+    expect(Math.max(...live.map((x) => x.paints + x.imageFilters))).toBe(0);
+    expect(c.total()).toBeLessThanOrEqual(textures(live[11]!) + live[11]!.shaders);
     pipe.dispose();
     expect(c.live()).toEqual(ZERO);
   });

@@ -9,6 +9,10 @@
  * - **open a project**: `GET` the project, parse the doc with the shared model, offer a newer draft.
  * - **save**: `PUT` with `If-Match: <serverRevision>`; 409 `revision_conflict` returns `conflict`
  *   for the "Keep mine / Load theirs" sheet; Keep mine re-PUTs on the server's revision.
+ * - **version 1 → 2** (MA82, MM143 decision 2): every document the editor opens goes through
+ *   `deps.upgrade` first (the server's, "Load theirs", and every crash-recovery draft, local or
+ *   per project), so masks are in source space before editing starts. Like the web, the converted
+ *   document is not saved until the user saves.
  */
 import type { MmError } from '@/api/errors';
 import type { PhotoProjectResponse } from '@/api/schemas/photo';
@@ -24,6 +28,7 @@ import {
 import { conflictRevision, docOf, PHOTO_DOC_HAS_CONTENT_LAYERS } from './projectsApi';
 import { mutate, photoActions, type PhotoStore } from './photoStore';
 import { newPhotoDoc, type PhotoDoc } from './photoTypes';
+import type { DocUpgrader } from './upgrade';
 
 export type UploadStatus =
   | { kind: 'idle' }
@@ -59,6 +64,8 @@ export interface SessionDeps {
   store: PhotoStore;
   drafts: DraftStorage;
   now(): number;
+  /** Version 1 → 2 on open (the editor passes `phoneDocUpgrader(Skia)`). */
+  upgrade: DocUpgrader;
 }
 
 export interface LocalFile {
@@ -72,6 +79,15 @@ export interface LocalFile {
 
 export function createSession(deps: SessionDeps) {
   const { api, store } = deps;
+  /** A stored draft, converted like an opened document (a draft written before MA82 is version 1). */
+  const upgradeDraft = async (d: Draft): Promise<Draft> => ({
+    ...d,
+    doc: await deps.upgrade(d.doc),
+  });
+  const readOpenDraft = async (key: string): Promise<Draft | null> => {
+    const d = await readDraft(deps.drafts, key);
+    return d ? upgradeDraft(d) : null;
+  };
   let upload: UploadStatus = { kind: 'idle' };
   let created: PhotoProjectResponse['project'] | null = null;
   const listeners = new Set<() => void>();
@@ -92,7 +108,9 @@ export function createSession(deps: SessionDeps) {
     file: LocalFile,
     opts: { onLoaded?: (info: { fresh: boolean }) => void } = {},
   ): Promise<UploadStatus> {
-    const draft = await readDraft(deps.drafts, localDraftKey(file.intakeId));
+    const stored = await readDraft(deps.drafts, localDraftKey(file.intakeId));
+    // Awaited only when there is a version 1 draft: a picked file shows at once, as before.
+    const draft = stored && stored.doc.version !== 2 ? await upgradeDraft(stored) : stored;
     store.dispatch(
       photoActions.loaded({
         projectId: null,
@@ -168,19 +186,20 @@ export function createSession(deps: SessionDeps) {
         error: doc.error === PHOTO_DOC_HAS_CONTENT_LAYERS ? doc.error : 'photo_doc_unreadable',
       };
     created = res.response.project;
+    const opened = await deps.upgrade(doc.doc);
     store.dispatch(
       photoActions.loaded({
         projectId: id,
-        doc: doc.doc,
+        doc: opened,
         name: created.name,
         serverRevision: created.revision,
       }),
     );
     setUpload({ kind: 'ready' });
-    const draft = await readDraft(deps.drafts, draftKey(id));
+    const draft = await readOpenDraft(draftKey(id));
     return {
       ok: true,
-      recovered: shouldOfferRecovery(draft, doc.doc) ? draft : null,
+      recovered: shouldOfferRecovery(draft, opened) ? draft : null,
       response: res.response,
     };
   }
@@ -240,8 +259,9 @@ export function createSession(deps: SessionDeps) {
     if (!res.ok) return false;
     const doc = docOf(res.response);
     if (!doc.ok) return false;
+    const theirs = await deps.upgrade(doc.doc);
     store.dispatch(
-      photoActions.replaced({ doc: doc.doc, serverRevision: res.response.project.revision }),
+      photoActions.replaced({ doc: theirs, serverRevision: res.response.project.revision }),
     );
     await deps.drafts.removeItem(draftKey(id)).catch(() => undefined);
     return true;

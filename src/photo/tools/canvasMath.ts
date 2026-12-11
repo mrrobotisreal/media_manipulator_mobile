@@ -1,9 +1,11 @@
 /**
  * Pure touch-tool maths (ticket MA51 decision 3): screen points on the canvas → normalized
- * coordinates of the geometry-corrected image (masks live there, as on the web), and the doc
+ * coordinates of the geometry-corrected image (the displayed frame the tools draw in; MA82: a
+ * version 2 document stores masks in source space, `ToolOverlay`'s `toSource`), and the doc
  * edits each gesture makes. Worklet-free: the overlay calls these on the JS thread at gesture
  * end (and at a throttled rate while dragging), so they stay unit-testable.
  */
+import type { GeometryPlan } from '../colorMath';
 import { radialFromDrag, gradientFromDrag } from '../toolMath';
 import { maskComponentSchema, type MaskComponent, type PhotoDoc } from '../photoTypes';
 import {
@@ -131,14 +133,18 @@ export function pickColorTarget(
   return addColorTarget(doc, layerId, index, rgb, add);
 }
 
-/** Red-eye: a `redEye` layer with a radial mask where the eye was tapped. */
+/**
+ * Red-eye: a `redEye` layer with a radial mask where the eye was tapped. `frame` (MA82, a version 2
+ * document's `toolFrame`): the circle is stored in source space, so it stays on the eye.
+ */
 export function redEyeAt(
   doc: PhotoDoc,
   n: Point,
   radiusPercent: number,
   outW: number,
   outH: number,
+  frame: GeometryPlan | null = null,
 ): { doc: PhotoDoc; layerId: string } | null {
   if (!insideImage(n)) return null;
-  return addRedEye(doc, r4(n.x), r4(n.y), radiusPercent / 100, outW, outH);
+  return addRedEye(doc, r4(n.x), r4(n.y), radiusPercent / 100, outW, outH, frame);
 }

@@ -12,6 +12,14 @@ import { z } from 'zod';
  * these schemas and both sides are tested against the same fixture documents
  * (`lib/photo/fixtures/docs/*.json`, see `fixtures/README.md`).
  *
+ * Version 2 (MM143) changes one thing: every mask is in SOURCE-IMAGE space
+ * (gradient points, radial centre/radii/angle, brush rasters and subject masks
+ * are normalised to `source`, before `geometry`), so a mask stays on the
+ * picture through rotate, straighten, flip, perspective and crop. Version 1
+ * masks are in the geometry-corrected frame; every renderer still draws them
+ * that way, and the editor converts a version 1 document when it opens it
+ * (`upgradePhotoDoc` in `geometryOps.ts`). New documents are version 2.
+ *
  * ADDITIVE-ONLY from v1 on (ADR-0004 rule): new fields are optional, nothing
  * is renamed, an unknown `version` is refused and every object PASSES UNKNOWN
  * KEYS THROUGH, so a newer document keeps its newer fields through an older
@@ -31,6 +39,10 @@ export const PHOTO_MAX_BRUSH_PNG_BYTES = 524_288;
 export const PHOTO_MAX_LUT_SIZE = 65;
 export const PHOTO_MAX_LUT_BYTES = 1024 * 1024;
 export const PHOTO_ID_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
+/** The version new documents get (MM143: masks in source-image space). */
+export const PHOTO_DOC_VERSION = 2;
+export const PHOTO_DOC_VERSIONS = [1, 2] as const;
+export type PhotoDocVersion = (typeof PHOTO_DOC_VERSIONS)[number];
 
 function obj<T extends z.ZodRawShape>(shape: T): z.ZodObject<T> {
   return z.object(shape).passthrough() as unknown as z.ZodObject<T>;
@@ -273,6 +285,9 @@ export const maskSchema = obj({
   opacity: unit.default(1),
 });
 export type Mask = z.infer<typeof maskSchema>;
+
+/** Masks of a version 2 document live in source-image space (MM143). */
+export const masksInSourceSpace = (doc: { version?: number }): boolean => doc.version === 2;
 
 /**
  * A reference to a named mask in `doc.masks` (MM98 decision D3, additive):
@@ -680,7 +695,7 @@ export const HEAL_MASK_REF = /^masks\/[A-Za-z0-9_-]{1,40}\.png$/;
 export const HEAL_BASE_REF = /^(bases\/[A-Za-z0-9_-]{1,64}\.png|local:[A-Za-z0-9_-]{1,64})$/;
 
 export const photoDocSchema = obj({
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   source: obj({
     width: z.number().int().min(1).max(100_000),
     height: z.number().int().min(1).max(100_000),
@@ -724,7 +739,8 @@ export const photoDocSchema = obj({
 }) as unknown as z.ZodType<PhotoDoc, z.ZodTypeDef, unknown>;
 
 export type PhotoDoc = {
-  version: 1;
+  /** 1: masks in the geometry-corrected frame; 2 (MM143): masks in source-image space. */
+  version: PhotoDocVersion;
   source: { width: number; height: number; orientation: 1 };
   heals: { id: string; maskRef?: string; baseRef?: string }[];
   geometry: Geometry;
@@ -800,7 +816,7 @@ export function canonicalPhotoDoc(doc: PhotoDoc): string {
 
 /** A minimal valid document for a freshly opened photo. */
 export function newPhotoDoc(width: number, height: number): PhotoDoc {
-  const r = parsePhotoDoc({ version: 1, source: { width, height, orientation: 1 } });
+  const r = parsePhotoDoc({ version: PHOTO_DOC_VERSION, source: { width, height, orientation: 1 } });
   if (!r.ok) throw new Error(r.error);
   return r.doc;
 }

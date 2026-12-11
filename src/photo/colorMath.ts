@@ -691,37 +691,50 @@ export const featherSigma = (feather: number, w: number, h: number): number => (
  * see earlier layers, so a mask depends only on the source and its own
  * components). Order: fold → feather blur → invert → opacity. A component
  * whose asset is unavailable (no decoded brush/subject) is skipped.
+ *
+ * `space` (MM143, version 2 documents): the geometry plan of the source the
+ * mask lives in. Output pixel (x, y) then evaluates gradient, radial, brush
+ * and subject at its source point `geometrySourcePoint(plan, x, y)`, in
+ * source pixels normalised to `plan.w0` × `plan.h0`; brush and subject are
+ * edge-clamped like `sampleAlpha` (a point in the fill area reads the nearest
+ * edge texel). Feather σ is measured on the source long side (the geometry
+ * never scales pixels, so a crop or a rotation keeps the feather width).
+ * Luminosity and colour range are pixel-driven and read `image` as before.
+ * Without `space` (version 1, or no geometry) the mask space is `image`.
  */
-export function renderMaskCPU(mask: Mask, image: FloatImage, assets: MaskAssets = {}): Float32Array {
+export function renderMaskCPU(mask: Mask, image: FloatImage, assets: MaskAssets = {}, space: GeometryPlan | null = null): Float32Array {
   const { width: w, height: h } = image;
+  const sw = space ? space.w0 : w;
+  const sh = space ? space.h0 : h;
   const folded = new Float32Array(w * h);
   const brush: (AlphaImage | null)[] = mask.components.map((c) => (c.kind === 'brush' ? assets.brush?.(c.png) ?? null : c.kind === 'subject' ? assets.subject?.(c.maskRef) ?? null : null));
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
       const i = y * w + x;
-      const px = x + 0.5;
-      const py = y + 0.5;
+      let px = x + 0.5;
+      let py = y + 0.5;
+      if (space) [px, py] = geometrySourcePoint(space, x, y);
       let m = 0;
       for (let k = 0; k < mask.components.length; k += 1) {
         const c = mask.components[k];
         let v: number;
         switch (c.kind) {
           case 'gradient':
-            v = gradientValue(c, px, py, w, h);
+            v = gradientValue(c, px, py, sw, sh);
             break;
           case 'radial':
-            v = radialValue(c, px, py, w, h);
+            v = radialValue(c, px, py, sw, sh);
             break;
           case 'brush': {
             const a = brush[k];
             if (!a) continue;
-            v = sampleAlpha(a, px / w, py / h);
+            v = sampleAlpha(a, px / sw, py / sh);
             break;
           }
           case 'subject': {
             const a = brush[k];
             if (!a) continue;
-            v = sampleAlpha(a, px / w, py / h);
+            v = sampleAlpha(a, px / sw, py / sh);
             if (c.invert) v = 1 - v;
             break;
           }
@@ -739,7 +752,7 @@ export function renderMaskCPU(mask: Mask, image: FloatImage, assets: MaskAssets 
       folded[i] = m;
     }
   }
-  const blurred = mask.feather > 0 ? blurMask(folded, w, h, featherSigma(mask.feather, w, h)) : folded;
+  const blurred = mask.feather > 0 ? blurMask(folded, w, h, featherSigma(mask.feather, sw, sh)) : folded;
   const out = new Float32Array(w * h);
   for (let i = 0; i < out.length; i += 1) out[i] = finishMask(blurred[i], mask.invert, mask.opacity);
   return out;
@@ -856,6 +869,57 @@ export function geometrySourcePoint(p: GeometryPlan, i: number, j: number): [num
   const dx = qx - p.wr / 2;
   const dy = qy - p.hr / 2;
   return [p.w0 / 2 + dx * p.cos + dy * p.sin, p.h0 / 2 - dx * p.sin + dy * p.cos];
+}
+
+/** Invert a 3×3 homography [a..h, 1] (row-major, a..h as `unitSquareToQuad` returns them). */
+function invertHomography(m: number[]): number[] {
+  const [a, b, c, d, e, f, g, h] = m;
+  const A = e - f * h;
+  const B = c * h - b;
+  const C = b * f - c * e;
+  const D = f * g - d;
+  const E = a - c * g;
+  const F = c * d - a * f;
+  const G = d * h - e * g;
+  const H = b * g - a * h;
+  const I = a * e - b * d;
+  return [A / I, B / I, C / I, D / I, E / I, F / I, G / I, H / I];
+}
+
+/**
+ * The inverse of `geometrySourcePoint` (MM143): a source point (pixels,
+ * texel edges at integers) → its continuous output-pixel position, so that
+ * `geometrySourcePoint(p, i, j)` ↔ output `(i + 0.5, j + 0.5)`. Rotate →
+ * flip → perspective → crop, forward. Null when the point has no image under
+ * the perspective (behind the horizon).
+ */
+export function geometryOutputPoint(p: GeometryPlan, sx: number, sy: number): [number, number] | null {
+  const dx = sx - p.w0 / 2;
+  const dy = sy - p.h0 / 2;
+  let qx = p.wr / 2 + dx * p.cos - dy * p.sin;
+  let qy = p.hr / 2 + dx * p.sin + dy * p.cos;
+  if (p.flipH) qx = p.wr - qx;
+  if (p.flipV) qy = p.hr - qy;
+  if (p.persp) {
+    const [a, b, c, d, e, f, g, h] = invertHomography(p.persp);
+    const u = qx / p.wr;
+    const v = qy / p.hr;
+    const den = g * u + h * v + 1;
+    if (Math.abs(den) < 1e-12) return null;
+    qx = ((a * u + b * v + c) / den) * p.wr;
+    qy = ((d * u + e * v + f) / den) * p.hr;
+  }
+  return [qx - p.ox, qy - p.oy];
+}
+
+/**
+ * The plan a version 2 document's masks are rendered with (MM143): null when
+ * the masks need no mapping (version 1, or an identity geometry, where the
+ * source and the output frame coincide).
+ */
+export function maskSpacePlan(doc: { version?: number; geometry?: Geometry }, w0: number, h0: number): GeometryPlan | null {
+  if (doc.version !== 2 || !doc.geometry || isIdentityGeometry(doc.geometry)) return null;
+  return planGeometry(doc.geometry, w0, h0);
 }
 
 /**
@@ -1323,16 +1387,19 @@ export interface FloatImage {
 
 /**
  * Apply the document to an image: geometry (one bilinear resample, may change
- * the size) → each enabled layer, scaled by its mask (rendered once per mask in
- * the geometry-corrected space), detail layers see the whole current image. Pure and
+ * the size) → each enabled layer, scaled by its mask (rendered once per mask at
+ * the output size; a version 2 mask is sampled in source space through the
+ * geometry, MM143), detail layers see the whole current image. Pure and
  * deterministic; alpha is never touched by layers.
  */
 export function renderDocCPU(
-  doc: Pick<PhotoDoc, 'layers'> & Partial<Pick<PhotoDoc, 'geometry' | 'masks'>>,
+  doc: Pick<PhotoDoc, 'layers'> & Partial<Pick<PhotoDoc, 'geometry' | 'masks' | 'version'>>,
   source: FloatImage,
   assets: MaskAssets = {},
 ): FloatImage {
   const image = doc.geometry ? applyGeometryCPU(source, doc.geometry) : source;
+  // Version 2 (MM143): masks live in source space and are sampled through the geometry.
+  const space = maskSpacePlan(doc, source.width, source.height);
   // Content layers (MM221) split the stack into segments of adjustment layers;
   // each content layer composites the image so far (design §5.3).
   type Step = { kind: 'adjust'; plan: LayerPlan } | { kind: 'content'; layer: ContentLayer };
@@ -1348,7 +1415,7 @@ export function renderDocCPU(
     if (!m) return null;
     let r = cache.get(m);
     if (!r) {
-      r = renderMaskCPU(m, image, assets);
+      r = renderMaskCPU(m, image, assets, space);
       cache.set(m, r);
     }
     return r;
