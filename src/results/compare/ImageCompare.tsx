@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { I18nManager, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -8,6 +8,7 @@ import {
   type ResultCompareMode,
   ResultContext,
 } from '@/analytics/resultEvents';
+import { fileHeaderSize, type PixelSize } from '@/files/imagePixelSize';
 import { formatBytes } from '@/lib/format';
 import { Num, Text } from '@/ui/components/Text';
 import { Segmented } from '@/ui/components/Segmented';
@@ -43,6 +44,17 @@ export function ImageCompare({
   const [width, setWidth] = useState(0);
   const [showOriginal, setShowOriginal] = useState(true);
   const isRtl = I18nManager.isRTL;
+  // MA96: each side's pixel size, from the file's header like the plain result view (MA79); the
+  // displayed image's decoded size only when the header reader does not know the format.
+  const headerOriginal = useMemo(() => fileHeaderSize(original.uri), [original.uri]);
+  const headerResult = useMemo(() => fileHeaderSize(resultUri), [resultUri]);
+  const [decoded, setDecoded] = useState<{ original?: PixelSize; result?: PixelSize }>({});
+  const sizeOriginal = headerOriginal ?? decoded.original ?? null;
+  const sizeResult = headerResult ?? decoded.result ?? null;
+  const onDecoded = (side: 'original' | 'result') => (e: { source: PixelSize }) => {
+    const { width, height } = e.source;
+    if (width > 0 && height > 0) setDecoded((d) => ({ ...d, [side]: { width, height } }));
+  };
 
   useEffect(() => {
     trackResultCompare(context, descriptor.kind, mode);
@@ -82,7 +94,12 @@ export function ImageCompare({
         onTap={mode === 'toggle' ? () => setShowOriginal((v) => !v) : undefined}
       >
         <Checkerboard />
-        <Image source={{ uri: resultUri }} style={fill} contentFit="contain" />
+        <Image
+          source={{ uri: resultUri }}
+          style={fill}
+          contentFit="contain"
+          onLoad={headerResult ? undefined : onDecoded('result')}
+        />
         {wipeActive || showOriginal ? (
           <View
             testID="compare-original-layer"
@@ -96,7 +113,12 @@ export function ImageCompare({
             }}
           >
             <View style={{ position: 'absolute', top: 0, bottom: 0, start: 0, width }}>
-              <Image source={{ uri: original.uri }} style={fill} contentFit="contain" />
+              <Image
+                source={{ uri: original.uri }}
+                style={fill}
+                contentFit="contain"
+                onLoad={headerOriginal ? undefined : onDecoded('original')}
+              />
             </View>
           </View>
         ) : null}
@@ -150,6 +172,37 @@ export function ImageCompare({
           <Num className="text-sm text-muted-fg">{formatBytes(originalBytes)}</Num>
         ) : null}
       </View>
+      {sizeOriginal || sizeResult ? (
+        <View className="gap-1" testID="compare-dimensions">
+          <SizeLine
+            testID="compare-dimensions-original"
+            label={`${t('interface:resultPanel.original')} · ${t('interface:resultPanel.image.dimensions')}`}
+            size={sizeOriginal}
+          />
+          <SizeLine
+            testID="compare-dimensions-result"
+            label={`${t('interface:resultPanel.result')} · ${t('interface:resultPanel.image.dimensions')}`}
+            size={sizeResult}
+          />
+        </View>
+      ) : null}
     </View>
+  );
+}
+
+/** "Original · Dimensions: 640 × 480" (the web compare's labels); an em dash while unknown. */
+function SizeLine({
+  label,
+  size,
+  testID,
+}: {
+  label: string;
+  size: PixelSize | null;
+  testID: string;
+}) {
+  return (
+    <Num testID={testID} className="text-sm text-subtle">
+      {label}: {size ? `${size.width} × ${size.height}` : '—'}
+    </Num>
   );
 }

@@ -1,7 +1,6 @@
-import { Image } from 'expo-image';
-import { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { useImagePixelSize } from '@/files/imagePixelSize';
 import { Button } from '@/ui/components/Button';
 import { Chips } from '@/ui/components/Chips';
 import { Text } from '@/ui/components/Text';
@@ -13,10 +12,6 @@ import { SameFormatField } from './shared';
 
 const ASPECTS: CropAspect[] = ['free', '1:1', '4:3', '3:4', '16:9', '9:16'];
 
-/**
- * The editor needs the EXIF-oriented size, which expo-image reports from `onLoad` (the picker's
- * width/height can be un-oriented). The probe image is invisible; the picker size is only a fallback.
- */
 /** Lazy: keeps reanimated/worklets out of the registry import graph (jest never loads the native runtime). */
 function CropRectEditor(props: CropRectEditorProps) {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -28,9 +23,12 @@ function CropRectEditor(props: CropRectEditorProps) {
 export function ImageCropForm({ value, onChange, ctx }: ToolFormProps<CropForm>) {
   const { t } = useTranslation();
   const uri = ctx?.input?.uri;
-  const [loaded, setLoaded] = useState<{ width: number; height: number } | null>(null);
+  // The crop is in source pixels of the EXIF-oriented image: its real size (MA96: the file header,
+  // else a full-size probe; the 1 px probe alone read 480 × 360 as 4 × 3 on Android). The picker's
+  // width/height can be un-oriented, so it is only the fallback while the probe loads.
+  const { size: measured, probe } = useImagePixelSize(uri);
   const size =
-    loaded ??
+    measured ??
     (ctx?.input?.width && ctx.input.height
       ? { width: ctx.input.width, height: ctx.input.height }
       : null);
@@ -38,15 +36,10 @@ export function ImageCropForm({ value, onChange, ctx }: ToolFormProps<CropForm>)
   if (!uri) return <Text className="text-sm text-muted-fg">{t('tools.image.crop.pick')}</Text>;
   return (
     <View className="gap-4">
-      {!loaded ? (
-        <Image
-          source={{ uri }}
-          style={{ width: 1, height: 1, opacity: 0 }}
-          onLoad={(e) => setLoaded({ width: e.source.width, height: e.source.height })}
-        />
-      ) : null}
+      {probe}
       {size ? (
         <CropRectEditor
+          key={uri}
           uri={uri}
           sourceWidth={size.width}
           sourceHeight={size.height}

@@ -79,6 +79,10 @@ export function shouldOfferRecovery(draft: Draft | null, serverDoc: PhotoDoc): b
 /**
  * Debounced writer: `schedule()` after every change; the doc is written once per 2 s window (the
  * last value wins) and immediately on `flush()` (app background, screen blur).
+ *
+ * `stop()` (MA96, "Discard unsaved changes"): no pending write, and every later `schedule` /
+ * `flush` does nothing, so the editor's close flush cannot write the discarded edits back. It
+ * resolves once a write already in progress has finished, so the caller removes the draft after it.
  */
 export function createDraftWriter(
   storage: DraftStorage,
@@ -89,14 +93,18 @@ export function createDraftWriter(
   },
 ) {
   let timer: ReturnType<typeof setTimeout> | null = null;
-  const write = async () => {
+  let stopped = false;
+  let inflight: Promise<void> = Promise.resolve();
+  const write = () => {
     timer = null;
+    if (stopped) return inflight;
     const cur = read();
-    if (cur) await writeDraft(storage, cur.key, cur.draft).catch(() => undefined);
+    if (cur) inflight = writeDraft(storage, cur.key, cur.draft).catch(() => undefined);
+    return inflight;
   };
   return {
     schedule() {
-      if (timer) return;
+      if (timer || stopped) return;
       timer = timers.set(() => void write(), DRAFT_DEBOUNCE_MS);
     },
     async flush() {
@@ -106,6 +114,12 @@ export function createDraftWriter(
     cancel() {
       if (timer) timers.clear(timer);
       timer = null;
+    },
+    stop(): Promise<void> {
+      stopped = true;
+      if (timer) timers.clear(timer);
+      timer = null;
+      return inflight;
     },
   };
 }

@@ -218,7 +218,7 @@ export interface ImageRestoreFormState {
   fbcnnQualityFactor: number;
   /** Crop in EXIF-oriented source pixels; null = whole image. */
   crop: PixelRect | null;
-  /** The oriented image size the crop is measured against (from expo-image `onLoad`). */
+  /** The oriented image size the crop is measured against (MA96: `useImagePixelSize`, header first). */
   imageSize: { width: number; height: number } | null;
 }
 

@@ -11,7 +11,7 @@ import { router, type Href } from 'expo-router';
 import { usePreventRemove } from 'expo-router/react-navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import {
   trackPhotoCompareUsed,
   trackPhotoEditorOpened,
@@ -40,7 +40,7 @@ import { Sheet } from '@/ui/components/Sheet';
 import { Text } from '@/ui/components/Text';
 import { showNotice } from '@/ui/notice';
 import type { MmError } from '@/api/errors';
-import { createDraftWriter, draftKey, localDraftKey, type Draft } from '../drafts';
+import { localDraftKey, type Draft } from '../drafts';
 import {
   effectiveMegapixels,
   exportBody,
@@ -75,6 +75,7 @@ import { createSession, type UploadStatus } from '../session';
 import { phoneDocUpgrader } from '../upgrade';
 import { loadLocalPreview, loadProxyPreview, type PreviewSource } from '../source';
 import { ConflictSheet, DraftSheet, UnsavedSheet } from './ConflictSheet';
+import { useDraftAutosave } from './useDraftAutosave';
 import { EditorProvider } from './EditorContext';
 import { SheetBody, ToolStrip, TopBar, type StripTool } from './EditorChrome';
 import { ExportSheet } from './ExportSheet';
@@ -331,40 +332,12 @@ export function PhotoEditorScreen({
     };
   }, [request, projectId, session, slug, t, store, savedSource, reportGate]);
 
-  // Drafts: every 2 s while dirty, flushed when the app goes to the background.
-  useEffect(() => {
-    const writer = createDraftWriter(mmkvStorage as never, () => {
-      const s = store.getState();
-      if (!s.doc || !s.dirty) return null;
-      const key = s.projectId
-        ? draftKey(s.projectId)
-        : request
-          ? localDraftKey(request.file.id)
-          : null;
-      return key
-        ? {
-            key,
-            draft: {
-              doc: s.doc,
-              baseRevision: s.serverRevision,
-              savedAt: Date.now(),
-              name: s.name,
-            },
-          }
-        : null;
-    });
-    const unsub = store.subscribe(() => {
-      if (store.getState().dirty) writer.schedule();
-    });
-    const app = AppState.addEventListener('change', (st) => {
-      if (st !== 'active') void writer.flush();
-    });
-    return () => {
-      unsub();
-      app.remove();
-      void writer.flush();
-    };
-  }, [store, request]);
+  // Drafts: every 2 s while dirty, flushed when the app goes to the background and on close.
+  const drafts = useDraftAutosave(
+    store,
+    mmkvStorage as never,
+    request ? localDraftKey(request.file.id) : null,
+  );
 
   const feed: DocFeed = useMemo(
     () => ({ get: () => store.getState().doc, subscribe: store.subscribe }),
@@ -520,7 +493,10 @@ export function PhotoEditorScreen({
   );
 
   const doc = store.getState().doc;
+  // "Discard unsaved changes" (MA96): stop the draft writer first, so the close flush cannot write
+  // the discarded edits back, then remove the drafts (the project's and the picked file's).
   const leave = () => {
+    void drafts.stop().then(() => session.discardDrafts());
     setLeaving(true);
     setUnsaved(false);
   };
@@ -661,7 +637,12 @@ export function PhotoEditorScreen({
           setDraft(null);
           showNotice(t('photo.draftRecovered'));
         }}
-        onDiscard={() => setDraft(null)}
+        onDiscard={() => {
+          // MA96: Discard removes the offered draft (as on the web), so it is not offered again.
+          void session.forgetRecoveredDraft();
+          setDraft(null);
+        }}
+        onDismiss={() => setDraft(null)}
       />
       {limitError ? (
         <LimitSheet

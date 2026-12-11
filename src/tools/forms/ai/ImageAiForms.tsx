@@ -1,10 +1,10 @@
-import { Image } from 'expo-image';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { detectFaces, realDetectDeps } from '@/api/endpoints/ai';
 import { EVENTS } from '@/analytics/events';
 import { track } from '@/analytics/track';
+import { useImagePixelSize } from '@/files/imagePixelSize';
 import { Button } from '@/ui/components/Button';
 import { Chips } from '@/ui/components/Chips';
 import { Text } from '@/ui/components/Text';
@@ -244,8 +244,9 @@ export function RedactTextForm({ value, onChange, ctx }: ToolFormProps<RedactSta
 export function RemoveObjectForm({ value, onChange, ctx }: ToolFormProps<RemoveObjectState>) {
   const { t } = useTranslation();
   const uri = ctx?.input?.uri;
-  // expo-image reports the EXIF-oriented size, which is the image the server measures.
-  const [loaded, setLoaded] = useState<{ width: number; height: number; uri: string } | null>(null);
+  // The EXIF-oriented size the server measures (MA96: the file header, else a full-size probe; the
+  // 1 px probe alone is decoded downsampled on Android, which distorts the drawer's aspect).
+  const { size, probe } = useImagePixelSize(uri);
   if (!uri) {
     return (
       <Text className="text-sm text-muted-fg">
@@ -253,23 +254,18 @@ export function RemoveObjectForm({ value, onChange, ctx }: ToolFormProps<RemoveO
       </Text>
     );
   }
-  const size = loaded && loaded.uri === uri ? loaded : null;
   return (
     <View className="gap-3">
-      {!size ? (
-        <Image
-          source={{ uri }}
-          style={{ width: 1, height: 1, opacity: 0 }}
-          onLoad={(e) => setLoaded({ width: e.source.width, height: e.source.height, uri })}
-        />
-      ) : (
+      {probe}
+      {size ? (
         <RectDrawer
+          key={uri}
           uri={uri}
           aspect={size.width / size.height}
           rects={value.rects}
           onChange={(rects) => onChange({ ...value, rects })}
         />
-      )}
+      ) : null}
       {value.rects.length === 0 ? (
         <Text className="text-sm text-muted-fg">{t('tools.ai.rects.needOne')}</Text>
       ) : null}
