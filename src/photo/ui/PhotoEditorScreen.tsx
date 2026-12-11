@@ -56,7 +56,11 @@ import {
   type SavedProjectSource,
 } from '../openRequest';
 import { createPhotoProject, realCreateDeps } from '../projectCreate';
-import { PHOTO_DOC_HAS_CONTENT_LAYERS, photoApi, useGetPhotoCapabilitiesQuery } from '../projectsApi';
+import {
+  PHOTO_DOC_HAS_CONTENT_LAYERS,
+  photoApi,
+  useGetPhotoCapabilitiesQuery,
+} from '../projectsApi';
 import { refusalCopy } from '../refusals';
 import { makePhotoStore } from '../photoStore';
 import { PhotoCanvas, type DocFeed } from '../skia/PhotoCanvas';
@@ -596,7 +600,9 @@ export function PhotoEditorScreen({
       </View>
 
       <Sheet visible={sheet !== null && !sheetHidden} onClose={() => setSheet(null)}>
-        <View style={{ maxHeight: 460 }}>
+        {/* flexShrink: the keyboard can squeeze the sheet (MA93); the ScrollView then shrinks and
+            scrolls the focused field (a preset or snapshot name) into view. */}
+        <View style={{ maxHeight: 460, flexShrink: 1 }}>
           {sheet === 'basic' || sheet === 'curves' ? (
             <HistogramView histogram={histogram} height={48} />
           ) : null}
