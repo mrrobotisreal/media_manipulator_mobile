@@ -645,6 +645,11 @@
         "loadFailed": "Ihre Stimmen konnten nicht geladen werden.",
         "openClone": "Stimme erstellen"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator verwendet die Kamera, um Dokumente zu scannen, die Sie umwandeln möchten."
+      }
     }
   },
   "tool": {

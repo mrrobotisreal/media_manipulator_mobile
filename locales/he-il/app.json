@@ -650,6 +650,11 @@
         "loadFailed": "לא ניתן היה לטעון את הקולות שלכם.",
         "openClone": "יצירת קול"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator משתמשת במצלמה כדי לסרוק מסמכים שבחרתם להמיר."
+      }
     }
   },
   "tool": {

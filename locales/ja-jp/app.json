@@ -640,6 +640,11 @@
         "loadFailed": "ボイスを読み込めませんでした。",
         "openClone": "ボイスを作成"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulatorは、変換する書類をスキャンするためにカメラを使用します。"
+      }
     }
   },
   "tool": {

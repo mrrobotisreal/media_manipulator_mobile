@@ -640,6 +640,11 @@
         "loadFailed": "내 음성을 불러올 수 없었어요.",
         "openClone": "음성 만들기"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator는 변환할 문서를 스캔할 때 카메라를 사용해요."
+      }
     }
   },
   "tool": {

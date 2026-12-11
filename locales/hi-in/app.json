@@ -645,6 +645,11 @@
         "loadFailed": "आपकी आवाज़ें लोड नहीं हो सकीं।",
         "openClone": "आवाज़ बनाएँ"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator कैमरे का इस्तेमाल उन दस्तावेज़ों को स्कैन करने के लिए करता है जिन्हें आप बदलना चुनते हैं।"
+      }
     }
   },
   "tool": {

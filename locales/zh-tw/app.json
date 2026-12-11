@@ -640,6 +640,11 @@
         "loadFailed": "無法載入你的語音。",
         "openClone": "建立語音"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator 會使用相機掃描你選擇轉換的文件。"
+      }
     }
   },
   "tool": {

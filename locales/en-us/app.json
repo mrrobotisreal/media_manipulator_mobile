@@ -645,6 +645,11 @@
         "loadFailed": "Couldn't load your voices.",
         "openClone": "Create a voice"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator uses the camera to scan documents you choose to convert."
+      }
     }
   },
   "tool": {

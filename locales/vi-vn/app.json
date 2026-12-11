@@ -640,6 +640,11 @@
         "loadFailed": "Không thể tải giọng nói của bạn.",
         "openClone": "Tạo giọng nói"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator dùng camera để quét các tài liệu bạn chọn chuyển đổi."
+      }
     }
   },
   "tool": {

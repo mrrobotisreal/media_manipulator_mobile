@@ -665,6 +665,11 @@
         "loadFailed": "تعذّر تحميل أصواتك.",
         "openClone": "إنشاء صوت"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "يستخدم Media Manipulator الكاميرا لمسح المستندات التي تختار تحويلها."
+      }
     }
   },
   "tool": {

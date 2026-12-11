@@ -650,6 +650,11 @@
         "loadFailed": "Não foi possível carregar as suas vozes.",
         "openClone": "Criar uma voz"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "O Media Manipulator usa a câmara para digitalizar os documentos que escolhe converter."
+      }
     }
   },
   "tool": {

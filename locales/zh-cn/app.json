@@ -640,6 +640,11 @@
         "loadFailed": "无法加载你的声音。",
         "openClone": "创建声音"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator 使用相机扫描你选择转换的文档。"
+      }
     }
   },
   "tool": {

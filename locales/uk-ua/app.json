@@ -655,6 +655,11 @@
         "loadFailed": "Не вдалося завантажити ваші голоси.",
         "openClone": "Створити голос"
       }
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator використовує камеру, щоб сканувати документи, які ви вирішили конвертувати."
+      }
     }
   },
   "tool": {

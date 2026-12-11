@@ -5,8 +5,9 @@ import {
   PUSH_CHANNEL_ID,
   ANDROID_PACKAGE,
   IOS_BUNDLE_ID,
+  CAMERA_USAGE,
   buildConfig,
-  microphoneLocales,
+  iosUsageLocales,
 } from './app.config';
 
 const none = () => false;
@@ -108,8 +109,8 @@ describe('app.config', () => {
     expect(picker?.[1].cameraPermission).toBe(false);
   });
 
-  it('MA34: NSMicrophoneUsageDescription is localized for all 18 locales (zh as Hans / Hant lprojs)', () => {
-    const l = microphoneLocales();
+  it('MA34 + MA30: the mic and camera usage strings are localized for all 18 locales (zh as Hans / Hant lprojs)', () => {
+    const l = iosUsageLocales();
     expect(Object.keys(l).sort()).toEqual(
       [
         'ar',
@@ -135,9 +136,68 @@ describe('app.config', () => {
     for (const v of Object.values(l)) {
       // iOS-only: a top-level key would also land in Android strings.xml and fail Android lint.
       expect(Object.keys(v)).toEqual(['ios']);
-      expect(v.ios.NSMicrophoneUsageDescription.length).toBeGreaterThan(10);
+      expect(Object.keys(v.ios).sort()).toEqual([
+        'NSCameraUsageDescription',
+        'NSMicrophoneUsageDescription',
+      ]);
+      expect(v.ios.NSMicrophoneUsageDescription!.length).toBeGreaterThan(10);
+      expect(v.ios.NSCameraUsageDescription!.length).toBeGreaterThan(10);
     }
+    // Translated, not the English default (the i18n gate checks the app.json leaves; this checks the wiring).
+    expect(l.ru!.ios.NSCameraUsageDescription).not.toBe(CAMERA_USAGE);
+    expect(l.en!.ios.NSCameraUsageDescription).toBe(CAMERA_USAGE);
     expect(buildConfig({}, none).locales).toEqual(l);
+  });
+
+  it('MA30: the document scanner plugin sets the iOS camera string and adds no Android CAMERA', async () => {
+    const c = buildConfig({}, none);
+    const plugins = c.plugins ?? [];
+    const name = (p: (typeof plugins)[number]) => (Array.isArray(p) ? p[0] : p);
+    const scanner = plugins.findIndex((p) => name(p) === 'react-native-document-scanner-plugin');
+    const picker = plugins.findIndex((p) => name(p) === 'expo-image-picker');
+    expect(scanner).toBeGreaterThanOrEqual(0);
+    expect((plugins[scanner] as [string, { cameraPermission: string }])[1].cameraPermission).toBe(
+      CAMERA_USAGE,
+    );
+    // CAMERA stays blocked: the ML Kit scanner runs in Play services and needs no permission of ours.
+    expect(c.android?.blockedPermissions).toContain('android.permission.CAMERA');
+    const manifest = fs.readFileSync(
+      path.join(
+        __dirname,
+        'node_modules/react-native-document-scanner-plugin/android/src/main/AndroidManifest.xml',
+      ),
+      'utf8',
+    );
+    expect(manifest).not.toMatch(/uses-permission/);
+
+    // The picker's `cameraPermission: false` deletes NSCameraUsageDescription; the scanner's mod must run
+    // after it. Run the two plugins' Info.plist mods in their registered order and read the result.
+    const { withPlugins } = jest.requireActual(
+      'expo/config-plugins',
+    ) as typeof import('expo/config-plugins');
+    const both = plugins.filter((_, i) => i === scanner || i === picker) as Parameters<
+      typeof withPlugins
+    >[1];
+    const compiled = withPlugins(
+      { name: 'x', slug: 'x', _internal: { projectRoot: __dirname } },
+      both,
+    ) as unknown as {
+      mods: {
+        ios: { infoPlist: (c: unknown) => Promise<{ modResults: Record<string, unknown> }> };
+      };
+    };
+    const out = await compiled.mods.ios.infoPlist({
+      name: 'x',
+      slug: 'x',
+      modResults: {},
+      modRequest: {
+        platform: 'ios',
+        modName: 'infoPlist',
+        projectRoot: __dirname,
+        introspect: true,
+      },
+    });
+    expect(out.modResults.NSCameraUsageDescription).toBe(CAMERA_USAGE);
   });
 
   it('declares push: POST_NOTIFICATIONS and the job_updates default channel (MA24)', () => {
