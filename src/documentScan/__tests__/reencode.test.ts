@@ -72,12 +72,8 @@ jest.mock('expo-image-manipulator', () => {
       return { uri: 'file:///cache/ImageManipulator/out.jpg', width, height };
     }),
   });
-  interface Ctx {
-    release(): void;
-    renderAsync(): Promise<ReturnType<typeof ref>>;
-    resize(size: { width?: number; height?: number }): Ctx;
-  }
-  const ctx = (w: number, h: number): Ctx => ({
+  // Explicit return type (the factory recurses); `object` keeps babel-jest's out-of-scope check happy.
+  const ctx = (w: number, h: number): object => ({
     release: jest.fn(),
     renderAsync: jest.fn(async () => ref(w, h)),
     resize: jest.fn(({ width, height }: { width?: number; height?: number }) =>
