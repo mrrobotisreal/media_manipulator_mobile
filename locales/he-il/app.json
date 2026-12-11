@@ -215,6 +215,10 @@
       "image-restore": {
         "title": "שחזור תמונה",
         "description": "נקו, הגדילו ותקנו פנים בתמונה ישנה או מטושטשת בעזרת מודלים של בינה מלאכותית."
+      },
+      "document-scan": {
+        "title": "סריקת מסמכים",
+        "description": "סרקו עמודים במצלמה וקבלו קובץ PDF עם חיפוש בטקסט או קובץ Word."
       }
     },
     "metadata": {
@@ -677,6 +681,39 @@
     "multiOutput": {
       "downloadAll": "להוריד הכול",
       "loadFailed": "לא הצלחנו לטעון את התוצאות. נסו שוב."
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator משתמשת במצלמה כדי לסרוק מסמכים שבחרתם להמיר."
+      },
+      "scanPages": "סריקת עמודים",
+      "choosePhotos": "בחירת תמונות",
+      "intakeHint": "סרקו במצלמה או בחרו תמונות של העמודים, עד {{max}} עמודים.",
+      "preparing": "מכינים את העמודים… {{done}} מתוך {{total}}",
+      "scannerUnavailable": "סורק המסמכים לא זמין בטלפון הזה.",
+      "pickInstead": "בחירת תמונות במקום זאת",
+      "unreadable_one": "לא ניתן היה לקרוא עמוד אחד ({{count}}). נסו שוב עם התמונה הזו.",
+      "unreadable_two": "לא ניתן היה לקרוא {{count}} עמודים. נסו שוב עם התמונות האלה.",
+      "unreadable_other": "לא ניתן היה לקרוא {{count}} עמודים. נסו שוב עם התמונות האלה.",
+      "overBudget": "יותר מדי עמודים גדולים — הסירו חלק או פצלו את המסמך (עד {{max}} בסך הכול).",
+      "total_one": "עמוד {{count}} · {{size}}",
+      "total_two": "{{count}} עמודים · {{size}}",
+      "total_other": "{{count}} עמודים · {{size}}",
+      "addPagesFirst": "הוסיפו עמודים לסריקה",
+      "summaryTitle": "סיכום בבינה מלאכותית",
+      "aboutResult": "על התוצאה הזו",
+      "kind": {
+        "printed": "מודפס",
+        "handwriting": "כתב יד"
+      },
+      "confidence": {
+        "high": "ודאות גבוהה",
+        "medium": "ודאות בינונית",
+        "low": "ודאות נמוכה"
+      },
+      "unclear_one": "מילה לא ברורה אחת ({{count}})",
+      "unclear_two": "{{count}} מילים לא ברורות",
+      "unclear_other": "{{count}} מילים לא ברורות"
     }
   },
   "tool": {

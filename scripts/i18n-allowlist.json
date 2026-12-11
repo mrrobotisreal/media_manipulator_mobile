@@ -208,6 +208,9 @@
     "vi-VN:tools.audio.waveform.output.video",
     "de-DE:photo.strip.presets",
     "pt-BR:photo.strip.presets",
-    "pt-PT:photo.strip.presets"
+    "pt-PT:photo.strip.presets",
+    "fr-FR:tools.documentScan.total_one",
+    "fr-FR:tools.documentScan.total_many",
+    "fr-FR:tools.documentScan.total_other"
   ]
 }

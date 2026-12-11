@@ -24,6 +24,7 @@ import {
 } from './describe';
 import { viewerFor } from './viewers';
 import { MetadataResultLine } from '@/metadata/ui/MetadataResultLine';
+import { isDocumentScanJob } from '@/documentScan/isDocumentScanJob';
 import { EditAgainButton } from '@/photo/ui/EditAgainButton';
 import type { MultiOutputResult as MultiOutputResultType } from './restore/MultiOutputResult';
 import { restoreKindOf } from './restore/outputs';
@@ -52,6 +53,18 @@ export interface ResultSource {
 
 export function taskOf(src: ResultSource): string | undefined {
   return src.webTask ?? jobTaskHint(src.job);
+}
+
+/** Lazy (MA30): keeps lucide and the scan view out of the result screen's import graph until needed. */
+function DocumentScanResult(props: {
+  jobId: string;
+  context: ResultContext;
+  surface: ResultSurface;
+}) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const C = require('@/documentScan/ui/DocumentScanResult')
+    .DocumentScanResult as typeof import('@/documentScan/ui/DocumentScanResult').DocumentScanResult;
+  return <C {...props} />;
 }
 
 /** Builds the descriptor from the server snapshot, attaching MA12's cached original when it exists. */
@@ -119,6 +132,23 @@ function SingleResultBody({ source, surface }: { source: ResultSource; surface: 
   });
   const haptics = useAppSelector((s) => s.settings.haptics);
   const hints = [source.tool?.id, taskOf(source), source.toolSlug];
+
+  // MA30: a document scan has several outputs behind its own routes; its view lists and saves them.
+  if (isDocumentScanJob(source)) {
+    return (
+      <View className="gap-4" testID="result-body">
+        <DocumentScanResult jobId={descriptor.jobId} context={context} surface={surface} />
+        <ActionsBar
+          actions={actions}
+          haptics={haptics}
+          canShareLink={false}
+          canMp3={false}
+          canRunAnother={Boolean(source.tool)}
+          moreOnly
+        />
+      </View>
+    );
+  }
 
   return (
     <View className="gap-4" testID="result-body">

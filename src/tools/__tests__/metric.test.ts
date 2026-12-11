@@ -19,4 +19,7 @@ describe('quotaMetricForJob (TS port of quota_metric.go)', () => {
       expect(quotaMetricForJob({ ai: { enabled: true, operation } })).toBe('ops');
     expect(quotaMetricForJob({})).toBe('ops');
   });
+  it('a document scan job spends ai_ops (MA30, the /document-scan/start quota row)', () => {
+    expect(quotaMetricForJob({ tool: 'document_scan', request: {}, pages: [] })).toBe('ai_ops');
+  });
 });

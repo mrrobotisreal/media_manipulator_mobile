@@ -215,6 +215,10 @@
       "image-restore": {
         "title": "Foto restaurieren",
         "description": "Bereinigen und vergrößern Sie ein altes oder unscharfes Foto und verbessern Sie Gesichter mit KI-Modellen."
+      },
+      "document-scan": {
+        "title": "Dokumente scannen",
+        "description": "Scannen Sie Seiten mit der Kamera und erhalten Sie ein durchsuchbares PDF oder eine Word-Datei."
       }
     },
     "metadata": {
@@ -672,6 +676,36 @@
     "multiOutput": {
       "downloadAll": "Alles herunterladen",
       "loadFailed": "Die Ergebnisse konnten nicht geladen werden. Versuchen Sie es erneut."
+    },
+    "documentScan": {
+      "cameraPermission": {
+        "iosUsage": "Media Manipulator verwendet die Kamera, um Dokumente zu scannen, die Sie umwandeln möchten."
+      },
+      "scanPages": "Seiten scannen",
+      "choosePhotos": "Fotos auswählen",
+      "intakeHint": "Scannen Sie mit der Kamera oder wählen Sie Fotos Ihrer Seiten aus, bis zu {{max}} Seiten.",
+      "preparing": "Seiten werden vorbereitet… {{done}} von {{total}}",
+      "scannerUnavailable": "Der Dokumentenscanner ist auf diesem Telefon nicht verfügbar.",
+      "pickInstead": "Stattdessen Fotos auswählen",
+      "unreadable_one": "{{count}} Seite konnte nicht gelesen werden. Versuchen Sie dieses Foto erneut.",
+      "unreadable_other": "{{count}} Seiten konnten nicht gelesen werden. Versuchen Sie diese Fotos erneut.",
+      "overBudget": "Zu viele große Seiten – entfernen Sie einige oder teilen Sie das Dokument auf (insgesamt bis zu {{max}}).",
+      "total_one": "{{count}} Seite · {{size}}",
+      "total_other": "{{count}} Seiten · {{size}}",
+      "addPagesFirst": "Seiten zum Scannen hinzufügen",
+      "summaryTitle": "KI-Zusammenfassung",
+      "aboutResult": "Über dieses Ergebnis",
+      "kind": {
+        "printed": "Gedruckt",
+        "handwriting": "Handschrift"
+      },
+      "confidence": {
+        "high": "hohe Sicherheit",
+        "medium": "mittlere Sicherheit",
+        "low": "geringe Sicherheit"
+      },
+      "unclear_one": "{{count}} unklares Wort",
+      "unclear_other": "{{count}} unklare Wörter"
     }
   },
   "tool": {

@@ -35,6 +35,8 @@ export const TOOL_ID_BY_API_TOOL: Readonly<Record<string, string>> = {
   voice_tts: 'voice-clone',
   voice_convert: 'voice-change',
   voice_shift: 'voice-shift',
+  // MA30: the API records document scans with tool `document_scan`.
+  document_scan: 'document-scan',
   // MA29: restoration jobs re-open the multi-output result.
   video_restore: 'video-restore',
   image_restore: 'image-restore',
