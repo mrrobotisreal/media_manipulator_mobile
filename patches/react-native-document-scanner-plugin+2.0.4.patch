@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-document-scanner-plugin/android/src/main/java/com/documentscanner/DocumentScannerModule.kt b/node_modules/react-native-document-scanner-plugin/android/src/main/java/com/documentscanner/DocumentScannerModule.kt
+index fbb6836..55e1356 100644
+--- a/node_modules/react-native-document-scanner-plugin/android/src/main/java/com/documentscanner/DocumentScannerModule.kt
++++ b/node_modules/react-native-document-scanner-plugin/android/src/main/java/com/documentscanner/DocumentScannerModule.kt
+@@ -67,7 +67,7 @@ class DocumentScannerModule(reactContext: ReactApplicationContext) :
+ 
+     val scanner: GmsDocumentScanner =
+       GmsDocumentScanning.getClient(documentScannerOptionsBuilder.build())
+-    val scannerLauncher: ActivityResultLauncher<IntentSenderRequest?> =
++    val scannerLauncher: ActivityResultLauncher<IntentSenderRequest> =
+       (currentActivity as ComponentActivity).activityResultRegistry.register(
+         "document-scanner",
+         StartIntentSenderForResult(),
