@@ -17,7 +17,8 @@
     "failed": "Konvertierung fehlgeschlagen.",
     "failedTryAgain": "Konvertierung fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "previewFailed": "Vorschau des konvertierten Bilds konnte nicht geladen werden",
-    "downloadFailed": "Download fehlgeschlagen. Bitte versuchen Sie es erneut."
+    "downloadFailed": "Download fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "interruptedByRestart": "Der Server wurde neu gestartet, während dieser Auftrag lief, daher wurde er beendet. Er wurde nicht auf Ihr Tageskontingent angerechnet. Bitte starten Sie ihn erneut."
   },
   "transcribe": {
     "failed": "Transkription fehlgeschlagen.",

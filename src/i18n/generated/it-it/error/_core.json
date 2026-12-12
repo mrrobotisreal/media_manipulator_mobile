@@ -17,7 +17,8 @@
     "failed": "Conversione non riuscita.",
     "failedTryAgain": "Conversione non riuscita. Riprova.",
     "previewFailed": "Impossibile caricare l'anteprima dell'immagine convertita",
-    "downloadFailed": "Download non riuscito. Riprova."
+    "downloadFailed": "Download non riuscito. Riprova.",
+    "interruptedByRestart": "Il server si è riavviato mentre questo lavoro era in corso, quindi si è interrotto. Non è stato conteggiato nel tuo limite giornaliero. Eseguilo di nuovo."
   },
   "transcribe": {
     "failed": "Trascrizione non riuscita.",

@@ -17,7 +17,8 @@
     "failed": "A conversão falhou.",
     "failedTryAgain": "A conversão falhou. Tente novamente.",
     "previewFailed": "Não foi possível carregar a pré-visualização da imagem convertida",
-    "downloadFailed": "A transferência falhou. Tente novamente."
+    "downloadFailed": "A transferência falhou. Tente novamente.",
+    "interruptedByRestart": "O servidor foi reiniciado enquanto esta tarefa estava em curso, por isso parou. Não foi descontada do seu limite diário. Execute-a novamente."
   },
   "transcribe": {
     "failed": "A transcrição falhou.",

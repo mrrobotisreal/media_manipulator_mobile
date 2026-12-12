@@ -17,7 +17,8 @@
     "failed": "Conversion failed.",
     "failedTryAgain": "Conversion failed. Please try again.",
     "previewFailed": "Failed to load converted image preview",
-    "downloadFailed": "Download failed. Please try again."
+    "downloadFailed": "Download failed. Please try again.",
+    "interruptedByRestart": "The server restarted while this job was running, so it stopped. It did not count against your daily allowance. Please run it again."
   },
   "transcribe": {
     "failed": "Transcription failed.",
