@@ -661,10 +661,11 @@
     "unavailable": "Dieses Tool ist gerade nicht verfügbar.",
     "restore": {
       "gpuNote": "Die Restaurierung läuft auf unseren GPUs und kann mehrere Minuten dauern. Wir benachrichtigen Sie, wenn sie fertig ist.",
-      "clipLabel": "Wählen Sie bis zu {{seconds}} s zum Restaurieren",
+      "clipLabel": "Wählen Sie bis zu {{duration}} zum Restaurieren",
       "clipReadout": "{{seconds}} s ausgewählt · etwa {{frames}} Einzelbilder",
       "pickVideo": "Wählen Sie ein Video, um den zu restaurierenden Teil festzulegen.",
       "tooWide": "Dieses Video ist größer als {{width}} × {{height}}. Wählen Sie ein kleineres Video.",
+      "longSourceNote": "Lange Videos dürfen höchstens {{width}} × {{height}} groß sein.",
       "videoScaleHint": "Automatisch wählt 4× für Videos bis 540p und sonst 2×. 4× wird für Videos über 1080p nicht angeboten.",
       "includeFramesHint": "Fügt dem Download ein ZIP mit jedem optimierten Einzelbild hinzu. Groß.",
       "estSeconds": "≈ {{value}} Sek.",
@@ -896,7 +897,8 @@
       "fileGone": "Die Datei ist nicht mehr auf diesem Gerät. Wähle sie erneut aus, um es noch einmal zu versuchen.",
       "lost": "Der Server wurde neu gestartet und hat diesen Auftrag verloren. Führe ihn erneut aus.",
       "cancelled": "Dieser Upload wurde abgebrochen.",
-      "stopped": "Du beobachtest diesen Auftrag nicht mehr. Das Ergebnis findest du im Verlauf."
+      "stopped": "Du beobachtest diesen Auftrag nicht mehr. Das Ergebnis findest du im Verlauf.",
+      "longNotInPlan": "Die Restaurierung langer Videos ist in deinem Tarif nicht enthalten."
     },
     "entryFailed": "Diese Datei konnte nicht geöffnet werden.",
     "metadata": {
@@ -1085,7 +1087,12 @@
       "fileSize": "Größte Datei",
       "videoLength": "Längstes Video",
       "outputHeight": "Höchste Ausgabe",
-      "retention": "Ergebnisse gespeichert"
+      "retention": "Ergebnisse gespeichert",
+      "restoreClip": "Clip für KI-Videorestaurierung",
+      "restoreLong": "Restaurierung langer Videos"
+    },
+    "values": {
+      "notAvailable": "Nicht verfügbar"
     },
     "tiers": {
       "free": "Kostenlos",
@@ -1105,6 +1112,10 @@
       "title": "Du hast heute alle {{limit}} {{metricName}} genutzt.",
       "body": "Wird in {{time}} zurückgesetzt.",
       "bodyNoTime": "Dein Kontingent wird jeden Tag zurückgesetzt."
+    },
+    "needed": {
+      "title_one": "Dieser Durchlauf braucht {{count}} KI-Auftrag",
+      "title_other": "Dieser Durchlauf braucht {{count}} KI-Aufträge"
     },
     "compareRow": "{{tier}}: {{value}} pro Tag",
     "rateLimited": {
