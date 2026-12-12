@@ -666,10 +666,11 @@
     "unavailable": "Cet outil n’est pas disponible pour le moment.",
     "restore": {
       "gpuNote": "La restauration s’exécute sur nos GPU et peut prendre plusieurs minutes. Nous vous préviendrons quand elle sera terminée.",
-      "clipLabel": "Choisissez jusqu’à {{seconds}} s à restaurer",
+      "clipLabel": "Choisissez jusqu’à {{duration}} à restaurer",
       "clipReadout": "{{seconds}} s sélectionnées · environ {{frames}} images",
       "pickVideo": "Choisissez une vidéo pour sélectionner la partie à restaurer.",
       "tooWide": "Cette vidéo dépasse {{width}} × {{height}}. Choisissez une vidéo plus petite.",
+      "longSourceNote": "Les vidéos longues peuvent aller jusqu’à {{width}} × {{height}}.",
       "videoScaleHint": "Auto choisit 4× pour les vidéos jusqu’à 540p et 2× sinon. 4× n’est pas proposé au-delà de 1080p.",
       "includeFramesHint": "Ajoute au téléchargement un ZIP de chaque image améliorée. Volumineux.",
       "estSeconds": "≈ {{value}} s",
@@ -904,7 +905,8 @@
       "fileGone": "Le fichier n’est plus sur cet appareil. Sélectionnez-le à nouveau pour réessayer.",
       "lost": "Le serveur a redémarré et a perdu cette tâche. Relancez-la.",
       "cancelled": "Cet envoi a été annulé.",
-      "stopped": "Vous avez arrêté le suivi de cette tâche. Son résultat sera dans l’Historique."
+      "stopped": "Vous avez arrêté le suivi de cette tâche. Son résultat sera dans l’Historique.",
+      "longNotInPlan": "La restauration de vidéos longues n’est pas incluse dans votre offre."
     },
     "entryFailed": "Ce fichier n’a pas pu être ouvert.",
     "metadata": {
@@ -1094,7 +1096,12 @@
       "fileSize": "Fichier le plus volumineux",
       "videoLength": "Vidéo la plus longue",
       "outputHeight": "Sortie la plus élevée",
-      "retention": "Résultats conservés"
+      "retention": "Résultats conservés",
+      "restoreClip": "Clip de restauration vidéo par IA",
+      "restoreLong": "Restauration de vidéos longues"
+    },
+    "values": {
+      "notAvailable": "Non disponible"
     },
     "tiers": {
       "free": "Gratuit",
@@ -1114,6 +1121,11 @@
       "title": "Vous avez utilisé les {{limit}} {{metricName}} d'aujourd'hui.",
       "body": "Réinitialisation dans {{time}}.",
       "bodyNoTime": "Votre quota est réinitialisé chaque jour."
+    },
+    "needed": {
+      "title_one": "Cette exécution nécessite {{count}} tâche IA",
+      "title_many": "Cette exécution nécessite {{count}} tâches IA",
+      "title_other": "Cette exécution nécessite {{count}} tâches IA"
     },
     "compareRow": "{{tier}} : {{value}} par jour",
     "rateLimited": {
