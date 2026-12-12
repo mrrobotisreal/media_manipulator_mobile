@@ -11,6 +11,7 @@ import type { TierFactKey } from './tierFacts';
 import { useCurrentTier } from './useTierFacts';
 import { useAllowance } from './useAllowance';
 import { formatLimitValue } from './valueFormat';
+import { formatRestoreLengthShort } from '@/tools/options/restoreRunPlan';
 
 /** Columns of the comparison (anonymous is skipped, ticket decision 7). */
 export const PLAN_COLUMNS = ['free', 'premium', 'pro'] as const;
@@ -22,6 +23,15 @@ export const PLAN_ROWS: { key: TierFactKey; label: string }[] = [
   { key: 'maxVideoSeconds', label: 'videoLength' },
   { key: 'maxOutputHeight', label: 'outputHeight' },
   { key: 'resultRetentionHours', label: 'retention' },
+];
+
+/**
+ * MA97 (MM236): the web `/pricing` restoration rows, from `/api/tiers`. Shown only when the API serves
+ * them (absent before MM236); the long row reads "Not available" where a plan has no long mode.
+ */
+export const RESTORE_ROWS: { key: 'restoreClipSeconds' | 'restoreLongSeconds'; label: string }[] = [
+  { key: 'restoreClipSeconds', label: 'restoreClip' },
+  { key: 'restoreLongSeconds', label: 'restoreLong' },
 ];
 
 /**
@@ -89,6 +99,7 @@ function meter(
   );
 }
 
+// i18n-keys: quota.rows.restoreClip, quota.rows.restoreLong
 /** The plain Free/Premium/Pro comparison (facts from `/api/tiers`; no prices, no buttons). Shared with the Account plan card. */
 export function PlanTable({ list, tier }: { list: TiersResponse['tiers']; tier: string | null }) {
   const { t } = useTranslation();
@@ -124,6 +135,30 @@ export function PlanTable({ list, tier }: { list: TiersResponse['tiers']; tier: 
           })}
         </View>
       ))}
+      {RESTORE_ROWS.map((row) => {
+        const values = PLAN_COLUMNS.map((c) => list.find((x) => x.tier === c)?.limits[row.key]);
+        if (values.every((v) => typeof v !== 'number')) return null;
+        return (
+          <View
+            key={row.key}
+            className="flex-row items-center px-3 py-2"
+            testID={`plan-row-${row.key}`}
+          >
+            <Text className="flex-[1.6] pe-2 text-xs text-muted-fg">
+              {t(`quota.rows.${row.label}`)}
+            </Text>
+            {values.map((v, i) => (
+              <View key={PLAN_COLUMNS[i]} className="flex-1 items-end">
+                {typeof v === 'number' && v > 0 ? (
+                  <Num className="text-xs">{formatRestoreLengthShort(v)}</Num>
+                ) : (
+                  <Text className="text-xs text-subtle">{t('quota.values.notAvailable')}</Text>
+                )}
+              </View>
+            ))}
+          </View>
+        );
+      })}
     </View>
   );
 }

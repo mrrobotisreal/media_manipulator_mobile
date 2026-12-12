@@ -20,6 +20,8 @@ export const FAILURE_KEYS = [
   'lost',
   'cancelled',
   'stopped',
+  // MA97 (MM236): 403 restore_long_not_in_plan.
+  'longNotInPlan',
 ] as const;
 export type FailureKey = (typeof FAILURE_KEYS)[number];
 
@@ -32,6 +34,7 @@ const BY_CODE: Record<string, FailureKey> = {
   signin_required: 'auth',
   reauth_required: 'auth',
   quota_exceeded: 'quota',
+  restore_long_not_in_plan: 'longNotInPlan',
   project_limit_reached: 'quota',
   export_rate_limited: 'rateLimited',
   payload_too_large: 'tooLarge',

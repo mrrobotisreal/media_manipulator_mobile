@@ -76,6 +76,26 @@ describe('LimitSheet variants', () => {
     ]);
   });
 
+  it('MA97: the 429 with `needed` says what the run needs and what is left', async () => {
+    const e = normaliseError(429, {
+      error: 'quota_exceeded',
+      tier: 'free',
+      metric: 'ai_ops',
+      limit: 10,
+      used: 9,
+      needed: 2,
+      resetsAt: new Date(Date.now() + 5 * 3_600_000).toISOString(),
+      upgradePath: 'premium',
+    });
+    await show(e);
+    expect(screen.getByText('This run needs 2 AI jobs')).toBeTruthy();
+    expect(screen.getByText(/^1 left today\. Resets in/)).toBeTruthy();
+    expect(screen.queryByText(/You've used all/)).toBeNull();
+    expect(events()).toEqual([
+      ['quota_exceeded_shown', { limit: 10, scope: 'ai_ops', tool_slug: 'video-compress' }],
+    ]);
+  });
+
   it('429 on the AI metric names AI operations and scopes ai_ops', async () => {
     await show(
       normaliseError(429, { error: 'quota_exceeded', metric: 'ai_ops', limit: 10, used: 11 }),

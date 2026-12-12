@@ -123,13 +123,20 @@ function Body({
 
   if (variant.kind === 'quota') {
     const metricName = t(`quota.metricName.${variant.metric}`);
-    title = t('quota.exceeded.title', {
-      limit: formatNumber(variant.limit ?? 0),
-      metricName,
-    });
-    body = variant.resetsAt
+    const reset = variant.resetsAt
       ? t('quota.exceeded.body', { time: formatTimeLeft(variant.resetsAt) })
       : t('quota.exceeded.bodyNoTime');
+    if (variant.needed !== undefined && variant.needed > 1) {
+      // MA97 (MM236): some are left, just not enough for this length: say what the run needs.
+      title = t('quota.needed.title', { count: variant.needed });
+      body = `${t('interface:videoRestore.cost.left', { count: variant.remaining ?? 0 })}. ${reset}`;
+    } else {
+      title = t('quota.exceeded.title', {
+        limit: formatNumber(variant.limit ?? 0),
+        metricName,
+      });
+      body = reset;
+    }
     const key = limitKeyForMetric(variant.metric);
     for (const { tier: name, value } of higherTierValues(key, tiers, tier)) {
       facts.push(

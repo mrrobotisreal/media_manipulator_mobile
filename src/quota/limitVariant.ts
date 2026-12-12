@@ -3,7 +3,15 @@ import type { MmError } from '@/api/errors';
 /** Which refusal sheet an `MmError` opens, or null when it has none (decision 8). */
 export type LimitVariant =
   /** MA58: `export` is the Darkroom render allowance (`exportsPerDay`). */
-  | { kind: 'quota'; metric: 'ops' | 'ai_ops' | 'export'; limit?: number; resetsAt?: string }
+  | {
+      kind: 'quota';
+      metric: 'ops' | 'ai_ops' | 'export';
+      limit?: number;
+      resetsAt?: string;
+      /** MA97 (MM236): the run needed this many units (AI video restoration), and this many were left. */
+      needed?: number;
+      remaining?: number;
+    }
   | { kind: 'rate'; seconds: number }
   | { kind: 'height'; requested?: number; limit?: number }
   | { kind: 'size' }
@@ -32,6 +40,8 @@ export function limitVariantFor(error: MmError | undefined): LimitVariant | null
         metric: d.metric === 'ai_ops' ? 'ai_ops' : d.metric === 'export' ? 'export' : 'ops',
         limit: num(d.limit),
         resetsAt: typeof d.resetsAt === 'string' ? d.resetsAt : undefined,
+        ...(num(d.needed) !== undefined ? { needed: num(d.needed) } : {}),
+        ...(num(d.remaining) !== undefined ? { remaining: num(d.remaining) } : {}),
       };
     case 'rate_limited':
       return { kind: 'rate', seconds: Math.max(1, Math.ceil(num(d.retryAfterSeconds) ?? 1)) };
@@ -58,6 +68,20 @@ export function limitVariantFor(error: MmError | undefined): LimitVariant | null
     default:
       return null;
   }
+}
+
+/**
+ * MA97 (MM236): a refusal for a run that needs several AI jobs when fewer are left (the 429 with
+ * `needed`, or the local pre-flight's copy of it). A plain "all used" refusal is not one.
+ */
+export function needsMoreUnits(
+  error: MmError | undefined,
+): { needed: number; remaining: number } | null {
+  if (!error || error.code !== 'quota_exceeded') return null;
+  const needed = num(error.details.needed);
+  if (needed === undefined || needed <= 1) return null;
+  const remaining = num(error.details.remaining) ?? 0;
+  return needed > remaining ? { needed, remaining } : null;
 }
 
 /** The `scope` of `quota_exceeded_shown` (web: metric for quota, `detail.error` otherwise). */

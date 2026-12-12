@@ -6,7 +6,7 @@ import type { JobRecord } from '@/jobs/types';
 import { observed } from '@/state/slices/quota';
 import { makeReadyStore } from '@/state/testing';
 import { getTool } from '@/tools/registry';
-import { makeBeforeUpload, quotaRefusal } from '../quotaGuard';
+import { makeBeforeUpload, quotaRefusal, unitsFor } from '../quotaGuard';
 import { SNAPSHOT } from '../testFixtures';
 
 jest.mock('@/analytics/track', () => ({ track: jest.fn() }));
@@ -110,6 +110,23 @@ describe('Start pre-flight (beforeUpload)', () => {
   it('an expired snapshot is not trusted', async () => {
     const s = await setup({ usage: { ops: 30 } });
     expect(quotaRefusal(s.store.getState(), 'ops', Date.parse('2026-11-04T00:00:00Z'))).toBeNull();
+  });
+
+  it('MA97: a restoration that costs more AI jobs than are left is refused before the upload', async () => {
+    const s = await setup({ usage: { ai_ops: 8 } }); // free: 10 a day, 2 left
+    const refusal = quotaRefusal(s.store.getState(), 'ai_ops', NOW, 3);
+    expect(refusal).toMatchObject({
+      code: 'quota_exceeded',
+      details: { metric: 'ai_ops', limit: 10, used: 8, needed: 3, remaining: 2, local: true },
+    });
+    expect(quotaRefusal(s.store.getState(), 'ai_ops', NOW, 2)).toBeNull();
+    expect(unitsFor({ tool: 'video_restore', aiJobs: 3 })).toBe(3);
+    expect(unitsFor({ tool: 'video_restore' })).toBe(1);
+    expect(unitsFor({ format: 'png', aiJobs: 9 })).toBe(1);
+    const rec = { options: { tool: 'video_restore', aiJobs: 3 } } as unknown as JobRecord;
+    await expect(makeBeforeUpload(s.store.getState, () => NOW)(rec)).resolves.toMatchObject({
+      details: { needed: 3, remaining: 2 },
+    });
   });
 
   it('metric null never blocks', async () => {

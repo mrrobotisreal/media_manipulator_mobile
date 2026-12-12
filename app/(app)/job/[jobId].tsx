@@ -10,6 +10,7 @@ import { failureKeyFor } from '@/results/failureCopy';
 import { ResultBody, type ResultSource } from '@/results/ResultBody';
 import { jobFromEntry, reopenableEntry } from '@/history/reopenFallback';
 import { LimitSheet, hasLimitSheet } from '@/quota/LimitSheets';
+import { needsMoreUnits } from '@/quota/limitVariant';
 import { useRemoteJob } from '@/results/useRemoteJob';
 import { Button } from '@/ui/components/Button';
 import { Num, Text } from '@/ui/components/Text';
@@ -89,7 +90,12 @@ function FailureBody({ job }: { job: JobRecord }) {
   const open = sheet && !dismissed;
   return (
     <View className="gap-3" testID="result-failure">
-      <Text className="text-danger">{t(`result.failed.${key}`)}</Text>
+      <Text className="text-danger">
+        {/* MA97 (MM236): some AI jobs are left, just not enough for this length. */}
+        {needsMoreUnits(job.error)
+          ? t('interface:videoRestore.cost.notEnough')
+          : t(`result.failed.${key}`)}
+      </Text>
       {sheet ? (
         <>
           <Button label={t('result.details')} variant="ghost" onPress={() => setDismissed(false)} />
@@ -115,7 +121,7 @@ function FailureBody({ job }: { job: JobRecord }) {
   );
 }
 
-// i18n-keys: result.failed.generic, result.failed.processing, result.failed.rejected, result.failed.quota, result.failed.tooLarge, result.failed.unsupported, result.failed.unreadable, result.failed.noAudio, result.failed.network, result.failed.timeout, result.failed.rateLimited, result.failed.auth, result.failed.interrupted, result.failed.fileGone, result.failed.lost, result.failed.cancelled, result.failed.stopped, job.state.queued, job.state.uploading, job.state.finalizing, job.state.pending, job.state.processing, job.state.completed, job.state.failed, job.state.rejected, job.state.upload_failed, job.state.lost, job.state.cancelled, job.state.stopped
+// i18n-keys: result.failed.generic, result.failed.processing, result.failed.rejected, result.failed.quota, result.failed.tooLarge, result.failed.unsupported, result.failed.unreadable, result.failed.noAudio, result.failed.network, result.failed.timeout, result.failed.rateLimited, result.failed.auth, result.failed.interrupted, result.failed.fileGone, result.failed.lost, result.failed.cancelled, result.failed.stopped, result.failed.longNotInPlan, job.state.queued, job.state.uploading, job.state.finalizing, job.state.pending, job.state.processing, job.state.completed, job.state.failed, job.state.rejected, job.state.upload_failed, job.state.lost, job.state.cancelled, job.state.stopped
 export default function JobRoute() {
   const { t } = useTranslation();
   const { jobId, from } = useLocalSearchParams<{ jobId: string; from?: string }>();
