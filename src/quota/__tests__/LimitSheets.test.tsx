@@ -89,7 +89,8 @@ describe('LimitSheet variants', () => {
     });
     await show(e);
     expect(screen.getByText('This run needs 2 AI jobs')).toBeTruthy();
-    expect(screen.getByText(/^1 left today\. Resets in/)).toBeTruthy();
+    expect(screen.getByText('1 left today')).toBeTruthy();
+    expect(screen.getByText(/^Resets in/)).toBeTruthy();
     expect(screen.queryByText(/You've used all/)).toBeNull();
     expect(events()).toEqual([
       ['quota_exceeded_shown', { limit: 10, scope: 'ai_ops', tool_slug: 'video-compress' }],
