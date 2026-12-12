@@ -656,10 +656,11 @@
     "unavailable": "このツールは現在利用できません。",
     "restore": {
       "gpuNote": "復元は当社のGPUで実行され、数分かかることがあります。完了したらお知らせします。",
-      "clipLabel": "復元する範囲を最大{{seconds}}秒選んでください",
+      "clipLabel": "復元する範囲を最大{{duration}}選んでください",
       "clipReadout": "{{seconds}}秒を選択中 · 約{{frames}}フレーム",
       "pickVideo": "動画を選んで、復元する部分を指定してください。",
       "tooWide": "この動画は{{width}} × {{height}}を超えています。もっと小さい動画を選んでください。",
+      "longSourceNote": "長い動画は最大{{width}} × {{height}}までです。",
       "videoScaleHint": "自動では540p以下の動画に4倍、それ以外に2倍を選びます。1080pを超える動画では4倍は選べません。",
       "includeFramesHint": "強化したすべてのフレームのZIPをダウンロードに追加します。容量が大きくなります。",
       "estSeconds": "約{{value}}秒",
@@ -888,7 +889,8 @@
       "fileGone": "ファイルがこのデバイスにありません。もう一度選択して再試行してください。",
       "lost": "サーバーが再起動し、このジョブが失われました。もう一度実行してください。",
       "cancelled": "このアップロードはキャンセルされました。",
-      "stopped": "このジョブの監視を停止しました。結果は履歴で確認できます。"
+      "stopped": "このジョブの監視を停止しました。結果は履歴で確認できます。",
+      "longNotInPlan": "長い動画の修復はご利用のプランに含まれていません。"
     },
     "entryFailed": "このファイルを開けませんでした。",
     "metadata": {
@@ -1076,7 +1078,12 @@
       "fileSize": "最大ファイルサイズ",
       "videoLength": "最長の動画",
       "outputHeight": "最高の出力",
-      "retention": "結果の保存期間"
+      "retention": "結果の保存期間",
+      "restoreClip": "AI動画修復のクリップ",
+      "restoreLong": "長い動画の修復"
+    },
+    "values": {
+      "notAvailable": "利用不可"
     },
     "tiers": {
       "free": "無料",
@@ -1096,6 +1103,9 @@
       "title": "本日の{{metricName}}を{{limit}}回すべて使用しました。",
       "body": "{{time}}後にリセットされます。",
       "bodyNoTime": "上限は毎日リセットされます。"
+    },
+    "needed": {
+      "title_other": "この実行にはAIジョブが{{count}}回必要です"
     },
     "compareRow": "{{tier}}：1日{{value}}",
     "rateLimited": {

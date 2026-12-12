@@ -656,10 +656,11 @@
     "unavailable": "此工具暂时不可用。",
     "restore": {
       "gpuNote": "修复在我们的 GPU 上运行，可能需要几分钟。完成后我们会通知你。",
-      "clipLabel": "选择最多 {{seconds}} 秒进行修复",
+      "clipLabel": "选择最多 {{duration}} 进行修复",
       "clipReadout": "已选 {{seconds}} 秒 · 约 {{frames}} 帧",
       "pickVideo": "选择一个视频，再挑选要修复的片段。",
       "tooWide": "此视频大于 {{width}} × {{height}}。请选择更小的视频。",
+      "longSourceNote": "长视频最大为 {{width}} × {{height}}。",
       "videoScaleHint": "自动模式对 540p 及以下的视频选择 4×，其他选择 2×。超过 1080p 的视频不提供 4×。",
       "includeFramesHint": "在下载中添加包含每一帧增强画面的 ZIP。文件较大。",
       "estSeconds": "≈ {{value}} 秒",
@@ -888,7 +889,8 @@
       "fileGone": "该文件已不在此设备上。请重新选择后重试。",
       "lost": "服务器已重启，此任务已丢失。请重新运行。",
       "cancelled": "此上传已取消。",
-      "stopped": "你已停止关注此任务。其结果将显示在历史记录中。"
+      "stopped": "你已停止关注此任务。其结果将显示在历史记录中。",
+      "longNotInPlan": "你的套餐不包含长视频修复。"
     },
     "entryFailed": "无法打开此文件。",
     "metadata": {
@@ -1076,7 +1078,12 @@
       "fileSize": "最大文件",
       "videoLength": "最长视频",
       "outputHeight": "最高输出分辨率",
-      "retention": "结果保留时间"
+      "retention": "结果保留时间",
+      "restoreClip": "AI视频修复片段",
+      "restoreLong": "长视频修复"
+    },
+    "values": {
+      "notAvailable": "不可用"
     },
     "tiers": {
       "free": "免费",
@@ -1096,6 +1103,9 @@
       "title": "你今天的 {{limit}} 次{{metricName}}已全部用完。",
       "body": "{{time}}后重置。",
       "bodyNoTime": "额度每天重置。"
+    },
+    "needed": {
+      "title_other": "本次运行需要 {{count}} 个AI任务"
     },
     "compareRow": "{{tier}}:每天 {{value}}",
     "rateLimited": {

@@ -370,9 +370,9 @@
       "selected": "đã chọn",
       "frames": "khung hình",
       "estimate": "ước tính",
-      "fpsAssumption": "ước tính khung hình giả định 30fps — máy chủ dùng tốc độ khung hình thực của video",
+      "fpsAssumption": "ước tính khung hình giả định {{fps}} fps — máy chủ dùng tốc độ khung hình thực của video",
       "overRecommended": "Vùng chọn dài hơn {{seconds}} giây vẫn hoạt động, nhưng thời gian xử lý tăng nhanh — đoạn ngắn hơn cũng so sánh tốt không kém.",
-      "overFrameBudget": "Vùng chọn này có thể vượt giới hạn {{maxFrames}} khung hình ở 30fps. Nếu tốc độ khung hình thực của video cao hơn ~30fps, hãy rút ngắn vùng chọn."
+      "overFrameBudget": "Vùng chọn này có thể vượt giới hạn {{maxFrames}} khung hình ở {{fps}} fps. Nếu tốc độ khung hình thực của video cao hơn, hãy rút ngắn vùng chọn."
     },
     "picker": {
       "title": "Mô hình phục hồi",
@@ -385,7 +385,8 @@
       "includeFramesHint": "Thêm mọi khung hình đã tăng cường từ các mô hình từng khung hình vào gói tải xuống, bên cạnh các video.",
       "includeFramesWarning": "Khung hình có thể làm gói tải xuống phình to — một clip 10 giây có thể thêm hàng trăm PNG lớn cho mỗi mô hình.",
       "noneSelected": "Chọn ít nhất một mô hình để tiếp tục.",
-      "runningTotal": "Đã chọn {{count}} mô hình · tổng thời gian xử lý ước tính {{estimate}}"
+      "runningTotal": "Đã chọn {{count}} mô hình · tổng thời gian xử lý ước tính {{estimate}}",
+      "framesOnlyShort": "Khung hình đã tăng cường chỉ được kèm theo với clip tối đa {{frames}} khung hình."
     },
     "models": {
       "realesrgan": {
@@ -413,7 +414,7 @@
       "notAVideo": "Vui lòng chọn một tệp video.",
       "tooLarge": "Video này vượt quá giới hạn tải lên {{max}}.",
       "dropTitle": "Thả video vào đây, hoặc nhấp để chọn",
-      "dropHint": "Bạn sẽ chọn một đoạn ngắn (tối đa 15 giây) để phục hồi — video dài vẫn ổn.",
+      "dropHint": "Bạn sẽ chọn phần nào của video cần phục hồi — video dài vẫn ổn.",
       "fileLabel": "Tệp:",
       "changeFile": "Đổi tệp",
       "preparingUpload": "Đang chuẩn bị tải lên…",
@@ -432,7 +433,34 @@
       "downloadSizeHint": "Tệp nén này rất lớn — hãy đảm bảo bạn còn ít nhất {{size}} dung lượng trống trước khi tải xuống.",
       "linkExpiresIn": "liên kết hết hạn sau {{countdown}}",
       "linkExpired": "liên kết tải xuống đã hết hạn — hãy chạy lại phục hồi",
-      "restoreAnother": "Phục hồi đoạn khác"
+      "restoreAnother": "Phục hồi đoạn khác",
+      "submitLong": "Phục hồi bằng {{model}}"
+    },
+    "mode": {
+      "label": "Phục hồi gì",
+      "compare": "So sánh mô hình",
+      "compareHint": "Một clip ngắn qua nhiều mô hình, đặt cạnh nhau",
+      "long": "Video dài",
+      "longHint": "Một mô hình cho một đoạn dài hơn, tối đa {{duration}}",
+      "longLocked": "Video dài · gói trả phí",
+      "oneModel": "Video dài chạy với một mô hình. Hãy chọn mô hình bạn thích trong lần so sánh.",
+      "framesNotIncluded": "Video dài không kèm khung hình đã tăng cường.",
+      "sourceTooLarge": "Video dài có thể tối đa {{width}} × {{height}}. Video này là {{videoWidth}} × {{videoHeight}}; hãy dùng So sánh mô hình hoặc thu nhỏ video trước."
+    },
+    "cost": {
+      "uses_other": "Dùng {{count}} tác vụ AI (một tác vụ cho mỗi đoạn {{unit}} đã bắt đầu)",
+      "usesRun": "Mỗi lần chạy dùng một tác vụ AI",
+      "left_other": "hôm nay còn {{count}}",
+      "notEnough": "Hôm nay bạn không còn đủ tác vụ AI cho độ dài này. Hãy rút ngắn vùng chọn hoặc quay lại sau khi hạn mức được đặt lại.",
+      "estimate": "Khoảng {{duration}} xử lý, cộng thêm thời gian chờ trong hàng đợi nếu có"
+    },
+    "upgrade": {
+      "signupClip": "Clip tối đa {{current}} khi không có tài khoản. Với tài khoản miễn phí, bạn so sánh được tới {{next}}.",
+      "premiumLong": "Tài khoản miễn phí so sánh tới {{current}}. Premium phục hồi toàn bộ video dài tới {{next}} bằng một mô hình.",
+      "proLong": "Premium phục hồi tới {{current}}. Pro phục hồi tới {{next}}.",
+      "signupAction": "Tạo tài khoản miễn phí",
+      "premiumAction": "Nâng cấp lên Premium",
+      "proAction": "Xem Pro"
     }
   },
   "imageRestore": {

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import type { MmError } from '@/api/errors';
 import { EVENTS } from '@/analytics/events';
 import { track } from '@/analytics/track';
+import { getActiveLocale } from '@/i18n';
 import { formatNumber, formatTimeLeft } from '@/lib/format';
 import { Button } from '@/ui/components/Button';
 import { Sheet } from '@/ui/components/Sheet';
@@ -120,16 +121,27 @@ function Body({
   const facts: string[] = [];
   let title = '';
   let body: string | null = null;
+  /** MA97: a second plain line under the body (the reset time when the body says what is left). */
+  let note: string | null = null;
 
   if (variant.kind === 'quota') {
     const metricName = t(`quota.metricName.${variant.metric}`);
-    title = t('quota.exceeded.title', {
-      limit: formatNumber(variant.limit ?? 0),
-      metricName,
-    });
-    body = variant.resetsAt
+    const reset = variant.resetsAt
       ? t('quota.exceeded.body', { time: formatTimeLeft(variant.resetsAt) })
       : t('quota.exceeded.bodyNoTime');
+    if (variant.needed !== undefined && variant.needed > 1) {
+      // MA97 (MM236): some are left, just not enough for this length: say what the run needs. Two
+      // lines, not a joined sentence: the synced fragment starts lower-case in some locales.
+      title = t('quota.needed.title', { count: variant.needed });
+      body = sentenceCase(t('interface:videoRestore.cost.left', { count: variant.remaining ?? 0 }));
+      note = reset;
+    } else {
+      title = t('quota.exceeded.title', {
+        limit: formatNumber(variant.limit ?? 0),
+        metricName,
+      });
+      body = reset;
+    }
     const key = limitKeyForMetric(variant.metric);
     for (const { tier: name, value } of higherTierValues(key, tiers, tier)) {
       facts.push(
@@ -194,6 +206,7 @@ function Body({
     <>
       <Text className="text-lg font-semibold">{title}</Text>
       {body ? <Text className="text-muted-fg">{body}</Text> : null}
+      {note ? <Text className="text-muted-fg">{note}</Text> : null}
       {facts.map((f) => (
         <Text key={f} className="text-sm" testID="limit-fact">
           {f}
@@ -201,6 +214,11 @@ function Body({
       ))}
     </>
   );
+}
+
+/** Upper-cases the first letter in the UI locale (a no-op for scripts without case). */
+function sentenceCase(text: string): string {
+  return text ? text.charAt(0).toLocaleUpperCase(getActiveLocale()) + text.slice(1) : text;
 }
 
 /** A Darkroom output token as the user reads it (the web's CODEC_NAMES; containers upper-cased). */

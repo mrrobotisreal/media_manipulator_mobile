@@ -370,9 +370,9 @@
       "selected": "선택됨",
       "frames": "프레임",
       "estimate": "예상",
-      "fpsAssumption": "프레임 추정치는 30fps 기준이며, 서버는 동영상의 실제 프레임 레이트를 사용합니다",
+      "fpsAssumption": "프레임 추정치는 {{fps}} fps 기준이며, 서버는 동영상의 실제 프레임 레이트를 사용합니다",
       "overRecommended": "{{seconds}}초보다 긴 선택도 가능하지만 처리 시간이 급격히 늘어납니다. 짧은 구간으로도 충분히 비교할 수 있습니다.",
-      "overFrameBudget": "이 선택은 30fps 기준 {{maxFrames}}프레임 한도를 넘을 가능성이 큽니다. 동영상의 실제 프레임 레이트가 약 30fps보다 높다면 선택 구간을 줄이세요."
+      "overFrameBudget": "이 선택은 {{fps}} fps 기준 {{maxFrames}}프레임 한도를 넘을 가능성이 큽니다. 동영상의 실제 프레임 레이트가 더 높다면 선택 구간을 줄이세요."
     },
     "picker": {
       "title": "복원 모델",
@@ -385,7 +385,8 @@
       "includeFramesHint": "프레임 단위 모델이 향상한 모든 프레임을 동영상과 함께 다운로드에 추가합니다.",
       "includeFramesWarning": "프레임을 포함하면 다운로드 크기가 몇 배로 늘 수 있습니다. 10초 클립이면 모델당 수백 장의 큰 PNG가 추가될 수 있습니다.",
       "noneSelected": "계속하려면 모델을 하나 이상 선택하세요.",
-      "runningTotal": "모델 {{count}}개 선택됨 · 총 예상 처리 시간 {{estimate}}"
+      "runningTotal": "모델 {{count}}개 선택됨 · 총 예상 처리 시간 {{estimate}}",
+      "framesOnlyShort": "향상된 프레임은 {{frames}}프레임 이하의 클립에만 포함됩니다."
     },
     "models": {
       "realesrgan": {
@@ -413,7 +414,7 @@
       "notAVideo": "동영상 파일을 선택해 주세요.",
       "tooLarge": "이 동영상은 업로드 한도 {{max}}을(를) 초과합니다.",
       "dropTitle": "동영상을 여기에 놓거나 클릭해서 선택하세요",
-      "dropHint": "복원할 짧은 구간(최대 15초)을 고르게 되므로 긴 동영상도 괜찮아요.",
+      "dropHint": "동영상에서 복원할 부분을 고르게 되므로 긴 동영상도 괜찮습니다.",
       "fileLabel": "파일:",
       "changeFile": "파일 변경",
       "preparingUpload": "업로드 준비 중…",
@@ -432,7 +433,34 @@
       "downloadSizeHint": "이 압축 파일은 큽니다. 다운로드하기 전에 최소 {{size}}의 여유 디스크 공간이 있는지 확인하세요.",
       "linkExpiresIn": "링크 만료까지 {{countdown}}",
       "linkExpired": "다운로드 링크가 만료되었습니다. 복원을 다시 실행하세요",
-      "restoreAnother": "다른 구간 복원"
+      "restoreAnother": "다른 구간 복원",
+      "submitLong": "{{model}}(으)로 복원"
+    },
+    "mode": {
+      "label": "복원할 대상",
+      "compare": "모델 비교",
+      "compareHint": "짧은 클립을 여러 모델로 돌려 나란히 비교",
+      "long": "긴 동영상",
+      "longHint": "모델 하나로 더 긴 구간을 복원, 최대 {{duration}}",
+      "longLocked": "긴 동영상 · 유료 요금제",
+      "oneModel": "긴 동영상은 모델 하나로 처리합니다. 비교에서 마음에 들었던 모델을 고르세요.",
+      "framesNotIncluded": "긴 동영상에는 향상된 프레임이 포함되지 않습니다.",
+      "sourceTooLarge": "긴 동영상은 최대 {{width}} × {{height}}까지 가능합니다. 이 동영상은 {{videoWidth}} × {{videoHeight}}입니다. '모델 비교'를 사용하거나 먼저 크기를 줄이세요."
+    },
+    "cost": {
+      "uses_other": "AI 작업 {{count}}회 사용 (시작된 {{unit}} 구간마다 1회)",
+      "usesRun": "실행 1회당 AI 작업 1회 사용",
+      "left_other": "오늘 {{count}}회 남음",
+      "notEnough": "오늘 남은 AI 작업으로는 이 길이를 처리할 수 없습니다. 선택 구간을 줄이거나 초기화 후 다시 오세요.",
+      "estimate": "처리에 약 {{duration}}, 여기에 대기열 대기 시간이 더해질 수 있습니다"
+    },
+    "upgrade": {
+      "signupClip": "계정 없이는 클립이 최대 {{current}}입니다. 무료 계정이 있으면 최대 {{next}}까지 비교할 수 있습니다.",
+      "premiumLong": "무료 계정은 최대 {{current}}까지 비교합니다. Premium은 모델 하나로 최대 {{next}} 길이의 동영상 전체를 복원합니다.",
+      "proLong": "Premium은 최대 {{current}}까지 복원합니다. Pro는 최대 {{next}}까지 복원합니다.",
+      "signupAction": "무료 계정 만들기",
+      "premiumAction": "Premium으로 업그레이드",
+      "proAction": "Pro 살펴보기"
     }
   },
   "imageRestore": {

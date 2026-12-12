@@ -86,6 +86,8 @@ export const API_ERROR_CODES = [
   'project_limit_reached',
   'quota_exceeded',
   'reauth_required',
+  // MA97 (MM236, API 81974e0 handlers/video_restore.go): 403 when a plan without long-video mode asks for it.
+  'restore_long_not_in_plan',
   'result_unavailable',
   'revision_conflict',
   'same_plan',
@@ -214,6 +216,20 @@ export function normaliseError(status: number, body: unknown, headers?: HeaderBa
   // screen can offer Retry (the call is resumable; account_delete.go).
   if (status === 502 && typeof obj.status === 'string' && Array.isArray(obj.steps)) {
     return make('server_error', { report: obj, retryable: obj.retryable !== false });
+  }
+
+  // 2c. MM236 (MA97): a start that costs several units (AI video restoration, one AI job per started
+  // stretch of clip) is refused all or nothing with `needed` (middleware/quota.go spendAll). Keep the
+  // numbers and add what was left, so screens can say "This run needs N AI jobs · M left today".
+  if (status === 429 && errorField === 'quota_exceeded' && typeof obj.needed === 'number') {
+    const limit = typeof obj.limit === 'number' ? obj.limit : undefined;
+    const used = typeof obj.used === 'number' ? obj.used : undefined;
+    return make('quota_exceeded', {
+      ...rest,
+      ...(limit !== undefined && used !== undefined
+        ? { remaining: Math.max(0, limit - used) }
+        : {}),
+    });
   }
 
   // 3. stable snake_case codes from the API (with the sign-in alias).

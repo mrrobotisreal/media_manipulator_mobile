@@ -11,7 +11,7 @@ import { SNAPSHOT, TIERS } from '../testFixtures';
 jest.mock('@/analytics/track', () => ({ track: jest.fn() }));
 jest.mock('lucide-react-native', () => new Proxy({}, { get: () => () => null }));
 
-async function show(tier = 'free') {
+async function show(tier = 'free', tiers = TIERS) {
   const { store } = await makeReadyStore();
   await store.dispatch(
     accountApi.util.upsertQueryData('getAccountMe', undefined, {
@@ -25,7 +25,7 @@ async function show(tier = 'free') {
   );
   await store.dispatch(
     tiersApi.util.upsertQueryData('getTiers', undefined, {
-      tiers: TIERS,
+      tiers,
       premiumPurchasable: true,
       proPurchasable: true,
       defaultCurrency: 'usd',
@@ -86,6 +86,32 @@ describe('PlanSheet (free tier)', () => {
     expect(screen.getAllByRole('button').length).toBe(1);
     expect(screen.getByText('Plans are managed on your Media Manipulator account.')).toBeTruthy();
     expect(screen.getByText('Resets in', { exact: false })).toBeTruthy();
+  });
+
+  it('MA97: the restoration rows from /api/tiers, "Not available" where a plan has no long mode', async () => {
+    const withRestore = TIERS.map((r) => ({
+      ...r,
+      limits: {
+        ...r.limits,
+        restoreClipSeconds: r.tier === 'anonymous' ? 12 : 24,
+        restoreLongSeconds: r.tier === 'premium' ? 180 : r.tier === 'pro' ? 420 : 0,
+      },
+    }));
+    await show('free', withRestore);
+    const clip = screen.getByTestId('plan-row-restoreClipSeconds');
+    expect(within(clip).getByText('AI video restoration clip')).toBeTruthy();
+    expect(within(clip).getAllByText('24 sec')).toHaveLength(3);
+    const long = screen.getByTestId('plan-row-restoreLongSeconds');
+    expect(within(long).getByText('Long video restoration')).toBeTruthy();
+    expect(within(long).getByText('Not available')).toBeTruthy();
+    expect(within(long).getByText('3 min')).toBeTruthy();
+    expect(within(long).getByText('7 min')).toBeTruthy();
+  });
+
+  it('MA97: no restoration rows when the API predates MM236', async () => {
+    await show('free');
+    expect(screen.queryByTestId('plan-row-restoreClipSeconds')).toBeNull();
+    expect(screen.queryByTestId('plan-row-restoreLongSeconds')).toBeNull();
   });
 
   it('marks Pro when on Pro', async () => {

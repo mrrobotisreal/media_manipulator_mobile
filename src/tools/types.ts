@@ -65,6 +65,12 @@ export interface ToolContext {
     videoRestore?: VideoRestoreCapabilities;
     imageRestore?: ImageRestoreCapabilities;
   };
+  /**
+   * Additive (MA97): what is left today per metric when the app knows it (MA16 allowance; absent when
+   * unknown or unlimited). The video restoration row shows it on its cost line and keeps Start shut when
+   * the run costs more (MM236: one AI job per started stretch of clip).
+   */
+  remaining?: Partial<Record<QuotaMetric, number>>;
 }
 
 export interface ToolFormProps<F = ToolOptions> {

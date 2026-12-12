@@ -666,10 +666,11 @@
     "unavailable": "Esta ferramenta não está disponível no momento.",
     "restore": {
       "gpuNote": "A restauração roda nas nossas GPUs e pode levar vários minutos. Vamos avisar quando terminar.",
-      "clipLabel": "Escolha até {{seconds}} s para restaurar",
+      "clipLabel": "Escolha até {{duration}} para restaurar",
       "clipReadout": "{{seconds}} s selecionados · cerca de {{frames}} quadros",
       "pickVideo": "Escolha um vídeo para selecionar a parte a restaurar.",
       "tooWide": "Este vídeo é maior que {{width}} × {{height}}. Escolha um vídeo menor.",
+      "longSourceNote": "Vídeos longos podem ter até {{width}} × {{height}}.",
       "videoScaleHint": "Automática escolhe 4× para vídeos de até 540p e 2× nos demais. 4× não é oferecido para vídeos acima de 1080p.",
       "includeFramesHint": "Adiciona ao download um ZIP com cada quadro aprimorado. Arquivo grande.",
       "estSeconds": "≈ {{value}} seg",
@@ -904,7 +905,8 @@
       "fileGone": "O arquivo não está mais neste dispositivo. Escolha-o novamente para tentar de novo.",
       "lost": "O servidor reiniciou e perdeu esta tarefa. Execute-a novamente.",
       "cancelled": "Este envio foi cancelado.",
-      "stopped": "Você parou de acompanhar esta tarefa. O resultado estará em Histórico."
+      "stopped": "Você parou de acompanhar esta tarefa. O resultado estará em Histórico.",
+      "longNotInPlan": "A restauração de vídeos longos não está incluída no seu plano."
     },
     "entryFailed": "Não foi possível abrir este arquivo.",
     "metadata": {
@@ -1094,7 +1096,12 @@
       "fileSize": "Maior arquivo",
       "videoLength": "Vídeo mais longo",
       "outputHeight": "Maior saída",
-      "retention": "Resultados mantidos por"
+      "retention": "Resultados mantidos por",
+      "restoreClip": "Clipe de restauração de vídeo com IA",
+      "restoreLong": "Restauração de vídeos longos"
+    },
+    "values": {
+      "notAvailable": "Não disponível"
     },
     "tiers": {
       "free": "Grátis",
@@ -1114,6 +1121,11 @@
       "title": "Você usou todas as {{limit}} {{metricName}} de hoje.",
       "body": "Reinicia em {{time}}.",
       "bodyNoTime": "Seu limite é reiniciado todos os dias."
+    },
+    "needed": {
+      "title_one": "Esta execução precisa de {{count}} trabalho de IA",
+      "title_many": "Esta execução precisa de {{count}} trabalhos de IA",
+      "title_other": "Esta execução precisa de {{count}} trabalhos de IA"
     },
     "compareRow": "{{tier}}: {{value}} por dia",
     "rateLimited": {

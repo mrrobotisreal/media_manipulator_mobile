@@ -666,10 +666,11 @@
     "unavailable": "Questo strumento non è disponibile al momento.",
     "restore": {
       "gpuNote": "Il restauro viene eseguito sulle nostre GPU e può richiedere diversi minuti. Ti avviseremo quando sarà pronto.",
-      "clipLabel": "Scegli fino a {{seconds}} s da restaurare",
+      "clipLabel": "Scegli fino a {{duration}} da restaurare",
       "clipReadout": "{{seconds}} s selezionati · circa {{frames}} fotogrammi",
       "pickVideo": "Scegli un video per selezionare la parte da restaurare.",
       "tooWide": "Questo video supera {{width}} × {{height}}. Scegli un video più piccolo.",
+      "longSourceNote": "I video lunghi possono arrivare a {{width}} × {{height}}.",
       "videoScaleHint": "Auto sceglie 4× per i video fino a 540p e 2× negli altri casi. 4× non è disponibile per i video oltre 1080p.",
       "includeFramesHint": "Aggiunge al download uno ZIP con ogni fotogramma migliorato. Pesante.",
       "estSeconds": "≈ {{value}} sec",
@@ -904,7 +905,8 @@
       "fileGone": "Il file non è più su questo dispositivo. Sceglilo di nuovo per riprovare.",
       "lost": "Il server si è riavviato e ha perso questo lavoro. Eseguilo di nuovo.",
       "cancelled": "Questo caricamento è stato annullato.",
-      "stopped": "Hai smesso di seguire questo lavoro. Il risultato sarà in Cronologia."
+      "stopped": "Hai smesso di seguire questo lavoro. Il risultato sarà in Cronologia.",
+      "longNotInPlan": "Il restauro di video lunghi non è incluso nel tuo piano."
     },
     "entryFailed": "Impossibile aprire questo file.",
     "metadata": {
@@ -1094,7 +1096,12 @@
       "fileSize": "File più grande",
       "videoLength": "Video più lungo",
       "outputHeight": "Uscita più alta",
-      "retention": "Risultati conservati"
+      "retention": "Risultati conservati",
+      "restoreClip": "Clip di restauro video con IA",
+      "restoreLong": "Restauro di video lunghi"
+    },
+    "values": {
+      "notAvailable": "Non disponibile"
     },
     "tiers": {
       "free": "Gratuito",
@@ -1114,6 +1121,11 @@
       "title": "Hai usato tutte le {{limit}} {{metricName}} di oggi.",
       "body": "Si azzera tra {{time}}.",
       "bodyNoTime": "Il tuo limite si azzera ogni giorno."
+    },
+    "needed": {
+      "title_one": "Questa esecuzione richiede {{count}} lavoro IA",
+      "title_many": "Questa esecuzione richiede {{count}} lavori IA",
+      "title_other": "Questa esecuzione richiede {{count}} lavori IA"
     },
     "compareRow": "{{tier}}: {{value}} al giorno",
     "rateLimited": {

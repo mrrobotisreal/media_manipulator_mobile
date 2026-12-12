@@ -212,7 +212,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "O 4x é o padrão e dá os resultados mais consistentes. O 2x roda o mesmo modelo na metade da escala e pode parecer levemente cortado em algumas imagens.",
+        "experimentalNote": "O 2x deixa a imagem duas vezes mais larga e duas vezes mais alta. Nos modelos de foto e anime, ele roda o 4x e depois reduz o resultado pela metade, então a imagem inteira é mantida.",
         "eightNote": "O 8x é para imagens pequenas, de até cerca de {{side}} x {{side}} pixels. Ele faz duas passagens de IA, por isso demora mais que o 4x.",
         "method": {
           "x4x2": "Este modelo faz o 8x em duas passagens: 4x e depois o seu próprio 2x.",

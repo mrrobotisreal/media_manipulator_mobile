@@ -212,7 +212,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "4x é a predefinição e dá os resultados mais consistentes. 2x executa o mesmo modelo a metade da escala e pode parecer ligeiramente cortado em algumas imagens.",
+        "experimentalNote": "2x torna a imagem duas vezes mais larga e duas vezes mais alta. Nos modelos de fotografia e anime executa 4x e depois reduz o resultado para metade, por isso a imagem inteira é mantida.",
         "eightNote": "O 8x é para imagens pequenas, até cerca de {{side}} x {{side}} píxeis. Faz duas passagens de IA, por isso demora mais do que o 4x.",
         "method": {
           "x4x2": "Este modelo faz o 8x em duas passagens: 4x e depois o seu próprio 2x.",

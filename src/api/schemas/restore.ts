@@ -32,9 +32,29 @@ export const restoreModelInfoSchema = z.object({
 });
 export type RestoreModelInfo = z.infer<typeof restoreModelInfoSchema>;
 
+/**
+ * MM236 (MA97): the long-video mode as THIS caller sees it (`models.RestoreLongCapabilities`). `offered`:
+ * some public plan has it (the switch is shown at all); `allowed`: the caller's plan has it. When not
+ * allowed, `maxSeconds` / `maxFrames` are the best public plan's, for the upgrade line.
+ */
+export const videoRestoreLongSchema = z.object({
+  offered: z.boolean(),
+  allowed: z.boolean(),
+  maxSeconds: z.number().default(0),
+  maxFrames: z.number().default(0),
+  models: z.array(z.string()).default([]),
+  maxSourceWidth: z.number().default(0),
+  maxSourceHeight: z.number().default(0),
+});
+export type VideoRestoreLong = z.infer<typeof videoRestoreLongSchema>;
+
+/** Restoration modes (MM236): `compare` (default; up to six models) or `long` (one model, longer). */
+export type VideoRestoreMode = 'compare' | 'long';
+
 /** `GET /video-restore/capabilities` (503 when the server has no S3 / restoration configured). */
 export const videoRestoreCapabilitiesSchema = z.object({
   enabled: z.boolean(),
+  /** Since MM236 the CALLER's plan's comparison clip (the answer is per caller, `Vary: Authorization`). */
   maxClipSeconds: z.number(),
   recommendedClipSeconds: z.number().default(10),
   maxFrames: z.number().default(0),
@@ -43,6 +63,12 @@ export const videoRestoreCapabilitiesSchema = z.object({
   maxUploadSizeBytes: z.number().default(0),
   resultLinkTtlSeconds: z.number().default(0),
   models: z.array(restoreModelInfoSchema),
+  /** MM236: one AI job per started stretch of this many seconds. Absent before MM236 (one job a run). */
+  aiJobSeconds: z.number().optional(),
+  /** MM236: frames per part; enhanced frames are kept only for a one-part run. Absent before MM236. */
+  chunkFrames: z.number().optional(),
+  /** MM236: absent before MM236 (no long mode). */
+  long: videoRestoreLongSchema.optional(),
 });
 export type VideoRestoreCapabilities = z.infer<typeof videoRestoreCapabilitiesSchema>;
 
@@ -57,6 +83,8 @@ export interface VideoRestoreStartBody {
   /** 0 = auto (source height <= 540 -> 4x, else 2x), or 2 / 4. */
   scale: number;
   includeFrames: boolean;
+  /** MM236: absent = compare (records made before MA97 carry none). */
+  mode?: VideoRestoreMode;
 }
 
 /** 202 of both start routes. */

@@ -30,7 +30,11 @@ const enc = encodeURIComponent;
 
 export const restoreApi = mmApi.injectEndpoints({
   endpoints: (build) => ({
-    getVideoRestoreCapabilities: build.query<VideoRestoreCapabilities, void>({
+    /**
+     * The argument is the caller's tier, used only as the cache key (MA97: since MM236 the answer depends
+     * on the caller's plan); it is never sent. The bearer token tells the server who is asking.
+     */
+    getVideoRestoreCapabilities: build.query<VideoRestoreCapabilities, string | void>({
       query: () => ({
         url: '/video-restore/capabilities',
         schema: videoRestoreCapabilitiesSchema,
@@ -46,7 +50,10 @@ export const restoreApi = mmApi.injectEndpoints({
       }),
       keepUnusedDataFor: 300,
     }),
-    /** `POST /video-restore/start` -> 202 `{jobId}` (one `ai_ops`; the session id rides in the header). */
+    /**
+     * `POST /video-restore/start` -> 202 `{jobId}`. MM236: one `ai_ops` per started `aiJobSeconds` of clip,
+     * all or nothing (429 `quota_exceeded` with `needed`); the session id rides in the header.
+     */
     startVideoRestore: build.mutation<{ jobId: string }, VideoRestoreStartBody>({
       query: (body) => ({
         url: '/video-restore/start',

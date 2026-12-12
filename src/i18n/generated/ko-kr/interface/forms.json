@@ -211,7 +211,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "4배가 기본값이며 가장 일관된 결과를 내요. 2배는 같은 모델을 절반 배율로 실행하므로 일부 이미지에서 약간 잘려 보일 수 있어요.",
+        "experimentalNote": "2배는 이미지의 가로와 세로를 각각 두 배로 만들어요. 사진 모델과 애니메이션 모델은 4배로 처리한 뒤 결과를 절반으로 줄이므로 이미지 전체가 그대로 남아요.",
         "eightNote": "8배는 약 {{side}} x {{side}}픽셀까지의 작은 이미지용입니다. AI 처리를 두 번 거치므로 4배보다 오래 걸립니다.",
         "method": {
           "x4x2": "이 모델은 두 번의 처리로 8배를 만듭니다: 4배 다음에 모델 자체의 2배입니다.",

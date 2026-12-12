@@ -46,6 +46,38 @@ describe('normaliseError', () => {
     expect(e.details).toMatchObject({ metric: 'ops', limit: 10, upgradePath: 'premium' });
   });
 
+  it('MA97: the MM236 429 with `needed` keeps quota_exceeded and adds what was left', () => {
+    const e = normaliseError(429, {
+      error: 'quota_exceeded',
+      tier: 'pro',
+      metric: 'ai_ops',
+      limit: 200,
+      used: 198,
+      needed: 4,
+      resetsAt: '2026-12-12T00:00:00Z',
+      upgradePath: 'premium',
+    });
+    expect(e.code).toBe('quota_exceeded');
+    expect(e.code).not.toBe('rate_limited');
+    expect(e.details).toMatchObject({
+      metric: 'ai_ops',
+      limit: 200,
+      used: 198,
+      needed: 4,
+      remaining: 2,
+    });
+  });
+
+  it('MA97: 403 restore_long_not_in_plan is a known code', () => {
+    const e = normaliseError(403, {
+      error: 'restore_long_not_in_plan',
+      message: 'Long video restoration is not included in your plan',
+      upgradePath: 'premium',
+    });
+    expect(e.code).toBe('restore_long_not_in_plan');
+    expect(e.details).toMatchObject({ upgradePath: 'premium' });
+  });
+
   it('403 output_height_limited', () => {
     const e = normaliseError(403, {
       error: 'output_height_limited',

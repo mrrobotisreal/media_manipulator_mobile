@@ -371,9 +371,9 @@
       "selected": "ausgewählt",
       "frames": "Einzelbilder",
       "estimate": "geschätzt",
-      "fpsAssumption": "die Bildschätzung geht von 30 fps aus — der Server verwendet die tatsächliche Bildrate Ihres Videos",
+      "fpsAssumption": "die Bildschätzung geht von {{fps}} fps aus; der Server verwendet die tatsächliche Bildrate Ihres Videos",
       "overRecommended": "Auswahlen über {{seconds}}s funktionieren, aber die Verarbeitungszeit steigt schnell an — kürzere Ausschnitte liefern vergleichbar gute Ergebnisse.",
-      "overFrameBudget": "Diese Auswahl überschreitet wahrscheinlich das {{maxFrames}}-Bilder-Limit bei 30 fps. Wenn die tatsächliche Bildrate Ihres Videos höher als ~30 fps ist, verkürzen Sie die Auswahl."
+      "overFrameBudget": "Diese Auswahl überschreitet wahrscheinlich das Limit von {{maxFrames}} Bildern bei {{fps}} fps. Ist die tatsächliche Bildrate Ihres Videos höher, verkürzen Sie die Auswahl."
     },
     "picker": {
       "title": "Restaurierungsmodelle",
@@ -386,7 +386,8 @@
       "includeFramesHint": "Fügt dem Download jedes optimierte Einzelbild der Frame-by-Frame-Modelle hinzu, neben den Videos.",
       "includeFramesWarning": "Einzelbilder können die Downloadgröße vervielfachen — ein 10-Sekunden-Clip kann pro Modell Hunderte großer PNGs hinzufügen.",
       "noneSelected": "Wählen Sie mindestens ein Modell aus, um fortzufahren.",
-      "runningTotal": "{{count}} Modell(e) ausgewählt · geschätzte Gesamtverarbeitungszeit {{estimate}}"
+      "runningTotal": "{{count}} Modell(e) ausgewählt · geschätzte Gesamtverarbeitungszeit {{estimate}}",
+      "framesOnlyShort": "Verbesserte Einzelbilder sind nur bei Clips mit höchstens {{frames}} Bildern enthalten."
     },
     "models": {
       "realesrgan": {
@@ -414,7 +415,7 @@
       "notAVideo": "Bitte wählen Sie eine Videodatei aus.",
       "tooLarge": "Dieses Video überschreitet das Upload-Limit von {{max}}.",
       "dropTitle": "Video hier ablegen oder zum Auswählen klicken",
-      "dropHint": "Sie wählen einen kurzen Ausschnitt (bis zu 15 s) zur Restaurierung — lange Videos sind kein Problem.",
+      "dropHint": "Sie wählen einen Abschnitt des Videos zur Restaurierung — lange Videos sind kein Problem.",
       "fileLabel": "Datei:",
       "changeFile": "Datei ändern",
       "preparingUpload": "Upload wird vorbereitet…",
@@ -433,7 +434,36 @@
       "downloadSizeHint": "Dieses Archiv ist groß — stellen Sie sicher, dass mindestens {{size}} freier Speicherplatz vorhanden ist, bevor Sie herunterladen.",
       "linkExpiresIn": "Link läuft ab in {{countdown}}",
       "linkExpired": "Download-Link abgelaufen — führen Sie die Restaurierung erneut aus",
-      "restoreAnother": "Weiteren Ausschnitt restaurieren"
+      "restoreAnother": "Weiteren Ausschnitt restaurieren",
+      "submitLong": "Mit {{model}} restaurieren"
+    },
+    "mode": {
+      "label": "Was restauriert werden soll",
+      "compare": "Modelle vergleichen",
+      "compareHint": "Ein kurzer Clip durch mehrere Modelle, nebeneinander",
+      "long": "Langes Video",
+      "longHint": "Ein Modell über einen längeren Abschnitt, bis zu {{duration}}",
+      "longLocked": "Langes Video · kostenpflichtige Tarife",
+      "oneModel": "Ein langes Video läuft mit einem Modell. Wählen Sie das, das Ihnen im Vergleich gefallen hat.",
+      "framesNotIncluded": "Bei langen Videos sind keine verbesserten Einzelbilder enthalten.",
+      "sourceTooLarge": "Lange Videos dürfen höchstens {{width}} × {{height}} groß sein. Dieses hat {{videoWidth}} × {{videoHeight}}; nutzen Sie „Modelle vergleichen“ oder verkleinern Sie es zuerst."
+    },
+    "cost": {
+      "uses_one": "Verbraucht {{count}} KI-Auftrag (einen je angefangene {{unit}})",
+      "uses_other": "Verbraucht {{count}} KI-Aufträge (einen je angefangene {{unit}})",
+      "usesRun": "Verbraucht einen KI-Auftrag pro Durchlauf",
+      "left_one": "heute noch {{count}} übrig",
+      "left_other": "heute noch {{count}} übrig",
+      "notEnough": "Für diese Länge sind heute nicht mehr genug KI-Aufträge übrig. Verkürzen Sie die Auswahl oder kommen Sie nach dem Zurücksetzen wieder.",
+      "estimate": "Etwa {{duration}} Verarbeitung, plus eventuelle Wartezeit in der Warteschlange"
+    },
+    "upgrade": {
+      "signupClip": "Ohne Konto Clips bis {{current}}. Mit einem kostenlosen Konto vergleichen Sie bis zu {{next}}.",
+      "premiumLong": "Kostenlose Konten vergleichen bis zu {{current}}. Premium restauriert ganze Videos bis zu {{next}} mit einem Modell.",
+      "proLong": "Premium restauriert bis zu {{current}}. Pro restauriert bis zu {{next}}.",
+      "signupAction": "Kostenloses Konto erstellen",
+      "premiumAction": "Auf Premium upgraden",
+      "proAction": "Pro ansehen"
     }
   },
   "imageRestore": {

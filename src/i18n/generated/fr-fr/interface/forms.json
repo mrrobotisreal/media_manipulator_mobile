@@ -212,7 +212,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "Le 4x est la valeur par défaut et donne les résultats les plus constants. Le 2x exécute le même modèle à moitié échelle et peut paraître légèrement recadré sur certaines images.",
+        "experimentalNote": "Le 2x rend l’image deux fois plus large et deux fois plus haute. Avec les modèles photo et anime, il exécute un 4x puis divise le résultat par deux, si bien que l’image entière est conservée.",
         "eightNote": "Le 8x est réservé aux petites images, jusqu’à environ {{side}} x {{side}} pixels. Il fait deux passes d’IA et prend donc plus de temps que le 4x.",
         "method": {
           "x4x2": "Ce modèle produit le 8x en deux passes : 4x, puis son propre 2x.",

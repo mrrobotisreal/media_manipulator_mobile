@@ -211,7 +211,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "4x là mặc định và cho kết quả nhất quán nhất. 2x chạy cùng mô hình ở một nửa tỷ lệ và có thể trông hơi bị cắt ở một số ảnh.",
+        "experimentalNote": "2x làm ảnh rộng gấp đôi và cao gấp đôi. Với các mô hình ảnh chụp và anime, nó chạy 4x rồi giảm kết quả xuống một nửa, nên giữ nguyên toàn bộ khung hình.",
         "eightNote": "8x dành cho ảnh nhỏ, đến khoảng {{side}} x {{side}} điểm ảnh. Nó chạy hai lượt AI, nên mất nhiều thời gian hơn 4x.",
         "method": {
           "x4x2": "Mô hình này làm 8x qua hai lượt: 4x, rồi đến 2x của chính nó.",

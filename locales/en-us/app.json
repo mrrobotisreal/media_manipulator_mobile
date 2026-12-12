@@ -661,10 +661,11 @@
     "unavailable": "This tool isn't available right now.",
     "restore": {
       "gpuNote": "Restoration runs on our GPUs and can take several minutes. We'll notify you when it's done.",
-      "clipLabel": "Choose up to {{seconds}} s to restore",
+      "clipLabel": "Choose up to {{duration}} to restore",
       "clipReadout": "{{seconds}} s selected · about {{frames}} frames",
       "pickVideo": "Choose a video to pick the part to restore.",
       "tooWide": "This video is larger than {{width}} × {{height}}. Choose a smaller video.",
+      "longSourceNote": "Long videos can be up to {{width}} × {{height}}.",
       "videoScaleHint": "Auto picks 4× for videos up to 540p and 2× otherwise. 4× is not offered for videos above 1080p.",
       "includeFramesHint": "Adds a ZIP of every enhanced frame to the download. Large.",
       "estSeconds": "≈ {{value}} s",
@@ -896,7 +897,8 @@
       "fileGone": "The file is no longer on this device. Pick it again to retry.",
       "lost": "The server restarted and lost this job. Run it again.",
       "cancelled": "This upload was cancelled.",
-      "stopped": "You stopped watching this job. Its result will be in History."
+      "stopped": "You stopped watching this job. Its result will be in History.",
+      "longNotInPlan": "Long video restoration is not part of your plan."
     },
     "entryFailed": "This file could not be opened.",
     "metadata": {
@@ -1085,7 +1087,12 @@
       "fileSize": "Largest file",
       "videoLength": "Longest video",
       "outputHeight": "Highest output",
-      "retention": "Results kept"
+      "retention": "Results kept",
+      "restoreClip": "AI video restoration clip",
+      "restoreLong": "Long video restoration"
+    },
+    "values": {
+      "notAvailable": "Not available"
     },
     "tiers": {
       "free": "Free",
@@ -1105,6 +1112,10 @@
       "title": "You've used all {{limit}} {{metricName}} for today.",
       "body": "Resets in {{time}}.",
       "bodyNoTime": "Your allowance resets every day."
+    },
+    "needed": {
+      "title_one": "This run needs {{count}} AI job",
+      "title_other": "This run needs {{count}} AI jobs"
     },
     "compareRow": "{{tier}}: {{value}} a day",
     "rateLimited": {

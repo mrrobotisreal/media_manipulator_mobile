@@ -666,10 +666,11 @@
     "unavailable": "Esta herramienta no está disponible en este momento.",
     "restore": {
       "gpuNote": "La restauración se ejecuta en nuestras GPU y puede tardar varios minutos. Te avisaremos cuando termine.",
-      "clipLabel": "Elige hasta {{seconds}} s para restaurar",
+      "clipLabel": "Elige hasta {{duration}} para restaurar",
       "clipReadout": "{{seconds}} s seleccionados · unos {{frames}} cuadros",
       "pickVideo": "Elige un video para seleccionar la parte que quieres restaurar.",
       "tooWide": "Este video supera {{width}} × {{height}}. Elige un video más pequeño.",
+      "longSourceNote": "Los videos largos pueden ser de hasta {{width}} × {{height}}.",
       "videoScaleHint": "Automática elige 4× para videos de hasta 540p y 2× en los demás casos. 4× no está disponible para videos de más de 1080p.",
       "includeFramesHint": "Agrega a la descarga un ZIP con cada cuadro mejorado. Es pesado.",
       "estSeconds": "≈ {{value}} s",
@@ -904,7 +905,8 @@
       "fileGone": "El archivo ya no está en este dispositivo. Elígelo de nuevo para reintentar.",
       "lost": "El servidor se reinició y perdió este trabajo. Vuelve a ejecutarlo.",
       "cancelled": "Se canceló esta subida.",
-      "stopped": "Dejaste de seguir este trabajo. Su resultado estará en Historial."
+      "stopped": "Dejaste de seguir este trabajo. Su resultado estará en Historial.",
+      "longNotInPlan": "La restauración de videos largos no está incluida en tu plan."
     },
     "entryFailed": "No se pudo abrir este archivo.",
     "metadata": {
@@ -1094,7 +1096,12 @@
       "fileSize": "Archivo más grande",
       "videoLength": "Video más largo",
       "outputHeight": "Salida más alta",
-      "retention": "Resultados guardados"
+      "retention": "Resultados guardados",
+      "restoreClip": "Clip de restauración de video con IA",
+      "restoreLong": "Restauración de videos largos"
+    },
+    "values": {
+      "notAvailable": "No disponible"
     },
     "tiers": {
       "free": "Gratis",
@@ -1114,6 +1121,11 @@
       "title": "Ya usaste las {{limit}} {{metricName}} de hoy.",
       "body": "Se restablece en {{time}}.",
       "bodyNoTime": "Tu límite se restablece cada día."
+    },
+    "needed": {
+      "title_one": "Esta ejecución necesita {{count}} trabajo de IA",
+      "title_many": "Esta ejecución necesita {{count}} trabajos de IA",
+      "title_other": "Esta ejecución necesita {{count}} trabajos de IA"
     },
     "compareRow": "{{tier}}: {{value}} por día",
     "rateLimited": {

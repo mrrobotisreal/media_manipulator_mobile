@@ -370,9 +370,9 @@
       "selected": "選択中",
       "frames": "フレーム",
       "estimate": "推定",
-      "fpsAssumption": "フレーム数の推定は30fpsを前提としています。サーバーは動画の実際のフレームレートを使用します",
+      "fpsAssumption": "フレーム数の推定は{{fps}} fpsを前提としています。サーバーは動画の実際のフレームレートを使用します",
       "overRecommended": "{{seconds}}秒を超える選択も可能ですが、処理時間が急激に増えます。短いスニペットでも比較には十分です。",
-      "overFrameBudget": "この選択は30fps換算で{{maxFrames}}フレームの上限を超える可能性があります。動画の実際のフレームレートが約30fpsより高い場合は、選択範囲を短くしてください。"
+      "overFrameBudget": "この選択は{{fps}} fps換算で{{maxFrames}}フレームの上限を超える可能性があります。動画の実際のフレームレートがそれより高い場合は、選択範囲を短くしてください。"
     },
     "picker": {
       "title": "復元モデル",
@@ -385,7 +385,8 @@
       "includeFramesHint": "フレーム単位モデルで強化したすべてのフレームを、動画と一緒にダウンロードに追加します。",
       "includeFramesWarning": "フレームを含めるとダウンロードサイズが何倍にもなることがあります。10秒のクリップでも、モデルごとに数百枚の大きなPNGが追加されます。",
       "noneSelected": "続行するにはモデルを1つ以上選択してください。",
-      "runningTotal": "{{count}}個のモデルを選択中 · 処理時間の合計推定 {{estimate}}"
+      "runningTotal": "{{count}}個のモデルを選択中 · 処理時間の合計推定 {{estimate}}",
+      "framesOnlyShort": "強化フレームは{{frames}}フレーム以下のクリップにのみ含まれます。"
     },
     "models": {
       "realesrgan": {
@@ -413,7 +414,7 @@
       "notAVideo": "動画ファイルを選択してください。",
       "tooLarge": "この動画はアップロード上限の{{max}}を超えています。",
       "dropTitle": "動画をここにドロップするか、クリックして選択",
-      "dropHint": "復元する短いスニペット（最大15秒）を選びます。長い動画でも問題ありません。",
+      "dropHint": "動画のどの部分を修復するかを選びます。長い動画でも問題ありません。",
       "fileLabel": "ファイル：",
       "changeFile": "ファイルを変更",
       "preparingUpload": "アップロードを準備中…",
@@ -432,7 +433,34 @@
       "downloadSizeHint": "このアーカイブは大きいため、ダウンロード前に{{size}}以上の空きディスク容量があることを確認してください。",
       "linkExpiresIn": "リンクの有効期限：あと{{countdown}}",
       "linkExpired": "ダウンロードリンクの期限が切れました。復元をもう一度実行してください",
-      "restoreAnother": "別のスニペットを復元"
+      "restoreAnother": "別のスニペットを復元",
+      "submitLong": "{{model}}で修復"
+    },
+    "mode": {
+      "label": "修復する内容",
+      "compare": "モデルを比較",
+      "compareHint": "短いクリップを複数のモデルにかけて並べて比較",
+      "long": "長い動画",
+      "longHint": "一つのモデルで長い範囲を修復（最大{{duration}}）",
+      "longLocked": "長い動画 · 有料プラン",
+      "oneModel": "長い動画は一つのモデルで処理します。比較で気に入ったモデルを選んでください。",
+      "framesNotIncluded": "長い動画では強化フレームは含まれません。",
+      "sourceTooLarge": "長い動画は最大{{width}} × {{height}}までです。この動画は{{videoWidth}} × {{videoHeight}}です。「モデルを比較」を使うか、先に縮小してください。"
+    },
+    "cost": {
+      "uses_other": "AIジョブを{{count}}回消費します（{{unit}}ごとに1回、端数も1回）",
+      "usesRun": "1回の実行でAIジョブを1回消費します",
+      "left_other": "今日の残り{{count}}回",
+      "notEnough": "今日残っているAIジョブでは、この長さには足りません。選択範囲を短くするか、リセット後にもう一度お試しください。",
+      "estimate": "処理時間は約{{duration}}、これにキューの待ち時間が加わります"
+    },
+    "upgrade": {
+      "signupClip": "アカウントなしではクリップは最大{{current}}です。無料アカウントなら最大{{next}}まで比較できます。",
+      "premiumLong": "無料アカウントで比較できるのは最大{{current}}です。Premiumなら一つのモデルで最大{{next}}の動画を丸ごと修復できます。",
+      "proLong": "Premiumで修復できるのは最大{{current}}です。Proなら最大{{next}}まで修復できます。",
+      "signupAction": "無料アカウントを作成",
+      "premiumAction": "Premiumにアップグレード",
+      "proAction": "Proを見る"
     }
   },
   "imageRestore": {

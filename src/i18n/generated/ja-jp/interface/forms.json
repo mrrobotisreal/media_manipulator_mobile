@@ -211,7 +211,7 @@
           "realesrgan-x4plus-anime": "realesrgan-x4plus-anime",
           "realesr-animevideov3": "realesr-animevideov3"
         },
-        "experimentalNote": "4倍がデフォルトで、最も安定した結果が得られます。2倍は同じモデルを半分のスケールで実行するため、一部の画像では少し切り取られたように見えることがあります。",
+        "experimentalNote": "2倍は画像の幅と高さをそれぞれ2倍にします。写真用とアニメ用のモデルでは4倍で処理してから結果を半分に縮小するため、画像全体がそのまま残ります。",
         "eightNote": "8倍は、約{{side}} x {{side}}ピクセルまでの小さな画像向けです。AI処理を2回行うため、4倍より時間がかかります。",
         "method": {
           "x4x2": "このモデルは2回の処理で8倍にします：4倍のあと、モデル自身の2倍です。",

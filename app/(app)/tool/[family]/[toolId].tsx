@@ -13,6 +13,7 @@ import { QuotaChip } from '@/quota/QuotaChip';
 import { isToolAvailable, useCapabilities, type LiveCapabilities } from '@/tools/availability';
 import { showNotice } from '@/ui/notice';
 import { useAccountLimitsFull } from '@/quota/useAccountLimitsFull';
+import { useAllowance } from '@/quota/useAllowance';
 import { useAppDispatch } from '@/state/hooks';
 import { toolOpened } from '@/state/slices/settings';
 import { ToolIcon } from '@/tools/icons';
@@ -64,6 +65,17 @@ function ToolScreen({
     () => ({ videoRestore: caps.videoRestore, imageRestore: caps.imageRestore }),
     [caps.videoRestore, caps.imageRestore],
   );
+  // MA97: what is left today for the row's metric (the restoration cost line and its Start gate).
+  const allowance = useAllowance();
+  const metricAllowance = tool.metric ? allowance[tool.metric] : null;
+  const left =
+    metricAllowance && !metricAllowance.unlimited && !metricAllowance.needsRefetch
+      ? metricAllowance.remaining
+      : undefined;
+  const remaining = useMemo(
+    () => (tool.metric && left !== undefined ? { [tool.metric]: left } : undefined),
+    [tool.metric, left],
+  );
   const first = files[0];
   const ctx = useMemo<ToolContext>(
     () => ({
@@ -86,8 +98,9 @@ function ToolScreen({
       ...(tool.capability === 'videoRestore' || tool.capability === 'imageRestore'
         ? { caps: restoreCaps }
         : {}),
+      ...(remaining ? { remaining } : {}),
     }),
-    [first, files, limits, tool.capability, restoreCaps],
+    [first, files, limits, tool.capability, restoreCaps, remaining],
   );
 
   // options_changed: keys only, debounced per option (web precedent: sliders are high volume).

@@ -370,9 +370,9 @@
       "selected": "已選取",
       "frames": "影格",
       "estimate": "約",
-      "fpsAssumption": "影格估計以 30fps 計算，伺服器會使用你影片的實際影格率",
+      "fpsAssumption": "影格估計以 {{fps}} fps 計算，伺服器會使用你影片的實際影格率",
       "overRecommended": "超過 {{seconds}} 秒的選取範圍也能運作，但處理時間會快速增加；較短的片段同樣適合比較。",
-      "overFrameBudget": "以 30fps 計算，這個選取範圍可能超過 {{maxFrames}} 個影格的上限。如果你影片的實際影格率高於約 30fps，請縮短選取範圍。"
+      "overFrameBudget": "以 {{fps}} fps 計算，這個選取範圍可能超過 {{maxFrames}} 個影格的上限。如果你影片的實際影格率更高，請縮短選取範圍。"
     },
     "picker": {
       "title": "修復模型",
@@ -385,7 +385,8 @@
       "includeFramesHint": "將逐格模型產生的每一個增強影格加入下載，與影片放在一起。",
       "includeFramesWarning": "影格可能讓下載大小倍增：一段 10 秒的片段每個模型可能增加數百張大型 PNG。",
       "noneSelected": "請至少選擇一個模型以繼續。",
-      "runningTotal": "已選取 {{count}} 個模型 · 預估總處理時間 {{estimate}}"
+      "runningTotal": "已選取 {{count}} 個模型 · 預估總處理時間 {{estimate}}",
+      "framesOnlyShort": "只有不超過 {{frames}} 個影格的片段才會包含增強後的影格。"
     },
     "models": {
       "realesrgan": {
@@ -413,7 +414,7 @@
       "notAVideo": "請選擇影片檔案。",
       "tooLarge": "這部影片超過 {{max}} 的上傳限制。",
       "dropTitle": "將影片拖放到這裡，或點選以選擇",
-      "dropHint": "你將選取一小段片段（最長 15 秒）進行修復，長影片也沒問題。",
+      "dropHint": "你將選取影片中要修復的部分，長影片也沒問題。",
       "fileLabel": "檔案：",
       "changeFile": "變更檔案",
       "preparingUpload": "正在準備上傳…",
@@ -432,7 +433,34 @@
       "downloadSizeHint": "這個壓縮檔很大，下載前請確認至少有 {{size}} 的可用磁碟空間。",
       "linkExpiresIn": "連結將於 {{countdown}} 後到期",
       "linkExpired": "下載連結已到期，請再次執行修復",
-      "restoreAnother": "修復另一個片段"
+      "restoreAnother": "修復另一個片段",
+      "submitLong": "以 {{model}} 修復"
+    },
+    "mode": {
+      "label": "修復內容",
+      "compare": "比較模型",
+      "compareHint": "將一小段片段交給多個模型，並排比較",
+      "long": "長影片",
+      "longHint": "以單一模型處理較長的範圍，最長 {{duration}}",
+      "longLocked": "長影片 · 付費方案",
+      "oneModel": "長影片只使用一個模型。請選擇你在比較中滿意的那一個。",
+      "framesNotIncluded": "長影片不包含增強後的影格。",
+      "sourceTooLarge": "長影片最大可為 {{width}} × {{height}}。這部影片為 {{videoWidth}} × {{videoHeight}}；請使用「比較模型」，或先縮小尺寸。"
+    },
+    "cost": {
+      "uses_other": "使用 {{count}} 個 AI 工作（每開始一段 {{unit}} 計 1 個）",
+      "usesRun": "每次執行使用 1 個 AI 工作",
+      "left_other": "今天還剩 {{count}} 個",
+      "notEnough": "今天剩下的 AI 工作不足以處理這個長度。請縮短選取範圍，或在額度重設後再回來。",
+      "estimate": "處理約需 {{duration}}，另加可能的排隊等候時間"
+    },
+    "upgrade": {
+      "signupClip": "沒有帳號時片段最長 {{current}}。使用免費帳號可比較最長 {{next}}。",
+      "premiumLong": "免費帳號可比較最長 {{current}}。Premium 能以單一模型修復最長 {{next}} 的完整影片。",
+      "proLong": "Premium 最長可修復 {{current}}。Pro 最長可修復 {{next}}。",
+      "signupAction": "建立免費帳號",
+      "premiumAction": "升級至 Premium",
+      "proAction": "了解 Pro"
     }
   },
   "imageRestore": {
