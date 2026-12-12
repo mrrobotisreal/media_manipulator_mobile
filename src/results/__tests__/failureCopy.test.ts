@@ -91,8 +91,9 @@ describe('failure copy map', () => {
     });
 
     it('the string is in every locale, translated', () => {
-      const [, key] = INTERRUPTED_BY_RESTART_KEY.split(':');
-      const [group, leaf] = key.split('.');
+      expect(INTERRUPTED_BY_RESTART_KEY).toBe('error:conversion.interruptedByRestart');
+      const group = 'conversion';
+      const leaf = 'interruptedByRestart';
       const english = errorShard('en-us')[group][leaf];
       expect(typeof english).toBe('string');
       expect(locales).toHaveLength(18);
