@@ -17,7 +17,8 @@
     "failed": "轉換失敗。",
     "failedTryAgain": "轉換失敗，請再試一次。",
     "previewFailed": "無法載入轉換後的圖片預覽",
-    "downloadFailed": "下載失敗，請再試一次。"
+    "downloadFailed": "下載失敗，請再試一次。",
+    "interruptedByRestart": "這項工作執行期間伺服器重新啟動，因此工作已停止。它沒有計入你的每日額度。請再執行一次。"
   },
   "transcribe": {
     "failed": "轉錄失敗。",

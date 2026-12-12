@@ -17,7 +17,8 @@
     "failed": "변환에 실패했습니다.",
     "failedTryAgain": "변환에 실패했습니다. 다시 시도해 주세요.",
     "previewFailed": "변환된 이미지 미리보기를 불러오지 못했습니다",
-    "downloadFailed": "다운로드에 실패했습니다. 다시 시도해 주세요."
+    "downloadFailed": "다운로드에 실패했습니다. 다시 시도해 주세요.",
+    "interruptedByRestart": "이 작업이 실행되는 동안 서버가 다시 시작되어 작업이 중단되었습니다. 일일 한도에는 포함되지 않았습니다. 다시 실행해 주세요."
   },
   "transcribe": {
     "failed": "전사에 실패했습니다.",

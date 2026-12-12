@@ -17,7 +17,8 @@
     "failed": "Échec de la conversion.",
     "failedTryAgain": "Échec de la conversion. Veuillez réessayer.",
     "previewFailed": "Impossible de charger l'aperçu de l'image convertie",
-    "downloadFailed": "Échec du téléchargement. Veuillez réessayer."
+    "downloadFailed": "Échec du téléchargement. Veuillez réessayer.",
+    "interruptedByRestart": "Le serveur a redémarré pendant l'exécution de cette tâche, elle s'est donc arrêtée. Elle n'a pas été décomptée de votre quota quotidien. Relancez-la."
   },
   "transcribe": {
     "failed": "Échec de la transcription.",

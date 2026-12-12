@@ -17,7 +17,8 @@
     "failed": "Chuyển đổi thất bại.",
     "failedTryAgain": "Chuyển đổi thất bại. Vui lòng thử lại.",
     "previewFailed": "Không tải được bản xem trước của hình ảnh đã chuyển đổi",
-    "downloadFailed": "Tải xuống thất bại. Vui lòng thử lại."
+    "downloadFailed": "Tải xuống thất bại. Vui lòng thử lại.",
+    "interruptedByRestart": "Máy chủ đã khởi động lại khi tác vụ này đang chạy nên tác vụ đã dừng. Tác vụ không bị tính vào hạn mức hằng ngày của bạn. Vui lòng chạy lại."
   },
   "transcribe": {
     "failed": "Chép lời thất bại.",

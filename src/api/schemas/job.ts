@@ -9,6 +9,8 @@ export const conversionJobSchema = z.object({
   progress: z.number().optional(),
   resultUrl: z.string().optional(),
   error: z.string().optional(),
+  /** MM237: a machine reason for a failure; `interrupted_by_restart` = an API restart cut the job off (refunded). */
+  errorCode: z.string().optional(),
   originalFile: z.object({ name: z.string(), size: z.number(), type: z.string() }),
   options: z.record(z.string(), z.unknown()),
   createdAt: z.string(),
