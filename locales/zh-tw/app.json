@@ -656,10 +656,11 @@
     "unavailable": "此工具目前無法使用。",
     "restore": {
       "gpuNote": "修復會在我們的 GPU 上執行，可能需要幾分鐘。完成後我們會通知你。",
-      "clipLabel": "選擇最多 {{seconds}} 秒進行修復",
+      "clipLabel": "選擇最多 {{duration}} 進行修復",
       "clipReadout": "已選 {{seconds}} 秒 · 約 {{frames}} 格",
       "pickVideo": "選擇一部影片，再挑選要修復的片段。",
       "tooWide": "這部影片大於 {{width}} × {{height}}。請選擇較小的影片。",
+      "longSourceNote": "長影片最大可為 {{width}} × {{height}}。",
       "videoScaleHint": "自動模式對 540p 以下的影片選擇 4×，其他選擇 2×。超過 1080p 的影片不提供 4×。",
       "includeFramesHint": "在下載中加入包含每一格增強畫面的 ZIP。檔案較大。",
       "estSeconds": "≈ {{value}} 秒",
@@ -888,7 +889,8 @@
       "fileGone": "該檔案已不在此裝置上。請重新選擇後再試一次。",
       "lost": "伺服器已重新啟動，此工作已遺失。請重新執行。",
       "cancelled": "此上傳已取消。",
-      "stopped": "你已停止關注此工作。其結果將顯示在歷史記錄中。"
+      "stopped": "你已停止關注此工作。其結果將顯示在歷史記錄中。",
+      "longNotInPlan": "你的方案不包含長影片修復。"
     },
     "entryFailed": "無法開啟此檔案。",
     "metadata": {
@@ -1076,7 +1078,12 @@
       "fileSize": "最大檔案",
       "videoLength": "最長影片",
       "outputHeight": "最高輸出解析度",
-      "retention": "結果保留時間"
+      "retention": "結果保留時間",
+      "restoreClip": "AI 影片修復片段",
+      "restoreLong": "長影片修復"
+    },
+    "values": {
+      "notAvailable": "無法使用"
     },
     "tiers": {
       "free": "免費",
@@ -1096,6 +1103,9 @@
       "title": "你今天的 {{limit}} 次{{metricName}}已全部用完。",
       "body": "{{time}}後重設。",
       "bodyNoTime": "額度每天重設。"
+    },
+    "needed": {
+      "title_other": "這次執行需要 {{count}} 個 AI 工作"
     },
     "compareRow": "{{tier}}:每天 {{value}}",
     "rateLimited": {
