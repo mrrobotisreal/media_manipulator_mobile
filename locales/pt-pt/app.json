@@ -666,10 +666,11 @@
     "unavailable": "Esta ferramenta não está disponível de momento.",
     "restore": {
       "gpuNote": "A restauração é executada nas nossas GPU e pode demorar vários minutos. Avisamos quando estiver concluída.",
-      "clipLabel": "Escolha até {{seconds}} s para restaurar",
+      "clipLabel": "Escolha até {{duration}} para restaurar",
       "clipReadout": "{{seconds}} s selecionados · cerca de {{frames}} fotogramas",
       "pickVideo": "Escolha um vídeo para selecionar a parte a restaurar.",
       "tooWide": "Este vídeo é maior do que {{width}} × {{height}}. Escolha um vídeo mais pequeno.",
+      "longSourceNote": "Os vídeos longos podem ter até {{width}} × {{height}}.",
       "videoScaleHint": "Auto escolhe 4× para vídeos até 540p e 2× nos restantes. 4× não está disponível para vídeos acima de 1080p.",
       "includeFramesHint": "Acrescenta à transferência um ZIP com cada fotograma melhorado. Ocupa muito espaço.",
       "estSeconds": "≈ {{value}} seg",
@@ -904,7 +905,8 @@
       "fileGone": "O ficheiro já não está neste dispositivo. Escolha-o novamente para tentar de novo.",
       "lost": "O servidor reiniciou e perdeu esta tarefa. Execute-a novamente.",
       "cancelled": "Este envio foi cancelado.",
-      "stopped": "Deixou de acompanhar esta tarefa. O resultado estará em Histórico."
+      "stopped": "Deixou de acompanhar esta tarefa. O resultado estará em Histórico.",
+      "longNotInPlan": "O restauro de vídeos longos não está incluído no seu plano."
     },
     "entryFailed": "Não foi possível abrir este ficheiro.",
     "metadata": {
@@ -1094,7 +1096,12 @@
       "fileSize": "Maior ficheiro",
       "videoLength": "Vídeo mais longo",
       "outputHeight": "Maior saída",
-      "retention": "Resultados guardados por"
+      "retention": "Resultados guardados por",
+      "restoreClip": "Clip de restauro de vídeo com IA",
+      "restoreLong": "Restauro de vídeos longos"
+    },
+    "values": {
+      "notAvailable": "Não disponível"
     },
     "tiers": {
       "free": "Grátis",
@@ -1114,6 +1121,11 @@
       "title": "Utilizou todas as {{limit}} {{metricName}} de hoje.",
       "body": "Reinicia em {{time}}.",
       "bodyNoTime": "O seu limite é reposto todos os dias."
+    },
+    "needed": {
+      "title_one": "Esta execução precisa de {{count}} tarefa de IA",
+      "title_many": "Esta execução precisa de {{count}} tarefas de IA",
+      "title_other": "Esta execução precisa de {{count}} tarefas de IA"
     },
     "compareRow": "{{tier}}: {{value}} por dia",
     "rateLimited": {
