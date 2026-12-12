@@ -656,10 +656,11 @@
     "unavailable": "Công cụ này hiện không khả dụng.",
     "restore": {
       "gpuNote": "Quá trình phục hồi chạy trên GPU của chúng tôi và có thể mất vài phút. Chúng tôi sẽ thông báo khi xong.",
-      "clipLabel": "Chọn tối đa {{seconds}} giây để phục hồi",
+      "clipLabel": "Chọn tối đa {{duration}} để phục hồi",
       "clipReadout": "Đã chọn {{seconds}} giây · khoảng {{frames}} khung hình",
       "pickVideo": "Hãy chọn một video để chọn đoạn cần phục hồi.",
       "tooWide": "Video này lớn hơn {{width}} × {{height}}. Hãy chọn video nhỏ hơn.",
+      "longSourceNote": "Video dài có thể tối đa {{width}} × {{height}}.",
       "videoScaleHint": "Tự động chọn 4× cho video đến 540p và 2× cho các video khác. Không có 4× cho video trên 1080p.",
       "includeFramesHint": "Thêm vào bản tải xuống một tệp ZIP chứa mọi khung hình đã được cải thiện. Dung lượng lớn.",
       "estSeconds": "≈ {{value}} giây",
@@ -888,7 +889,8 @@
       "fileGone": "Tệp không còn trên thiết bị này. Hãy chọn lại để thử lại.",
       "lost": "Máy chủ đã khởi động lại và làm mất tác vụ này. Hãy chạy lại.",
       "cancelled": "Lượt tải lên này đã bị hủy.",
-      "stopped": "Bạn đã ngừng theo dõi tác vụ này. Kết quả sẽ có trong Lịch sử."
+      "stopped": "Bạn đã ngừng theo dõi tác vụ này. Kết quả sẽ có trong Lịch sử.",
+      "longNotInPlan": "Gói của bạn không bao gồm phục hồi video dài."
     },
     "entryFailed": "Không mở được tệp này.",
     "metadata": {
@@ -1076,7 +1078,12 @@
       "fileSize": "Tệp lớn nhất",
       "videoLength": "Video dài nhất",
       "outputHeight": "Đầu ra cao nhất",
-      "retention": "Thời gian lưu kết quả"
+      "retention": "Thời gian lưu kết quả",
+      "restoreClip": "Clip phục hồi video bằng AI",
+      "restoreLong": "Phục hồi video dài"
+    },
+    "values": {
+      "notAvailable": "Không có sẵn"
     },
     "tiers": {
       "free": "Miễn phí",
@@ -1096,6 +1103,9 @@
       "title": "Bạn đã dùng hết {{limit}} {{metricName}} trong hôm nay.",
       "body": "Đặt lại sau {{time}}.",
       "bodyNoTime": "Hạn mức được đặt lại mỗi ngày."
+    },
+    "needed": {
+      "title_other": "Lần chạy này cần {{count}} tác vụ AI"
     },
     "compareRow": "{{tier}}: {{value}} mỗi ngày",
     "rateLimited": {
