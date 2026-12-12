@@ -1,4 +1,5 @@
 import { quotaMetricForJob } from '../../metric';
+import type { ToolContext } from '../../types';
 import {
   allowedScales,
   buildImageRestoreOptions,
@@ -135,9 +136,10 @@ describe('video restoration options (MA29 decision 3)', () => {
     expect(fourXRefused(1440, 2560)).toBe(true);
   });
 
-  it('estimates the GPU time like the web (per-frame cost x frames at 30 fps)', () => {
-    expect(estimateSeconds(0.5, 10)).toBe(150);
-    expect(estimateSeconds(0, 10)).toBe(0);
+  it('estimates the GPU time like the web (per-frame cost x frames at the served frame rate)', () => {
+    expect(estimateSeconds(0.5, 10, 24)).toBe(120);
+    expect(estimateSeconds(0, 10, 24)).toBe(0);
+    expect(estimateSeconds(0.5, 10, 0)).toBe(0);
   });
 });
 
@@ -304,5 +306,129 @@ describe('restoration analytics recipes (web parity, MA29 decision 7)', () => {
       image({ precleanEnabled: true, preclean: ['fbcnn'], models: ['realesrgan', 'swinir'] }),
     );
     expect(imageRestoreOptionsHash(pre, 60 * MB)).toBe('x0-2m-0f-1pre-gte50mb');
+  });
+});
+
+// ---------------------------------------------------------------- MA97 (MM236)
+
+describe('video restoration: long mode, cost and frames (MA97, MM236)', () => {
+  // Non-default numbers on purpose (12 s units, 24 s clip, 7 min long, 960x540 long cap).
+  const long = {
+    offered: true,
+    allowed: true,
+    maxSeconds: 420,
+    maxFrames: 10500,
+    models: ['realesrgan', 'basicvsrpp'],
+    maxSourceWidth: 960,
+    maxSourceHeight: 540,
+  };
+  const caps = (over: object = {}) => ({
+    enabled: true,
+    maxClipSeconds: 24,
+    recommendedClipSeconds: 8,
+    maxFrames: 600,
+    maxSourceWidth: 1600,
+    maxSourceHeight: 900,
+    maxUploadSizeBytes: 1 << 30,
+    resultLinkTtlSeconds: 3600,
+    models: [],
+    aiJobSeconds: 12,
+    chunkFrames: 300,
+    long,
+    ...over,
+  });
+  const ctxOf = (c: ReturnType<typeof caps>, over: object = {}): ToolContext =>
+    ({ caps: { videoRestore: c }, ...over }) as ToolContext;
+  const input = (width: number, height: number): ToolContext => ({
+    input: {
+      name: 'v.mp4',
+      extension: 'mp4',
+      mime: 'video/mp4',
+      mediaKind: 'video',
+      width,
+      height,
+    },
+  });
+
+  it('defaults to compare; the builder sends no mode for a comparison', () => {
+    expect(videoRestoreDefaults.mode).toBe('compare');
+    const o = buildVideoRestoreOptions(video({ end: 5 }), ctxOf(caps()));
+    expect('mode' in o).toBe(false);
+    expect(o).toMatchObject({ aiJobs: 1 });
+  });
+
+  it('long sends mode long, one model from the long list, never frames', () => {
+    const o = buildVideoRestoreOptions(
+      video({ mode: 'long', models: ['swinir', 'basicvsrpp'], includeFrames: true, end: 100 }),
+      ctxOf(caps()),
+    );
+    expect(o).toMatchObject({ mode: 'long', models: ['basicvsrpp'], includeFrames: false });
+    expect(o).toMatchObject({ aiJobs: 9 }); // 100 s at 12 s a job
+  });
+
+  it('a long form on a plan without long mode runs as a comparison', () => {
+    const c = caps({ long: { ...long, allowed: false } });
+    const o = buildVideoRestoreOptions(video({ mode: 'long', end: 5 }), ctxOf(c));
+    expect('mode' in o).toBe(false);
+    expect(videoRestoreBlockReason(video({ mode: 'long', end: 20 }), ctxOf(c), c)).toBeNull();
+    expect(videoRestoreBlockReason(video({ mode: 'long', end: 30 }), ctxOf(c), c)).toBe(
+      'clip_too_long',
+    );
+  });
+
+  it('a comparison above one part sends no frames (the server would ignore them)', () => {
+    // 25 fps assumed (600 / 24): 12 s = 300 frames fits, 12.1 s does not.
+    const fit = buildVideoRestoreOptions(video({ includeFrames: true, end: 12 }), ctxOf(caps()));
+    const over = buildVideoRestoreOptions(video({ includeFrames: true, end: 12.1 }), ctxOf(caps()));
+    expect(fit).toMatchObject({ includeFrames: true });
+    expect(over).toMatchObject({ includeFrames: false });
+  });
+
+  it('blocks: window over the mode limit, two models or one outside the list in long, long source cap', () => {
+    const c = caps();
+    expect(videoRestoreBlockReason(video({ end: 25 }), ctxOf(c), c)).toBe('clip_too_long');
+    expect(videoRestoreBlockReason(video({ mode: 'long', end: 25 }), ctxOf(c), c)).toBeNull();
+    expect(videoRestoreBlockReason(video({ mode: 'long', end: 421 }), ctxOf(c), c)).toBe(
+      'clip_too_long',
+    );
+    expect(
+      videoRestoreBlockReason(
+        video({ mode: 'long', models: ['realesrgan', 'basicvsrpp'] }),
+        ctxOf(c),
+        c,
+      ),
+    ).toBe('long_one_model');
+    expect(videoRestoreBlockReason(video({ mode: 'long', models: ['vrt'] }), ctxOf(c), c)).toBe(
+      'long_model',
+    );
+    expect(
+      videoRestoreBlockReason(video({ mode: 'long' }), { ...ctxOf(c), ...input(1280, 720) }, c),
+    ).toBe('long_too_wide');
+    // The same 1280x720 video is fine for a comparison (1600x900 cap).
+    expect(videoRestoreBlockReason(video(), { ...ctxOf(c), ...input(1280, 720) }, c)).toBeNull();
+  });
+
+  it('blocks when the run costs more AI jobs than are left (all or nothing, as the server)', () => {
+    const c = caps();
+    const left = (n: number): ToolContext => ({ ...ctxOf(c), remaining: { ai_ops: n } });
+    expect(videoRestoreBlockReason(video({ end: 24 }), left(2), c)).toBeNull();
+    expect(videoRestoreBlockReason(video({ mode: 'long', end: 24.5 }), left(2), c)).toBe(
+      'not_enough_ai_jobs',
+    );
+    expect(videoRestoreBlockReason(video({ mode: 'long', end: 24.5 }), left(3), c)).toBeNull();
+    expect(videoRestoreBlockReason(video({ end: 24 }), left(1), c)).toBe('not_enough_ai_jobs');
+    // Unknown allowance: the server decides.
+    expect(videoRestoreBlockReason(video({ end: 24 }), ctxOf(c), c)).toBeNull();
+  });
+
+  it('options_hash gains the web long token (MM236 recipe)', () => {
+    const o = buildVideoRestoreOptions(video({ mode: 'long', end: 60 }), ctxOf(caps()));
+    expect(videoRestoreOptionsHash(o, 20 * 1024 * 1024)).toBe('x0-1m-lt50mb-long');
+    const c = buildVideoRestoreOptions(
+      video({ includeFrames: true, models: ['realesrgan', 'basicvsrpp'] }),
+      ctxOf(caps()),
+    );
+    expect(videoRestoreOptionsHash(c, 20 * 1024 * 1024)).toBe('x0-2m-frames-lt50mb');
+    expect(videoRestoreSourceFormat(o)).toBe('60s');
   });
 });

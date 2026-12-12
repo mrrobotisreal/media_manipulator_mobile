@@ -72,6 +72,8 @@ export function videoRestoreBody(
     models: [...o.models],
     scale: o.scale,
     includeFrames: o.includeFrames,
+    // MM236 (MA97): only a long run names its mode; absent = compare, as before.
+    ...(o.mode === 'long' ? { mode: 'long' as const } : {}),
   };
 }
 

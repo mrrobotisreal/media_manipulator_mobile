@@ -140,6 +140,20 @@ describe('video restoration starter', () => {
     expect(propsOf('upload_completed')).toMatchObject({ transport: 'presigned_put' });
   });
 
+  it('MA97: a long run sends mode long; aiJobs (the pre-flight cost) is never sent', () => {
+    const rec = videoRecord();
+    const longBody = videoRestoreBody(
+      rec,
+      { ...(videoOptions as object), mode: 'long', aiJobs: 9 } as never,
+      'k',
+    );
+    expect(longBody).toMatchObject({ mode: 'long' });
+    expect('aiJobs' in longBody).toBe(false);
+    const compare = videoRestoreBody(rec, { ...(videoOptions as object), aiJobs: 2 } as never, 'k');
+    expect('mode' in compare).toBe(false);
+    expect('aiJobs' in compare).toBe(false);
+  });
+
   it('videoRestoreBody copies the record fields', () => {
     const rec = videoRecord();
     expect(videoRestoreBody(rec, videoOptions as never, 'k')).toMatchObject({

@@ -1,9 +1,18 @@
 import type {
   ImageRestoreOptionsBody,
   NormalizedRect,
+  VideoRestoreLong,
+  VideoRestoreMode,
   VideoRestoreStartBody,
 } from '@/api/schemas/restore';
 import type { PixelRect } from './image';
+import {
+  longModels,
+  restoreAIJobs,
+  restoreAssumedFps,
+  restoreModeLimit,
+  type RestorePlanCaps,
+} from './restoreRunPlan';
 import type { ToolContext, ToolOptions } from '../types';
 
 /**
@@ -18,12 +27,13 @@ export const IMAGE_RESTORE_TOOL = 'image_restore';
 
 /** `restoreMinClipSeconds` in `services/restore.go`. */
 export const MIN_CLIP_SECONDS = 0.5;
-/** The server default (`RESTORE_MAX_CLIP_SECONDS`) until the capabilities answer. */
-export const DEFAULT_MAX_CLIP_SECONDS = 15;
-/** First window: 0..min(5 s, duration, max) (the web's default selection). */
+/** First window: 0..min(5 s, duration, max) (the web's default selection `{start: 0, end: 5}`). */
 export const DEFAULT_CLIP_SECONDS = 5;
-/** The web's estimate assumption (`ASSUMED_FPS`); the server uses the real frame rate. */
-export const ASSUMED_FPS = 30;
+/**
+ * MA97 (MM236): no limit and no frame rate is a literal here any more. The clip limit per mode and the
+ * frame rate the readout assumes come from the capabilities (`restoreRunPlan.ts`); the form is not shown
+ * until they answer.
+ */
 /** The web's default CodeFormer fidelity (`ClampCodeFormerFidelity` turns 0 into 0.7 too). */
 export const DEFAULT_FIDELITY = 0.7;
 
@@ -39,6 +49,8 @@ export interface VideoRestoreFormState {
   scale: RestoreScale;
   /** Web default is on; the phone defaults to off (proposed, MA29 decision 3: the ZIP is large). */
   includeFrames: boolean;
+  /** MA97 (MM236): Compare (up to six models, the plan's clip) or Long video (one model, longer). */
+  mode: VideoRestoreMode;
 }
 
 export const videoRestoreDefaults: VideoRestoreFormState = {
@@ -47,14 +59,20 @@ export const videoRestoreDefaults: VideoRestoreFormState = {
   models: ['realesrgan'],
   scale: 0,
   includeFrames: false,
+  mode: 'compare',
 };
 
-/** What the job record carries; the starter sends everything but `tool`. */
+/** What the job record carries; the starter sends everything but `tool` and `aiJobs`. */
 export type VideoRestoreOptions = Omit<
   VideoRestoreStartBody,
   's3Key' | 'fileName' | 'fileSizeBytes'
 > & {
   tool: typeof VIDEO_RESTORE_TOOL;
+  /**
+   * MA97: what the run costs (one AI job per started `aiJobSeconds`), for the Start pre-flight
+   * (`quotaGuard.ts`). Client-only: `videoRestoreBody` never sends it. Absent on records made before MA97.
+   */
+  aiJobs?: number;
 };
 
 /** `Math.round(x * 1000) / 1000`, the web's rounding of the clip window. */
@@ -72,7 +90,8 @@ export function clampClip(
   moved: 'start' | 'end' = 'end',
 ): { start: number; end: number } {
   const d = Number.isFinite(duration) && duration > 0 ? duration : Math.max(end, 0);
-  const max = Math.max(MIN_CLIP_SECONDS, maxClip > 0 ? maxClip : DEFAULT_MAX_CLIP_SECONDS);
+  // No known limit (the capabilities have not answered) caps the window at the video itself.
+  const max = Math.max(MIN_CLIP_SECONDS, maxClip > 0 ? maxClip : Math.max(d, MIN_CLIP_SECONDS));
   let s = Math.min(Math.max(0, Number.isFinite(start) ? start : 0), d);
   let e = Math.min(Math.max(0, Number.isFinite(end) ? end : d), d);
   if (e < s) [s, e] = moved === 'start' ? [e, e] : [s, s];
@@ -130,14 +149,59 @@ export function toggleId(list: readonly string[], id: string): string[] {
   return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 }
 
-export function buildVideoRestoreOptions(form: VideoRestoreFormState): ToolOptions {
+/** The mode the form may run: Long video only while the caller's plan has it (a stale form falls back). */
+export function effectiveMode(
+  form: Pick<VideoRestoreFormState, 'mode'>,
+  caps: Pick<RestorePlanCaps, 'long'> | undefined,
+): VideoRestoreMode {
+  return form.mode === 'long' && (!caps || caps.long?.allowed) ? 'long' : 'compare';
+}
+
+/** The models a run sends: in long mode the first selected one the long list allows (web `runModels`). */
+export function runModels(
+  form: Pick<VideoRestoreFormState, 'models' | 'mode'>,
+  caps: Pick<RestorePlanCaps, 'long'> | undefined,
+): string[] {
+  if (form.mode !== 'long') return [...form.models];
+  const allowed = caps ? longModels(caps) : null;
+  return form.models.filter((id) => !allowed || allowed.includes(id)).slice(0, 1);
+}
+
+/** Estimated frames of a window at the frame rate the capabilities assume (0 when unknown). */
+export function estimatedFrames(
+  clipSeconds: number,
+  caps: Pick<RestorePlanCaps, 'maxClipSeconds' | 'maxFrames'>,
+) {
+  return Math.round(Math.max(0, clipSeconds) * restoreAssumedFps(caps));
+}
+
+/** Enhanced frames are kept only for a one-part run (`chunkFrames`); the server ignores the flag above it. */
+export function framesFit(clipSeconds: number, caps: RestorePlanCaps | undefined): boolean {
+  if (!caps?.chunkFrames) return true;
+  return estimatedFrames(clipSeconds, caps) <= caps.chunkFrames;
+}
+
+/**
+ * The start options. `ctx.caps.videoRestore` (when the tool screen passes it) decides long mode and the
+ * frames flag exactly as the web panel does: long sends `mode: 'long'`, one model and no frames; a
+ * comparison above one part sends no frames.
+ */
+export function buildVideoRestoreOptions(
+  form: VideoRestoreFormState,
+  ctx?: ToolContext,
+): ToolOptions {
+  const caps = ctx?.caps?.videoRestore;
+  const mode = effectiveMode(form, caps);
+  const clip = Math.max(0, form.end - form.start);
   const options: VideoRestoreOptions = {
     tool: VIDEO_RESTORE_TOOL,
     clipStartSeconds: round3(form.start),
     clipEndSeconds: round3(form.end),
-    models: [...form.models],
+    models: runModels({ ...form, mode }, caps),
     scale: form.scale,
-    includeFrames: form.includeFrames,
+    includeFrames: mode === 'long' ? false : form.includeFrames && framesFit(clip, caps),
+    ...(mode === 'long' ? { mode } : {}),
+    ...(caps ? { aiJobs: restoreAIJobs(clip, caps.aiJobSeconds) } : {}),
   };
   return options;
 }
@@ -147,6 +211,11 @@ export interface VideoRestoreLimits {
   maxUploadSizeBytes: number;
   maxSourceWidth: number;
   maxSourceHeight: number;
+  /** MM236 (all optional: absent before it). */
+  maxFrames?: number;
+  aiJobSeconds?: number;
+  chunkFrames?: number;
+  long?: VideoRestoreLong;
 }
 
 /**
@@ -170,7 +239,12 @@ export function fourXRefused(width?: number, height?: number): boolean {
   return Math.min(width, height) > 1080;
 }
 
-/** Run gate (`ToolDefinition.blockReason`). `limits` undefined = the capabilities are not loaded. */
+/**
+ * Run gate (`ToolDefinition.blockReason`). `limits` undefined = the capabilities are not loaded.
+ * MA97 (MM236): the window is checked against the mode's limit; long mode needs exactly one model from
+ * the long list and a source inside the long cap; a run needing more AI jobs than the known
+ * allowance (`ctx.remaining.ai_ops`) stays shut (`not_enough_ai_jobs`), as on the web.
+ */
 export function videoRestoreBlockReason(
   form: VideoRestoreFormState,
   ctx: ToolContext | undefined,
@@ -186,20 +260,32 @@ export function videoRestoreBlockReason(
     return 'too_large';
   if (input && tooWide(input.width, input.height, limits.maxSourceWidth, limits.maxSourceHeight))
     return 'too_wide';
+  // A long form on a plan without long mode (a plan change) runs as a comparison, as the form shows.
+  const long = effectiveMode(form, limits) === 'long';
   if (form.models.length === 0) return 'no_models';
+  if (long) {
+    if (form.models.length !== 1) return 'long_one_model';
+    if (!longModels(limits).includes(form.models[0]!)) return 'long_model';
+    const l = limits.long!;
+    if (input && tooWide(input.width, input.height, l.maxSourceWidth, l.maxSourceHeight))
+      return 'long_too_wide';
+  }
   const len = form.end - form.start;
   if (!(form.end > 0) || len < MIN_CLIP_SECONDS - 1e-6) return 'clip';
-  if (len > limits.maxClipSeconds + 1e-6) return 'clip_too_long';
+  const max = restoreModeLimit(
+    { ...limits, maxFrames: limits.maxFrames ?? 0 },
+    long ? 'long' : 'compare',
+  );
+  if (len > max + 1e-6) return 'clip_too_long';
+  const left = ctx?.remaining?.ai_ops;
+  if (left !== undefined && restoreAIJobs(len, limits.aiJobSeconds) > left)
+    return 'not_enough_ai_jobs';
   return null;
 }
 
-/** Seconds of GPU time the web estimates for one model (`estSecondsPerFrame` x frames). */
-export function estimateSeconds(
-  estSecondsPerFrame: number,
-  clipSeconds: number,
-  fps = ASSUMED_FPS,
-) {
-  if (!(estSecondsPerFrame > 0) || !(clipSeconds > 0)) return 0;
+/** Seconds of GPU time the web estimates for one model (`estSecondsPerFrame` x frames at `fps`). */
+export function estimateSeconds(estSecondsPerFrame: number, clipSeconds: number, fps: number) {
+  if (!(estSecondsPerFrame > 0) || !(clipSeconds > 0) || !(fps > 0)) return 0;
   return estSecondsPerFrame * Math.round(clipSeconds * fps);
 }
 
@@ -349,7 +435,10 @@ export function imageSizeBucket(bytes: number): string {
   return 'gte50mb';
 }
 
-/** Web `job_started.options_hash` for a video restoration: `x<scale>-<n>m[-frames]-<sizeBucket>`. */
+/**
+ * Web `job_started.options_hash` for a video restoration: `x<scale>-<n>m[-frames]-<sizeBucket>[-long]`
+ * (MM236 added the `long` token for the long-video mode).
+ */
 export function videoRestoreOptionsHash(o: ToolOptions, sizeBytes: number): string {
   const v = o as Partial<VideoRestoreOptions>;
   return [
@@ -357,6 +446,7 @@ export function videoRestoreOptionsHash(o: ToolOptions, sizeBytes: number): stri
     `${v.models?.length ?? 0}m`,
     v.includeFrames ? 'frames' : '',
     videoSizeBucket(sizeBytes),
+    v.mode === 'long' ? 'long' : '',
   ]
     .filter(Boolean)
     .join('-');

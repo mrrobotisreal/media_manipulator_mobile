@@ -35,6 +35,10 @@ export const tierLimitsSchema = z.object({
   photoProjects: z.number().optional(),
   photoMaxMegapixels: z.number().optional(),
   photoBatch: z.number().optional(),
+  // MM236 (MA97): AI video restoration, the comparison clip and the long-video length in seconds
+  // (0 = no long mode). Absent on APIs before MM236.
+  restoreClipSeconds: z.number().optional(),
+  restoreLongSeconds: z.number().optional(),
 });
 
 export type TierLimits = z.infer<typeof tierLimitsSchema>;

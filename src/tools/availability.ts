@@ -29,6 +29,7 @@ import {
 } from '@/api/endpoints/restore';
 import { useGetPhotoCapabilitiesQuery } from '@/photo/projectsApi';
 import { useVoicesCapabilities } from '@/voices/useVoicesCapabilities';
+import { useCurrentTier } from '@/quota/useTierFacts';
 import { isVoiceCapabilityMet } from '@/voices/gating';
 import type { AnyToolDefinition } from './types';
 
@@ -102,7 +103,11 @@ export interface LiveCapabilities extends Capabilities {
 export function useCapabilities(): LiveCapabilities {
   const photo = useGetPhotoCapabilitiesQuery();
   const voices = useVoicesCapabilities();
-  const video = useGetVideoRestoreCapabilitiesQuery();
+  // MA97 (MM236): the video answer is per caller (clip limit, long mode), so its cache follows the tier:
+  // a plan change or another account refetches it, like the web's `[uid, tier]` key. Sign-out resets
+  // the whole API cache.
+  const tier = useCurrentTier();
+  const video = useGetVideoRestoreCapabilitiesQuery(tier ?? undefined);
   const image = useGetImageRestoreCapabilitiesQuery();
   const documentScan = useGetDocumentScanCapabilitiesQuery(undefined, {
     refetchOnMountOrArgChange: 60,
